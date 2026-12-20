@@ -1,60 +1,60 @@
-# Čítanie GPS údajov - Wio Terminal
+# Čítanie údajov GPS – Wio Terminal
 
-V tejto časti lekcie pridáte k svojmu Wio Terminalu GPS senzor a prečítate z neho hodnoty.
+V tejto časti lekcie pridáte do zariadenia Wio Terminal snímač GPS a budete z neho čítať údaje.
 
 ## Hardvér
 
-Wio Terminal potrebuje GPS senzor.
+Zariadenie Wio Terminal potrebuje snímač GPS.
 
-Senzor, ktorý budete používať, je [Grove GPS Air530 senzor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Tento senzor sa dokáže pripojiť k viacerým GPS systémom pre rýchle a presné určenie polohy. Senzor pozostáva z dvoch častí - základnej elektroniky senzora a externej antény pripojenej tenkým káblom, ktorá zachytáva rádiové vlny zo satelitov.
+Použijete snímač [Grove GPS Air530](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Tento snímač sa dokáže pripojiť k viacerým systémom GPS, aby rýchlo a presne určil polohu. Snímač sa skladá z 2 častí – zo samotnej elektroniky snímača a externej antény, ktorá je k nemu pripojená tenkým káblom a zachytáva rádiové vlny zo satelitov.
 
-Ide o UART senzor, takže GPS údaje posiela cez UART.
+Ide o snímač UART, ktorý odosiela údaje GPS cez UART.
 
-### Pripojenie GPS senzora
+### Pripojenie snímača GPS
 
-Grove GPS senzor je možné pripojiť k Wio Terminalu.
+Snímač GPS Grove možno pripojiť k zariadeniu Wio Terminal.
 
-#### Úloha - pripojte GPS senzor
+#### Úloha – pripojenie snímača GPS
 
-Pripojte GPS senzor.
+Pripojte snímač GPS.
 
-![Grove GPS senzor](../../../../../translated_images/sk/grove-gps-sensor.247943bf69b03f0d.webp)
+![Snímač GPS Grove](../../../../../translated_images/sk/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Zasuňte jeden koniec Grove kábla do konektora na GPS senzore. Kábel sa dá zasunúť iba jedným spôsobom.
+1. Jeden koniec kábla Grove zapojte do konektora na snímači GPS. Dá sa zasunúť iba jedným smerom.
 
-1. Keď je Wio Terminal odpojený od vášho počítača alebo iného zdroja napájania, pripojte druhý koniec Grove kábla do ľavého Grove konektora na Wio Terminale, keď sa pozeráte na obrazovku. Tento konektor je najbližšie k tlačidlu napájania.
+1. Keď je zariadenie Wio Terminal odpojené od počítača aj od iného zdroja napájania, pripojte druhý koniec kábla Grove do ľavého konektora Grove na zariadení Wio Terminal, keď sa pozeráte na obrazovku. Je to konektor najbližšie k tlačidlu napájania.
 
-    ![Grove GPS senzor pripojený k ľavému konektoru](../../../../../translated_images/sk/wio-gps-sensor.19fd52b81ce58095.webp)
+    ![Snímač GPS Grove pripojený k ľavému konektoru](../../../../../translated_images/sk/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. Umiestnite GPS senzor tak, aby pripojená anténa mala výhľad na oblohu - ideálne pri otvorenom okne alebo vonku. Je jednoduchšie získať jasnejší signál, keď anténe nič neprekáža.
+1. Umiestnite snímač GPS tak, aby mala pripojená anténa výhľad na oblohu – ideálne pri otvorenom okne alebo vonku. Ak anténe nič nebráni vo výhľade, ľahšie zachytí jasnejší signál.
 
-1. Teraz môžete pripojiť Wio Terminal k vášmu počítaču.
+1. Teraz môžete zariadenie Wio Terminal pripojiť k počítaču.
 
-1. GPS senzor má 2 LED diódy - modrú LED, ktorá bliká, keď sa prenášajú údaje, a zelenú LED, ktorá bliká každú sekundu, keď prijíma údaje zo satelitov. Uistite sa, že modrá LED bliká, keď zapnete Wio Terminal. Po niekoľkých minútach začne blikať zelená LED - ak nie, možno budete musieť premiestniť anténu.
+1. Snímač GPS má 2 LED diódy – modrá bliká pri prenose údajov a zelená bliká každú sekundu pri prijímaní údajov zo satelitov. Po zapnutí zariadenia Wio Terminal skontrolujte, či modrá LED dióda bliká. Po niekoľkých minútach začne blikať aj zelená LED dióda. Ak nie, možno budete musieť premiestniť anténu.
 
-## Naprogramovanie GPS senzora
+## Programovanie snímača GPS
 
-Wio Terminal je teraz možné naprogramovať na používanie pripojeného GPS senzora.
+Teraz môžete naprogramovať zariadenie Wio Terminal na používanie pripojeného snímača GPS.
 
-### Úloha - naprogramujte GPS senzor
+### Úloha – programovanie snímača GPS
 
 Naprogramujte zariadenie.
 
-1. Vytvorte nový projekt pre Wio Terminal pomocou PlatformIO. Nazvite tento projekt `gps-sensor`. Pridajte kód do funkcie `setup` na konfiguráciu sériového portu.
+1. Vytvorte úplne nový projekt Wio Terminal pomocou PlatformIO. Nazvite tento projekt `gps-sensor`. Pridajte kód do `setup` funkcie a nakonfigurujte sériový port.
 
-1. Pridajte nasledujúci príkaz `include` na začiatok súboru `main.cpp`. Tento príkaz zahrnie hlavičkový súbor s funkciami na konfiguráciu ľavého Grove portu pre UART.
+1. Na začiatok súboru pridajte nasledujúcu direktívu include `main.cpp` . Táto direktíva zahrnie hlavičkový súbor s funkciami na konfiguráciu ľavého portu Grove pre UART.
 
     ```cpp
     #include <wiring_private.h>
     ```
 
-1. Pod týmto príkazom pridajte nasledujúci riadok kódu na deklaráciu sériového portu pre pripojenie k UART portu:
+1. Pod tento riadok pridajte nasledujúci kód na deklarovanie sériového pripojenia k portu UART:
 
     ```cpp
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. Potrebujete pridať kód na presmerovanie niektorých interných signalizačných handlerov na tento sériový port. Pridajte nasledujúci kód pod deklaráciu `Serial3`:
+1. Musíte pridať kód, ktorý presmeruje niektoré interné obslužné rutiny signálov na tento sériový port. Pod deklaráciu `Serial3` pridajte nasledujúci kód:
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Naprogramujte zariadenie.
     }
     ```
 
-1. Vo funkcii `setup`, pod konfiguráciou portu `Serial`, nakonfigurujte UART sériový port pomocou nasledujúceho kódu:
+1. Vo `setup` funkcii nižšie, v ktorej je port `Serial` nakonfigurovaný, nakonfigurujte sériový port UART pomocou nasledujúceho kódu:
 
     ```cpp
     Serial3.begin(9600);
@@ -89,13 +89,13 @@ Naprogramujte zariadenie.
     delay(1000);
     ```
 
-1. Pod týmto kódom vo funkcii `setup` pridajte nasledujúci kód na pripojenie Grove pinu k sériovému portu:
+1. Pod tento kód vo `setup` funkcii pridajte nasledujúci kód na pripojenie pinu Grove k sériovému portu:
 
     ```cpp
     pinPeripheral(PIN_WIRE_SCL, PIO_SERCOM_ALT);
     ```
 
-1. Pred funkciou `loop` pridajte nasledujúcu funkciu na odosielanie GPS údajov do sériového monitora:
+1. Pred `loop` funkciu pridajte nasledujúcu funkciu, ktorá odošle údaje GPS do sériového monitora:
 
     ```cpp
     void printGPSData()
@@ -104,7 +104,7 @@ Naprogramujte zariadenie.
     }
     ```
 
-1. Vo funkcii `loop` pridajte nasledujúci kód na čítanie z UART sériového portu a tlač výstupu do sériového monitora:
+1. Vo `loop` funkcii pridajte nasledujúci kód na čítanie zo sériového portu UART a výpis výstupu do sériového monitora:
 
     ```cpp
     while (Serial3.available() > 0)
@@ -115,11 +115,11 @@ Naprogramujte zariadenie.
     delay(1000);
     ```
 
-    Tento kód číta z UART sériového portu. Funkcia `readStringUntil` číta až po terminátor, v tomto prípade nový riadok. Týmto spôsobom sa prečíta celá NMEA veta (NMEA vety sú ukončené znakom nového riadku). Počas čítania údajov z UART sériového portu sa tieto údaje odosielajú do sériového monitora prostredníctvom funkcie `printGPSData`. Keď už nie je možné čítať ďalšie údaje, funkcia `loop` sa oneskorí o 1 sekundu (1 000 ms).
+    Tento kód číta zo sériového portu UART. Funkcia `readStringUntil` číta až po ukončovací znak, v tomto prípade po znak nového riadka. Takto sa načíta celá veta NMEA (Vety NMEA sa ukončujú znakom nového riadka). Kým možno čítať údaje zo sériového portu UART, načítavajú sa a odosielajú do sériového monitora pomocou funkcie `printGPSData` . Keď už nie je možné načítať ďalšie údaje, funkcia `loop` pozastaví program na 1 sekundu (1 000 ms).
 
-1. Zostavte a nahrajte kód do Wio Terminalu.
+1. Zostavte kód a nahrajte ho do zariadenia Wio Terminal.
 
-1. Po nahraní môžete monitorovať GPS údaje pomocou sériového monitora.
+1. Po nahratí môžete údaje GPS sledovať pomocou sériového monitora.
 
     ```output
     > Executing task: platformio device monitor <
@@ -135,11 +135,13 @@ Naprogramujte zariadenie.
     $BDGSV,1,1,00*68
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal).
+> 💁 Tento kód nájdete v priečinku [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) .
 
-😀 Program pre váš GPS senzor bol úspešný!
+😀 Program snímača GPS úspešne funguje!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,12 +1,12 @@
-# Vytvorenie virtuálneho počítača s IoT Edge
+# Vytvorenie virtuálneho počítača so systémom IoT Edge
 
-V Azure môžete vytvoriť virtuálny počítač - počítač v cloude, ktorý môžete nakonfigurovať podľa svojich potrieb a spustiť na ňom vlastný softvér.
+V Azure môžete vytvoriť virtuálny počítač – počítač v cloude, ktorý si môžete nakonfigurovať podľa svojich predstáv a spúšťať na ňom vlastný softvér.
 
-> 💁 Viac o virtuálnych počítačoch si môžete prečítať na [stránke o virtuálnych počítačoch na Wikipédii](https://wikipedia.org/wiki/Virtual_machine).
+> 💁 Viac informácií o virtuálnych počítačoch nájdete na [stránke Virtual Machine na Wikipédii](https://wikipedia.org/wiki/Virtual_machine).
 
-## Úloha - Nastavenie virtuálneho počítača s IoT Edge
+## Úloha – nastavenie virtuálneho počítača so systémom IoT Edge
 
-1. Spustite nasledujúci príkaz na vytvorenie virtuálneho počítača, ktorý už má predinštalovaný Azure IoT Edge:
+1. Spustite nasledujúci príkaz a vytvorte virtuálny počítač, v ktorom je už predinštalovaný Azure IoT Edge:
 
     ```sh
     az deployment group create \
@@ -19,19 +19,19 @@ V Azure môžete vytvoriť virtuálny počítač - počítač v cloude, ktorý m
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    Nahraďte `<vm_name>` názvom pre tento virtuálny počítač. Tento názov musí byť globálne jedinečný, takže použite niečo ako `fruit-quality-detector-vm-` s vaším menom alebo inou hodnotou na konci.
+    Nahraďte `<vm_name>` názvom tohto virtuálneho počítača. Názov musí byť jedinečný na celom svete, preto použite napríklad `fruit-quality-detector-vm-` a na koniec pridajte svoje meno alebo inú hodnotu.
 
-    Nahraďte `<username>` a `<password>` používateľským menom a heslom, ktoré použijete na prihlásenie do virtuálneho počítača. Tieto údaje musia byť relatívne bezpečné, takže nemôžete použiť admin/password.
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    Nahraďte `<connection_string>` reťazcom pripojenia vášho zariadenia IoT Edge `fruit-quality-detector-edge`.
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    Tento príkaz vytvorí virtuálny počítač nakonfigurovaný ako `DS1 v2`. Tieto kategórie označujú výkon počítača, a teda aj jeho cenu. Tento virtuálny počítač má 1 CPU a 3,5 GB RAM.
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 Aktuálne ceny týchto virtuálnych počítačov si môžete pozrieť na [príručke cien virtuálnych počítačov Azure](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn).
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    Po vytvorení virtuálneho počítača sa runtime IoT Edge automaticky nainštaluje a nakonfiguruje na pripojenie k vášmu IoT Hub ako zariadenie `fruit-quality-detector-edge`.
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. Na volanie klasifikátora obrázkov z virtuálneho počítača budete potrebovať buď IP adresu, alebo DNS názov. Spustite nasledujúci príkaz na získanie týchto údajov:
+1. Na zavolanie klasifikátora obrázkov z virtuálneho počítača budete potrebovať jeho IP adresu alebo názov DNS. Zistíte ich spustením nasledujúceho príkazu:
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@ V Azure môžete vytvoriť virtuálny počítač - počítač v cloude, ktorý m
                --show-details
     ```
 
-    Skopírujte hodnotu z poľa `PublicIps` alebo `Fqdns`.
+    Skopírujte hodnotu poľa `PublicIps` alebo poľa `Fqdns` .
 
-1. Virtuálne počítače stoja peniaze. V čase písania tohto textu stojí DS1 VM približne $0.06 za hodinu. Aby ste minimalizovali náklady, mali by ste virtuálny počítač vypnúť, keď ho nepoužívate, a odstrániť ho, keď dokončíte tento projekt.
+1. Virtuálne počítače sú spoplatnené. V čase písania tohto textu stojí virtuálny počítač DS1 približne $0,06 za hodinu. Ak chcete znížiť náklady, vypnite virtuálny počítač, keď ho nepoužívate, a po dokončení tohto projektu ho odstráňte.
 
-    Virtuálny počítač môžete nakonfigurovať tak, aby sa automaticky vypol v určitom čase každý deň. To znamená, že ak zabudnete počítač vypnúť, nebudete účtovaní za čas po automatickom vypnutí. Použite nasledujúci príkaz na nastavenie:
+    Virtuálny počítač môžete nastaviť tak, aby sa každý deň automaticky vypol v určitom čase. Ak ho zabudnete vypnúť, nebude vám účtovaný poplatok za čas po jeho automatickom vypnutí. Nastavte to nasledujúcim príkazom:
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -51,20 +51,20 @@ V Azure môžete vytvoriť virtuálny počítač - počítač v cloude, ktorý m
                         --time <shutdown_time_utc>
     ```
 
-    Nahraďte `<vm_name>` názvom vášho virtuálneho počítača.
+    Nahraďte `<vm_name>` názvom svojho virtuálneho počítača.
 
-    Nahraďte `<shutdown_time_utc>` časom UTC, kedy chcete, aby sa virtuálny počítač vypol, pomocou 4 číslic vo formáte HHMM. Napríklad, ak chcete vypnúť o polnoci UTC, nastavte hodnotu na `0000`. Pre 19:30 na západnom pobreží USA použite hodnotu 0230 (19:30 na západnom pobreží USA je 2:30 UTC).
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. Váš klasifikátor obrázkov bude bežať na tomto edge zariadení, počúvajúc na porte 80 (štandardný HTTP port). Virtuálne počítače majú predvolene blokované prichádzajúce porty, takže budete musieť povoliť port 80. Porty sa povolujú na skupinách zabezpečenia siete, takže najprv potrebujete vedieť názov skupiny zabezpečenia siete pre váš virtuálny počítač, ktorý môžete zistiť pomocou nasledujúceho príkazu:
+1. Klasifikátor obrázkov bude spustený na tomto okrajovom zariadení a bude počúvať na porte 80 (štandardnom porte HTTP). Predvolene sú prichádzajúce porty na virtuálnych počítačoch zablokované, preto budete musieť povoliť port 80. Porty sa povoľujú v skupinách zabezpečenia siete, takže najprv musíte zistiť názov skupiny zabezpečenia siete pre svoj virtuálny počítač. Nájdete ho pomocou nasledujúceho príkazu:
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
                         --output table
     ```
 
-    Skopírujte hodnotu z poľa `Name`.
+    Skopírujte hodnotu poľa `Name` .
 
-1. Spustite nasledujúci príkaz na pridanie pravidla na otvorenie portu 80 v skupine zabezpečenia siete:
+1. Spustite nasledujúci príkaz a pridajte do skupiny zabezpečenia siete pravidlo na otvorenie portu 80:
 
     ```sh
     az network nsg rule create \
@@ -78,29 +78,31 @@ V Azure môžete vytvoriť virtuálny počítač - počítač v cloude, ktorý m
 
     Nahraďte `<nsg name>` názvom skupiny zabezpečenia siete z predchádzajúceho kroku.
 
-### Úloha - správa vášho virtuálneho počítača na zníženie nákladov
+### Úloha – správa virtuálneho počítača na zníženie nákladov
 
-1. Keď svoj virtuálny počítač nepoužívate, mali by ste ho vypnúť. Na vypnutie virtuálneho počítača použite nasledujúci príkaz:
+1. Keď virtuálny počítač nepoužívate, mali by ste ho vypnúť. Vypnite ho nasledujúcim príkazom:
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
                      --name <vm_name>
     ```
 
-    Nahraďte `<vm_name>` názvom vášho virtuálneho počítača.
+    Nahraďte `<vm_name>` názvom svojho virtuálneho počítača.
 
-    > 💁 Existuje príkaz `az vm stop`, ktorý zastaví virtuálny počítač, ale ponechá počítač pridelený vám, takže stále platíte, akoby bol stále spustený.
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. Na opätovné spustenie virtuálneho počítača použite nasledujúci príkaz:
+1. Ak chcete virtuálny počítač znova spustiť, použite nasledujúci príkaz:
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
                 --name <vm_name>
     ```
 
-    Nahraďte `<vm_name>` názvom vášho virtuálneho počítača.
+    Nahraďte `<vm_name>` názvom svojho virtuálneho počítača.
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,213 +1,215 @@
 # Introducere în IoT
 
-![O prezentare grafică a lecției](../../../../../translated_images/ro/lesson-1.2606670fa61ee904.webp)
+![O prezentare generală a lecției sub formă de sketchnote](../../../../../translated_images/ro/lesson-1.2606670fa61ee904.webp)
 
-> Ilustrație realizată de [Nitya Narasimhan](https://github.com/nitya). Faceți clic pe imagine pentru o versiune mai mare.
+> Sketchnote realizată de [Nitya Narasimhan](https://github.com/nitya). Faceți clic pe imagine pentru o versiune mai mare.
 
-Această lecție a fost predată ca parte a seriei [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) de la [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lecția a fost prezentată în două videoclipuri - o lecție de o oră și o sesiune de întrebări și răspunsuri de o oră, în care s-au aprofundat anumite părți ale lecției.
+Această lecție a fost predată în cadrul seriei [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) de la [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lecția a fost predată în 2 videoclipuri: o lecție de 1 oră și o sesiune de întrebări și răspunsuri de 1 oră, în care au fost aprofundate anumite părți ale lecției și s-a răspuns la întrebări.
 
 [![Lecția 1: Introducere în IoT](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
 
-[![Lecția 1: Introducere în IoT - Sesiune de întrebări și răspunsuri](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
+[![Lecția 1: Introducere în IoT - sesiune de întrebări și răspunsuri](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
 
 > 🎥 Faceți clic pe imaginile de mai sus pentru a viziona videoclipurile
 
-## Chestionar înainte de lecție
+## Test înainte de lecție
 
-[Chestionar înainte de lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/1)
+[Test înainte de lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/1)
 
 ## Introducere
 
-Această lecție acoperă câteva subiecte introductive despre Internetul Lucrurilor (IoT) și vă ajută să vă configurați hardware-ul.
+Această lecție acoperă câteva noțiuni introductive despre Internetul lucrurilor și vă ajută să începeți configurarea hardware-ului.
 
-În această lecție vom discuta despre:
+În această lecție vom aborda:
 
-* [Ce este „Internetul Lucrurilor”?](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Dispozitive IoT](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Configurarea dispozitivului](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Aplicații ale IoT](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Exemple de dispozitive IoT din jurul vostru](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+* [Ce este „Internetul lucrurilor”?](#what-is-the-internet-of-things)
+* [Dispozitive IoT](#iot-devices)
+* [Configurarea dispozitivului](#set-up-your-device)
+* [Aplicații IoT](#applications-of-iot)
+* [Exemple de dispozitive IoT pe care le-ați putea avea în jurul vostru](#examples-of-iot-devices-you-may-have-around-you)
 
-## Ce este „Internetul Lucrurilor”?
+## Ce este „Internetul lucrurilor”?
 
-Termenul „Internetul Lucrurilor” a fost introdus de [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) în 1999, pentru a descrie conectarea Internetului la lumea fizică prin intermediul senzorilor. De atunci, termenul a fost folosit pentru a descrie orice dispozitiv care interacționează cu lumea fizică din jurul său, fie prin colectarea de date de la senzori, fie prin oferirea de interacțiuni reale prin actuatoare (dispozitive care fac ceva, cum ar fi să aprindă un bec sau să activeze un comutator), de obicei conectate la alte dispozitive sau la Internet.
+Termenul „Internetul lucrurilor” a fost inventat de [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) în 1999, pentru a descrie conectarea Internetului la lumea fizică prin intermediul senzorilor. De atunci, termenul a fost folosit pentru a descrie orice dispozitiv care interacționează cu lumea fizică din jurul său, fie prin colectarea datelor de la senzori, fie prin interacțiuni cu lumea reală prin intermediul actuatoarelor (dispozitive care fac ceva, precum pornirea unui întrerupător sau aprinderea unui LED), de obicei conectate la alte dispozitive sau la Internet.
 
-> **Senzorii** colectează informații din mediul înconjurător, cum ar fi măsurarea vitezei, temperaturii sau locației.
+> **Senzorii** colectează informații din lumea înconjurătoare, precum viteza, temperatura sau poziția.
 >
-> **Actuatoarele** transformă semnalele electrice în interacțiuni reale, cum ar fi activarea unui comutator, aprinderea luminilor, emiterea de sunete sau trimiterea de semnale de control către alte echipamente, de exemplu, pentru a porni o priză.
+> **Actuatoarele** transformă semnalele electrice în interacțiuni cu lumea reală, cum ar fi declanșarea unui întrerupător, aprinderea luminilor, producerea de sunete sau trimiterea de semnale de control către alte componente hardware, de exemplu, pentru a porni o priză.
 
-IoT ca domeniu tehnologic înseamnă mai mult decât dispozitive - include servicii bazate pe cloud care pot procesa datele senzorilor sau pot trimite comenzi către actuatoare conectate la dispozitive IoT. De asemenea, include dispozitive care nu au sau nu necesită conectivitate la Internet, adesea numite dispozitive edge. Acestea sunt dispozitive care pot procesa și răspunde singure la datele senzorilor, de obicei folosind modele AI antrenate în cloud.
+IoT, ca domeniu tehnologic, înseamnă mai mult decât dispozitive — include servicii bazate pe cloud care pot procesa datele senzorilor sau pot trimite solicitări către actuatoarele conectate la dispozitivele IoT. Include și dispozitive care nu au sau nu au nevoie de conectivitate la Internet, numite adesea dispozitive edge. Acestea pot procesa datele senzorilor și le pot răspunde singure, de obicei folosind modele de IA antrenate în cloud.
 
-IoT este un domeniu tehnologic în plină expansiune. Se estimează că, până la sfârșitul anului 2020, 30 de miliarde de dispozitive IoT au fost implementate și conectate la Internet. Privind spre viitor, se estimează că, până în 2025, dispozitivele IoT vor colecta aproape 80 de zettabytes de date, adică 80 de trilioane de gigabytes. Este o cantitate enormă de date!
+IoT este un domeniu tehnologic aflat în rapidă dezvoltare. Se estimează că până la sfârșitul anului 2020 au fost instalate și conectate la Internet 30 de miliarde de dispozitive IoT. Privind spre viitor, se estimează că până în 2025 dispozitivele IoT vor colecta aproape 80 de zettabytes de date, adică 80 de trilioane de gigabytes. Este o cantitate enormă de date!
 
-![Un grafic care arată creșterea dispozitivelor IoT active în timp, de la mai puțin de 5 miliarde în 2015 la peste 30 de miliarde în 2025](../../../../../images/connected-iot-devices.svg)
+![Un grafic care arată numărul de dispozitive IoT active în timp, cu o creștere de la sub 5 miliarde în 2015 la peste 30 de miliarde în 2025](../../../../../images/connected-iot-devices.svg)
 
-✅ Faceți puțină cercetare: Cât din datele generate de dispozitivele IoT sunt efectiv utilizate și cât este irosit? De ce sunt ignorate atât de multe date?
+✅ Faceți puțină cercetare: Cât din datele generate de dispozitivele IoT este folosit efectiv și cât se irosește? De ce sunt ignorate atât de multe date?
 
-Aceste date sunt cheia succesului IoT. Pentru a deveni un dezvoltator IoT de succes, trebuie să înțelegeți ce date trebuie colectate, cum să le colectați, cum să luați decizii pe baza lor și cum să utilizați aceste decizii pentru a interacționa cu lumea fizică, dacă este necesar.
+Aceste date sunt esențiale pentru succesul IoT. Pentru a avea succes ca dezvoltator IoT, trebuie să înțelegeți ce date trebuie colectate, cum să le colectați, cum să luați decizii pe baza lor și cum să folosiți aceste decizii pentru a interacționa cu lumea fizică, dacă este necesar.
 
 ## Dispozitive IoT
 
-Litera **T** din IoT vine de la **Things** (Lucruri) - dispozitive care interacționează cu lumea fizică din jurul lor, fie prin colectarea de date de la senzori, fie prin oferirea de interacțiuni reale prin actuatoare.
+Litera **T** din IoT înseamnă **Lucruri** — dispozitive care interacționează cu lumea fizică din jurul lor, fie prin colectarea datelor de la senzori, fie prin interacțiuni cu lumea reală prin intermediul actuatoarelor.
 
-Dispozitivele pentru uz comercial sau industrial, cum ar fi brățările de fitness pentru consumatori sau controlerele pentru mașini industriale, sunt de obicei personalizate. Acestea folosesc plăci de circuite personalizate, poate chiar procesoare personalizate, proiectate pentru a îndeplini cerințele unei anumite sarcini, fie că este vorba de a fi suficient de mici pentru a încăpea pe o încheietură, fie suficient de robuste pentru a funcționa într-un mediu industrial cu temperaturi ridicate, stres sau vibrații.
+Dispozitivele destinate producției sau uzului comercial, cum ar fi trackerele de fitness pentru consumatori sau controlerele industriale pentru utilaje, sunt de obicei realizate la comandă. Acestea folosesc plăci cu circuite personalizate și poate chiar procesoare special concepute pentru a răspunde cerințelor unei anumite sarcini, fie că trebuie să fie suficient de mici pentru a încăpea la încheietura mâinii, fie suficient de rezistente pentru a funcționa într-un mediu industrial cu temperaturi ridicate, solicitări intense sau vibrații puternice.
 
-Ca dezvoltator care învață despre IoT sau creează un prototip de dispozitiv, va trebui să începeți cu un kit de dezvoltare. Acestea sunt dispozitive IoT general-purpose (cu scop general) proiectate pentru dezvoltatori, adesea cu caracteristici pe care nu le-ați găsi pe un dispozitiv de producție, cum ar fi pini externi pentru conectarea senzorilor sau actuatoarelor, hardware pentru depanare sau resurse suplimentare care ar adăuga costuri inutile într-o producție de masă.
+Dacă sunteți dezvoltator și învățați despre IoT sau creați un prototip de dispozitiv, va trebui să începeți cu un kit de dezvoltare. Acestea sunt dispozitive IoT de uz general, concepute pentru dezvoltatori și dotate adesea cu funcții care nu se găsesc pe un dispozitiv destinat producției, precum un set de pini externi pentru conectarea senzorilor sau actuatoarelor, hardware pentru depanare ori resurse suplimentare care ar adăuga costuri inutile în cazul unei producții la scară largă.
 
-Aceste kituri de dezvoltare se împart de obicei în două categorii - microcontrolere și computere pe o singură placă. Acestea vor fi introduse aici, iar în lecția următoare vom intra în mai multe detalii.
+Aceste kituri de dezvoltare se împart de obicei în două categorii: microcontrolere și computere cu o singură placă. Le vom prezenta aici, iar în lecția următoare le vom analiza mai în detaliu.
 
-> 💁 Telefonul vostru poate fi considerat, de asemenea, un dispozitiv IoT general-purpose, având senzori și actuatoare integrate, cu diferite aplicații care utilizează acești senzori și actuatoare în moduri diferite, împreună cu diverse servicii cloud. Puteți găsi chiar și unele tutoriale IoT care folosesc o aplicație de telefon ca dispozitiv IoT.
+> 💁 Telefonul vostru poate fi considerat și el un dispozitiv IoT de uz general, cu senzori și actuatoare încorporate. Diferite aplicații folosesc senzorii și actuatoarele în moduri diferite și cu servicii cloud diferite. Puteți găsi chiar și tutoriale IoT care folosesc o aplicație de telefon drept dispozitiv IoT.
 
 ### Microcontrolere
 
-Un microcontroler (denumit și MCU, prescurtare de la microcontroller unit) este un mic computer format din:
+Un microcontroler (numit și MCU, prescurtare de la microcontroller unit) este un calculator de mici dimensiuni alcătuit din:
 
-🧠 Una sau mai multe unități centrale de procesare (CPU-uri) - „creierul” microcontrolerului care rulează programul vostru
+🧠 Una sau mai multe unități centrale de procesare (CPU-uri) — „creierul” microcontrolerului, care rulează programul vostru
 
-💾 Memorie (RAM și memorie pentru programe) - unde sunt stocate programul, datele și variabilele voastre
+💾 Memorie (RAM și memorie pentru programe) — locul în care sunt stocate programul, datele și variabilele
 
-🔌 Conexiuni de intrare/ieșire programabile (I/O) - pentru a comunica cu periferice externe (dispozitive conectate) cum ar fi senzori și actuatoare
+🔌 Conexiuni de intrare/ieșire (I/O) programabile — pentru conectarea la periferice externe (dispozitive conectate) precum senzorii și actuatoarele
 
-Microcontrolerele sunt dispozitive de calcul cu costuri reduse, cu prețuri medii pentru cele utilizate în hardware personalizat scăzând la aproximativ 0,50 USD, iar unele dispozitive costând chiar și 0,03 USD. Kiturile de dezvoltare pot începe de la 4 USD, cu costuri care cresc pe măsură ce adăugați mai multe funcții. [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), un kit de dezvoltare pentru microcontrolere de la [Seeed studios](https://www.seeedstudio.com), care include senzori, actuatoare, WiFi și un ecran, costă aproximativ 30 USD.
+Microcontrolerele sunt, de obicei, dispozitive de calcul cu cost redus; prețul mediu al celor folosite în hardware-ul personalizat a scăzut la aproximativ US$0.50, iar unele dispozitive costă doar US$0.03. Kiturile de dezvoltare pot costa doar US$4, iar prețul crește pe măsură ce adăugați funcții. Kitul [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), un kit de dezvoltare cu microcontroler de la [Seeed studios](https://www.seeedstudio.com) care are senzori, actuatoare, WiFi și un ecran, costă aproximativ US$30.
 
 ![Un Wio Terminal](../../../../../translated_images/ro/wio-terminal.b8299ee16587db9a.webp)
 
-> 💁 Când căutați pe Internet microcontrolere, fiți atenți la termenul **MCU**, deoarece acesta va aduce multe rezultate despre Universul Cinematic Marvel, nu despre microcontrolere.
+> 💁 Când căutați microcontrolere pe Internet, aveți grijă dacă folosiți termenul **MCU** deoarece veți găsi multe rezultate despre Marvel Cinematic Universe, nu despre microcontrolere.
 
-Microcontrolerele sunt proiectate pentru a fi programate să îndeplinească un număr limitat de sarcini foarte specifice, mai degrabă decât să fie computere general-purpose precum PC-urile sau Mac-urile. Cu excepția unor scenarii foarte specifice, nu puteți conecta un monitor, o tastatură și un mouse pentru a le utiliza în scopuri generale.
+Microcontrolerele sunt concepute pentru a fi programate să îndeplinească un număr limitat de sarcini foarte specifice, nu pentru a funcționa ca niște calculatoare de uz general, precum PC-urile sau Mac-urile. Cu excepția unor situații foarte specifice, nu puteți conecta un monitor, o tastatură și un mouse și să le folosiți pentru sarcini de uz general.
 
-Kiturile de dezvoltare pentru microcontrolere vin de obicei cu senzori și actuatoare suplimentare integrate. Majoritatea plăcilor vor avea unul sau mai multe LED-uri pe care le puteți programa, împreună cu alte dispozitive, cum ar fi prize standard pentru adăugarea mai multor senzori sau actuatoare folosind ecosistemele diferiților producători sau senzori integrați (de obicei cei mai populari, cum ar fi senzorii de temperatură). Unele microcontrolere au conectivitate wireless integrată, cum ar fi Bluetooth sau WiFi, sau au microcontrolere suplimentare pe placă pentru a adăuga această conectivitate.
+Kiturile de dezvoltare cu microcontroler sunt livrate de obicei cu senzori și actuatoare suplimentare încorporate. Majoritatea plăcilor au unul sau mai multe LED-uri pe care le puteți programa, precum și alte dispozitive, cum ar fi conectori standard pentru adăugarea de senzori sau actuatoare din ecosistemele diverșilor producători, ori senzori încorporați (de obicei, cei mai populari, precum senzorii de temperatură). Unele microcontrolere au conectivitate wireless încorporată, precum Bluetooth sau WiFi, sau au pe placă microcontrolere suplimentare pentru a adăuga această conectivitate.
 
-> 💁 Microcontrolerele sunt de obicei programate în C/C++.
+> 💁 Microcontrolerele sunt programate de obicei în C/C++.
 
-### Computere pe o singură placă
+### Calculatoare cu o singură placă
 
-Un computer pe o singură placă este un dispozitiv de calcul mic care conține toate elementele unui computer complet pe o singură placă mică. Acestea sunt dispozitive cu specificații apropiate de un PC sau Mac desktop sau laptop, rulează un sistem de operare complet, dar sunt mai mici, consumă mai puțină energie și sunt considerabil mai ieftine.
+Un calculator cu o singură placă este un dispozitiv de calcul de mici dimensiuni, care reunește toate elementele unui calculator complet pe o singură placă mică. Aceste dispozitive au specificații apropiate de cele ale unui PC sau Mac desktop ori laptop, rulează un sistem de operare complet, dar sunt mici, consumă mai puțină energie și sunt mult mai ieftine.
 
 ![Un Raspberry Pi 4](../../../../../translated_images/ro/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Raspberry Pi este unul dintre cele mai populare computere pe o singură placă.
+Raspberry Pi este unul dintre cele mai populare calculatoare cu o singură placă.
 
-La fel ca un microcontroler, computerele pe o singură placă au un CPU, memorie și pini de intrare/ieșire, dar au caracteristici suplimentare, cum ar fi un cip grafic pentru a permite conectarea monitoarelor, ieșiri audio și porturi USB pentru conectarea tastaturilor, șoarecilor și altor dispozitive USB standard, cum ar fi camerele web sau stocarea externă. Programele sunt stocate pe carduri SD sau hard disk-uri împreună cu un sistem de operare, în loc de un cip de memorie integrat în placă.
+La fel ca un microcontroler, un calculator cu o singură placă are un CPU, memorie și pini de intrare/ieșire, dar are funcții suplimentare, precum un cip grafic care permite conectarea monitoarelor, ieșiri audio și porturi USB pentru conectarea tastaturilor, mouse-urilor și altor dispozitive USB standard, cum ar fi camerele web sau unitățile de stocare externe. Programele sunt stocate pe carduri SD sau pe hard diskuri, împreună cu un sistem de operare, în loc să fie stocate pe un cip de memorie încorporat în placă.
 
-> 🎓 Puteți considera un computer pe o singură placă ca o versiune mai mică, mai ieftină a PC-ului sau Mac-ului pe care citiți acest text, cu adăugarea pinilor GPIO (intrare/ieșire general-purpose) pentru a interacționa cu senzori și actuatoare.
+> 🎓 Vă puteți gândi la un calculator cu o singură placă drept o versiune mai mică și mai ieftină a PC-ului sau Mac-ului pe care citiți acum acest text, cu adăugarea pinilor GPIO (intrare de uz general/ieșire) pentru interacțiunea cu senzorii și actuatoarele.
 
-Computerele pe o singură placă sunt computere complet funcționale, așa că pot fi programate în orice limbaj. Dispozitivele IoT sunt de obicei programate în Python.
+Calculatoarele cu o singură placă sunt calculatoare cu toate funcțiile, așa că pot fi programate în orice limbaj. Dispozitivele IoT sunt programate de obicei în Python.
 
-### Alegerea hardware-ului pentru lecțiile următoare
+### Alegerea hardware-ului pentru restul lecțiilor
 
-Toate lecțiile ulterioare includ sarcini care utilizează un dispozitiv IoT pentru a interacționa cu lumea fizică și pentru a comunica cu cloud-ul. Fiecare lecție suportă 3 opțiuni de dispozitive - Arduino (folosind un Seeed Studios Wio Terminal) sau un computer pe o singură placă, fie un dispozitiv fizic (un Raspberry Pi 4), fie un computer virtual pe o singură placă care rulează pe PC-ul sau Mac-ul vostru.
+Toate lecțiile următoare includ teme în care veți folosi un dispozitiv IoT pentru a interacționa cu lumea fizică și a comunica cu cloud-ul. Fiecare lecție acceptă 3 opțiuni de dispozitive — Arduino (folosind un Wio Terminal de la Seeed Studios), sau un calculator cu o singură placă, fie un dispozitiv fizic (un Raspberry Pi 4) fie un calculator virtual cu o singură placă, care rulează pe PC-ul sau Mac-ul vostru.
 
-Puteți citi despre hardware-ul necesar pentru a finaliza toate sarcinile în [ghidul hardware](../../../hardware.md).
+Puteți citi despre hardware-ul necesar pentru a finaliza toate temele în [ghidul hardware](../../../hardware.md).
 
-> 💁 Nu este necesar să achiziționați hardware IoT pentru a finaliza sarcinile, puteți face totul folosind un computer virtual pe o singură placă.
+> 💁 Nu trebuie să cumpărați hardware IoT pentru a finaliza temele; puteți face totul folosind un calculator virtual cu o singură placă.
 
-Alegerea hardware-ului depinde de ceea ce aveți disponibil acasă sau la școală și de limbajul de programare pe care îl cunoașteți sau pe care intenționați să îl învățați. Ambele variante hardware vor folosi același ecosistem de senzori, așa că, dacă începeți cu una dintre opțiuni, puteți trece la cealaltă fără a fi nevoie să înlocuiți majoritatea kitului. Computerul virtual pe o singură placă va fi echivalent cu învățarea pe un Raspberry Pi, iar majoritatea codului va fi transferabil pe un Pi dacă veți achiziționa ulterior un dispozitiv și senzori.
+Alegerea hardware-ului vă aparține — depinde de ce aveți la dispoziție acasă sau la școală și de limbajul de programare pe care îl cunoașteți sau doriți să îl învățați. Ambele variante hardware folosesc același ecosistem de senzori, așa că, dacă începeți cu una, puteți trece la cealaltă fără să înlocuiți cea mai mare parte a kitului. Calculatorul virtual cu o singură placă oferă o experiență de învățare echivalentă cu cea de pe un Raspberry Pi, iar cea mai mare parte a codului poate fi transferată pe Pi dacă vă procurați în cele din urmă un dispozitiv și senzori.
 
 ### Kit de dezvoltare Arduino
 
-Dacă sunteți interesați să învățați dezvoltarea microcontrolerelor, puteți finaliza sarcinile folosind un dispozitiv Arduino. Veți avea nevoie de o înțelegere de bază a programării în C/C++, deoarece lecțiile vor preda doar codul relevant pentru cadrul Arduino, senzorii și actuatoarele utilizate și bibliotecile care interacționează cu cloud-ul.
+Dacă vă interesează să învățați dezvoltarea pentru microcontrolere, puteți realiza temele folosind un dispozitiv Arduino. Veți avea nevoie de cunoștințe de bază de programare în C/C++; lecțiile vor acoperi doar codul relevant pentru cadrul Arduino, senzorii și actuatoarele folosite și bibliotecile care interacționează cu cloud-ul.
 
-Sarcinile vor utiliza [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) cu extensia [PlatformIO pentru dezvoltarea microcontrolerelor](https://platformio.org). De asemenea, puteți utiliza Arduino IDE dacă aveți experiență cu acest instrument, deoarece instrucțiuni suplimentare nu vor fi furnizate.
+Pentru teme se va folosi [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) cu [extensia PlatformIO pentru dezvoltarea cu microcontrolere](https://platformio.org). Dacă aveți experiență cu acest instrument, puteți folosi și Arduino IDE, însă nu vor fi furnizate instrucțiuni.
 
-### Kit de dezvoltare pentru computere pe o singură placă
+### Kit de dezvoltare pentru calculator cu o singură placă
 
-Dacă sunteți interesați să învățați dezvoltarea IoT folosind computere pe o singură placă, puteți finaliza sarcinile folosind un Raspberry Pi sau un dispozitiv virtual care rulează pe PC-ul sau Mac-ul vostru.
+Dacă vă interesează să învățați dezvoltarea IoT folosind calculatoare cu o singură placă, puteți realiza temele folosind un Raspberry Pi sau un dispozitiv virtual care rulează pe PC-ul ori Mac-ul vostru.
 
-Veți avea nevoie de o înțelegere de bază a programării în Python, deoarece lecțiile vor preda doar codul relevant pentru senzorii și actuatoarele utilizate și bibliotecile care interacționează cu cloud-ul.
+Veți avea nevoie de cunoștințe de bază de programare în Python, deoarece lecțiile vor acoperi doar codul relevant pentru senzorii și actuatoarele folosite și bibliotecile care interacționează cu cloud-ul.
 
-> 💁 Dacă doriți să învățați să programați în Python, consultați următoarele două serii video:
+> 💁 Dacă vreți să învățați să programați în Python, consultați următoarele două serii video:
 >
 > * [Python pentru începători](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
 > * [Mai mult Python pentru începători](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
 
-Sarcinile vor utiliza [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
+Pentru teme se va folosi [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
 
-Dacă utilizați un Raspberry Pi, puteți fie să rulați Pi-ul folosind versiunea completă desktop a Raspberry Pi OS și să faceți toată programarea direct pe Pi folosind [versiunea Raspberry Pi OS a VS Code](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), fie să rulați Pi-ul ca dispozitiv fără ecran și să programați de pe PC-ul sau Mac-ul vostru folosind VS Code cu extensia [Remote SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn), care vă permite să vă conectați la Pi și să editați, depanați și rulați codul ca și cum ați programa direct pe el.
+Dacă folosiți un Raspberry Pi, îl puteți rula cu versiunea completă pentru desktop a Raspberry Pi OS și puteți scrie tot codul direct pe Pi folosind [versiunea de VS Code pentru Raspberry Pi OS](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), sau îl puteți rula ca dispozitiv fără interfață grafică și puteți scrie codul de pe PC-ul sau Mac-ul vostru folosind VS Code și extensia [Remote SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) care vă permite să vă conectați la Pi și să editați, să depanați și să rulați codul ca și cum ați programa direct pe el.
 
-Dacă utilizați opțiunea dispozitivului virtual, veți programa direct pe computerul vostru. În loc să accesați senzori și actuatoare, veți utiliza un instrument pentru a simula acest hardware, oferind valori ale senzorilor pe care le puteți defini și afișând rezultatele actuatoarelor pe ecran.
+Dacă alegeți dispozitivul virtual, veți scrie codul direct pe computer. În loc să accesați senzori și actuatoare, veți folosi un instrument pentru a simula acest hardware: acesta va furniza valori ale senzorilor pe care le puteți defini și va afișa pe ecran rezultatele actuatoarelor.
 
 ## Configurarea dispozitivului
 
-Înainte de a începe programarea dispozitivului IoT, va trebui să faceți o mică configurare. Urmați instrucțiunile relevante de mai jos, în funcție de dispozitivul pe care îl veți utiliza.
-💁 Dacă încă nu ai un dispozitiv, consultă [ghidul hardware](../../../hardware.md) pentru a te ajuta să decizi ce dispozitiv vei folosi și ce hardware suplimentar trebuie să achiziționezi. Nu este necesar să achiziționezi hardware, deoarece toate proiectele pot fi rulate pe hardware virtual.
-Aceste instrucțiuni includ linkuri către site-uri web ale terților, create de producătorii hardware-ului sau instrumentelor pe care le veți utiliza. Acest lucru este pentru a vă asigura că folosiți întotdeauna cele mai actualizate instrucțiuni pentru diversele instrumente și hardware.
+Înainte de a începe să programați dispozitivul IoT, va trebui să faceți câteva configurări. Urmați instrucțiunile corespunzătoare de mai jos, în funcție de dispozitivul pe care îl veți folosi.
 
-Parcurgeți ghidul relevant pentru a configura dispozitivul și pentru a finaliza un proiect „Hello World”. Acesta va fi primul pas în crearea unei lămpi de noapte IoT pe parcursul celor 4 lecții din această parte introductivă.
+> 💁 Dacă încă nu aveți un dispozitiv, consultați [ghidul hardware](../../../hardware.md) pentru a vă ajuta să decideți ce dispozitiv veți folosi și ce hardware suplimentar trebuie să cumpărați. Nu este nevoie să cumpărați hardware, deoarece toate proiectele pot rula pe hardware virtual.
+
+Aceste instrucțiuni includ linkuri către site-uri terțe ale creatorilor hardware-ului sau instrumentelor pe care le veți folosi. Astfel, vă asigurați că urmați întotdeauna cele mai actualizate instrucțiuni pentru diversele instrumente și componente hardware.
+
+Urmați ghidul corespunzător pentru a vă configura dispozitivul și a realiza un proiect „Hello World”. Acesta va fi primul pas în crearea unei lămpi de veghe IoT pe parcursul celor 4 lecții din această secțiune introductivă.
 
 * [Arduino - Wio Terminal](wio-terminal.md)
-* [Computer cu placă unică - Raspberry Pi](pi.md)
-* [Computer cu placă unică - Dispozitiv virtual](virtual-device.md)
+* [Calculator cu o singură placă - Raspberry Pi](pi.md)
+* [Calculator cu o singură placă - dispozitiv virtual](virtual-device.md)
 
-✅ Veți folosi VS Code atât pentru Arduino, cât și pentru computerele cu placă unică. Dacă nu l-ați utilizat până acum, citiți mai multe despre acesta pe [site-ul VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+✅ Veți folosi VS Code atât pentru Arduino, cât și pentru calculatoarele cu o singură placă. Dacă nu l-ați mai folosit, aflați mai multe pe [site-ul VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-## Aplicații ale IoT
+## Aplicații IoT
 
-IoT acoperă o gamă largă de utilizări, împărțite în câteva categorii principale:
+IoT acoperă o gamă foarte largă de cazuri de utilizare, grupate în câteva categorii generale:
 
 * IoT pentru consumatori
 * IoT comercial
 * IoT industrial
 * IoT pentru infrastructură
 
-✅ Faceți puțin cercetare: Pentru fiecare dintre domeniile descrise mai jos, găsiți un exemplu concret care nu este menționat în text.
+✅ Documentează-te puțin: pentru fiecare dintre domeniile descrise mai jos, găsește un exemplu concret care nu este menționat în text.
 
 ### IoT pentru consumatori
 
-IoT pentru consumatori se referă la dispozitivele IoT pe care consumatorii le cumpără și le folosesc acasă. Unele dintre aceste dispozitive sunt extrem de utile, cum ar fi difuzoarele inteligente, sistemele inteligente de încălzire și aspiratoarele robotizate. Altele sunt discutabile în ceea ce privește utilitatea lor, cum ar fi robinetele controlate prin voce, care pot deveni problematice atunci când nu le puteți opri deoarece controlul vocal nu vă aude din cauza zgomotului apei curgătoare.
+IoT pentru consumatori se referă la dispozitivele IoT pe care consumatorii le cumpără și le folosesc acasă. Unele dintre aceste dispozitive sunt extrem de utile, cum ar fi boxele inteligente, sistemele inteligente de încălzire și aspiratoarele robot. Altele sunt discutabile din punctul de vedere al utilității, cum ar fi robinetele cu comandă vocală, pe care apoi nu le poți opri deoarece comanda vocală nu te poate auzi din cauza zgomotului apei care curge.
 
-Dispozitivele IoT pentru consumatori le oferă oamenilor posibilitatea de a face mai multe în mediul lor, în special celor 1 miliard de persoane care au o dizabilitate. Aspiratoarele robotizate pot oferi podele curate persoanelor cu probleme de mobilitate care nu pot aspira singure, cuptoarele controlate prin voce permit persoanelor cu deficiențe de vedere sau control motor să își încălzească cuptoarele doar prin voce, iar monitoarele de sănătate permit pacienților să își monitorizeze afecțiunile cronice cu actualizări mai frecvente și mai detaliate. Aceste dispozitive devin atât de omniprezente încât chiar și copiii mici le folosesc în viața lor de zi cu zi, de exemplu, elevii care fac școală virtuală în timpul pandemiei COVID folosind dispozitive inteligente pentru a seta cronometre pentru temele lor sau alarme pentru a le aminti de întâlnirile de clasă.
+Dispozitivele IoT pentru consumatori le permit oamenilor să realizeze mai multe în mediul lor, în special celor 1 miliard de persoane cu dizabilități. Aspiratoarele robot pot menține podelele curate pentru persoanele cu probleme de mobilitate, care nu pot aspira singure; cuptoarele cu comandă vocală le permit persoanelor cu vedere sau control motor limitat să-și încălzească cuptoarele folosindu-și doar vocea; iar monitoarele de sănătate le permit pacienților să-și urmărească singuri afecțiunile cronice, cu actualizări mai frecvente și mai detaliate despre starea lor. Aceste dispozitive devin atât de răspândite, încât chiar și copiii mici le folosesc în viața de zi cu zi. De exemplu, în timpul pandemiei de COVID, elevii care făceau școală online setau temporizatoare pe dispozitivele inteligente din locuință pentru a-și urmări temele sau alarme care să le amintească de orele care urmau.
 
-✅ Ce dispozitive IoT pentru consumatori aveți asupra voastră sau acasă?
+✅ Ce dispozitive IoT pentru consumatori ai asupra ta sau în locuință?
 
 ### IoT comercial
 
-IoT comercial acoperă utilizarea IoT la locul de muncă. Într-un birou, pot exista senzori de ocupare și detectoare de mișcare pentru a gestiona iluminatul și încălzirea, astfel încât luminile și căldura să fie oprite atunci când nu sunt necesare, reducând costurile și emisiile de carbon. Într-o fabrică, dispozitivele IoT pot monitoriza pericolele de siguranță, cum ar fi muncitorii care nu poartă căști de protecție sau zgomotul care a atins niveluri periculoase. În retail, dispozitivele IoT pot măsura temperatura depozitelor frigorifice, alertând proprietarul magazinului dacă un frigider sau congelator este în afara intervalului de temperatură necesar, sau pot monitoriza produsele de pe rafturi pentru a direcționa angajații să reumple produsele vândute. Industria transporturilor se bazează din ce în ce mai mult pe IoT pentru a monitoriza locațiile vehiculelor, a urmări kilometrajul pe drum pentru taxarea utilizatorilor de drumuri, a verifica orele de lucru și pauzele șoferilor sau a notifica personalul când un vehicul se apropie de un depozit pentru a se pregăti de încărcare sau descărcare.
+IoT comercial se referă la utilizarea IoT la locul de muncă. Într-un birou pot exista senzori de ocupare și detectoare de mișcare care gestionează iluminatul și încălzirea, astfel încât luminile și căldura să fie oprite când nu sunt necesare, reducând costurile și emisiile de carbon. Într-o fabrică, dispozitivele IoT pot monitoriza pericolele pentru siguranță, cum ar fi muncitorii care nu poartă căști de protecție sau nivelurile de zgomot care au devenit periculoase. În comerțul cu amănuntul, dispozitivele IoT pot măsura temperatura spațiilor frigorifice și îl pot alerta pe proprietarul magazinului dacă un frigider sau congelator depășește intervalul de temperatură necesar; de asemenea, pot monitoriza produsele de pe rafturi pentru a le indica angajaților ce produse trebuie reaprovizionate. Industria transporturilor se bazează tot mai mult pe IoT pentru a monitoriza locația vehiculelor, a urmări kilometrajul parcurs pe șosea în vederea taxării utilizatorilor, a verifica orele de conducere și respectarea pauzelor sau a anunța personalul când un vehicul se apropie de un depou, astfel încât să se pregătească pentru încărcare sau descărcare.
 
-✅ Ce dispozitive IoT comerciale aveți în școală sau la locul de muncă?
+✅ Ce dispozitive IoT comerciale ai la școală sau la locul de muncă?
 
 ### IoT industrial (IIoT)
 
-IoT industrial, sau IIoT, reprezintă utilizarea dispozitivelor IoT pentru a controla și gestiona mașinile la scară largă. Acesta acoperă o gamă largă de utilizări, de la fabrici la agricultură digitală.
+IoT industrial, sau IIoT, înseamnă utilizarea dispozitivelor IoT pentru a controla și gestiona utilaje la scară largă. Acesta acoperă o gamă largă de utilizări, de la fabrici la agricultura digitală.
 
-Fabricile folosesc dispozitive IoT în multe moduri diferite. Mașinile pot fi monitorizate cu mai mulți senzori pentru a urmări lucruri precum temperatura, vibrațiile și viteza de rotație. Aceste date pot fi monitorizate pentru a permite oprirea mașinii dacă depășește anumite toleranțe - de exemplu, dacă se supraîncălzește, aceasta este oprită. Aceste date pot fi, de asemenea, colectate și analizate în timp pentru a face întreținere predictivă, unde modelele AI analizează datele care preced o defecțiune și le folosesc pentru a prezice alte defecțiuni înainte ca acestea să se întâmple.
+Fabricile folosesc dispozitive IoT în multe moduri diferite. Utilajele pot fi monitorizate cu ajutorul mai multor senzori, care urmăresc lucruri precum temperatura, vibrațiile și viteza de rotație. Aceste date pot fi monitorizate pentru a opri utilajul dacă valorile depășesc anumite limite — de exemplu, dacă se încinge prea tare. Datele pot fi, de asemenea, colectate și analizate în timp pentru a face întreținere predictivă: modelele de IA analizează datele dinaintea unei defecțiuni și le folosesc pentru a anticipa alte defecțiuni înainte ca acestea să se producă.
 
-Agricultura digitală este importantă pentru a hrăni populația în creștere, în special pentru cele 2 miliarde de persoane din 500 de milioane de gospodării care depind de [agricultura de subzistență](https://wikipedia.org/wiki/Subsistence_agriculture). Agricultura digitală poate varia de la senzori de câțiva dolari la configurații comerciale masive. Un fermier poate începe prin monitorizarea temperaturilor și utilizarea [zilelor de grad de creștere](https://wikipedia.org/wiki/Growing_degree-day) pentru a prezice când o cultură va fi gata de recoltare. Aceștia pot conecta monitorizarea umidității solului la sisteme automate de irigare pentru a oferi plantelor lor atât de multă apă cât este necesar, dar nu mai mult, pentru a se asigura că culturile nu se usucă fără a irosi apă. Fermierii merg chiar mai departe, folosind drone, date satelitare și AI pentru a monitoriza creșterea culturilor, bolile și calitatea solului pe suprafețe mari de teren agricol.
+Agricultura digitală este importantă dacă planeta trebuie să hrănească populația în creștere, mai ales cele 2 miliarde de persoane din 500 de milioane de gospodării care supraviețuiesc bazându-se pe [agricultură de subzistență](https://wikipedia.org/wiki/Subsistence_agriculture). Agricultura digitală poate însemna de la câțiva senzori care costă câțiva dolari fiecare până la instalații comerciale uriașe. Un fermier poate începe prin a monitoriza temperaturile și a folosi [suma gradelor de creștere](https://wikipedia.org/wiki/Growing_degree-day) pentru a prezice când va fi gata recolta. Poate conecta monitorizarea umidității solului la sisteme automate de irigare, pentru a le da plantelor toată apa de care au nevoie, dar nu mai mult, astfel încât culturile să nu se usuce și apa să nu fie irosită. Fermierii merg chiar mai departe și folosesc drone, date satelitare și IA pentru a monitoriza creșterea culturilor, bolile și calitatea solului pe suprafețe agricole întinse.
 
-✅ Ce alte dispozitive IoT ar putea ajuta fermierii?
+✅ Ce alte dispozitive IoT i-ar putea ajuta pe fermieri?
 
 ### IoT pentru infrastructură
 
-IoT pentru infrastructură monitorizează și controlează infrastructura locală și globală pe care oamenii o folosesc zilnic.
+IoT pentru infrastructură înseamnă monitorizarea și controlul infrastructurii locale și globale pe care oamenii o folosesc în fiecare zi.
 
-[Orașele inteligente](https://wikipedia.org/wiki/Smart_city) sunt zone urbane care folosesc dispozitive IoT pentru a colecta date despre oraș și pentru a le utiliza pentru a îmbunătăți modul în care orașul funcționează. Aceste orașe sunt de obicei gestionate prin colaborări între guvernele locale, mediul academic și afacerile locale, monitorizând și gestionând lucruri variate, de la transport la parcare și poluare. De exemplu, în Copenhaga, Danemarca, poluarea aerului este importantă pentru locuitorii locali, astfel încât aceasta este măsurată, iar datele sunt utilizate pentru a oferi informații despre cele mai curate trasee pentru ciclism și jogging.
+[Orașele inteligente](https://wikipedia.org/wiki/Smart_city) sunt zone urbane care folosesc dispozitive IoT pentru a colecta date despre oraș și a le utiliza pentru a îmbunătăți modul în care acesta funcționează. Aceste orașe sunt de obicei administrate prin colaborări între autoritățile locale, mediul academic și afacerile locale, urmărind și gestionând lucruri precum transportul, parcările și poluarea. De exemplu, în Copenhaga, Danemarca, poluarea aerului este o preocupare importantă pentru locuitori, așa că este măsurată, iar datele sunt folosite pentru a indica cele mai curate trasee pentru bicicliști și alergători.
 
-[Rețelele electrice inteligente](https://wikipedia.org/wiki/Smart_grid) permit o mai bună analiză a cererii de energie prin colectarea datelor de utilizare la nivelul fiecărei locuințe. Aceste date pot ghida deciziile la nivel de țară, inclusiv unde să se construiască noi centrale electrice, și la nivel personal, oferind utilizatorilor informații despre câtă energie consumă, când o consumă și chiar sugestii despre cum să reducă costurile, cum ar fi încărcarea mașinilor electrice pe timp de noapte.
+[Rețelele electrice inteligente](https://wikipedia.org/wiki/Smart_grid) permit o analiză mai bună a cererii de energie, colectând date despre consum la nivelul fiecărei locuințe. Aceste date pot orienta deciziile la nivel național, inclusiv unde să fie construite noi centrale electrice, dar și la nivel individual, oferindu-le utilizatorilor informații despre câtă energie consumă, când o consumă și chiar sugestii despre cum să reducă costurile, de exemplu încărcând mașinile electrice noaptea.
 
-✅ Dacă ați putea adăuga dispozitive IoT pentru a măsura ceva în zona în care locuiți, ce ar fi?
+✅ Dacă ai putea adăuga dispozitive IoT pentru a măsura orice în locul în care locuiești, ce ai măsura?
 
-## Exemple de dispozitive IoT pe care le puteți avea în jurul vostru
+## Exemple de dispozitive IoT pe care le-ai putea avea în jur
 
-Ați fi uimiți de câte dispozitive IoT aveți în jurul vostru. Scriu acest text de acasă și am următoarele dispozitive conectate la Internet, cu funcții inteligente, cum ar fi controlul prin aplicație, controlul vocal sau capacitatea de a trimite date către mine prin telefon:
+Ai fi uimit să afli câte dispozitive IoT ai în jur. Scriu aceste rânduri de acasă și am următoarele dispozitive conectate la internet, cu funcții inteligente precum controlul prin aplicație sau prin voce ori posibilitatea de a-mi trimite date pe telefon:
 
-* Mai multe difuzoare inteligente
+* Mai multe boxe inteligente
 * Frigider, mașină de spălat vase, cuptor și cuptor cu microunde
 * Monitor de electricitate pentru panouri solare
 * Prize inteligente
-* Sonerie video și camere de securitate
+* Sonerie video și camere de supraveghere
 * Termostat inteligent cu mai mulți senzori inteligenți pentru camere
-* Deschizător de uși de garaj
-* Sisteme de divertisment acasă și televizoare controlate prin voce
-* Luminile
-* Trackere de fitness și sănătate
+* Dispozitiv de deschidere a ușii garajului
+* Sisteme de divertisment la domiciliu și televizoare cu comandă vocală
+* Lumini
+* Dispozitive de monitorizare a activității fizice și a sănătății
 
-Toate aceste tipuri de dispozitive au senzori și/sau actuatori și comunică cu Internetul. Pot verifica de pe telefon dacă ușa garajului meu este deschisă și pot cere difuzorului inteligent să o închidă pentru mine. Pot chiar să setez un cronometru, astfel încât dacă este încă deschisă noaptea, să se închidă automat. Când sună soneria, pot vedea de pe telefon cine este acolo, oriunde mă aflu în lume, și pot vorbi cu ei printr-un difuzor și microfon încorporat în sonerie. Pot monitoriza glicemia, ritmul cardiac și modelele de somn, căutând tipare în date pentru a-mi îmbunătăți sănătatea. Pot controla luminile prin cloud și pot sta în întuneric când conexiunea mea la Internet se întrerupe.
+Toate aceste tipuri de dispozitive au senzori și/sau actuatoare și comunică cu internetul. Pot vedea pe telefon dacă ușa garajului este deschisă și îi pot cere boxei inteligente să o închidă. Pot chiar seta un temporizator, astfel încât ușa să se închidă automat dacă este încă deschisă noaptea. Când sună soneria, pot vedea pe telefon cine este la ușă, oriunde m-aș afla în lume, și pot vorbi cu acea persoană prin difuzorul și microfonul încorporate în sonerie. Îmi pot monitoriza glicemia, ritmul cardiac și tiparele de somn, căutând tipare în date pentru a-mi îmbunătăți sănătatea. Îmi pot controla luminile prin cloud și pot sta pe întuneric când îmi cade conexiunea la internet.
 
 ---
 
 ## 🚀 Provocare
 
-Enumerați cât mai multe dispozitive IoT pe care le aveți acasă, la școală sau la locul de muncă - s-ar putea să fie mai multe decât credeți!
+Fă o listă cu cât mai multe dispozitive IoT pe care le găsești acasă, la școală sau la locul de muncă — s-ar putea să fie mai multe decât crezi!!
 
 ## Test după lecție
 
@@ -215,19 +217,21 @@ Enumerați cât mai multe dispozitive IoT pe care le aveți acasă, la școală 
 
 ## Recapitulare și studiu individual
 
-Citiți despre beneficiile și eșecurile proiectelor IoT pentru consumatori. Verificați site-urile de știri pentru articole despre momentele în care acestea au eșuat, cum ar fi probleme de confidențialitate, probleme hardware sau probleme cauzate de lipsa conectivității.
+Citește despre beneficiile și eșecurile proiectelor IoT pentru consumatori. Caută pe site-urile de știri articole despre situațiile în care lucrurile au mers prost, de exemplu probleme legate de confidențialitate, probleme hardware sau probleme cauzate de lipsa conectivității.
 
 Câteva exemple:
 
-* Consultați contul de Twitter **[Internet of Sh*t](https://twitter.com/internetofshit)** *(avertisment: limbaj explicit)* pentru exemple bune de eșecuri ale IoT pentru consumatori.
-* [c|net - My Apple Watch saved my life: 5 people share their stories](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
-* [c|net - ADT technician pleads guilty to spying on customer camera feeds for years](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(avertisment: voyeurism neconsensual)*
+* Aruncă o privire pe contul de Twitter **[Internet of Sh*t](https://twitter.com/internetofshit)** *(avertisment privind limbajul vulgar)* pentru câteva exemple bune de eșecuri ale IoT pentru consumatori.
+* [c|net — Apple Watch mi-a salvat viața: 5 persoane își împărtășesc poveștile](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
+* [c|net — Tehnicianul ADT pledează vinovat pentru că a spionat ani la rând transmisiunile camerelor clienților](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(avertisment: voyeurism fără consimțământ)*
 
 ## Temă
 
-[Investigați un proiect IoT](assignment.md)
+[Analizează un proiect IoT](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

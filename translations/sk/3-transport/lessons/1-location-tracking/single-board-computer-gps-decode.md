@@ -1,24 +1,24 @@
-# Dekódovanie GPS údajov - Virtuálny IoT hardvér a Raspberry Pi
+# Dekódovanie údajov GPS – virtuálny hardvér IoT a Raspberry Pi
 
-V tejto časti lekcie dekódujete NMEA správy, ktoré číta GPS senzor cez Raspberry Pi alebo Virtuálne IoT zariadenie, a extrahujete zemepisnú šírku a dĺžku.
+V tejto časti lekcie dekódujete správy NMEA načítané zo snímača GPS zariadením Raspberry Pi alebo virtuálnym zariadením IoT a získate z nich zemepisnú šírku a dĺžku.
 
-## Dekódovanie GPS údajov
+## Dekódovanie údajov GPS
 
-Keď sú surové NMEA údaje prečítané zo sériového portu, môžu byť dekódované pomocou open source NMEA knižnice.
+Po načítaní nespracovaných údajov NMEA zo sériového portu ich možno dekódovať pomocou knižnice NMEA s otvoreným zdrojovým kódom.
 
-### Úloha - dekódovanie GPS údajov
+### Úloha – dekódovanie údajov GPS
 
-Naprogramujte zariadenie na dekódovanie GPS údajov.
+Naprogramujte zariadenie tak, aby dekódovalo údaje GPS.
 
-1. Otvorte projekt aplikácie `gps-sensor`, ak ešte nie je otvorený.
+1. Otvorte `gps-sensor` projekt aplikácie, ak ešte nie je otvorený
 
-1. Nainštalujte balík `pynmea2` cez Pip. Tento balík obsahuje kód na dekódovanie NMEA správ.
+1. Nainštalujte `pynmea2` balík Pip. Tento balík obsahuje kód na dekódovanie správ NMEA.
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. Pridajte nasledujúci kód do importov v súbore `app.py`, aby ste importovali modul `pynmea2`:
+1. Do importov v súbore `app.py` pridajte nasledujúci kód, aby ste importovali `pynmea2` modul:
 
     ```python
     import pynmea2
@@ -41,26 +41,28 @@ Naprogramujte zariadenie na dekódovanie GPS údajov.
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    Tento kód použije knižnicu `pynmea2` na analýzu riadku prečítaného zo sériového portu UART.
+    Tento kód použije `pynmea2` knižnicu na analýzu riadka načítaného zo sériového portu UART.
 
-    Ak je typ vety správy `GGA`, ide o správu o určení polohy, ktorá sa spracuje. Hodnoty zemepisnej šírky a dĺžky sa prečítajú zo správy a prevedú na desatinné stupne z NMEA formátu `(d)ddmm.mmmm`. Funkcia `dm_to_sd` vykonáva tento prevod.
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    Následne sa skontroluje smer zemepisnej šírky, a ak je šírka južná, hodnota sa prevedie na záporné číslo. To isté platí pre zemepisnú dĺžku, ak je západná, prevedie sa na záporné číslo.
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    Nakoniec sa súradnice vytlačia do konzoly spolu s počtom satelitov použitých na určenie polohy.
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. Spustite kód. Ak používate virtuálne IoT zariadenie, uistite sa, že aplikácia CounterFit je spustená a GPS údaje sa odosielajú.
+1. Spustite kód. Ak používate virtuálne zariadenie IoT, skontrolujte, či je spustená aplikácia CounterFit a či sa odosielajú údaje GPS.
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) alebo v priečinku [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi).
+> 💁 Tento kód nájdete v priečinku [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) alebo v priečinku [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) .
 
-😀 Váš program pre GPS senzor s dekódovaním údajov bol úspešný!
+😀 Program snímača GPS s dekódovaním údajov funguje správne!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

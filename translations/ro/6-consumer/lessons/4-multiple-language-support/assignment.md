@@ -1,22 +1,24 @@
-# Construiește un translator universal
+# Construiește un traducător universal
 
 ## Instrucțiuni
 
-Un translator universal este un dispozitiv care poate traduce între mai multe limbi, permițând oamenilor care vorbesc limbi diferite să comunice. Folosește ceea ce ai învățat în lecțiile anterioare pentru a construi un translator universal utilizând 2 dispozitive IoT.
+Un traducător universal este un dispozitiv care poate traduce între mai multe limbi, permițându-le persoanelor care vorbesc limbi diferite să comunice. Folosește ceea ce ai învățat în ultimele lecții pentru a construi un traducător universal cu ajutorul a 2 dispozitive IoT.
 
-> Dacă nu ai 2 dispozitive, urmează pașii din lecțiile anterioare pentru a configura un dispozitiv IoT virtual ca unul dintre dispozitivele IoT.
+> Dacă nu ai 2 dispozitive, urmează pașii din ultimele lecții pentru a configura un dispozitiv IoT virtual ca unul dintre dispozitivele IoT.
 
-Ar trebui să configurezi un dispozitiv pentru o limbă și altul pentru o altă limbă. Fiecare dispozitiv ar trebui să accepte vorbirea, să o convertească în text, să o trimită către celălalt dispozitiv prin IoT Hub și o aplicație Functions, apoi să o traducă și să redea vorbirea tradusă.
+Configurează un dispozitiv pentru o limbă și celălalt pentru o altă limbă. Fiecare dispozitiv trebuie să accepte vorbirea, să o convertească în text, să îl trimită către celălalt dispozitiv prin IoT Hub și o aplicație Functions, apoi să îl traducă și să redea vorbirea tradusă.
 
-> 💁 Sfat: Când trimiți vorbirea de la un dispozitiv la altul, trimite și informația despre limba în care este, pentru a face traducerea mai ușoară. Ai putea chiar să faci ca fiecare dispozitiv să se înregistreze folosind IoT Hub și o aplicație Functions mai întâi, transmițând limba pe care o suportă pentru a fi stocată în Azure Storage. Apoi, poți folosi o aplicație Functions pentru a face traducerile, trimițând textul tradus către dispozitivul IoT.
+> 💁 Sfat: Când trimiți vorbirea de la un dispozitiv la altul, trimite și limba în care este, pentru a o putea traduce mai ușor. Ai putea chiar să înregistrezi mai întâi fiecare dispozitiv folosind IoT Hub și o aplicație Functions și să transmiți limba acceptată de acesta pentru a fi stocată în Azure Storage. Apoi ai putea folosi o aplicație Functions pentru a face traducerile și a trimite textul tradus către dispozitivul IoT.
 
-## Criterii de evaluare
+## Grilă de evaluare
 
-| Criteriu | Exemplu | Adecvat | Necesită îmbunătățiri |
-| -------- | ------- | ------- | --------------------- |
-| Construiește un translator universal | A reușit să construiască un translator universal, convertind vorbirea detectată de un dispozitiv în vorbirea redată de alt dispozitiv într-o limbă diferită | A reușit să facă să funcționeze unele componente, cum ar fi captarea vorbirii sau traducerea, dar nu a reușit să construiască soluția completă | Nu a reușit să construiască nicio parte a unui translator universal funcțional |
+| Criterii | Excelent | Satisfăcător | Necesită îmbunătățiri |
+| -------- | --------- | -------- | ----------------- |
+| Creează un traducător universal | A reușit să construiască un traducător universal, transformând vorbirea detectată de un dispozitiv în vorbire redată de un alt dispozitiv, într-o limbă diferită | A reușit să facă să funcționeze unele componente, precum captarea vorbirii sau traducerea, dar nu a reușit să construiască o soluție completă, de la un capăt la altul | Nu a reușit să construiască nicio parte a unui traducător universal funcțional |
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru a asigura acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

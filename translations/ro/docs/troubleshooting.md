@@ -5,7 +5,7 @@ Este conceput pentru începătorii care urmează programa IoT-For-Beginners, dar
 
 ---
 
-## 1. Erori de instalare și dependențe
+## 1. Erori de instalare și de dependențe
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
 Acest lucru se întâmplă când modulele Python necesare nu sunt instalate.
@@ -15,8 +15,8 @@ Acest lucru se întâmplă când modulele Python necesare nu sunt instalate.
 pip3 install <module_name>
 ```
 
-### ❗ Acces refuzat la rularea scripturilor
-Este adesea cauzat de accesarea GPIO, I2C sau a componentelor hardware ale sistemului fără privilegii ridicate.
+### ❗ Permisiune refuzată la rularea scripturilor
+Este cauzată adesea de accesarea GPIO, I2C sau a componentelor hardware ale sistemului fără privilegii ridicate.
 
 **Soluție rapidă:**
 ```bash
@@ -41,13 +41,13 @@ sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ I2C / Dispozitivele SPI nu sunt detectate
+❗ Dispozitivele I2C / SPI nu sunt detectate
 
 1. Activați interfețele:
    ```bash
    sudo raspi-config
    ```
-   → **Opțiuni de interfață**
+   → **Opțiuni pentru interfețe**
    
    → **Activați I2C** / **Activați SPI**
 2. Verificați dacă apare dispozitivul I2C:
@@ -64,7 +64,7 @@ sudo reboot
    ```bash
    sudo raspi-config
    ```
-   → **Opțiuni de interfață** → **Cameră** → **Activare**
+   → **Opțiuni pentru interfețe** → **Cameră** → **Activare**
 2. Reporniți sistemul:
    ```bash
    sudo reboot
@@ -80,8 +80,8 @@ sudo reboot
 | -------------------------------- | --------------------------------------------- |
 | Conexiune SSH refuzată           | `sudo raspi-config → Interface Options → SSH` |
 | Dispozitivul nu apare în rețea    | Verificați adresa IP folosind: `hostname -I`                 |
-| Wi-Fi lent / conexiune instabilă | Preferați banda de 2,4 GHz și actualizați sistemul de operare                |
-| Imposibil de accesat Pi fără interfață grafică     | Adăugați `ssh` fișierul în partiția de boot              |
+| Wi-Fi lent / conexiune instabilă | Preferați banda de 2,4 GHz, actualizați sistemul de operare                |
+| Nu se poate accesa Pi fără monitor     | Adăugați `ssh` fișierul în partiția de boot              |
 
 ---
 
@@ -93,11 +93,11 @@ sudo reboot
 
 Reduceți serviciile care rulează în fundal
 
-Folosiți sistemul de operare Lite dacă nu aveți nevoie de desktop
+Folosiți sistemul de operare Lite dacă nu aveți nevoie de un mediu desktop
 
-Asigurați-vă că sursa de alimentare este suficientă (5V/3A sau mai mult)
+Asigurați-vă că sursa de alimentare este suficientă (5 V/3 A sau mai mult)
 
-* **Verificați procesorul / încărcarea memoriei:** 
+* **Verificați utilizarea procesorului / și a memoriei:** 
   ```bash
   top
   htop

@@ -1,14 +1,14 @@
-# Vytvorte nočné svetlo - Raspberry Pi
+# Vytvorenie nočného svetla – Raspberry Pi
 
-V tejto časti lekcie pridáte LED diódu k svojmu Raspberry Pi a použijete ju na vytvorenie nočného svetla.
+V tejto časti lekcie pridáte k Raspberry Pi LED diódu a použijete ju na vytvorenie nočného svetla.
 
 ## Hardvér
 
 Nočné svetlo teraz potrebuje akčný člen.
 
-Akčný člen je **LED dióda**, [svetlo emitujúca dióda](https://wikipedia.org/wiki/Light-emitting_diode), ktorá vyžaruje svetlo, keď cez ňu preteká prúd. Ide o digitálny akčný člen, ktorý má dva stavy: zapnutý a vypnutý. Odoslanie hodnoty 1 zapne LED diódu, hodnota 0 ju vypne. LED dióda je externý Grove akčný člen a musí byť pripojená k Grove Base hat na Raspberry Pi.
+Akčný člen je **LED dióda**, známa ako [svetelná dióda](https://wikipedia.org/wiki/Light-emitting_diode) ktorá vyžaruje svetlo, keď ňou preteká prúd. Ide o digitálny akčný člen, ktorý má 2 stavy: zapnutý a vypnutý. Odoslaním hodnoty 1 sa LED dióda zapne a hodnotou 0 sa vypne. LED dióda je externý akčný člen Grove a treba ju pripojiť k doske Grove Base hat na Raspberry Pi.
 
-Logika nočného svetla v pseudo-kóde je:
+Logika nočného svetla v pseudokóde je takáto:
 
 ```output
 Check the light level.
@@ -20,59 +20,59 @@ Otherwise
 
 ### Pripojenie LED diódy
 
-Grove LED dióda je dodávaná ako modul s výberom LED diód, čo vám umožňuje zvoliť si farbu.
+LED dióda Grove sa dodáva ako modul s výberom LED diód, takže si môžete zvoliť farbu.
 
-#### Úloha - pripojte LED diódu
+#### Úloha – pripojenie LED diódy
 
 Pripojte LED diódu.
 
-![Grove LED dióda](../../../../../translated_images/sk/grove-led.6c853be93f473cf2.webp)
+![LED dióda Grove](../../../../../translated_images/sk/grove-led.6c853be93f473cf2.webp)
 
-1. Vyberte si svoju obľúbenú LED diódu a vložte jej nožičky do dvoch otvorov na module LED diódy.
+1. Vyberte si obľúbenú LED diódu a zasuňte jej nožičky do dvoch otvorov na module LED diódy.
 
-    LED diódy sú svetlo emitujúce diódy a diódy sú elektronické zariadenia, ktoré môžu prenášať prúd iba jedným smerom. To znamená, že LED dióda musí byť pripojená správnym spôsobom, inak nebude fungovať.
+    LED diódy sú svetelné diódy a diódy sú elektronické súčiastky, ktorými môže prúd pretekať iba jedným smerom. To znamená, že LED diódu treba pripojiť správnym smerom, inak nebude fungovať.
 
-    Jedna z nožičiek LED diódy je kladný pin, druhá je záporný pin. LED dióda nie je dokonale okrúhla a na jednej strane je mierne plochšia. Táto mierne plochšia strana je záporný pin. Keď pripojíte LED diódu k modulu, uistite sa, že pin na zaoblenej strane je pripojený k zásuvke označenej **+** na vonkajšej strane modulu a plochšia strana je pripojená k zásuvke bližšie k stredu modulu.
+    Jedna nožička LED diódy je kladný pól a druhá záporný pól. LED dióda nie je úplne okrúhla a na jednej strane je mierne sploštená. Mierne sploštená strana je záporný pól. Keď pripájate LED diódu k modulu, uistite sa, že nožička pri zaoblenej strane je pripojená k zásuvke označenej **+** na vonkajšej strane modulu a sploštená strana je pripojená k zásuvke bližšie k stredu modulu.
 
-1. Modul LED diódy má otočný gombík, ktorý umožňuje ovládať jas. Na začiatok ho otočte úplne doľava proti smeru hodinových ručičiek pomocou malého krížového skrutkovača.
+1. Modul LED diódy má otočný gombík, pomocou ktorého môžete ovládať jas. Na začiatok ho nastavte na maximum: pomocou malého krížového skrutkovača ho otočte proti smeru hodinových ručičiek až na doraz.
 
-1. Vložte jeden koniec Grove kábla do zásuvky na module LED diódy. Pôjde to iba jedným smerom.
+1. Jeden koniec kábla Grove zapojte do zásuvky na module LED diódy. Zasunúť sa dá iba jedným smerom.
 
-1. Pri vypnutom Raspberry Pi pripojte druhý koniec Grove kábla k digitálnej zásuvke označenej **D5** na Grove Base hat pripojenom k Pi. Táto zásuvka je druhá zľava v rade zásuviek vedľa GPIO pinov.
+1. Keď je Raspberry Pi vypnuté, pripojte druhý koniec kábla Grove k digitálnej zásuvke označenej **D5** na doske Grove Base hat pripojenej k Pi. Táto zásuvka je druhá zľava v rade zásuviek vedľa pinov GPIO.
 
-![Grove LED pripojená k zásuvke D5](../../../../../translated_images/sk/pi-led.97f1d474981dc35d.webp)
+![LED dióda Grove pripojená k zásuvke D5](../../../../../translated_images/sk/pi-led.97f1d474981dc35d.webp)
 
-## Naprogramujte nočné svetlo
+## Programovanie nočného svetla
 
-Nočné svetlo teraz môžete naprogramovať pomocou Grove svetelného senzora a Grove LED diódy.
+Nočné svetlo teraz môžete naprogramovať pomocou svetelného senzora Grove a LED diódy Grove.
 
-### Úloha - naprogramujte nočné svetlo
+### Úloha – naprogramovanie nočného svetla
 
 Naprogramujte nočné svetlo.
 
-1. Zapnite Raspberry Pi a počkajte, kým sa spustí.
+1. Zapnite Pi a počkajte, kým sa spustí.
 
-1. Otvorte projekt nočného svetla vo VS Code, ktorý ste vytvorili v predchádzajúcej časti tejto úlohy, buď priamo na Pi, alebo pripojením pomocou rozšírenia Remote SSH.
+1. Otvorte vo VS Code projekt nočného svetla, ktorý ste vytvorili v predchádzajúcej časti tejto úlohy. Môžete pracovať priamo na Pi alebo sa pripojiť pomocou rozšírenia Remote SSH.
 
-1. Pridajte nasledujúci kód do súboru `app.py`, aby ste importovali potrebnú knižnicu. Tento kód by mal byť pridaný na začiatok, pod ostatné riadky `import`.
+1. Pridajte nasledujúci kód do súboru `app.py` na pripojenie a importovanie potrebnej knižnice. Tento kód treba pridať na začiatok, pod ostatné `import` riadky.
 
     ```python
     from grove.grove_led import GroveLed
     ```
 
-    Príkaz `from grove.grove_led import GroveLed` importuje `GroveLed` z Grove Python knižníc. Táto knižnica obsahuje kód na interakciu s Grove LED diódou.
+    Príkaz `from grove.grove_led import GroveLed` import `GroveLed` importuje z knižníc Grove pre Python. Táto knižnica obsahuje kód na ovládanie LED diódy Grove.
 
-1. Pridajte nasledujúci kód za deklaráciu `light_sensor`, aby ste vytvorili inštanciu triedy, ktorá spravuje LED diódu:
+1. Pridajte nasledujúci kód za deklaráciu `light_sensor` a vytvorte inštanciu triedy, ktorá ovláda LED diódu:
 
     ```python
     led = GroveLed(5)
     ```
 
-    Riadok `led = GroveLed(5)` vytvára inštanciu triedy `GroveLed`, ktorá sa pripája k pinu **D5** - digitálnemu Grove pinu, ku ktorému je pripojená LED dióda.
+    Riadok `led = GroveLed(5)` vytvára inštanciu triedy `GroveLed` a pripája ju k pinu **D5** – digitálnemu pinu Grove, ku ktorému je pripojená LED dióda.
 
-    > 💁 Všetky zásuvky majú jedinečné čísla pinov. Piny 0, 2, 4 a 6 sú analógové piny, piny 5, 16, 18, 22, 24 a 26 sú digitálne piny.
+    > 💁 All the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Pridajte kontrolu do `while` cyklu, pred `time.sleep`, aby ste skontrolovali úroveň svetla a zapli alebo vypli LED diódu:
+1. Pridajte kontrolu do cyklu `while` a pred príkaz `time.sleep` na kontrolu úrovne osvetlenia a zapnutie alebo vypnutie LED diódy:
 
     ```python
     if light < 300:
@@ -81,19 +81,19 @@ Naprogramujte nočné svetlo.
         led.off()
     ```
 
-    Tento kód kontroluje hodnotu `light`. Ak je táto hodnota menšia ako 300, zavolá metódu `on` triedy `GroveLed`, ktorá odošle digitálnu hodnotu 1 do LED diódy, čím ju zapne. Ak je hodnota svetla väčšia alebo rovná 300, zavolá metódu `off`, ktorá odošle digitálnu hodnotu 0 do LED diódy, čím ju vypne.
+    Tento kód kontroluje hodnotu `light` . Ak je nižšia ako 300, zavolá metódu `on` triedy `GroveLed` , ktorá odošle LED dióde digitálnu hodnotu 1 a zapne ju. Ak je hodnota osvetlenia väčšia alebo rovná 300, zavolá metódu `off` , ktorá odošle LED dióde digitálnu hodnotu 0 a vypne ju.
 
-    > 💁 Tento kód by mal byť odsadený na rovnakú úroveň ako riadok `print('Light level:', light)`, aby bol vo vnútri `while` cyklu!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-    > 💁 Pri odosielaní digitálnych hodnôt do akčných členov je hodnota 0 rovná 0V a hodnota 1 je maximálne napätie pre zariadenie. Pre Raspberry Pi s Grove senzormi a akčnými členmi je napätie 1 rovné 3,3V.
+    > 💁 When sending digital values to actuators, a 0 value is 0V, and a 1 value is the max voltage for the device. For the Raspberry Pi with Grove sensors and actuators, the 1 voltage is 3.3V.
 
-1. Z terminálu vo VS Code spustite nasledujúci príkaz na spustenie vášho Python programu:
+1. V termináli VS Code spustite nasledujúci príkaz na spustenie aplikácie Python:
 
     ```sh
     python3 app.py
     ```
 
-    Hodnoty svetla budú vypisované do konzoly.
+    Hodnoty osvetlenia sa zobrazia v konzole.
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -105,17 +105,19 @@ Naprogramujte nočné svetlo.
     Light level: 290
     ```
 
-1. Zakryte a odkryte svetelný senzor. Všimnite si, ako sa LED dióda rozsvieti, ak je úroveň svetla 300 alebo menej, a zhasne, keď je úroveň svetla väčšia ako 300.
+1. Zakryte a odkryte svetelný senzor. Všimnite si, že LED dióda sa rozsvieti, ak je úroveň osvetlenia 300 alebo nižšia, a zhasne, keď je úroveň osvetlenia vyššia ako 300.
 
-    > 💁 Ak sa LED dióda nerozsvieti, uistite sa, že je pripojená správnym spôsobom a otočný gombík je nastavený na maximum.
+    > 💁 Ak sa LED dióda nerozsvieti, skontrolujte, či je pripojená správnym smerom a či je otočný gombík nastavený na maximum.
 
-![LED pripojená k Pi sa zapína a vypína podľa zmeny úrovne svetla](../../../../../images/pi-running-assignment-1-1.gif)
+![LED dióda pripojená k Pi sa zapína a vypína podľa zmien úrovne osvetlenia](../../../../../images/pi-running-assignment-1-1.gif)
 
-> 💁 Tento kód nájdete v priečinku [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi).
+> 💁 Tento kód nájdete v priečinku [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi) .
 
-😀 Váš program nočného svetla bol úspešný!
+😀 Program nočného svetla funguje správne!!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

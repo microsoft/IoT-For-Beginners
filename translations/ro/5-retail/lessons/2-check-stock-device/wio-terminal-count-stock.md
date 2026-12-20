@@ -1,26 +1,26 @@
-# Numără stocul cu dispozitivul tău IoT - Wio Terminal
+# Numără stocul cu dispozitivul tău IoT – Wio Terminal
 
-O combinație între predicții și casetele de delimitare poate fi utilizată pentru a număra stocul dintr-o imagine.
+Combinația dintre predicții și casetele lor de delimitare poate fi folosită pentru a număra stocul dintr-o imagine.
 
 ## Numără stocul
 
-![4 cutii de pastă de roșii cu casete de delimitare în jurul fiecărei cutii](../../../../../translated_images/ro/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 conserve de pastă de tomate, fiecare încadrată de o casetă de delimitare](../../../../../translated_images/ro/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-În imaginea de mai sus, casetele de delimitare au o mică suprapunere. Dacă această suprapunere ar fi fost mult mai mare, casetele de delimitare ar putea indica același obiect. Pentru a număra corect obiectele, trebuie să ignori casetele cu o suprapunere semnificativă.
+În imaginea de mai sus, casetele de delimitare se suprapun puțin. Dacă suprapunerea ar fi mult mai mare, casetele ar putea indica același obiect. Pentru a număra corect obiectele, trebuie să ignori casetele care se suprapun semnificativ.
 
-### Sarcină - numără stocul ignorând suprapunerile
+### Sarcină – numără stocul ignorând suprapunerile
 
-1. Deschide proiectul tău `stock-counter` dacă nu este deja deschis.
+1. Deschide `stock-counter` proiectul dacă nu este deja deschis.
 
-1. Deasupra funcției `processPredictions`, adaugă următorul cod:
+1. Deasupra funcției `processPredictions` , adaugă următorul cod:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Acesta definește procentul de suprapunere permis înainte ca casetele de delimitare să fie considerate același obiect. 0.20 definește o suprapunere de 20%.
+    Acesta definește procentul de suprapunere permis înainte ca dreptunghiurile de delimitare să fie considerate ca indicând același obiect. 0.20 definește o suprapunere de 20%.
 
-1. Sub acest cod, și deasupra funcției `processPredictions`, adaugă următorul cod pentru a calcula suprapunerea dintre două dreptunghiuri:
+1. Mai jos de aceasta și deasupra funcției `processPredictions` , adaugă următorul cod pentru a calcula suprapunerea dintre două dreptunghiuri:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ O combinație între predicții și casetele de delimitare poate fi utilizată p
     }
     ```
 
-    Acest cod definește o structură `Point` pentru a stoca punctele din imagine și o structură `Rect` pentru a defini un dreptunghi folosind coordonatele colțului stânga sus și colțului dreapta jos. Apoi definește o funcție `area` care calculează aria unui dreptunghi pe baza coordonatelor colțului stânga sus și colțului dreapta jos.
+    Acest cod definește o `Point` structură pentru a stoca puncte din imagine și o `Rect` structură pentru a defini un dreptunghi folosind coordonatele colțurilor din stânga sus și din dreapta jos. Apoi definește o `area` funcție care calculează aria unui dreptunghi pe baza coordonatelor colțurilor din stânga sus și din dreapta jos.
 
-    În continuare, definește o funcție `overlappingArea` care calculează aria de suprapunere a 2 dreptunghiuri. Dacă acestea nu se suprapun, returnează 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Sub funcția `overlappingArea`, declară o funcție pentru a converti o casetă de delimitare într-un `Rect`:
+1. Sub funcția `overlappingArea` , declară o funcție care convertește o casetă de delimitare într-un `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ O combinație între predicții și casetele de delimitare poate fi utilizată p
     }
     ```
 
-    Aceasta preia o predicție de la detectorul de obiecte, extrage caseta de delimitare și folosește valorile acesteia pentru a defini un dreptunghi. Latura dreaptă este calculată din stânga plus lățimea. Partea de jos este calculată ca partea de sus plus înălțimea.
+    Aceasta preia o predicție de la detectorul de obiecte, extrage caseta de delimitare și folosește valorile acesteia pentru a defini un dreptunghi. Latura dreaptă se calculează adunând lățimea la latura stângă. Latura de jos se calculează adunând înălțimea la latura de sus.
 
-1. Predicțiile trebuie comparate între ele, iar dacă 2 predicții au o suprapunere mai mare decât pragul, una dintre ele trebuie eliminată. Pragul de suprapunere este un procent, așa că trebuie înmulțit cu dimensiunea celei mai mici casete de delimitare pentru a verifica dacă suprapunerea depășește procentul dat din caseta de delimitare, nu procentul dat din întreaga imagine. Începe prin a șterge conținutul funcției `processPredictions`.
+1. Predicțiile trebuie comparate între ele, iar dacă două predicții se suprapun mai mult decât pragul, una dintre ele trebuie ștearsă. Pragul de suprapunere este un procent, așa că trebuie înmulțit cu dimensiunea celei mai mici casete de delimitare pentru a verifica dacă suprapunerea depășește procentul specificat din caseta de delimitare, nu procentul specificat din întreaga imagine. Începe prin a șterge conținutul funcției `processPredictions` .
 
-1. Adaugă următorul cod în funcția goală `processPredictions`:
+1. Adaugă următorul cod în funcția goală `processPredictions` :
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ O combinație între predicții și casetele de delimitare poate fi utilizată p
     }
     ```
 
-    Acest cod declară un vector pentru a stoca predicțiile care nu se suprapun. Apoi parcurge toate predicțiile, creând un `Rect` din caseta de delimitare.
+    Acest cod declară un vector în care vor fi stocate predicțiile care nu se suprapun. Apoi parcurge toate predicțiile, creând un `Rect` din caseta de delimitare.
 
-    În continuare, acest cod parcurge predicțiile rămase, începând cu cea de după predicția curentă. Acest lucru împiedică predicțiile să fie comparate de mai multe ori - odată ce 1 și 2 au fost comparate, nu mai este nevoie să compari 2 cu 1, ci doar cu 3, 4 etc.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Pentru fiecare pereche de predicții, se calculează aria de suprapunere. Aceasta este apoi comparată cu aria celei mai mici casete de delimitare - dacă suprapunerea depășește procentul pragului din cea mai mică casetă de delimitare, predicția este marcată ca nevalidă. Dacă, după compararea tuturor suprapunerilor, predicția trece verificările, aceasta este adăugată în colecția `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Acesta este un mod foarte simplist de a elimina suprapunerile, eliminând doar prima dintr-o pereche suprapusă. Pentru codul de producție, ar trebui să adaugi mai multă logică aici, cum ar fi luarea în considerare a suprapunerilor între mai multe obiecte sau dacă o casetă de delimitare este conținută de alta.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. După aceasta, adaugă următorul cod pentru a trimite detalii despre predicțiile validate către monitorul serial:
+1. După aceasta, adaugă următorul cod pentru a trimite detaliile predicțiilor acceptate către monitorul serial:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ O combinație între predicții și casetele de delimitare poate fi utilizată p
     }
     ```
 
-    Acest cod parcurge predicțiile validate și le afișează detaliile pe monitorul serial.
+    Acest cod parcurge predicțiile acceptate și le afișează detaliile în monitorul serial.
 
-1. Sub acest cod, adaugă cod pentru a afișa numărul de articole numărate pe monitorul serial:
+1. Mai jos de acesta, adaugă cod pentru a afișa numărul obiectelor numărate în monitorul serial:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ O combinație între predicții și casetele de delimitare poate fi utilizată p
     Serial.println(" stock items.");
     ```
 
-    Acest număr ar putea fi apoi trimis către un serviciu IoT pentru a alerta dacă nivelurile de stoc sunt scăzute.
+    Apoi, acestea ar putea fi trimise către un serviciu IoT pentru a trimite o alertă dacă nivelul stocului este scăzut.
 
-1. Încarcă și rulează codul tău. Îndreaptă camera către obiectele de pe un raft și apasă butonul C. Încearcă să ajustezi valoarea `overlap_threshold` pentru a vedea cum predicțiile sunt ignorate.
+1. Încarcă și rulează codul. Îndreaptă camera spre obiectele de pe un raft și apasă butonul C. Încearcă să modifici valoarea `overlap_threshold` pentru a vedea ce predicții sunt ignorate.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ O combinație între predicții și casetele de delimitare poate fi utilizată p
     Counted 4 stock items.
     ```
 
-> 💁 Poți găsi acest cod în folderul [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> 💁 Poți găsi acest cod în [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) folder.
 
-😀 Programul tău de numărare a stocului a fost un succes!
+😀 Programul tău de numărare a stocului a funcționat cu succes!
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

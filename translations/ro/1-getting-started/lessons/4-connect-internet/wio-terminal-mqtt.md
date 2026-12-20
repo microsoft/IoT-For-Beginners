@@ -1,18 +1,18 @@
 # Controlează-ți lampa de veghe prin Internet - Wio Terminal
 
-Dispozitivul IoT trebuie programat pentru a comunica cu *test.mosquitto.org* folosind MQTT, pentru a trimite valori de telemetrie cu citirea senzorului de lumină și pentru a primi comenzi pentru a controla LED-ul.
+Dispozitivul IoT trebuie programat pentru a comunica cu *test.mosquitto.org* folosind MQTT pentru a trimite valori de telemetrie cu măsurătoarea senzorului de lumină și pentru a primi comenzi de control al LED-ului.
 
-În această parte a lecției, vei conecta Wio Terminal la un broker MQTT.
+În această parte a lecției, îți vei conecta Wio Terminal la un broker MQTT.
 
 ## Instalează bibliotecile Arduino pentru WiFi și MQTT
 
-Pentru a comunica cu brokerul MQTT, trebuie să instalezi câteva biblioteci Arduino pentru a utiliza cipul WiFi din Wio Terminal și pentru a comunica cu MQTT. Când dezvolți pentru dispozitive Arduino, poți folosi o gamă largă de biblioteci care conțin cod open-source și implementează o varietate mare de funcționalități. Seeed publică biblioteci pentru Wio Terminal care îi permit să comunice prin WiFi. Alți dezvoltatori au publicat biblioteci pentru a comunica cu brokerii MQTT, iar tu vei folosi aceste biblioteci cu dispozitivul tău.
+Pentru a comunica cu brokerul MQTT, trebuie să instalezi câteva biblioteci Arduino care să folosească cipul WiFi din Wio Terminal și să permită comunicarea prin MQTT. Când dezvolți aplicații pentru dispozitive Arduino, poți folosi o gamă largă de biblioteci care conțin cod open-source și oferă numeroase funcționalități. Seeed publică biblioteci pentru Wio Terminal care îi permit să comunice prin WiFi. Alți dezvoltatori au publicat biblioteci pentru comunicarea cu brokerii MQTT, pe care le vei folosi cu dispozitivul tău.
 
-Aceste biblioteci sunt furnizate ca cod sursă care poate fi importat automat în PlatformIO și compilat pentru dispozitivul tău. Astfel, bibliotecile Arduino vor funcționa pe orice dispozitiv care suportă framework-ul Arduino, presupunând că dispozitivul are hardware-ul specific necesar pentru acea bibliotecă. Unele biblioteci, cum ar fi bibliotecile Seeed WiFi, sunt specifice anumitor hardware-uri.
+Aceste biblioteci sunt furnizate ca și cod sursă care poate fi importat automat în PlatformIO și compilat pentru dispozitivul tău. Astfel, bibliotecile Arduino vor funcționa pe orice dispozitiv care acceptă framework-ul Arduino, cu condiția ca dispozitivul să aibă componentele hardware necesare bibliotecii respective. Unele biblioteci, precum cele WiFi de la Seeed, sunt concepute pentru anumite componente hardware.
 
-Bibliotecile pot fi instalate global și compilate dacă este necesar sau într-un proiect specific. Pentru această sarcină, bibliotecile vor fi instalate în proiect.
+Bibliotecile pot fi instalate global și compilate atunci când este nevoie sau pot fi instalate într-un anumit proiect. Pentru această temă, bibliotecile vor fi instalate în proiect.
 
-✅ Poți afla mai multe despre gestionarea bibliotecilor și cum să găsești și să instalezi biblioteci în [documentația PlatformIO pentru biblioteci](https://docs.platformio.org/en/latest/librarymanager/index.html).
+✅ Poți afla mai multe despre gestionarea bibliotecilor și despre cum să găsești și să instalezi biblioteci în [documentația bibliotecilor PlatformIO](https://docs.platformio.org/en/latest/librarymanager/index.html).
 
 ### Sarcină - instalează bibliotecile Arduino pentru WiFi și MQTT
 
@@ -20,7 +20,7 @@ Instalează bibliotecile Arduino.
 
 1. Deschide proiectul nightlight în VS Code.
 
-1. Adaugă următoarele la sfârșitul fișierului `platformio.ini`:
+1. Adaugă următoarele la sfârșitul fișierului `platformio.ini` fișier:
 
     ```ini
     lib_deps =
@@ -31,33 +31,33 @@ Instalează bibliotecile Arduino.
         seeed-studio/Seeed_Arduino_mbedtls @ 3.0.1
     ```
 
-    Aceasta importă bibliotecile Seeed WiFi. Sintaxa `@ <number>` se referă la o versiune specifică a bibliotecii.
+    Acest lucru importă bibliotecile WiFi de la Seeed. Sintaxa `@ <number>` face referire la un anumit număr de versiune al bibliotecii.
 
-    > 💁 Poți elimina `@ <number>` pentru a folosi mereu cea mai recentă versiune a bibliotecilor, dar nu există garanții că versiunile ulterioare vor funcționa cu codul de mai jos. Codul de aici a fost testat cu această versiune a bibliotecilor.
+    > 💁 You can remove the `@ <number>` to always use the latest version of the libraries, but there are no guarantees the later versions will work with the code below. The code here has been tested with this version of the libraries.
 
-    Acesta este tot ce trebuie să faci pentru a adăuga bibliotecile. Data viitoare când PlatformIO construiește proiectul, va descărca codul sursă pentru aceste biblioteci și îl va compila în proiectul tău.
+    This is all you need to do to add the libraries. Next time PlatformIO builds the project it will download the source code for these libraries and compile it into your project.
 
-1. Adaugă următoarele la `lib_deps`:
+1. Adaugă următoarele în `lib_deps`:
 
     ```ini
     knolleary/PubSubClient @ 2.8
     ```
 
-    Aceasta importă [PubSubClient](https://github.com/knolleary/pubsubclient), un client MQTT pentru Arduino.
+    Acest lucru importă [PubSubClient](https://github.com/knolleary/pubsubclient), un client MQTT pentru Arduino
 
-## Conectează-te la WiFi
+## Conectarea la WiFi
 
-Acum, Wio Terminal poate fi conectat la WiFi.
+Acum poți conecta Wio Terminal la WiFi.
 
-### Sarcină - conectează-te la WiFi
+### Sarcină - conectarea la WiFi
 
 Conectează Wio Terminal la WiFi.
 
-1. Creează un fișier nou în folderul `src` numit `config.h`. Poți face acest lucru selectând folderul `src` sau fișierul `main.cpp` din interior și selectând butonul **New file** din explorer. Acest buton apare doar când cursorul tău este deasupra explorer-ului.
+1. Creează un fișier nou în folderul `src` numit `config.h`. Poți face acest lucru selectând folderul `src` sau fișierul `main.cpp` din interiorul acestuia și selectând butonul **Fișier nou** din explorator. Acest buton apare doar când cursorul se află deasupra exploratorului.
 
     ![Butonul pentru fișier nou](../../../../../translated_images/ro/vscode-new-file-button.182702340fe6723c.webp)
 
-1. Adaugă următorul cod în acest fișier pentru a defini constantele pentru credențialele WiFi:
+1. Adaugă următorul cod în acest fișier pentru a defini constantele cu datele de autentificare WiFi:
 
     ```cpp
     #pragma once
@@ -73,9 +73,9 @@ Conectează Wio Terminal la WiFi.
 
     Înlocuiește `<SSID>` cu SSID-ul rețelei tale WiFi. Înlocuiește `<PASSWORD>` cu parola rețelei tale WiFi.
 
-1. Deschide fișierul `main.cpp`.
+1. Deschide fișierul `main.cpp` fișierul
 
-1. Adaugă următoarele directive `#include` în partea de sus a fișierului:
+1. Adaugă următoarele directive `#include` la începutul fișierului:
 
     ```cpp
     #include <PubSubClient.h>
@@ -85,9 +85,9 @@ Conectează Wio Terminal la WiFi.
     #include "config.h"
     ```
 
-    Acestea includ fișierele header pentru bibliotecile adăugate anterior, precum și fișierul header de configurare. Aceste fișiere header sunt necesare pentru a spune PlatformIO să includă codul din biblioteci. Fără includerea explicită a acestor fișiere header, o parte din cod nu va fi compilată și vei primi erori de compilare.
+    Acestea includ fișierele antet pentru bibliotecile adăugate anterior, precum și fișierul antet de configurare. Aceste fișiere antet sunt necesare pentru ca PlatformIO să includă codul din biblioteci. Fără includerea explicită a acestor fișiere antet, unele porțiuni de cod nu vor fi compilate și vei primi erori de compilare.
 
-1. Adaugă următorul cod deasupra funcției `setup`:
+1. Adaugă următorul cod deasupra funcției `setup` funcția:
 
     ```cpp
     void connectWiFi()
@@ -103,15 +103,15 @@ Conectează Wio Terminal la WiFi.
     }
     ```
 
-    Acest cod rulează în buclă cât timp dispozitivul nu este conectat la WiFi și încearcă să se conecteze folosind SSID-ul și parola din fișierul header de configurare.
+    Acest cod rulează în buclă cât timp dispozitivul nu este conectat la WiFi și încearcă să se conecteze folosind SSID-ul și parola din fișierul antet de configurare.
 
-1. Adaugă un apel la această funcție la sfârșitul funcției `setup`, după ce pinii au fost configurați.
+1. Adaugă un apel la această funcție la sfârșitul funcției `setup` funcției, după configurarea pinilor.
 
     ```cpp
     connectWiFi();
     ```
 
-1. Încarcă acest cod pe dispozitivul tău pentru a verifica dacă conexiunea WiFi funcționează. Ar trebui să vezi acest lucru în monitorul serial.
+1. Încarcă acest cod pe dispozitiv pentru a verifica dacă conexiunea WiFi funcționează. Ar trebui să vezi acest lucru în monitorul serial.
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,15 +124,15 @@ Conectează Wio Terminal la WiFi.
     Connected!
     ```
 
-## Conectează-te la MQTT
+## Conectarea la MQTT
 
-După ce Wio Terminal este conectat la WiFi, poate fi conectat la brokerul MQTT.
+După conectarea Wio Terminal la WiFi, acesta se poate conecta la brokerul MQTT.
 
-### Sarcină - conectează-te la MQTT
+### Sarcină - conectarea la MQTT
 
 Conectează-te la brokerul MQTT.
 
-1. Adaugă următorul cod la sfârșitul fișierului `config.h` pentru a defini detaliile conexiunii pentru brokerul MQTT:
+1. Adaugă următorul cod la sfârșitul fișierului `config.h` pentru a defini detaliile de conectare la brokerul MQTT:
 
     ```cpp
     // MQTT settings
@@ -142,24 +142,24 @@ Conectează-te la brokerul MQTT.
     const string CLIENT_NAME = ID + "nightlight_client";
     ```
 
-    Înlocuiește `<ID>` cu un ID unic care va fi folosit ca nume al acestui client de dispozitiv și mai târziu pentru subiectele pe care acest dispozitiv le publică și la care se abonează. Brokerul *test.mosquitto.org* este public și folosit de mulți oameni, inclusiv alți studenți care lucrează la această sarcină. Având un nume unic pentru clientul MQTT și subiecte unice asigură că codul tău nu va intra în conflict cu al altcuiva. Vei avea nevoie de acest ID și când creezi codul serverului mai târziu în această sarcină.
+    Înlocuiește `<ID>` cu un ID unic care va fi folosit drept numele clientului acestui dispozitiv, iar mai târziu și pentru subiectele la care dispozitivul publică și la care se abonează. Brokerul *test.mosquitto.org* este public și este folosit de multe persoane, inclusiv de alți elevi care parcurg această temă. Un nume unic de client MQTT și nume unice pentru subiecte te asigură că acel cod nu va intra în conflict cu al altcuiva. Vei avea nevoie de acest ID și când vei crea codul serverului, mai târziu în această temă.
 
-    > 💁 Poți folosi un site precum [GUIDGen](https://www.guidgen.com) pentru a genera un ID unic.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `BROKER` este URL-ul brokerului MQTT.
+    The `BROKER` is the URL of the MQTT broker.
 
-    `CLIENT_NAME` este un nume unic pentru acest client MQTT pe broker.
+    The `CLIENT_NAME` is a unique name for this MQTT client on the broker.
 
-1. Deschide fișierul `main.cpp` și adaugă următorul cod sub funcția `connectWiFi` și deasupra funcției `setup`:
+1. Deschide fișierul `main.cpp` și adaugă următorul cod sub funcția `connectWiFi` și deasupra funcției `setup` :
 
     ```cpp
     WiFiClient wioClient;
     PubSubClient client(wioClient);
     ```
 
-    Acest cod creează un client WiFi folosind bibliotecile WiFi ale Wio Terminal și îl folosește pentru a crea un client MQTT.
+    Acest cod creează un client WiFi folosind bibliotecile WiFi pentru Wio Terminal și îl folosește pentru a crea un client MQTT.
 
-1. Sub acest cod, adaugă următorul cod:
+1. Sub acest cod, adaugă următoarele:
 
     ```cpp
     void reconnectMQTTClient()
@@ -183,11 +183,11 @@ Conectează-te la brokerul MQTT.
     }
     ```
 
-    Această funcție testează conexiunea la brokerul MQTT și se reconectează dacă nu este conectat. Rulează în buclă cât timp nu este conectat și încearcă să se conecteze folosind numele unic al clientului definit în fișierul header de configurare.
+    Această funcție verifică dacă există o conexiune la brokerul MQTT și se reconectează dacă nu există. Rulează în buclă cât timp nu există conexiune și încearcă să se conecteze folosind numele unic al clientului definit în fișierul antet de configurare.
 
-    Dacă conexiunea eșuează, încearcă din nou după 5 secunde.
+    If the connection fails, it retries after 5 seconds.
 
-1. Adaugă următorul cod sub funcția `reconnectMQTTClient`:
+1. Adaugă următorul cod sub funcția `reconnectMQTTClient` funcția:
 
     ```cpp
     void createMQTTClient()
@@ -197,11 +197,11 @@ Conectează-te la brokerul MQTT.
     }
     ```
 
-    Acest cod setează brokerul MQTT pentru client, precum și configurarea callback-ului pentru momentul în care un mesaj este primit. Apoi încearcă să se conecteze la broker.
+    Acest cod setează brokerul MQTT pentru client și configurează funcția de callback care este apelată la primirea unui mesaj. Apoi încearcă să se conecteze la broker.
 
-1. Apelează funcția `createMQTTClient` în funcția `setup` după ce conexiunea WiFi este stabilită.
+1. Apelează funcția `createMQTTClient` în funcția `setup` după conectarea la WiFi.
 
-1. Înlocuiește întreaga funcție `loop` cu următorul cod:
+1. Înlocuiește întreaga funcție `loop` cu următoarea:
 
     ```cpp
     void loop()
@@ -213,11 +213,11 @@ Conectează-te la brokerul MQTT.
     }
     ```
 
-    Acest cod începe prin a reconecta la brokerul MQTT. Aceste conexiuni pot fi ușor întrerupte, așa că merită să verifici și să reconectezi dacă este necesar. Apoi apelează metoda `loop` pe clientul MQTT pentru a procesa orice mesaje care vin pe subiectul la care s-a abonat. Această aplicație este single-threaded, așa că mesajele nu pot fi primite pe un thread de fundal, prin urmare este necesar să aloci timp pe thread-ul principal pentru a procesa orice mesaje care așteaptă pe conexiunea de rețea.
+    Acest cod începe prin a se reconecta la brokerul MQTT. Aceste conexiuni se pot întrerupe ușor, așa că merită să verifici în mod regulat și să te reconectezi dacă este necesar. Apoi apelează metoda `loop` a clientului MQTT pentru a procesa mesajele primite pe subiectul la care s-a abonat. Această aplicație folosește un singur fir de execuție, deci mesajele nu pot fi primite într-un fir de execuție de fundal; prin urmare, trebuie alocat timp în firul principal pentru procesarea mesajelor care așteaptă în conexiunea de rețea.
 
-    În final, o întârziere de 2 secunde asigură că nivelurile de lumină nu sunt trimise prea des și reduce consumul de energie al dispozitivului.
+    Finally, a delay of 2 seconds ensures the light levels are not sent too often and reduces the power consumption of the device.
 
-1. Încarcă codul pe Wio Terminal și folosește Monitorul Serial pentru a vedea dispozitivul conectându-se la WiFi și MQTT.
+1. Încarcă acest cod pe Wio Terminal și folosește Serial Monitor pentru a vedea dispozitivul conectându-se la WiFi și MQTT.
 
     ```output
     > Executing task: platformio device monitor <
@@ -232,11 +232,13 @@ Conectează-te la brokerul MQTT.
     Attempting MQTT connection...connected
     ```
 
-> 💁 Poți găsi acest cod în folderul [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal).
+> 💁 Poți găsi acest cod în folderul [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) .
 
-😀 Ai conectat cu succes dispozitivul tău la un broker MQTT.
+😀 Ai conectat cu succes dispozitivul la un broker MQTT.
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

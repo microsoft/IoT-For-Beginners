@@ -1,51 +1,51 @@
-# Detekcia blízkosti - Wio Terminal
+# Zisťovanie blízkosti – Wio Terminal
 
-V tejto časti lekcie pridáte k Wio Terminalu senzor blízkosti a budete z neho čítať vzdialenosť.
+V tejto časti lekcie pridáte do zariadenia Wio Terminal snímač blízkosti a načítate z neho vzdialenosť.
 
 ## Hardvér
 
-Wio Terminal potrebuje senzor blízkosti.
+Zariadenie Wio Terminal potrebuje snímač blízkosti.
 
-Senzor, ktorý použijete, je [Grove Time of Flight distance sensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Tento senzor používa laserový modul na meranie vzdialenosti. Má rozsah od 10mm do 2000mm (1cm - 2m) a hodnoty v tomto rozsahu hlási pomerne presne, pričom vzdialenosti nad 1000mm hlási ako 8109mm.
+Použijete [snímač vzdialenosti Grove Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Tento snímač využíva laserový modul na meranie vzdialenosti. Má rozsah od 10 mm do 2 000 mm (1 cm – 2 m), pričom hodnoty v tomto rozsahu meria pomerne presne. Vzdialenosti nad 1 000 mm však uvádza ako 8 109 mm.
 
-Laserový diaľkomer sa nachádza na zadnej strane senzora, na opačnej strane ako Grove konektor.
+Laserový diaľkomer sa nachádza na zadnej strane snímača, teda na opačnej strane, než je konektor Grove.
 
-Toto je I²C senzor.
+Ide o snímač I<sup>2</sup>C.
 
-### Pripojenie senzora Time of Flight
+### Pripojenie snímača Time of Flight
 
-Grove Time of Flight senzor je možné pripojiť k Wio Terminalu.
+Snímač Grove Time of Flight možno pripojiť k zariadeniu Wio Terminal.
 
-#### Úloha - pripojenie senzora Time of Flight
+#### Úloha – pripojte snímač Time of Flight
 
-Pripojte senzor Time of Flight.
+Pripojte snímač Time of Flight.
 
-![Grove Time of Flight senzor](../../../../../translated_images/sk/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Snímač Grove Time of Flight](../../../../../translated_images/sk/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Zasuňte jeden koniec Grove kábla do konektora na senzore Time of Flight. Kábel sa dá zasunúť iba jedným spôsobom.
+1. Jeden koniec kábla Grove zasuňte do konektora snímača Time of Flight. Dá sa zasunúť iba jedným smerom.
 
-1. Keď je Wio Terminal odpojený od vášho počítača alebo iného zdroja napájania, pripojte druhý koniec Grove kábla do ľavého Grove konektora na Wio Terminale, keď sa pozeráte na obrazovku. Tento konektor je najbližšie k tlačidlu napájania. Ide o kombinovaný digitálny a I²C konektor.
+1. Keď zariadenie Wio Terminal nie je pripojené k počítaču ani k inému zdroju napájania, zapojte druhý koniec kábla Grove do ľavého konektora Grove na zariadení Wio Terminal, keď sa pozeráte na obrazovku. Je to konektor najbližšie k tlačidlu napájania. Ide o kombinovaný digitálny a I<sup>2</sup>C konektor.
 
-![Grove Time of Flight senzor pripojený k ľavému konektoru](../../../../../translated_images/sk/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
+![Snímač Grove Time of Flight pripojený k ľavému konektoru](../../../../../translated_images/sk/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
 
-1. Teraz môžete pripojiť Wio Terminal k vášmu počítaču.
+1. Teraz môžete zariadenie Wio Terminal pripojiť k počítaču.
 
-## Naprogramovanie senzora Time of Flight
+## Programovanie snímača Time of Flight
 
-Wio Terminal je teraz pripravený na programovanie, aby mohol používať pripojený senzor Time of Flight.
+Zariadenie Wio Terminal teraz možno naprogramovať tak, aby používalo pripojený snímač Time of Flight.
 
-### Úloha - naprogramovanie senzora Time of Flight
+### Úloha – naprogramujte snímač Time of Flight
 
-1. Vytvorte úplne nový projekt pre Wio Terminal pomocou PlatformIO. Nazvite tento projekt `distance-sensor`. Pridajte kód do funkcie `setup` na konfiguráciu sériového portu.
+1. Vytvorte úplne nový projekt Wio Terminal pomocou PlatformIO. Nazvite tento projekt `distance-sensor`. Pridajte kód do `setup` funkcie na nastavenie sériového portu.
 
-1. Pridajte závislosť knižnice pre Seeed Grove Time of Flight distance sensor do súboru `platformio.ini` projektu:
+1. Pridajte do projektu závislosť od knižnice Seeed Grove pre snímač vzdialenosti Time of Flight v súbore `platformio.ini` :
 
     ```ini
     lib_deps =
         seeed-studio/Grove Ranging sensor - VL53L0X @ ^1.1.1
     ```
 
-1. V `main.cpp` pridajte nasledujúci kód pod existujúce direktívy `include`, aby ste deklarovali inštanciu triedy `Seeed_vl53l0x` na interakciu so senzorom Time of Flight:
+1. V `main.cpp`, pod existujúce direktívy include pridajte nasledujúci kód, ktorým deklarujete inštanciu triedy `Seeed_vl53l0x` na prácu so snímačom Time of Flight:
 
     ```cpp
     #include "Seeed_vl53l0x.h"
@@ -53,14 +53,14 @@ Wio Terminal je teraz pripravený na programovanie, aby mohol používať pripoj
     Seeed_vl53l0x VL53L0X;
     ```
 
-1. Pridajte nasledujúci kód na koniec funkcie `setup`, aby ste inicializovali senzor:
+1. Na koniec funkcie `setup` pridajte nasledujúci kód na inicializáciu snímača:
 
     ```cpp
     VL53L0X.VL53L0X_common_init();
     VL53L0X.VL53L0X_high_accuracy_ranging_init();
     ```
 
-1. Vo funkcii `loop` prečítajte hodnotu zo senzora:
+1. Vo funkcii `loop` načítajte hodnotu zo snímača:
 
     ```cpp
     VL53L0X_RangingMeasurementData_t RangingMeasurementData;
@@ -69,9 +69,9 @@ Wio Terminal je teraz pripravený na programovanie, aby mohol používať pripoj
     VL53L0X.PerformSingleRangingMeasurement(&RangingMeasurementData);
     ```
 
-    Tento kód inicializuje dátovú štruktúru na čítanie údajov, potom ju odovzdá metóde `PerformSingleRangingMeasurement`, kde bude naplnená nameranou vzdialenosťou.
+    Tento kód inicializuje dátovú štruktúru na načítanie údajov a potom ju odovzdá metóde `PerformSingleRangingMeasurement` , ktorá ju naplní nameranou vzdialenosťou.
 
-1. Pod týmto kódom vypíšte nameranú vzdialenosť a potom pridajte oneskorenie 1 sekundu:
+1. Pod tento kód zapíšte nameranú vzdialenosť a potom počkajte 1 sekundu:
 
     ```cpp
     Serial.print("Distance = ");
@@ -81,7 +81,7 @@ Wio Terminal je teraz pripravený na programovanie, aby mohol používať pripoj
     delay(1000);
     ```
 
-1. Zostavte, nahrajte a spustite tento kód. Budete môcť vidieť namerané vzdialenosti v sériovom monitore. Umiestnite objekty blízko senzora a uvidíte nameranú vzdialenosť:
+1. Zostavte, nahrajte a spustite tento kód. Pomocou sériového monitora budete môcť sledovať namerané vzdialenosti. Umiestnite predmety blízko snímača a uvidíte nameranú vzdialenosť:
 
     ```output
     Distance = 29 mm
@@ -90,15 +90,17 @@ Wio Terminal je teraz pripravený na programovanie, aby mohol používať pripoj
     Distance = 151 mm
     ```
 
-    Diaľkomer sa nachádza na zadnej strane senzora, takže pri meraní vzdialenosti používajte správnu stranu.
+    Laserový diaľkomer sa nachádza na zadnej strane snímača, preto pri meraní vzdialenosti dbajte na to, aby ste použili správnu stranu.
 
-    ![Diaľkomer na zadnej strane senzora Time of Flight smerujúci na banán](../../../../../translated_images/sk/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/sk/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Tento kód nájdete v priečinku [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal).
+> 💁 Tento kód nájdete v priečinku [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) .
 
-😀 Program pre váš senzor blízkosti bol úspešný!
+😀 Program snímača blízkosti sa úspešne podaril!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie odporúčame profesionálny ľudský preklad. Nezodpovedáme za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

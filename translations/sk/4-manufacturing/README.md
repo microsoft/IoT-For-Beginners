@@ -1,29 +1,31 @@
-# Výroba a spracovanie - využitie IoT na zlepšenie spracovania potravín
+# Výroba a spracovanie – používanie IoT na zlepšenie spracovania potravín
 
-Keď potraviny dorazia do centrálneho skladu alebo spracovateľského závodu, nie vždy sú okamžite odoslané do supermarketov. Často prechádzajú viacerými spracovateľskými krokmi, ako je triedenie podľa kvality. Tento proces býval manuálny – začínal na poli, kde zberači zbierali iba zrelé ovocie, a potom vo fabrike ovocie putovalo na dopravnom páse, kde zamestnanci ručne odstraňovali poškodené alebo zhnité plody. Keďže som počas školy brigádoval pri zbere a triedení jahôd, môžem potvrdiť, že to nie je práve zábavná práca.
+Keď potraviny dorazia do centrálneho uzla alebo spracovateľského závodu, neodosielajú sa vždy rovno do supermarketov. Často prechádzajú viacerými krokmi spracovania, napríklad triedením podľa kvality. Kedysi sa tento proces vykonával ručne – začínal sa na poli, kde zberači oberali iba zrelé ovocie, a potom ovocie v továrni putovalo po dopravnom páse, zatiaľ čo zamestnanci ručne odstraňovali otlačené alebo zhnité kusy. Keďže som počas letnej brigády popri škole zbieral a triedil jahody, môžem potvrdiť, že to nie je zábavná práca.
 
-Moderné systémy sa spoliehajú na IoT pri triedení. Niektoré z prvých zariadení, ako triediče od [Weco](https://wecotek.com), používajú optické senzory na detekciu kvality plodín, napríklad na odmietnutie zelených paradajok. Tieto zariadenia môžu byť nasadené priamo na farmách v zberačoch alebo v spracovateľských závodoch.
+Modernejšie systémy sa pri triedení spoliehajú na IoT. Niektoré z prvých zariadení, napríklad triediče od [Weco](https://wecotek.com) využívajú optické snímače na zisťovanie kvality plodín a napríklad vyraďujú zelené paradajky. Môžu byť nasadené v zberových strojoch priamo na farme alebo v spracovateľských závodoch.
 
-S pokrokom v oblasti umelej inteligencie (AI) a strojového učenia (ML) sa tieto stroje môžu stať ešte pokročilejšími, využívajúc modely ML trénované na rozlišovanie medzi ovocím a cudzími predmetmi, ako sú kamene, špina alebo hmyz. Tieto modely môžu byť tiež trénované na detekciu kvality ovocia, nielen poškodeného ovocia, ale aj na včasné odhalenie chorôb alebo iných problémov s plodinami.
+S pokrokom v oblasti umelej inteligencie (AI) a strojového učenia (ML)sa tieto stroje môžu zdokonaľovať a využívať modely ML natrénované na rozlišovanie ovocia od cudzích predmetov, ako sú kamene, hlina alebo hmyz. Tieto modely možno natrénovať aj na zisťovanie kvality ovocia, nielen na rozpoznávanie otlačeného ovocia, ale aj na včasné odhalenie chorôb či iných problémov plodín.
 
-> 🎓 Termín *ML model* označuje výstup z trénovania softvéru strojového učenia na súbore dát. Napríklad môžete vytrénovať ML model na rozlišovanie medzi zrelými a nezrelými paradajkami a potom použiť model na nové obrázky, aby ste zistili, či sú paradajky zrelé alebo nie.
+> 🎓 Pojem *model ML* označuje výsledok trénovania softvéru na strojové učenie pomocou súboru údajov. Napríklad môžete natrénovať model ML na rozlišovanie zrelých a nezrelých paradajok a potom ho použiť na nových obrázkoch, aby ste zistili, či sú paradajky zrelé alebo nie.
 
-V týchto 4 lekciách sa naučíte, ako trénovať AI modely založené na obrazoch na detekciu kvality ovocia, ako ich používať na IoT zariadení a ako ich spúšťať na okraji siete – teda na IoT zariadení namiesto v cloude.
+V týchto 4 lekciách sa naučíte trénovať obrazové modely AI na zisťovanie kvality ovocia, používať ich zo zariadenia IoT a spúšťať ich na okraji siete – teda na zariadení IoT, nie v cloude.
 
-> 💁 Tieto lekcie budú využívať niektoré cloudové zdroje. Ak neukončíte všetky lekcie v tomto projekte, nezabudnite [vyčistiť svoj projekt](../clean-up.md).
+> 💁 V týchto lekciách sa budú využívať cloudové zdroje. Ak nedokončíte všetky lekcie v tomto projekte, nezabudnite [vyčistiť svoj projekt](../clean-up.md).
 
 ## Témy
 
-1. [Vytrénujte detektor kvality ovocia](./lessons/1-train-fruit-detector/README.md)
-1. [Skontrolujte kvalitu ovocia z IoT zariadenia](./lessons/2-check-fruit-from-device/README.md)
-1. [Spustite svoj detektor ovocia na okraji siete](./lessons/3-run-fruit-detector-edge/README.md)
-1. [Spustite detekciu kvality ovocia zo senzora](./lessons/4-trigger-fruit-detector/README.md)
+1. [Natrénujte detektor kvality ovocia](./lessons/1-train-fruit-detector/README.md)
+1. [Kontrolujte kvalitu ovocia zo zariadenia IoT](./lessons/2-check-fruit-from-device/README.md)
+1. [Spustite detektor ovocia na okrajovom zariadení](./lessons/3-run-fruit-detector-edge/README.md)
+1. [Spustite zisťovanie kvality ovocia zo snímača](./lessons/4-trigger-fruit-detector/README.md)
 
-## Kredity
+## Poďakovanie
 
-Všetky lekcie boli napísané s ♥️ od [Jen Fox](https://github.com/jenfoxbot) a [Jim Bennett](https://GitHub.com/JimBobBennett)
+Všetky lekcie napísali s ♥️ [Jen Fox](https://github.com/jenfoxbot) a [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

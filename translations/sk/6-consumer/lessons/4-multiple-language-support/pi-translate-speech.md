@@ -1,49 +1,49 @@
-# Preložiť reč - Raspberry Pi
+# Preklad reči – Raspberry Pi
 
 V tejto časti lekcie napíšete kód na preklad textu pomocou prekladateľskej služby.
 
 ## Prevod textu na reč pomocou prekladateľskej služby
 
-REST API služby reči nepodporuje priame preklady, namiesto toho môžete použiť službu Translator na preklad textu generovaného službou prevodu reči na text a textu hovorených odpovedí. Táto služba má REST API, ktoré môžete použiť na preklad textu.
+REST API hlasovej služby nepodporuje priame preklady. Namiesto toho môžete pomocou služby Translator preložiť text vytvorený službou prevodu reči na text aj text hovoreného výstupu. Táto služba má REST API, ktoré môžete použiť na preklad textu.
 
-### Úloha - použite prekladateľský zdroj na preklad textu
+### Úloha – použitie prostriedku Translator na preklad textu
 
-1. Váš inteligentný časovač bude mať nastavené 2 jazyky - jazyk servera, ktorý bol použitý na trénovanie LUIS (ten istý jazyk sa používa aj na vytváranie správ pre používateľa), a jazyk, ktorým hovorí používateľ. Aktualizujte premennú `language` na jazyk, ktorým bude hovoriť používateľ, a pridajte novú premennú `server_language` pre jazyk použitý na trénovanie LUIS:
+1. Váš inteligentný časovač bude mať nastavené 2 jazyky – jazyk servera, ktorý sa použil na trénovanie LUIS (rovnaký jazyk sa používa aj na zostavovanie správ, ktoré sa majú používateľovi prečítať), a jazyk, ktorým hovorí používateľ. Aktualizujte `language` premennú tak, aby obsahovala jazyk, ktorým bude používateľ hovoriť, a pridajte novú premennú s názvom `server_language` pre jazyk použitý na trénovanie LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Nahraďte `<user language>` názvom lokalizácie jazyka, ktorým budete hovoriť, napríklad `fr-FR` pre francúzštinu alebo `zn-HK` pre kantončinu.
+    Nahraďte `<user language>` názvom lokality jazyka, ktorým budete hovoriť, napríklad `fr-FR` pre francúzštinu alebo `zn-HK` pre kantončinu.
 
-    Nahraďte `<server language>` názvom lokalizácie jazyka použitého na trénovanie LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Zoznam podporovaných jazykov a ich názvov lokalizácií nájdete v [dokumentácii o podpore jazykov a hlasov na Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Ak nehovoríte viacerými jazykmi, môžete použiť službu ako [Bing Translate](https://www.bing.com/translator) alebo [Google Translate](https://translate.google.com) na preklad z vášho preferovaného jazyka do iného jazyka podľa vášho výberu. Tieto služby môžu následne prehrávať zvuk preloženého textu.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Napríklad, ak trénujete LUIS v angličtine, ale chcete používať francúzštinu ako jazyk používateľa, môžete preložiť vety ako „nastav časovač na 2 minúty a 27 sekúnd“ z angličtiny do francúzštiny pomocou Bing Translate, a potom použiť tlačidlo **Listen translation** na vyslovenie prekladu do vášho mikrofónu.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Tlačidlo Listen translation na Bing Translate](../../../../../translated_images/sk/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/sk/bing-translate.348aa796d6efe2a9.webp)
 
-1. Pridajte API kľúč pre prekladateľa pod `speech_api_key`:
+1. Pridajte kľúč rozhrania API prekladateľa pod `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    Nahraďte `<key>` API kľúčom pre váš prekladateľský zdroj.
+    Nahraďte `<key>` kľúčom API pre prostriedok služby Translator.
 
-1. Nad funkciou `say` definujte funkciu `translate_text`, ktorá bude prekladať text z jazyka servera do jazyka používateľa:
+1. Nad `say` funkciou definujte `translate_text` funkciu, ktorá bude prekladať text z jazyka servera do jazyka používateľa:
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    Do tejto funkcie sa odovzdávajú jazyky „from“ a „to“ - vaša aplikácia musí prevádzať z jazyka používateľa na jazyk servera pri rozpoznávaní reči a z jazyka servera na jazyk používateľa pri poskytovaní hovorených odpovedí.
+    Jazyky zdroja a cieľa sa odovzdávajú tejto funkcii – vaša aplikácia musí pri rozpoznávaní reči prevádzať jazyk používateľa na jazyk servera a pri poskytovaní hovorených odpovedí jazyk servera na jazyk používateľa.
 
-1. Vo vnútri tejto funkcie definujte URL a hlavičky pre REST API volanie:
+1. V tejto funkcii definujte URL adresu a hlavičky volania REST API:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -55,9 +55,9 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
     }
     ```
 
-    URL pre toto API nie je špecifické pre lokalitu, namiesto toho sa lokalita odovzdáva ako hlavička. API kľúč sa používa priamo, takže na rozdiel od služby reči nie je potrebné získavať prístupový token z API vydavateľa tokenov.
+    URL adresa tohto API nezávisí od umiestnenia; umiestnenie sa namiesto toho odovzdáva v hlavičke. Kľúč API sa používa priamo, takže na rozdiel od hlasovej služby nie je potrebné získavať prístupový token z API na vydávanie tokenov.
 
-1. Nižšie definujte parametre a telo pre volanie:
+1. Pod týmto definujte parametre a telo požiadavky:
 
     ```python
     params = {
@@ -70,9 +70,9 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
     }]
     ```
 
-    `params` definuje parametre, ktoré sa odovzdávajú API volaniu, pričom sa odovzdávajú jazyky „from“ a „to“. Toto volanie preloží text z jazyka „from“ do jazyka „to“.
+    Príkaz `params` definuje parametre, ktoré sa majú odovzdať volaniu API, a odovzdáva jazyky zdroja a cieľa. Toto volanie preloží text v jazyku `from` do jazyka `to` .
 
-    `body` obsahuje text na preklad. Ide o pole, pretože v jednom volaní je možné preložiť viacero blokov textu.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
 1. Vykonajte volanie REST API a získajte odpoveď:
 
@@ -80,7 +80,7 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Odpoveď, ktorá sa vráti, je JSON pole, ktoré obsahuje jednu položku s prekladmi. Táto položka má pole pre preklady všetkých položiek odovzdaných v tele.
+    Odpoveď je pole JSON s jednou položkou obsahujúcou preklady. Táto položka obsahuje pole s prekladmi všetkých položiek odovzdaných v tele požiadavky.
 
     ```json
     [
@@ -95,13 +95,13 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
     ]
     ```
 
-1. Vráťte vlastnosť `text` z prvého prekladu z prvej položky v poli:
+1. Vráťte `test` vlastnosť prvého prekladu prvej položky v poli:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Aktualizujte cyklus `while True`, aby prekladal text z volania `convert_speech_to_text` z jazyka používateľa do jazyka servera:
+1. Aktualizujte `while True` cyklus tak, aby sa text z volania preložil `convert_speech_to_text` z jazyka používateľa do jazyka servera:
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
         device_client.send_message(message)
     ```
 
-    Tento kód tiež vypíše pôvodnú a preloženú verziu textu do konzoly.
+    Tento kód tiež vypíše pôvodnú aj preloženú verziu textu do konzoly.
 
-1. Aktualizujte funkciu `say`, aby prekladala text na vyslovenie z jazyka servera do jazyka používateľa:
+1. Aktualizujte `say` funkciu tak, aby sa text, ktorý sa má vysloviť, preložil z jazyka servera do jazyka používateľa:
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
         play_speech(speech)
     ```
 
-    Tento kód tiež vypíše pôvodnú a preloženú verziu textu do konzoly.
+    Tento kód tiež vypíše pôvodnú aj preloženú verziu textu do konzoly.
 
-1. Spustite svoj kód. Uistite sa, že vaša funkčná aplikácia beží, a požiadajte o časovač v jazyku používateľa, buď tým, že budete hovoriť týmto jazykom sami, alebo pomocou prekladateľskej aplikácie.
+1. Spustite kód. Skontrolujte, či aplikácia funkcie beží, a požiadajte o nastavenie časovača v jazyku používateľa – buď v tomto jazyku hovorte sami, alebo použite prekladateľskú aplikáciu.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,13 +143,15 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Kvôli rôznym spôsobom vyjadrovania v rôznych jazykoch môžete dostať preklady, ktoré sa mierne líšia od príkladov, ktoré ste poskytli LUIS. Ak je to tak, pridajte viac príkladov do LUIS, znova natrénujte a potom znova publikujte model.
+    > 💁 Keďže sa rôzne veci v rôznych jazykoch vyjadrujú odlišne, môžete dostať preklady, ktoré sa mierne líšia od príkladov zadaných v LUIS. V takom prípade pridajte do LUIS ďalšie príklady, znova natrénujte model a potom ho znova publikujte.
 
-> 💁 Tento kód nájdete v priečinku [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi).
+> 💁 Tento kód nájdete v priečinku [kódu/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) .
 
-😀 Váš viacjazyčný program časovača bol úspešný!
+😀 Váš viacjazyčný program časovača funguje!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

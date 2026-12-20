@@ -2,16 +2,18 @@
 
 ## Pokyny
 
-Táto lekcia sa zaoberala mikrokontrolérmi a jednodeskovými počítačmi. Vytvorte tabuľku, ktorá ich porovnáva a kontrastuje, a uveďte aspoň 2 dôvody, prečo by ste použili mikrokontrolér namiesto jednodeskového počítača, a aspoň 2 dôvody, prečo by ste použili jednodeskový počítač namiesto mikrokontroléra.
+V tejto lekcii sme sa venovali mikrokontrolérom a jednodeskovým počítačom. Vytvorte tabuľku, v ktorej ich porovnáte a uvediete ich rozdiely. Uveďte aspoň 2 dôvody, prečo by ste uprednostnili mikrokontrolér pred jednodeskovým počítačom, a aspoň 2 dôvody, prečo by ste uprednostnili jednodeskový počítač pred mikrokontrolérom.
 
-## Hodnotiace kritériá
+## Hodnotiaca rubrika
 
-| Kritérium | Vynikajúce | Dostatočné | Potrebuje zlepšenie |
-| --------- | ---------- | ---------- | ------------------- |
-| Vytvoriť tabuľku porovnávajúcu mikrokontroléry a jednodeskové počítače | Vytvorený zoznam s viacerými položkami, ktoré správne porovnávajú a kontrastujú | Vytvorený zoznam iba s niekoľkými položkami | Podarilo sa vytvoriť iba jednu položku alebo žiadne položky na porovnanie a kontrast |
-| Dôvody na použitie jedného oproti druhému | Poskytnuté 2 alebo viac dôvodov pre mikrokontroléry a 2 alebo viac pre jednodeskové počítače | Poskytnuté iba 1-2 dôvody pre mikrokontrolér a 1-2 dôvody pre jednodeskový počítač | Nepodarilo sa poskytnúť 1 alebo viac dôvodov pre mikrokontrolér alebo pre jednodeskový počítač |
+| Kritériá | Vynikajúce | Dostatočné | Vyžaduje zlepšenie |
+| -------- | --------- | -------- | ----------------- |
+| Vytvorenie tabuľky porovnávajúcej mikrokontroléry s jednodeskovými počítačmi | Vytvoril(a) zoznam s viacerými položkami, ktoré správne porovnávajú ich podobnosti a rozdiely | Vytvoril(a) zoznam iba s niekoľkými položkami | Dokázal(a) uviesť iba jednu položku alebo žiadnu položku na porovnanie podobností a rozdielov |
+| Dôvody na uprednostnenie jedného pred druhým | Dokázal(a) uviesť 2 alebo viac dôvodov pre mikrokontroléry a 2 alebo viac dôvodov pre jednodeskové počítače | Dokázal(a) uviesť iba 1 – 2 dôvody pre mikrokontrolér a 1 – 2 dôvody pre jednodeskový počítač | Nedokázal(a) uviesť ani jeden dôvod pre mikrokontrolér alebo jednodeskový počítač |
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

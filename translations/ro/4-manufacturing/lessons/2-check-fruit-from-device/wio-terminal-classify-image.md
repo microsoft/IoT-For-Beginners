@@ -1,20 +1,20 @@
 # Clasificarea unei imagini - Wio Terminal
 
-În această parte a lecției, vei trimite imaginea capturată de cameră către serviciul Custom Vision pentru a o clasifica.
+În această parte a lecției, veți trimite imaginea capturată de cameră către serviciul Custom Vision pentru a o clasifica.
 
 ## Clasificarea unei imagini
 
-Serviciul Custom Vision are o API REST pe care o poți apela de pe Wio Terminal pentru a clasifica imagini. Această API REST este accesată printr-o conexiune HTTPS - o conexiune HTTP securizată.
+Serviciul Custom Vision are un REST API pe care îl puteți apela de pe Wio Terminal pentru a clasifica imagini. Acest REST API este accesat printr-o conexiune HTTPS — o conexiune HTTP securizată.
 
-Când interacționezi cu puncte de acces HTTPS, codul client trebuie să solicite certificatul cheii publice de la serverul accesat și să îl folosească pentru a cripta traficul pe care îl trimite. Browserul tău web face acest lucru automat, dar microcontrolerele nu. Va trebui să soliciți acest certificat manual și să îl folosești pentru a crea o conexiune securizată cu API-ul REST. Aceste certificate nu se schimbă, așa că, odată ce ai un certificat, acesta poate fi codificat direct în aplicația ta.
+Când interacționați cu puncte terminale HTTPS, codul clientului trebuie să solicite certificatul cu cheia publică de la serverul accesat și să îl folosească pentru a cripta traficul trimis. Browserul web face acest lucru automat, însă microcontrolerele nu. Va trebui să solicitați manual acest certificat și să îl folosiți pentru a crea o conexiune securizată la REST API. Aceste certificate nu se schimbă, așa că, odată ce aveți un certificat, îl puteți include direct în codul aplicației.
 
-Aceste certificate conțin chei publice și nu trebuie păstrate în siguranță. Le poți folosi în codul sursă și le poți distribui public pe platforme precum GitHub.
+Aceste certificate conțin chei publice și nu trebuie păstrate în siguranță. Le puteți folosi în codul sursă și le puteți distribui public în locuri precum GitHub.
 
 ### Sarcină - configurarea unui client SSL
 
-1. Deschide proiectul aplicației `fruit-quality-detector` dacă nu este deja deschis.
+1. Deschideți `fruit-quality-detector` proiectul app, dacă nu este deja deschis.
 
-1. Deschide fișierul header `config.h` și adaugă următorul cod:
+1. Deschideți `config.h` fișierul header și adăugați următoarele:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,31 +54,31 @@ Aceste certificate conțin chei publice și nu trebuie păstrate în siguranță
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Acesta este *certificatul Microsoft Azure DigiCert Global Root G2* - unul dintre certificatele utilizate de multe servicii Azure la nivel global.
+    Acesta este certificatul *Microsoft Azure DigiCert Global Root G2* - este unul dintre certificatele folosite de multe servicii Azure din întreaga lume.
 
-    > 💁 Pentru a verifica că acesta este certificatul corect, rulează următoarea comandă pe macOS sau Linux. Dacă folosești Windows, poți rula această comandă utilizând [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > Rezultatul va lista certificatul DigiCert Global Root G2.
+    > Rezultatul va afișa certificatul DigiCert Global Root G2.
 
-1. Deschide `main.cpp` și adaugă următoarea directivă include:
+1. Deschideți `main.cpp` și adăugați următoarea directivă include:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. Sub directivele include, declară o instanță a `WifiClientSecure`:
+1. Sub directivele include, declarați o instanță a `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    Această clasă conține cod pentru a comunica cu puncte de acces web prin HTTPS.
+    Această clasă conține cod pentru comunicarea cu puncte terminale web prin HTTPS.
 
-1. În metoda `connectWiFi`, configurează `WiFiClientSecure` să utilizeze certificatul DigiCert Global Root G2:
+1. În metoda `connectWiFi` , configurați WiFiClientSecure pentru a folosi certificatul DigiCert Global Root G2:
 
     ```cpp
     client.setCACert(CERTIFICATE);
@@ -86,30 +86,30 @@ Aceste certificate conțin chei publice și nu trebuie păstrate în siguranță
 
 ### Sarcină - clasificarea unei imagini
 
-1. Adaugă următoarea linie suplimentară în lista `lib_deps` din fișierul `platformio.ini`:
+1. Adăugați următoarea linie suplimentară la `lib_deps` lista din fișierul `platformio.ini` :
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Aceasta importă [ArduinoJson](https://arduinojson.org), o bibliotecă JSON pentru Arduino, care va fi utilizată pentru a decoda răspunsul JSON de la API-ul REST.
+    Aceasta importă [ArduinoJson](https://arduinojson.org), o bibliotecă JSON pentru Arduino, care va fi folosită pentru a decodifica răspunsul JSON de la REST API.
 
-1. În `config.h`, adaugă constante pentru URL-ul de predicție și cheia de la serviciul Custom Vision:
+1. În `config.h`, adăugați constantele pentru URL-ul de predicție și cheia serviciului Custom Vision:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    Înlocuiește `<PREDICTION_URL>` cu URL-ul de predicție de la Custom Vision. Înlocuiește `<PREDICTION_KEY>` cu cheia de predicție.
+    Înlocuiți `<PREDICTION_URL>` cu URL-ul de predicție din Custom Vision. Înlocuiți `<PREDICTION_KEY>` cu cheia de predicție.
 
-1. În `main.cpp`, adaugă o directivă include pentru biblioteca ArduinoJson:
+1. În `main.cpp`, adăugați o directivă include pentru biblioteca ArduinoJson:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Adaugă următoarea funcție în `main.cpp`, deasupra funcției `buttonPressed`.
+1. Adăugați următoarea funcție în `main.cpp`, deasupra funcției `buttonPressed` .
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Aceste certificate conțin chei publice și nu trebuie păstrate în siguranță
     }
     ```
 
-    Codul începe prin declararea unui `HTTPClient` - o clasă care conține metode pentru a interacționa cu API-uri REST. Apoi conectează clientul la URL-ul de predicție utilizând instanța `WiFiClientSecure` configurată cu cheia publică Azure.
+    Acest cod începe prin declararea unui `HTTPClient` - o clasă care conține metode pentru interacțiunea cu REST API-urile. Apoi conectează clientul la URL-ul de predicție folosind instanța `WiFiClientSecure` configurată cu cheia publică Azure.
 
-    Odată conectat, trimite anteturi - informații despre cererea care urmează să fie făcută către API-ul REST. Antetul `Content-Type` indică faptul că apelul API va trimite date binare brute, iar antetul `Prediction-Key` transmite cheia de predicție Custom Vision.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Urmează o cerere POST către clientul HTTP, încărcând un array de octeți. Acesta va conține imaginea JPEG capturată de cameră atunci când funcția este apelată.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 Cererile POST sunt destinate trimiterii de date și obținerii unui răspuns. Există și alte tipuri de cereri, cum ar fi cererile GET, care recuperează date. Cererile GET sunt utilizate de browserul tău web pentru a încărca pagini web.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    Cererea POST returnează un cod de stare al răspunsului. Acestea sunt valori bine definite, iar 200 înseamnă **OK** - cererea POST a fost realizată cu succes.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Poți vedea toate codurile de stare ale răspunsului pe [pagina List of HTTP status codes de pe Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Dacă se returnează un 200, rezultatul este citit de la clientul HTTP. Acesta este un răspuns text de la API-ul REST cu rezultatele predicției sub formă de document JSON. JSON-ul are următorul format:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Aceste certificate conțin chei publice și nu trebuie păstrate în siguranță
     }
     ```
 
-    Partea importantă aici este array-ul `predictions`. Acesta conține predicțiile, cu o intrare pentru fiecare etichetă, incluzând numele etichetei și probabilitatea. Probabilitățile returnate sunt numere în virgulă mobilă între 0-1, unde 0 reprezintă o șansă de 0% de a se potrivi cu eticheta, iar 1 reprezintă o șansă de 100%.
+    Partea importantă aici este `predictions` matricea. Aceasta conține predicțiile, cu câte o intrare pentru fiecare etichetă, care include numele etichetei și probabilitatea. Probabilitățile returnate sunt numere în virgulă mobilă între 0 și 1, unde 0 înseamnă o probabilitate de 0% ca imaginea să corespundă etichetei, iar 1 înseamnă o probabilitate de 100%.
 
-    > 💁 Clasificatorii de imagini vor returna procentele pentru toate etichetele utilizate. Fiecare etichetă va avea o probabilitate ca imaginea să se potrivească cu acea etichetă.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    Acest JSON este decodat, iar probabilitățile pentru fiecare etichetă sunt trimise către monitorul serial.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. În funcția `buttonPressed`, înlocuiește codul care salvează pe cardul SD cu un apel către `classifyImage`, sau adaugă-l după ce imaginea este scrisă, dar **înainte** ca bufferul să fie șters:
+1. În funcția `buttonPressed` , fie înlocuiți codul care salvează pe cardul SD cu un apel către `classifyImage`, fie adăugați-l după ce imaginea a fost scrisă, dar **înainte ca** bufferul să fie șters:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Dacă înlocuiești codul care salvează pe cardul SD, poți curăța codul eliminând funcțiile `setupSDCard` și `saveToSDCard`.
+    > 💁 Dacă înlocuiți codul care salvează pe cardul SD, puteți simplifica codul eliminând funcțiile `setupSDCard` și `saveToSDCard` .
 
-1. Încarcă și rulează codul. Îndreaptă camera către un fruct și apasă butonul C. Vei vedea rezultatul în monitorul serial:
+1. Încărcați și rulați codul. Îndreptați camera spre niște fructe și apăsați butonul C. Veți vedea rezultatul în monitorul serial:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Aceste certificate conțin chei publice și nu trebuie păstrate în siguranță
     unripe: 43.16%
     ```
 
-    Vei putea vedea imaginea capturată și aceste valori în fila **Predictions** din Custom Vision.
+    Veți putea vedea imaginea capturată și aceste valori în fila **Predictions** din Custom Vision.
 
-    ![O banană în Custom Vision prezisă ca fiind coaptă cu 56.8% și necoaptă cu 43.1%](../../../../../translated_images/ro/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/ro/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Poți găsi acest cod în folderul [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal).
+> 💁 Puteți găsi acest cod în folderul [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
-😀 Programul tău de clasificare a calității fructelor a fost un succes!
+😀 Programul de clasificare a calității fructelor a funcționat cu succes!
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

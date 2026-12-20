@@ -1,26 +1,26 @@
-# Capturarea audio - Wio Terminal
+# Capturarea sunetului - Wio Terminal
 
-În această parte a lecției, vei scrie cod pentru a captura audio pe Wio Terminal. Capturarea audio va fi controlată de unul dintre butoanele de pe partea superioară a dispozitivului Wio Terminal.
+În această parte a lecției, vei scrie cod pentru a captura sunetul pe Wio Terminal. Capturarea sunetului va fi controlată de unul dintre butoanele din partea de sus a dispozitivului Wio Terminal.
 
-## Programează dispozitivul pentru a captura audio
+## Programează dispozitivul să captureze sunet
 
-Poți captura audio de la microfon folosind cod C++. Wio Terminal are doar 192KB de RAM, insuficient pentru a captura mai mult de câteva secunde de audio. Totuși, are 4MB de memorie flash, care poate fi utilizată pentru a salva audio-ul capturat.
+Poți captura sunetul de la microfon folosind cod C++. Wio Terminal are doar 192 KB de RAM, insuficient pentru a captura mai mult de câteva secunde de sunet. De asemenea, are 4 MB de memorie flash, care poate fi folosită în schimb pentru a salva sunetul capturat.
 
-Microfonul încorporat captează un semnal analogic, care este convertit într-un semnal digital utilizabil de Wio Terminal. Când capturezi audio, datele trebuie capturate la momentul potrivit - de exemplu, pentru a captura audio la 16KHz, trebuie să captezi exact 16.000 de mostre pe secundă, la intervale egale. În loc să folosești codul tău pentru a face acest lucru, poți utiliza controlerul de acces direct la memorie (DMAC). Acesta este un circuit care poate captura un semnal și îl poate scrie în memorie, fără a întrerupe codul care rulează pe procesor.
+Microfonul încorporat capturează un semnal analogic, care este convertit într-un semnal digital pe care Wio Terminal îl poate folosi. La capturarea sunetului, datele trebuie preluate la momentul potrivit - de exemplu, pentru a captura sunet la 16 KHz, acesta trebuie prelevat exact de 16.000 de ori pe secundă, la intervale egale între fiecare eșantion. În loc să folosești codul pentru a face acest lucru, poți folosi controlerul de acces direct la memorie (DMAC). Acesta este un circuit care poate captura un semnal dintr-o sursă și îl poate scrie în memorie, fără a întrerupe codul care rulează pe procesor.
 
-✅ Citește mai multe despre DMA pe [pagina despre accesul direct la memorie de pe Wikipedia](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Citește mai multe despre DMA pe [pagina Wikipedia despre accesul direct la memorie](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Audio-ul de la microfon merge la un ADC, apoi la DMAC. Acesta scrie într-un buffer. Când acest buffer este plin, este procesat, iar DMAC scrie într-un al doilea buffer](../../../../../translated_images/ro/dmac-adc-buffers.4509aee49145c90b.webp)
+![Sunetul de la microfon ajunge la un ADC, apoi la DMAC. Acesta scrie într-un buffer. Când bufferul este plin, conținutul său este procesat, iar DMAC scrie într-un al doilea buffer](../../../../../translated_images/ro/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC poate captura audio de la ADC la intervale fixe, cum ar fi de 16.000 de ori pe secundă pentru audio la 16KHz. Poate scrie aceste date capturate într-un buffer de memorie pre-alocat, iar când acesta este plin, îl face disponibil pentru procesarea codului tău. Utilizarea acestei memorii poate întârzia capturarea audio, dar poți configura mai multe buffere. DMAC scrie în bufferul 1, iar când acesta este plin, notifică codul tău să proceseze bufferul 1, în timp ce DMAC scrie în bufferul 2. Când bufferul 2 este plin, notifică codul tău și revine la scrierea în bufferul 1. Astfel, atâta timp cât procesezi fiecare buffer într-un timp mai scurt decât cel necesar pentru a umple unul, nu vei pierde date.
+DMAC poate captura sunet de la ADC la intervale fixe, de exemplu de 16.000 de ori pe secundă pentru sunet la 16 KHz. Poate scrie datele capturate într-un buffer de memorie prealocat, iar când acesta se umple, îl poate pune la dispoziția codului tău pentru procesare. Utilizarea acestei memorii poate întârzia capturarea sunetului, dar poți configura mai multe buffere. DMAC scrie în bufferul 1, apoi, când acesta este plin, îți notifică codul să proceseze bufferul 1, în timp ce DMAC scrie în bufferul 2. Când bufferul 2 este plin, te notifică și revine la scrierea în bufferul 1. Astfel, atât timp cât procesezi fiecare buffer într-un timp mai scurt decât cel necesar pentru a-l umple, nu vei pierde date.
 
-Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flash. Memoria flash trebuie scrisă folosind adrese definite, specificând unde și cât de mult să scrii, similar cu actualizarea unui array de bytes în memorie. Memoria flash are granularitate, ceea ce înseamnă că operațiunile de ștergere și scriere depind nu doar de o dimensiune fixă, ci și de alinierea la acea dimensiune. De exemplu, dacă granularitatea este de 4096 bytes și soliciți o ștergere la adresa 4200, aceasta ar putea șterge toate datele de la adresa 4096 la 8192. Acest lucru înseamnă că atunci când scrii datele audio în memoria flash, trebuie să fie în bucăți de dimensiunea corectă.
+După capturarea fiecărui buffer, acesta poate fi scris în memoria flash. Scrierea în memoria flash trebuie făcută la adrese definite, specificând unde și cât de mult se scrie, similar cu actualizarea unui tablou de octeți din memorie. Memoria flash are o granularitate, ceea ce înseamnă că operațiile de ștergere și scriere depind nu doar de o dimensiune fixă, ci și de alinierea la acea dimensiune. De exemplu, dacă granularitatea este de 4096 de octeți și soliciți o ștergere la adresa 4200, pot fi șterse toate datele de la adresa 4096 până la 8192. Asta înseamnă că, atunci când scrii datele audio în memoria flash, trebuie să le împarți în blocuri de dimensiunea corectă.
 
 ### Sarcină - configurarea memoriei flash
 
-1. Creează un proiect nou pentru Wio Terminal folosind PlatformIO. Denumește acest proiect `smart-timer`. Adaugă cod în funcția `setup` pentru a configura portul serial.
+1. Creează un proiect Wio Terminal complet nou folosind PlatformIO. Numește acest proiect `smart-timer`. Adaugă cod în `setup` funcție pentru a configura portul serial.
 
-1. Adaugă următoarele dependențe de bibliotecă în fișierul `platformio.ini` pentru a avea acces la memoria flash:
+1. Adaugă următoarele dependențe de biblioteci în fișierul `platformio.ini` pentru a permite accesul la memoria flash:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Deschide fișierul `main.cpp` și adaugă următoarea directivă de includere pentru biblioteca de memorie flash în partea de sus a fișierului:
+1. Deschide fișierul `main.cpp` și adaugă în partea de sus a fișierului următoarea directivă include pentru biblioteca de memorie flash:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD înseamnă Serial Flash Universal Driver și este o bibliotecă proiectată să funcționeze cu toate cipurile de memorie flash.
+    > 🎓 SFUD este prescurtarea de la Serial Flash Universal Driver și este o bibliotecă concepută să funcționeze cu toate cipurile de memorie flash
 
-1. În funcția `setup`, adaugă următorul cod pentru a configura biblioteca de stocare flash:
+1. În `setup` funcție, adaugă următorul cod pentru a configura biblioteca de stocare flash:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Acest cod rulează în buclă până când biblioteca SFUD este inițializată, apoi activează citirile rapide. Memoria flash încorporată poate fi accesată folosind o Interfață Serială Periferică Cu Cozi (QSPI), un tip de controler SPI care permite acces continuu printr-o coadă cu utilizare minimă a procesorului. Acest lucru face ca citirea și scrierea în memoria flash să fie mai rapide.
+    Acest cod rulează în buclă până când biblioteca SFUD este inițializată, apoi activează citirile rapide. Memoria flash încorporată poate fi accesată folosind o interfață serială periferică în coadă (QSPI), un tip de controler SPI care permite accesul continuu printr-o coadă, cu utilizare minimă a procesorului. Astfel, citirea și scrierea în memoria flash sunt mai rapide.
 
-1. Creează un fișier nou în folderul `src` numit `flash_writer.h`.
+1. Creează un fișier nou în dosarul `src` numit `flash_writer.h`.
 
-1. Adaugă următoarele la începutul acestui fișier:
+1. Adaugă următoarele în partea de sus a acestui fișier:
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     #include <sfud.h>
     ```
 
-    Acest lucru include câteva fișiere header necesare, inclusiv fișierul header pentru biblioteca SFUD pentru a interacționa cu memoria flash.
+    Acesta include câteva fișiere antet necesare, inclusiv fișierul antet al bibliotecii SFUD pentru a interacționa cu memoria flash
 
-1. Definește o clasă în acest nou fișier header numită `FlashWriter`:
+1. Definește o clasă în acest fișier antet nou, numită `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     };
     ```
 
-1. În secțiunea `private`, adaugă următorul cod:
+1. În secțiunea `private` adaugă următorul cod:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,7 +83,7 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     const sfud_flash *_flash;
     ```
 
-    Acest cod definește câmpuri pentru bufferul utilizat pentru a stoca datele înainte de a le scrie în memoria flash. Este prezent un array de bytes, `_sfudBuffer`, pentru a scrie datele, iar când acesta este plin, datele sunt scrise în memoria flash. Câmpul `_sfudBufferPos` stochează locația curentă pentru scriere în acest buffer, iar `_sfudBufferWritePos` stochează locația din memoria flash pentru scriere. `_flash` este un pointer către memoria flash în care se scrie - unele microcontrolere au mai multe cipuri de memorie flash.
+    Acesta definește câteva câmpuri pentru bufferul folosit la stocarea datelor înainte de scrierea lor în memoria flash. Există un tablou de octeți, `_sfudBuffer`, în care se scriu datele; când acesta este plin, datele sunt scrise în memoria flash. Câmpul `_sfudBufferPos` stochează poziția curentă de scriere în acest buffer, iar `_sfudBufferWritePos` stochează poziția din memoria flash în care se scrie. `_flash` este un indicator către memoria flash în care se scrie - unele microcontrolere au mai multe cipuri de memorie flash.
 
 1. Adaugă următoarea metodă în secțiunea `public` pentru a inițializa această clasă:
 
@@ -98,9 +98,9 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     }
     ```
 
-    Aceasta configurează memoria flash de pe Wio Terminal pentru scriere și setează bufferele pe baza dimensiunii granulelor memoriei flash. Este într-o metodă `init`, mai degrabă decât un constructor, deoarece trebuie apelată după ce memoria flash a fost configurată în funcția `setup`.
+    Aceasta configurează memoria flash în care va scrie Wio Terminal și configurează bufferele în funcție de dimensiunea granularității memoriei flash. Este o metodă `init` și nu un constructor, deoarece trebuie apelată după ce memoria flash a fost configurată în `setup` funcție.
 
-1. Adaugă următorul cod în secțiunea `public`:
+1. Adaugă următorul cod în secțiunea `public` :
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     }
     ```
 
-    Acest cod definește metode pentru a scrie bytes în sistemul de stocare flash. Funcționează prin scrierea într-un buffer în memorie care are dimensiunea corectă pentru memoria flash, iar când acesta este plin, este scris în memoria flash, ștergând orice date existente la acea locație. Există și o metodă `flushSfudBuffer` pentru a scrie un buffer incomplet, deoarece datele capturate nu vor fi multipli exacți ai dimensiunii granulelor, astfel încât partea finală a datelor trebuie scrisă.
+    Acest cod definește metode pentru scrierea octeților în sistemul de stocare flash. Acestea funcționează scriind într-un buffer din memorie, a cărui dimensiune corespunde celei necesare memoriei flash; când acesta este plin, este scris în memoria flash, ștergând orice date existente în acea locație. Există și o metodă `flushSfudBuffer` pentru a scrie un buffer incomplet, deoarece datele capturate nu vor avea o dimensiune multiplu exact al granularității, așa că partea finală a datelor trebuie scrisă.
 
-    > 💁 Partea finală a datelor va scrie date suplimentare nedorite, dar acest lucru este în regulă, deoarece doar datele necesare vor fi citite.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Sarcină - configurarea capturii audio
+### Sarcină - configurarea capturării sunetului
 
-1. Creează un fișier nou în folderul `src` numit `config.h`.
+1. Creează un fișier nou în dosarul `src` numit `config.h`.
 
-1. Adaugă următoarele la începutul acestui fișier:
+1. Adaugă următoarele în partea de sus a acestui fișier:
 
     ```cpp
     #pragma once
@@ -153,21 +153,21 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     #define ADC_BUF_LEN 1600
     ```
 
-    Acest cod configurează câteva constante pentru capturarea audio.
+    Acest cod configurează câteva constante pentru capturarea sunetului.
 
-    | Constantă             | Valoare | Descriere |
-    | --------------------- | ------: | - |
-    | RATE                  | 16000   | Rata de eșantionare pentru audio. 16.000 este 16KHz |
-    | SAMPLE_LENGTH_SECONDS | 4       | Durata audio-ului capturat. Este setată la 4 secunde. Pentru a înregistra mai mult, mărește această valoare. |
-    | SAMPLES               | 64000   | Numărul total de mostre audio care vor fi capturate. Setat la rata de eșantionare * numărul de secunde |
-    | BUFFER_SIZE           | 128044  | Dimensiunea bufferului audio pentru capturare. Audio-ul va fi capturat ca un fișier WAV, care are 44 bytes de header, apoi 128.000 bytes de date audio (fiecare mostră are 2 bytes) |
-    | ADC_BUF_LEN           | 1600    | Dimensiunea bufferelor utilizate pentru a captura audio de la DMAC |
+    | Constant              | Value  | Description |
+    | --------------------- | -----: | - |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Dacă consideri că 4 secunde sunt prea puține pentru a solicita un timer, poți mări valoarea `SAMPLE_LENGTH_SECONDS`, iar toate celelalte valori vor fi recalculate.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. Creează un fișier nou în folderul `src` numit `mic.h`.
+1. Creează un fișier nou în dosarul `src` numit `mic.h`.
 
-1. Adaugă următoarele la începutul acestui fișier:
+1. Adaugă următoarele în partea de sus a acestui fișier:
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     #include "flash_writer.h"
     ```
 
-    Acest lucru include câteva fișiere header necesare, inclusiv fișierele `config.h` și `FlashWriter`.
+    Acesta include câteva fișiere antet necesare, inclusiv fișierele antet `config.h` și `FlashWriter` .
 
-1. Adaugă următoarele pentru a defini o clasă `Mic` care poate captura de la microfon:
+1. Adaugă următorul cod pentru a defini o clasă `Mic` care poate captura sunet de la microfon:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     Mic mic;
     ```
 
-    Această clasă are în prezent doar câteva câmpuri pentru a urmări dacă înregistrarea a început și dacă o înregistrare este gata de utilizare. Când DMAC este configurat, acesta scrie continuu în bufferele de memorie, astfel încât flag-ul `_isRecording` determină dacă acestea ar trebui procesate sau ignorate. Flag-ul `_isRecordingReady` va fi setat când cele 4 secunde necesare de audio au fost capturate. Câmpul `_writer` este utilizat pentru a salva datele audio în memoria flash.
+    În prezent, această clasă are doar câteva câmpuri pentru a urmări dacă înregistrarea a început și dacă o înregistrare este gata de utilizare. Când DMAC este configurat, scrie continuu în bufferele de memorie, astfel că indicatorul `_isRecording` determină dacă acestea trebuie procesate sau ignorate. Indicatorul `_isRecordingReady` va fi setat când au fost capturate cele 4 secunde de sunet necesare. Câmpul `_writer` este folosit pentru a salva datele audio în memoria flash.
 
-    Este apoi declarată o variabilă globală pentru o instanță a clasei `Mic`.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Adaugă următorul cod în secțiunea `private` a clasei `Mic`:
+1. Adaugă următorul cod în secțiunea `private` a clasei `Mic` :
 
     ```cpp
     typedef struct
@@ -315,9 +315,9 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Acest cod definește o metodă `configureDmaAdc` care configurează DMAC, conectându-l la ADC și setându-l să populeze două buffere alternante, `_adc_buf_0` și `_adc_buf_1`.
+    Acest cod definește o metodă `configureDmaAdc` care configurează DMAC, îl conectează la ADC și îl setează să completeze alternativ două buffere diferite, `_adc_buf_0` și `_adc_buf_0`.
 
-    > 💁 Unul dintre dezavantajele dezvoltării pentru microcontrolere este complexitatea codului necesar pentru a interacționa cu hardware-ul, deoarece codul tău rulează la un nivel foarte jos, interacționând direct cu hardware-ul. Acest cod este mai complex decât ceea ce ai scrie pentru un computer cu placă unică sau un computer desktop, deoarece nu există un sistem de operare care să ajute. Există unele biblioteci disponibile care pot simplifica acest lucru, dar tot există multă complexitate.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
 1. Mai jos, adaugă următorul cod:
 
@@ -363,9 +363,9 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     }
     ```
 
-    Acest cod definește header-ul WAV ca o structură care ocupă 44 bytes de memorie. Scrie detalii despre rata fișierului audio, dimensiune și numărul de canale. Acest header este apoi scris în memoria flash.
+    Acest cod definește antetul WAV ca o structură care ocupă 44 de octeți de memorie. În aceasta se scriu detalii despre rata audio a fișierului, dimensiune și numărul de canale. Apoi, acest antet este scris în memoria flash
 
-1. Mai jos de acest cod, adaugă următoarele pentru a declara o metodă care va fi apelată când bufferele audio sunt gata de procesare:
+1. Sub acest cod, adaugă următoarele pentru a declara o metodă care va fi apelată când bufferele audio sunt gata de procesare:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     }
     ```
 
-    Bufferele audio sunt array-uri de întregi pe 16 biți care conțin audio-ul de la ADC. ADC-ul returnează valori nesemnate pe 12 biți (0-1023), astfel încât acestea trebuie convertite în valori semnate pe 16 biți, apoi convertite în 2 bytes pentru a fi stocate ca date binare brute.
+    Bufferele audio sunt tablouri de numere întregi pe 16 biți, care conțin sunetul de la ADC. ADC returnează valori nesemnate pe 12 biți (0-1023), așa că acestea trebuie convertite în valori semnate pe 16 biți, apoi în 2 octeți pentru a fi stocate ca date binare brute.
 
-    Acești bytes sunt scriși în bufferele de memorie flash. Scrierea începe la indexul 44 - acesta este offset-ul de la cei 44 bytes scriși ca header al fișierului WAV. Odată ce toate bytes-urile necesare pentru lungimea audio-ului dorit au fost capturate, datele rămase sunt scrise în memoria flash.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. În secțiunea `public` a clasei `Mic`, adaugă următorul cod:
+1. În secțiunea `public` a clasei `Mic` , adaugă următorul cod:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     }
     ```
 
-    Acest cod va fi apelat de DMAC pentru a spune codului tău să proceseze bufferele. Verifică dacă există date de procesat și apelează metoda `audioCallback` cu bufferul relevant.
+    Acest cod va fi apelat de DMAC pentru a-i indica programului tău să proceseze bufferele. Verifică dacă există date de procesat și apelează metoda `audioCallback` cu bufferul corespunzător.
 
-1. În afara clasei, după declarația `Mic mic;`, adaugă următorul cod:
+1. În afara clasei, după declarația `Mic mic;` , adaugă următorul cod:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     }
     ```
 
-    `DMAC_1_Handler` va fi apelat de DMAC când bufferele sunt gata de procesare. Această funcție este găsită după nume, astfel încât trebuie doar să existe pentru a fi apelată.
+    Funcția `DMAC_1_Handler` va fi apelată de DMAC când bufferele sunt gata de procesare. Această funcție este găsită după nume, așa că trebuie doar să existe pentru a putea fi apelată.
 
-1. Adaugă următoarele două metode în secțiunea `public` a clasei `Mic`:
+1. Adaugă următoarele două metode în secțiunea `public` a clasei `Mic` :
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     }
     ```
 
-    Metoda `init` conține cod pentru a inițializa clasa `Mic`. Această metodă setează tensiunea corectă pentru pinul microfonului, configurează scriitorul de memorie flash, scrie header-ul fișierului WAV și configurează DMAC. Metoda `reset` resetează memoria flash și rescrie header-ul după ce audio-ul a fost capturat și utilizat.
+    Metoda `init` conține cod pentru inițializarea clasei `Mic` . Această metodă setează tensiunea corectă pentru pinul Mic, configurează mecanismul de scriere în memoria flash, scrie antetul fișierului WAV și configurează DMAC. Metoda `reset` resetează memoria flash și rescrie antetul după ce sunetul a fost capturat și utilizat.
 
-### Sarcină - capturarea audio-ului
+### Sarcină - capturarea sunetului
 
-1. În fișierul `main.cpp`, adaugă o directivă de includere pentru fișierul header `mic.h`:
+1. În fișierul `main.cpp` , adaugă o directivă include pentru fișierul antet `mic.h` :
 
     ```cpp
     #include "mic.h"
     ```
 
-1. În funcția `setup`, inițializează butonul C. Capturarea audio va începe când acest buton este apăsat și va continua timp de 4 secunde:
+1. În funcția `setup` , inițializează butonul C. Capturarea sunetului va începe când apeși acest buton și va continua timp de 4 secunde:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Mai jos, inițializează microfonul, apoi afișează în consolă că audio-ul este gata de capturat:
+1. Mai jos, inițializează microfonul, apoi afișează în consolă un mesaj că sunetul este gata de capturat:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     Serial.println("Ready.");
     ```
 
-1. Deasupra funcției `loop`, definește o funcție pentru a procesa audio-ul capturat. Deocamdată, aceasta nu face nimic, dar mai târziu în această lecție va trimite vorbirea pentru a fi convertită în text:
+1. Deasupra funcției `loop` , definește o funcție pentru a procesa sunetul capturat. Deocamdată nu face nimic, dar mai târziu, în această lecție, va trimite vorbirea pentru a fi convertită în text:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     }
     ```
 
-1. Adaugă următoarele în funcția `loop`:
+1. Adaugă următoarele în funcția `loop` :
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     }
     ```
 
-    Acest cod verifică butonul C, iar dacă acesta este apăsat și înregistrarea nu a început, atunci câmpul `_isRecording` al clasei `Mic` este setat la true. Acest lucru va face ca metoda `audioCallback` a clasei `Mic` să stocheze audio-ul până când 4 secunde au fost capturate. Odată ce cele 4 secunde de audio au fost capturate, câmpul `_isRecording` este setat la false, iar câmpul `_isRecordingReady` este setat la true. Acest lucru este apoi verificat în funcția `loop`, iar când este true, funcția `processAudio` este apelată, apoi clasa `Mic` este resetată.
+    Acest cod verifică butonul C și, dacă este apăsat și înregistrarea nu a început, atunci câmpul `_isRecording` al clasei `Mic` este setat la true. Astfel, metoda `audioCallback` a clasei `Mic` va stoca sunet până când sunt capturate 4 secunde. După capturarea celor 4 secunde de sunet, câmpul `_isRecording` este setat la false, iar câmpul `_isRecordingReady` este setat la true. Acesta este apoi verificat în funcția `loop` , iar când este true, este apelată funcția `processAudio` , apoi clasa microfonului este resetată.
 
-1. Construiește acest cod, încarcă-l pe Wio Terminal și testează-l prin monitorul serial. Apasă butonul C (cel din partea stângă, cel mai aproape de comutatorul de alimentare) și vorbește. Vor fi capturate 4 secunde de audio.
+1. Compilează acest cod, încarcă-l pe Wio Terminal și testează-l folosind monitorul serial. Apasă butonul C (cel din partea stângă, cel mai apropiat de comutatorul de alimentare)și vorbește. Vor fi capturate 4 secunde de sunet.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ Odată ce fiecare buffer a fost capturat, acesta poate fi scris în memoria flas
     Starting recording...
     Finished recording
     ```
-> 💁 Puteți găsi acest cod în folderul [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal).
+
+> 💁 Puteți găsi acest cod în [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) folderul.
+
 😀 Programul tău de înregistrare audio a fost un succes!
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru a asigura acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

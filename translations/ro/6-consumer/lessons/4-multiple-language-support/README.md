@@ -1,100 +1,100 @@
 # Suport pentru mai multe limbi
 
-![O prezentare grafică a acestei lecții](../../../../../translated_images/ro/lesson-24.4246968ed058510a.webp)
+![O prezentare generală a lecției sub forma unei sketchnote](../../../../../translated_images/ro/lesson-24.4246968ed058510a.webp)
 
-> Prezentare grafică realizată de [Nitya Narasimhan](https://github.com/nitya). Click pe imagine pentru o versiune mai mare.
+> Sketchnote realizată de [Nitya Narasimhan](https://github.com/nitya). Faceți clic pe imagine pentru o versiune mai mare.
 
-Acest videoclip oferă o prezentare generală a serviciilor de vorbire Azure, acoperind conversia vorbirii în text și textului în vorbire din lecțiile anterioare, precum și traducerea vorbirii, un subiect abordat în această lecție:
+Acest videoclip oferă o prezentare generală a serviciilor de vorbire Azure, acoperind conversia vorbirii în text și a textului în vorbire din lecțiile anterioare, precum și traducerea vorbirii, un subiect abordat în această lecție:
 
-[![Recunoașterea vorbirii cu câteva linii de cod Python de la Microsoft Build 2020](https://img.youtube.com/vi/h6xbpMPSGEA/0.jpg)](https://www.youtube.com/watch?v=h6xbpMPSGEA)
+[![Recunoașterea vorbirii cu câteva linii de Python de la Microsoft Build 2020](https://img.youtube.com/vi/h6xbpMPSGEA/0.jpg)](https://www.youtube.com/watch?v=h6xbpMPSGEA)
 
-> 🎥 Click pe imaginea de mai sus pentru a viziona videoclipul
+> 🎥 Faceți clic pe imaginea de mai sus pentru a viziona videoclipul
 
-## Test înainte de lecție
+## Test înaintea lecției
 
-[Test înainte de lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/47)
+[Test înaintea lecției](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/47)
 
 ## Introducere
 
-În ultimele 3 lecții ai învățat despre conversia vorbirii în text, înțelegerea limbajului și conversia textului în vorbire, toate alimentate de AI. Un alt domeniu al comunicării umane în care AI poate ajuta este traducerea limbajului - conversia dintr-o limbă în alta, cum ar fi din engleză în franceză.
+În ultimele 3 lecții ați învățat despre conversia vorbirii în text, înțelegerea limbajului și conversia textului în vorbire, toate bazate pe inteligență artificială. Un alt domeniu al comunicării umane în care IA poate ajuta este traducerea limbilor — conversia dintr-o limbă în alta, de exemplu din engleză în franceză.
 
-În această lecție vei învăța cum să folosești AI pentru a traduce text, permițând cronometrului inteligent să interacționeze cu utilizatorii în mai multe limbi.
+În această lecție veți învăța cum să folosiți IA pentru a traduce text, permițând temporizatorului inteligent să interacționeze cu utilizatorii în mai multe limbi.
 
-În această lecție vom acoperi:
+În această lecție vom aborda:
 
-* [Traducerea textului](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Servicii de traducere](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Crearea unei resurse de traducere](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Suport pentru mai multe limbi în aplicații cu traduceri](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Traducerea textului folosind un serviciu AI](../../../../../6-consumer/lessons/4-multiple-language-support)
+* [Traducerea textului](#translate-text)
+* [Servicii de traducere](#translation-services)
+* [Crearea unei resurse Translator](#create-a-translator-resource)
+* [Suport pentru mai multe limbi în aplicații cu ajutorul traducerilor](#support-multiple-languages-in-applications-with-translations)
+* [Traducerea textului cu ajutorul unui serviciu de IA](#translate-text-using-an-ai-service)
 
-> 🗑 Aceasta este ultima lecție din acest proiect, așa că după ce finalizezi lecția și sarcina, nu uita să cureți serviciile cloud. Vei avea nevoie de aceste servicii pentru a finaliza sarcina, așa că asigură-te că o finalizezi mai întâi.
+> 🗑 Aceasta este ultima lecție din acest proiect, așa că, după ce terminați lecția și tema, nu uitați să ștergeți serviciile cloud. Veți avea nevoie de servicii pentru a finaliza tema, așa că asigurați-vă că o terminați mai întâi.
 >
-> Consultă [ghidul de curățare a proiectului](../../../clean-up.md) dacă este necesar pentru instrucțiuni despre cum să faci acest lucru.
+> Consultați [ghidul de curățare a proiectului](../../../clean-up.md) dacă aveți nevoie de instrucțiuni despre cum să faceți acest lucru.
 
 ## Traducerea textului
 
-Traducerea textului a fost o problemă în informatică cercetată de peste 70 de ani, și abia acum, datorită progreselor în AI și puterea de calcul, este aproape de a fi rezolvată la un nivel aproape la fel de bun ca traducătorii umani.
+Traducerea textului este o problemă informatică cercetată de peste 70 de ani, iar abia acum, datorită progreselor în IA și în puterea de calcul, se apropie de rezolvare, ajungând aproape la nivelul traducătorilor umani.
 
-> 💁 Originile pot fi urmărite chiar mai departe, până la [Al-Kindi](https://wikipedia.org/wiki/Al-Kindi), un criptograf arab din secolul al IX-lea care a dezvoltat tehnici pentru traducerea limbajului.
+> 💁 Originile pot fi urmărite chiar mai departe în timp, până la [Al-Kindi](https://wikipedia.org/wiki/Al-Kindi), un criptograf arab din secolul al IX-lea care a dezvoltat tehnici de traducere a limbilor
 
-### Traduceri automate
+### Traducerea automată
 
-Traducerea textului a început ca o tehnologie cunoscută sub numele de Traducere Automată (MT), care poate traduce între perechi de limbi diferite. MT funcționează prin substituirea cuvintelor dintr-o limbă cu altele, adăugând tehnici pentru a selecta modalitățile corecte de traducere a frazelor sau părților de propoziții atunci când o traducere simplă cuvânt-cu-cuvânt nu are sens.
+Traducerea textului a început ca o tehnologie cunoscută sub numele de traducere automată (TA), care poate traduce între diferite perechi de limbi. TA funcționează prin înlocuirea cuvintelor dintr-o limbă cu cele din alta și prin adăugarea unor tehnici de selectare a variantelor corecte pentru traducerea expresiilor sau a unor părți de propoziție, atunci când o traducere simplă, cuvânt cu cuvânt, nu are sens.
 
-> 🎓 Când traducătorii suportă traducerea între o limbă și alta, acestea sunt cunoscute sub numele de *perechi de limbi*. Diferite instrumente suportă diferite perechi de limbi, iar acestea pot să nu fie complete. De exemplu, un traducător poate suporta engleză-spaniolă ca pereche de limbi și spaniolă-italiană ca pereche de limbi, dar nu engleză-italiană.
+> 🎓 Atunci când traducătorii acceptă traducerea dintr-o limbă în alta, acestea sunt cunoscute drept *perechi de limbi*. Instrumente diferite acceptă perechi de limbi diferite, iar acestea pot să nu fie complete. De exemplu, un traducător poate accepta perechea engleză-spaniolă și perechea spaniolă-italiană, dar nu și perechea engleză-italiană.
 
-De exemplu, traducerea "Hello world" din engleză în franceză poate fi realizată prin substituție - "Bonjour" pentru "Hello" și "le monde" pentru "world", ducând la traducerea corectă "Bonjour le monde".
+De exemplu, traducerea expresiei „Hello world” din engleză în franceză se poate face prin substituire — „Bonjour” pentru „Hello” și „le monde” pentru „world” — obținând traducerea corectă „Bonjour le monde”.
 
-Substituțiile nu funcționează atunci când diferite limbi folosesc modalități diferite de a spune același lucru. De exemplu, propoziția în engleză "My name is Jim" se traduce în franceză ca "Je m'appelle Jim" - literalmente "Eu mă numesc Jim". "Je" este franceză pentru "Eu", "moi" este "mă", dar este concatenat cu verbul deoarece începe cu o vocală, devenind "m'", "appelle" înseamnă "a numi", iar "Jim" nu este tradus deoarece este un nume și nu un cuvânt care poate fi tradus. Ordinea cuvintelor devine, de asemenea, o problemă - o simplă substituție a "Je m'appelle Jim" devine "Eu mă numesc Jim", cu o ordine diferită a cuvintelor față de engleză.
+Substituțiile nu funcționează atunci când limbile folosesc moduri diferite de a spune același lucru. De exemplu, propoziția engleză „My name is Jim” se traduce în franceză prin „Je m'appelle Jim” — literal, „Mă numesc Jim”. „Je” înseamnă „eu” în franceză, „moi” înseamnă „pe mine”, dar se contopește cu verbul deoarece acesta începe cu o vocală, devenind „m'”; „appelle” înseamnă „a numi”, iar „Jim” nu se traduce, fiind un nume, nu un cuvânt care poate fi tradus. Și ordinea cuvintelor devine o problemă — o substituire simplă a expresiei „Je m'appelle Jim” ar deveni „Eu pe mine numesc Jim”, cu o ordine diferită a cuvintelor față de engleză.
 
-> 💁 Unele cuvinte nu sunt niciodată traduse - numele meu este Jim indiferent de limba folosită pentru a mă prezenta. Când se traduce în limbi care folosesc alfabete diferite sau litere diferite pentru sunete diferite, atunci cuvintele pot fi *transliterate*, adică selectarea literelor sau caracterelor care oferă sunetul potrivit pentru a suna la fel ca cuvântul dat.
+> 💁 Unele cuvinte nu se traduc niciodată — numele meu este Jim, indiferent de limba folosită pentru a mă prezenta. Când traducem în limbi care folosesc alfabete diferite sau litere diferite pentru sunete diferite, cuvintele pot fi *transliterate*, adică se aleg litere sau caractere care redau sunetul potrivit, astfel încât să sune la fel ca termenul original.
 
-Idiomurile sunt, de asemenea, o problemă pentru traducere. Acestea sunt expresii care au un sens înțeles diferit de interpretarea directă a cuvintelor. De exemplu, în engleză idiomul "I've got ants in my pants" nu se referă literal la a avea furnici în haine, ci la a fi neliniștit. Dacă ai traduce acest lucru în germană, ai ajunge să confunzi ascultătorul, deoarece versiunea germană este "Am albine în fund".
+Și expresiile idiomatice pun probleme traducerii. Acestea sunt expresii cu un sens cunoscut, diferit de interpretarea literală a cuvintelor. De exemplu, expresia idiomatică engleză „I've got ants in my pants” nu se referă literalmente la furnici în haine, ci la faptul că cineva este neliniștit. Dacă ați traduce-o în germană, ați ajunge să-l derutați pe ascultător, deoarece versiunea germană înseamnă „Am bondari în fund”.
 
-> 💁 Diferite regiuni adaugă complexități diferite. Cu idiomul "ants in your pants", în engleza americană "pants" se referă la haine exterioare, în engleza britanică, "pants" înseamnă lenjerie intimă.
+> 💁 Diferitele variante regionale adaugă alte complexități. În expresia „ants in your pants”, în engleza americană „pants” înseamnă pantaloni, iar în engleza britanică înseamnă lenjerie intimă.
 
-✅ Dacă vorbești mai multe limbi, gândește-te la câteva expresii care nu se traduc direct.
+✅ Dacă vorbiți mai multe limbi, gândiți-vă la câteva expresii care nu se traduc direct
 
-Sistemele de traducere automată se bazează pe baze de date mari de reguli care descriu cum să traduci anumite fraze și idiomuri, împreună cu metode statistice pentru a alege traducerile potrivite din opțiunile posibile. Aceste metode statistice folosesc baze de date uriașe de lucrări traduse de oameni în mai multe limbi pentru a alege cea mai probabilă traducere, o tehnică numită *traducere automată statistică*. Unele dintre acestea folosesc reprezentări intermediare ale limbii, permițând unei limbi să fie tradusă în intermediar, apoi din intermediar în altă limbă. În acest fel, adăugarea mai multor limbi implică traduceri către și din intermediar, nu către și din toate celelalte limbi.
+Sistemele de traducere automată se bazează pe baze de date mari cu reguli care descriu cum se traduc anumite expresii și expresii idiomatice, precum și pe metode statistice care aleg traducerile potrivite dintre variantele posibile. Aceste metode statistice folosesc baze de date uriașe cu lucrări traduse de oameni în mai multe limbi pentru a alege traducerea cea mai probabilă; tehnica se numește *traducere automată statistică*. Unele dintre acestea folosesc reprezentări intermediare ale limbii, permițând traducerea dintr-o limbă în reprezentarea intermediară, apoi din aceasta într-o altă limbă. Astfel, adăugarea altor limbi implică traducerea către și din limba intermediară, nu către și din toate celelalte limbi.
 
 ### Traduceri neuronale
 
-Traducerile neuronale implică utilizarea puterii AI pentru a traduce, de obicei traducând propoziții întregi folosind un singur model. Aceste modele sunt antrenate pe seturi de date uriașe care au fost traduse de oameni, cum ar fi pagini web, cărți și documentație a Națiunilor Unite.
+Traducerile neuronale folosesc puterea IA pentru a traduce, de obicei propoziții întregi cu ajutorul unui singur model. Aceste modele sunt antrenate cu seturi mari de date traduse de oameni, precum pagini web, cărți și documente ale Organizației Națiunilor Unite.
 
-Modelele de traducere neuronală sunt de obicei mai mici decât modelele de traducere automată datorită faptului că nu necesită baze de date uriașe de fraze și idiomuri. Serviciile AI moderne care oferă traduceri combină adesea mai multe tehnici, amestecând traducerea automată statistică și traducerea neuronală.
+Modelele de traducere neuronală sunt de obicei mai mici decât modelele de traducere automată, deoarece nu au nevoie de baze de date uriașe cu expresii și expresii idiomatice. Serviciile moderne de IA care oferă traduceri combină adesea mai multe tehnici, îmbinând traducerea automată statistică și traducerea neuronală
 
-Nu există o traducere 1:1 pentru nicio pereche de limbi. Diferite modele de traducere vor produce rezultate ușor diferite în funcție de datele utilizate pentru antrenarea modelului. Traducerile nu sunt întotdeauna simetrice - adică dacă traduci o propoziție dintr-o limbă în alta, apoi înapoi în prima limbă, este posibil să vezi o propoziție ușor diferită ca rezultat.
+Nu există o traducere 1:1 pentru nicio pereche de limbi. Modelele de traducere diferite vor produce rezultate ușor diferite, în funcție de datele folosite pentru antrenarea modelului. Traducerile nu sunt întotdeauna simetrice — dacă traduceți o propoziție dintr-o limbă în alta, apoi înapoi în prima limbă, este posibil să obțineți o propoziție ușor diferită.
 
-✅ Încearcă diferiți traducători online, cum ar fi [Bing Translate](https://www.bing.com/translator), [Google Translate](https://translate.google.com) sau aplicația Apple Translate. Compară versiunile traduse ale câtorva propoziții. Încearcă, de asemenea, să traduci într-unul, apoi să traduci înapoi în altul.
+✅ Încercați diferite instrumente de traducere online, precum [Bing Translate](https://www.bing.com/translator), [Google Translate](https://translate.google.com), sau aplicația Apple Translate. Comparați versiunile traduse ale câtorva propoziții. Încercați și să traduceți într-o limbă, apoi să traduceți înapoi într-o altă limbă.
 
 ## Servicii de traducere
 
-Există o serie de servicii AI care pot fi utilizate din aplicațiile tale pentru a traduce vorbirea și textul.
+Există mai multe servicii de IA pe care le puteți folosi în aplicațiile dumneavoastră pentru a traduce vorbirea și textul.
 
-### Serviciul de vorbire Cognitive Services
+### Serviciul Speech din Cognitive Services
 
-![Logo-ul serviciului de vorbire](../../../../../translated_images/ro/azure-speech-logo.a1f08c4befb0159f.webp)
+![Sigla serviciului Speech](../../../../../translated_images/ro/azure-speech-logo.a1f08c4befb0159f.webp)
 
-Serviciul de vorbire pe care l-ai utilizat în lecțiile anterioare are capabilități de traducere pentru recunoașterea vorbirii. Când recunoști vorbirea, poți solicita nu doar textul vorbirii în aceeași limbă, ci și în alte limbi.
+Serviciul Speech pe care l-ați folosit în ultimele lecții are funcții de traducere pentru recunoașterea vorbirii. Când recunoașteți vorbirea, puteți solicita nu numai textul vorbirii în aceeași limbă, ci și în alte limbi.
 
-> 💁 Acest lucru este disponibil doar din SDK-ul de vorbire, API-ul REST nu are traduceri integrate.
+> 💁 Această funcție este disponibilă numai prin SDK-ul Speech; API-ul REST nu include traduceri.
 
-### Serviciul Translator Cognitive Services
+### Serviciul Translator din Cognitive Services
 
-![Logo-ul serviciului Translator](../../../../../translated_images/ro/azure-translator-logo.c6ed3a4a433edfd2.webp)
+![Sigla serviciului Translator](../../../../../translated_images/ro/azure-translator-logo.c6ed3a4a433edfd2.webp)
 
-Serviciul Translator este un serviciu dedicat traducerii care poate traduce textul dintr-o limbă în una sau mai multe limbi țintă. Pe lângă traducere, acesta suportă o gamă largă de funcții suplimentare, inclusiv mascarea limbajului obscen. De asemenea, îți permite să oferi o traducere specifică pentru un anumit cuvânt sau propoziție, pentru a lucra cu termeni pe care nu dorești să-i traduci sau să ai o traducere bine-cunoscută.
+Serviciul Translator este un serviciu de traducere dedicat, care poate traduce textul dintr-o limbă într-una sau mai multe limbi-țintă. Pe lângă traducere, acesta acceptă o gamă largă de funcții suplimentare, inclusiv mascarea limbajului vulgar. De asemenea, vă permite să specificați o traducere pentru un anumit cuvânt sau o anumită propoziție, pentru a gestiona termenii pe care nu doriți să-i traduceți sau pentru care există o traducere specifică, consacrată.
 
-De exemplu, când traduci propoziția "I have a Raspberry Pi", referindu-te la computerul cu o singură placă, într-o altă limbă, cum ar fi franceza, ai dori să păstrezi numele "Raspberry Pi" așa cum este și să nu-l traduci, obținând "J’ai un Raspberry Pi" în loc de "J’ai une pi aux framboises".
+De exemplu, la traducerea propoziției „I have a Raspberry Pi”, care se referă la un computer cu o singură placă, într-o altă limbă, cum ar fi franceza, numele „Raspberry Pi” ar trebui păstrat neschimbat, nu tradus. Astfel, se obține „J’ai un Raspberry Pi”, în loc de „J’ai une pi aux framboises”.
 
-## Crearea unei resurse de traducere
+## Crearea unei resurse Translator
 
-Pentru această lecție vei avea nevoie de o resursă Translator. Vei folosi API-ul REST pentru a traduce textul.
+Pentru această lecție veți avea nevoie de o resursă Translator. Veți folosi API-ul REST pentru a traduce text.
 
-### Sarcină - crearea unei resurse de traducere
+### Sarcină — creați o resursă Translator
 
-1. Din terminalul sau promptul de comandă, rulează următoarea comandă pentru a crea o resursă Translator în grupul de resurse `smart-timer`.
+1. Din terminal sau din linia de comandă, executați următoarea comandă pentru a crea o resursă Translator în `smart-timer` grupul dumneavoastră de resurse.
 
     ```sh
     az cognitiveservices account create --name smart-timer-translator \
@@ -105,9 +105,9 @@ Pentru această lecție vei avea nevoie de o resursă Translator. Vei folosi API
                                         --location <location>
     ```
 
-    Înlocuiește `<location>` cu locația utilizată la crearea grupului de resurse.
+    Înlocuiți `<location>` cu locația pe care ați folosit-o la crearea grupului de resurse.
 
-1. Obține cheia pentru serviciul Translator:
+1. Obțineți cheia pentru serviciul Translator:
 
     ```sh
     az cognitiveservices account keys list --name smart-timer-translator \
@@ -115,49 +115,49 @@ Pentru această lecție vei avea nevoie de o resursă Translator. Vei folosi API
                                            --output table
     ```
 
-    Ia o copie a uneia dintre chei.
+    Copiați una dintre chei.
 
-## Suport pentru mai multe limbi în aplicații cu traduceri
+## Suport pentru mai multe limbi în aplicații cu ajutorul traducerilor
 
-Într-o lume ideală, întreaga aplicație ar trebui să înțeleagă cât mai multe limbi diferite, de la ascultarea vorbirii, la înțelegerea limbajului, până la răspunsul cu vorbire. Acest lucru implică multă muncă, așa că serviciile de traducere pot accelera timpul de livrare al aplicației tale.
+Într-o lume ideală, întreaga aplicație ar trebui să înțeleagă cât mai multe limbi diferite, de la recunoașterea vorbirii, la înțelegerea limbajului și până la răspunsul vocal. Acest lucru necesită multă muncă, așa că serviciile de traducere pot accelera lansarea aplicației.
 
-![O arhitectură de cronometru inteligent care traduce japoneza în engleză, procesează în engleză, apoi traduce înapoi în japoneză](../../../../../translated_images/ro/translated-smart-timer.08ac20057fdc5c37.webp)
+![Arhitectura unui temporizator inteligent care traduce din japoneză în engleză, procesează în engleză, apoi traduce înapoi în japoneză](../../../../../translated_images/ro/translated-smart-timer.08ac20057fdc5c37.webp)
 
-Imaginează-ți că construiești un cronometru inteligent care folosește engleza de la un capăt la altul, înțelegând vorbirea în engleză și convertind-o în text, rulând înțelegerea limbajului în engleză, construind răspunsuri în engleză și răspunzând cu vorbire în engleză. Dacă ai dori să adaugi suport pentru japoneză, ai putea începe prin traducerea vorbirii japoneze în text englez, apoi păstrând nucleul aplicației la fel, apoi traducând textul răspunsului în japoneză înainte de a răspunde cu vorbire. Acest lucru ți-ar permite să adaugi rapid suport pentru japoneză și poți extinde pentru a oferi suport complet de la un capăt la altul pentru japoneză mai târziu.
+Imaginați-vă că creați un temporizator inteligent care funcționează în întregime în engleză: înțelege engleza vorbită și o transformă în text, efectuează înțelegerea limbajului în engleză, formulează răspunsuri în engleză și răspunde cu vorbire în engleză. Dacă ați dori să adăugați suport pentru japoneză, ați putea începe prin a traduce vorbirea în japoneză în text englezesc, apoi ați putea păstra neschimbată partea centrală a aplicației și, în final, ați putea traduce textul răspunsului în japoneză înainte de a reda răspunsul vocal. Astfel, ați putea adăuga rapid suport pentru japoneză, iar mai târziu l-ați putea extinde pentru a oferi suport complet în japoneză, de la un capăt la altul.
 
-> 💁 Dezavantajul de a te baza pe traducerea automată este că diferite limbi și culturi au modalități diferite de a spune aceleași lucruri, astfel încât traducerea poate să nu se potrivească cu expresia pe care o aștepți.
+> 💁 Dezavantajul utilizării traducerii automate este că limbile și culturile diferite exprimă aceleași lucruri în moduri diferite, așa că traducerea s-ar putea să nu corespundă formulării la care vă așteptați.
 
-Traducerile automate deschid, de asemenea, posibilități pentru aplicații și dispozitive care pot traduce conținut creat de utilizatori pe măsură ce este creat. Science fiction-ul prezintă frecvent 'traducători universali', dispozitive care pot traduce din limbi extraterestre în (de obicei) engleza americană. Aceste dispozitive sunt mai puțin science fiction, mai mult science fact, dacă ignorăm partea cu extratereștrii. Există deja aplicații și dispozitive care oferă traducerea în timp real a vorbirii și textului scris, folosind combinații de servicii de vorbire și traducere.
+Traducerea automată deschide și posibilități pentru aplicații și dispozitive care traduc conținutul creat de utilizatori pe măsură ce acesta este creat. În science-fiction apar adesea „traducători universali”, dispozitive care pot traduce din limbi extraterestre în (de obicei) engleza americană. Aceste dispozitive țin mai puțin de science-fiction și mai mult de realitatea științifică, dacă ignorăm partea cu extratereștrii. Există deja aplicații și dispozitive care oferă traducerea în timp real a vorbirii și a textului scris, folosind combinații de servicii de recunoaștere vocală și de traducere.
 
-Un exemplu este aplicația pentru telefon mobil [Microsoft Translator](https://www.microsoft.com/translator/apps/?WT.mc_id=academic-17441-jabenn), demonstrată în acest videoclip:
+Un exemplu este aplicația [Microsoft Translator](https://www.microsoft.com/translator/apps/?WT.mc_id=academic-17441-jabenn) pentru telefoane mobile, demonstrată în acest videoclip:
 
-[![Funcția live a Microsoft Translator în acțiune](https://img.youtube.com/vi/16yAGeP2FuM/0.jpg)](https://www.youtube.com/watch?v=16yAGeP2FuM)
+[![Funcția Microsoft Translator live în acțiune](https://img.youtube.com/vi/16yAGeP2FuM/0.jpg)](https://www.youtube.com/watch?v=16yAGeP2FuM)
 
-> 🎥 Click pe imaginea de mai sus pentru a viziona videoclipul
+> 🎥 Faceți clic pe imaginea de mai sus pentru a viziona videoclipul
 
-Imaginează-ți să ai un astfel de dispozitiv disponibil, mai ales când călătorești sau interacționezi cu persoane a căror limbă nu o cunoști. Dispozitivele de traducere automată în aeroporturi sau spitale ar oferi îmbunătățiri mult necesare în accesibilitate.
+Imaginați-vă că ați avea un astfel de dispozitiv la îndemână, mai ales când călătoriți sau interacționați cu persoane a căror limbă nu o cunoașteți. Dispozitivele de traducere automată din aeroporturi sau spitale ar îmbunătăți considerabil accesibilitatea.
 
-✅ Fă niște cercetări: Există dispozitive IoT de traducere disponibile comercial? Ce zici de capabilități de traducere integrate în dispozitive inteligente?
+✅ Faceți câteva cercetări: există pe piață dispozitive IoT de traducere? Dar funcții de traducere integrate în dispozitive inteligente?
 
-> 👽 Deși nu există traducători universali adevărați care să ne permită să vorbim cu extratereștri, [Microsoft Translator suportă Klingon](https://www.microsoft.com/translator/blog/2013/05/14/announcing-klingon-for-bing-translator/?WT.mc_id=academic-17441-jabenn). Qapla’!
+> 👽 Deși nu există traducători universali adevărați care să ne permită să vorbim cu extratereștrii, [Microsoft Translator acceptă și klingoniana](https://www.microsoft.com/translator/blog/2013/05/14/announcing-klingon-for-bing-translator/?WT.mc_id=academic-17441-jabenn). Qapla’!
 
-## Traducerea textului folosind un serviciu AI
+## Traducerea textului cu ajutorul unui serviciu de IA
 
-Poți folosi un serviciu AI pentru a adăuga această capacitate de traducere la cronometrul tău inteligent.
+Puteți folosi un serviciu de IA pentru a adăuga această funcție de traducere temporizatorului inteligent.
 
-### Sarcină - traducerea textului folosind un serviciu AI
+### Sarcină — traduceți textul cu ajutorul unui serviciu de IA
 
-Parcurge ghidul relevant pentru a traduce textul pe dispozitivul tău IoT:
+Parcurgeți ghidul relevant pentru a traduce textul pe dispozitivul IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-translate-speech.md)
-* [Computer cu o singură placă - Raspberry Pi](pi-translate-speech.md)
-* [Computer cu o singură placă - Dispozitiv virtual](virtual-device-translate-speech.md)
+* [Arduino — Wio Terminal](wio-terminal-translate-speech.md)
+* [Computer cu o singură placă — Raspberry Pi](pi-translate-speech.md)
+* [Computer cu o singură placă — dispozitiv virtual](virtual-device-translate-speech.md)
 
 ---
 
 ## 🚀 Provocare
 
-Cum pot traducerile automate să beneficieze alte aplicații IoT dincolo de dispozitivele inteligente? Gândește-te la diferite moduri în care traducerile pot ajuta, nu doar cu cuvintele vorbite, ci și cu textul.
+Cum pot fi utile traducerile automate pentru alte aplicații IoT, în afara dispozitivelor inteligente? Gândiți-vă la diferite moduri în care traducerile pot ajuta, nu doar în cazul cuvintelor rostite, ci și al textului.
 
 ## Test după lecție
 
@@ -165,15 +165,17 @@ Cum pot traducerile automate să beneficieze alte aplicații IoT dincolo de disp
 
 ## Recapitulare și studiu individual
 
-* Citește mai multe despre traducerea automată pe [pagina de traducere automată de pe Wikipedia](https://wikipedia.org/wiki/Machine_translation)
-* Citește mai multe despre traducerea neuronală pe [pagina de traducere neuronală de pe Wikipedia](https://wikipedia.org/wiki/Neural_machine_translation)
-* Consultă lista de limbi suportate pentru serviciile de vorbire Microsoft în [documentația despre suportul pentru limbă și voce pentru serviciul de vorbire pe Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn)
+* Citiți mai multe despre traducerea automată pe [pagina Wikipedia despre traducerea automată](https://wikipedia.org/wiki/Machine_translation)
+* Citiți mai multe despre traducerea automată neuronală pe [pagina Wikipedia despre traducerea automată neuronală](https://wikipedia.org/wiki/Neural_machine_translation)
+* Consultați lista limbilor acceptate de serviciile Microsoft Speech în documentația [privind suportul lingvistic și vocal al serviciului Speech de pe Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn)
 
-## Sarcină
+## Temă
 
-[Construiește un traducător universal](assignment.md)
+[Creați un traducător universal](assignment.md)
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru a asigura acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

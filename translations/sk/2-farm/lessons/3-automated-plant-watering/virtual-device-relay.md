@@ -1,48 +1,48 @@
-# Ovládanie relé - Virtuálny IoT hardvér
+# Ovládanie relé – virtuálny hardvér IoT
 
-V tejto časti lekcie pridáte k svojmu virtuálnemu IoT zariadeniu relé, okrem senzora vlhkosti pôdy, a budete ho ovládať na základe úrovne vlhkosti pôdy.
+V tejto časti lekcie pridáte k svojmu virtuálnemu zariadeniu IoT relé a okrem toho aj snímač vlhkosti pôdy. Relé budete ovládať podľa úrovne vlhkosti pôdy.
 
 ## Virtuálny hardvér
 
-Virtuálne IoT zariadenie bude používať simulované Grove relé. To umožňuje, aby tento lab zostal rovnaký ako pri použití Raspberry Pi s fyzickým Grove relé.
+Virtuálne zariadenie IoT bude používať simulované relé Grove. Vďaka tomu bude toto cvičenie rovnaké ako pri použití Raspberry Pi s fyzickým relé Grove.
 
-Pri fyzickom IoT zariadení by relé bolo normálne otvorené relé (čo znamená, že výstupný obvod je otvorený alebo odpojený, keď relé nedostáva žiadny signál). Takéto relé dokáže zvládnuť výstupné obvody až do 250V a 10A.
+Vo fyzickom zariadení IoT by relé bolo normálne rozpojené relé (čo znamená, že výstupný obvod je otvorený alebo odpojený, keď do relé nie je vyslaný žiadny signál). Takéto relé zvládne výstupné obvody s napätím do 250 V a prúdom 10 A.
 
 ### Pridanie relé do CounterFit
 
-Na použitie virtuálneho relé ho musíte pridať do aplikácie CounterFit.
+Ak chcete použiť virtuálne relé, musíte ho pridať do aplikácie CounterFit
 
 #### Úloha
 
 Pridajte relé do aplikácie CounterFit.
 
-1. Otvorte projekt `soil-moisture-sensor` z poslednej lekcie vo VS Code, ak už nie je otvorený. Budete pridávať do tohto projektu.
+1. Otvorte `soil-moisture-sensor` projekt z predchádzajúcej lekcie vo VS Code, ak ešte nie je otvorený. Budete doň pridávať.
 
-1. Uistite sa, že webová aplikácia CounterFit beží.
+1. Skontrolujte, či je webová aplikácia CounterFit spustená
 
 1. Vytvorte relé:
 
-    1. V poli *Create actuator* v paneli *Actuators* rozbaľte pole *Actuator type* a vyberte *Relay*.
+    1. V poli *Vytvoriť akčný člen* v *paneli* rozbaľte *Typ akčného člena* a vyberte *Relé*.
 
-    1. Nastavte *Pin* na *5*.
+    1. Nastavte *Pin* na *5*
 
-    1. Kliknite na tlačidlo **Add**, aby ste vytvorili relé na pine 5.
+    1. Kliknite na tlačidlo **Pridať** a vytvorte relé na pine 5
 
     ![Nastavenia relé](../../../../../translated_images/sk/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
 
-    Relé bude vytvorené a zobrazí sa v zozname aktuátorov.
+    Relé sa vytvorí a zobrazí v zozname akčných členov.
 
     ![Vytvorené relé](../../../../../translated_images/sk/counterfit-relay.bbf74c1dbdc8b9ac.webp)
 
 ## Programovanie relé
 
-Aplikácia senzora vlhkosti pôdy môže byť teraz naprogramovaná na použitie virtuálneho relé.
+Aplikáciu snímača vlhkosti pôdy teraz môžete naprogramovať tak, aby používala virtuálne relé.
 
 ### Úloha
 
-Napíšte program pre virtuálne zariadenie.
+Naprogramujte virtuálne zariadenie.
 
-1. Otvorte projekt `soil-moisture-sensor` z poslednej lekcie vo VS Code, ak už nie je otvorený. Budete pridávať do tohto projektu.
+1. Otvorte `soil-moisture-sensor` projekt z predchádzajúcej lekcie vo VS Code, ak ešte nie je otvorený. Budete doň pridávať.
 
 1. Pridajte nasledujúci kód do súboru `app.py` pod existujúce importy:
 
@@ -50,17 +50,17 @@ Napíšte program pre virtuálne zariadenie.
     from counterfit_shims_grove.grove_relay import GroveRelay
     ```
 
-    Tento príkaz importuje `GroveRelay` z knižníc Grove Python shim na interakciu s virtuálnym Grove relé.
+    Tento príkaz importuje `GroveRelay` z knižníc Grove Python shim na komunikáciu s virtuálnym relé Grove.
 
-1. Pridajte nasledujúci kód pod deklaráciu triedy `ADC`, aby ste vytvorili inštanciu `GroveRelay`:
+1. Pridajte nasledujúci kód pod deklaráciu triedy `ADC` na vytvorenie `GroveRelay` inštancie:
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Týmto sa vytvorí relé na pine **5**, na ktorý ste relé pripojili.
+    Týmto sa vytvorí relé pomocou pinu **5**, pinu, ku ktorému ste pripojili relé.
 
-1. Na otestovanie funkčnosti relé pridajte nasledujúci kód do slučky `while True:`:
+1. Ak chcete otestovať, či relé funguje, pridajte nasledujúci kód do `while True:` cyklu:
 
     ```python
     relay.on()
@@ -68,21 +68,21 @@ Napíšte program pre virtuálne zariadenie.
     relay.off()
     ```
 
-    Kód zapne relé, počká 0,5 sekundy a potom relé vypne.
+    Kód zapne relé, počká 0,5 sekundy a potom ho vypne.
 
-1. Spustite Python aplikáciu. Relé sa bude zapínať a vypínať každých 10 sekúnd, s polsekundovou prestávkou medzi zapnutím a vypnutím. Uvidíte, ako sa virtuálne relé v aplikácii CounterFit zatvára a otvára, keď sa relé zapína a vypína.
+1. Spustite aplikáciu Python. Relé sa bude zapínať a vypínať každých 10 sekúnd, pričom medzi zapnutím a vypnutím bude polsekundová prestávka. V aplikácii CounterFit uvidíte, ako sa virtuálne relé pri zapnutí a vypnutí zatvára a otvára.
 
-    ![Virtuálne relé sa zapína a vypína](../../../../../images/virtual-relay-turn-on-off.gif)
+    ![Zapínanie a vypínanie virtuálneho relé](../../../../../images/virtual-relay-turn-on-off.gif)
 
-## Ovládanie relé na základe vlhkosti pôdy
+## Ovládanie relé podľa vlhkosti pôdy
 
-Keď relé funguje, môže byť ovládané na základe údajov o vlhkosti pôdy.
+Teraz, keď relé funguje, možno ho ovládať na základe údajov o vlhkosti pôdy.
 
 ### Úloha
 
 Ovládajte relé.
 
-1. Vymažte 3 riadky kódu, ktoré ste pridali na testovanie relé. Nahraďte ich nasledujúcim kódom:
+1. Odstráňte 3 riadky kódu, ktoré ste pridali na otestovanie relé. Nahraďte ich nasledujúcim kódom:
 
     ```python
     if soil_moisture > 450:
@@ -93,11 +93,11 @@ Ovládajte relé.
         relay.off()
     ```
 
-    Tento kód kontroluje úroveň vlhkosti pôdy zo senzora vlhkosti pôdy. Ak je nad 450, zapne relé, a ak klesne pod 450, relé vypne.
+    Tento kód kontroluje úroveň vlhkosti pôdy zo snímača vlhkosti pôdy. Ak je vyššia ako 450, zapne relé; ak klesne pod 450, vypne ho.
 
-    > 💁 Pamätajte, že kapacitný senzor vlhkosti pôdy číta hodnoty tak, že čím nižšia je úroveň vlhkosti pôdy, tým viac vlhkosti je v pôde, a naopak.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Spustite Python aplikáciu. Uvidíte, ako sa relé zapína alebo vypína v závislosti od úrovne vlhkosti pôdy. Zmeňte *Value* alebo *Random* nastavenia senzora vlhkosti pôdy, aby ste videli zmenu hodnoty.
+1. Spustite aplikáciu Python. Uvidíte, že sa relé zapína alebo vypína podľa úrovne vlhkosti pôdy. Zmeňte *Hodnotu* alebo nastavenie *Náhodne* snímača vlhkosti pôdy a sledujte, ako sa mení hodnota.
 
     ```output
     Soil Moisture: 638
@@ -108,11 +108,13 @@ Ovládajte relé.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device).
+> 💁 Tento kód nájdete v priečinku [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) .
 
-😀 Vaša virtuálna aplikácia na ovládanie relé na základe senzora vlhkosti pôdy bola úspešná!
+😀 Váš program na ovládanie relé pomocou virtuálneho snímača vlhkosti pôdy úspešne funguje!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

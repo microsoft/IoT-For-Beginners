@@ -1,33 +1,33 @@
-# Preložiť reč - Wio Terminal
+# Preklad reči – Wio Terminal
 
 V tejto časti lekcie napíšete kód na preklad textu pomocou prekladateľskej služby.
 
 ## Prevod textu na reč pomocou prekladateľskej služby
 
-REST API služby reči nepodporuje priame preklady, namiesto toho môžete použiť prekladateľskú službu na preklad textu generovaného službou prevodu reči na text a textu hovorených odpovedí. Táto služba má REST API, ktoré môžete použiť na preklad textu, ale aby bolo jej použitie jednoduchšie, zabalíme ju do ďalšieho HTTP triggera vo vašej aplikácii funkcií.
+REST API služby Speech nepodporuje priame preklady. Namiesto toho môžete na preklad textu vygenerovaného službou prevodu reči na text a textu hovorených odpovedí použiť službu Translator. Táto služba má REST API, ktoré môžete použiť na preklad textu, ale aby sa používalo jednoduchšie, bude zabalené do ďalšieho HTTP triggera v aplikácii funkcií.
 
-### Úloha - vytvorte serverless funkciu na preklad textu
+### Úloha – vytvorenie bezserverovej funkcie na preklad textu
 
-1. Otvorte svoj projekt `smart-timer-trigger` vo VS Code a otvorte terminál, pričom sa uistite, že virtuálne prostredie je aktivované. Ak nie, ukončite a znova vytvorte terminál.
+1. Otvorte svoj `smart-timer-trigger` projekt vo VS Code a otvorte terminál. Uistite sa, že je aktivované virtuálne prostredie. Ak nie je, ukončite terminál a vytvorte ho znova.
 
-1. Otvorte súbor `local.settings.json` a pridajte nastavenia pre API kľúč prekladateľskej služby a jej umiestnenie:
+1. Otvorte súbor `local.settings.json` a pridajte nastavenia pre kľúč API a umiestnenie služby Translator:
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    Nahraďte `<key>` API kľúčom pre váš zdroj prekladateľskej služby. Nahraďte `<location>` umiestnením, ktoré ste použili pri vytváraní zdroja prekladateľskej služby.
+    Nahraďte `<key>` kľúčom API pre prostriedok služby Translator. Nahraďte `<location>` umiestnením, ktoré ste použili pri vytváraní prostriedku služby Translator.
 
-1. Pridajte nový HTTP trigger do tejto aplikácie s názvom `translate-text` pomocou nasledujúceho príkazu z terminálu VS Code v koreňovom priečinku projektu aplikácie funkcií:
+1. Pridajte do tejto aplikácie nový HTTP trigger s názvom `translate-text` pomocou nasledujúceho príkazu v termináli VS Code v koreňovom priečinku projektu aplikácie funkcií:
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    Týmto sa vytvorí HTTP trigger s názvom `translate-text`.
+    Tým sa vytvorí HTTP trigger s názvom `translate-text`.
 
-1. Nahraďte obsah súboru `__init__.py` v priečinku `translate-text` nasledujúcim:
+1. Nahraďte obsah súboru `__init__.py` v priečinku `translate-text` nasledujúcim obsahom:
 
     ```python
     import logging
@@ -68,9 +68,9 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    Tento kód extrahuje text a jazyky z HTTP požiadavky. Potom odošle požiadavku na REST API prekladateľa, pričom jazyky odovzdá ako parametre URL a text na preklad ako telo požiadavky. Nakoniec sa vráti preložený text.
+    Tento kód extrahuje text a jazyky z požiadavky HTTP. Potom odošle požiadavku do REST API služby Translator, pričom jazyky odovzdá ako parametre URL a text na preklad v tele požiadavky. Nakoniec vráti preklad.
 
-1. Spustite svoju aplikáciu funkcií lokálne. Potom ju môžete zavolať pomocou nástroja ako curl rovnakým spôsobom, ako ste testovali HTTP trigger `text-to-timer`. Uistite sa, že text na preklad a jazyky odovzdávate ako JSON telo:
+1. Spustite aplikáciu funkcií lokálne. Potom ju môžete zavolať nástrojom, ako je curl, rovnakým spôsobom, akým ste testovali svoj `text-to-timer` HTTP trigger. Nezabudnite v tele JSON odovzdať text na preklad a jazyky:
 
     ```json
     {
@@ -80,53 +80,53 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
     }
     ```
 
-    Tento príklad prekladá *Définir une minuterie de 30 secondes* z francúzštiny do americkej angličtiny. Vráti *Set a 30-second timer*.
+    Tento príklad prekladá *Définir une minuterie de 30 secondes* z francúzštiny do americkej angličtiny. Výsledkom bude *Set a 30-second timer*.
 
-> 💁 Tento kód nájdete v priečinku [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions).
+> 💁 Tento kód nájdete v priečinku [kód/funkcií](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) .
 
-### Úloha - použite prekladateľskú funkciu na preklad textu
+### Úloha – použitie funkcie Translator na preklad textu
 
-1. Otvorte projekt `smart-timer` vo VS Code, ak ešte nie je otvorený.
+1. Otvorte súbor `smart-timer` projekt vo VS Code, ak ešte nie je otvorený.
 
-1. Váš inteligentný časovač bude mať nastavené 2 jazyky - jazyk servera, ktorý bol použitý na trénovanie LUIS (rovnaký jazyk sa používa aj na vytváranie správ pre používateľa), a jazyk, ktorým hovorí používateľ. Aktualizujte konštantu `LANGUAGE` v hlavičkovom súbore `config.h` na jazyk, ktorým bude hovoriť používateľ, a pridajte novú konštantu s názvom `SERVER_LANGUAGE` pre jazyk použitý na trénovanie LUIS:
+1. Váš inteligentný časovač bude mať nastavené 2 jazyky – jazyk servera, ktorý sa použil na trénovanie LUIS ((ten istý jazyk sa používa aj na vytváranie správ, ktoré sa majú vysloviť používateľovi)), a jazyk, ktorým hovorí používateľ. Aktualizujte `LANGUAGE` konštantu v súbore hlavičky `config.h` na jazyk, ktorým bude hovoriť používateľ, a pridajte novú konštantu s názvom `SERVER_LANGUAGE` pre jazyk použitý na trénovanie LUIS:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    Nahraďte `<user language>` názvom lokality pre jazyk, ktorým budete hovoriť, napríklad `fr-FR` pre francúzštinu alebo `zn-HK` pre kantončinu.
+    Nahraďte `<user language>` názvom miestneho nastavenia pre jazyk, ktorým budete hovoriť, napríklad `fr-FR` pre francúzštinu alebo `zn-HK` pre kantončinu.
 
-    Nahraďte `<server language>` názvom lokality pre jazyk použitý na trénovanie LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Zoznam podporovaných jazykov a ich názvov lokalít nájdete v [dokumentácii o podpore jazykov a hlasov na Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Ak nehovoríte viacerými jazykmi, môžete použiť službu ako [Bing Translate](https://www.bing.com/translator) alebo [Google Translate](https://translate.google.com) na preklad z vášho preferovaného jazyka do iného jazyka podľa vášho výberu. Tieto služby môžu následne prehrávať zvuk preloženého textu.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Napríklad, ak trénujete LUIS v angličtine, ale chcete používať francúzštinu ako jazyk používateľa, môžete preložiť vety ako "set a 2 minute and 27 second timer" z angličtiny do francúzštiny pomocou Bing Translate, a potom použiť tlačidlo **Listen translation** na prehranie prekladu do vášho mikrofónu.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Tlačidlo Listen translation na Bing Translate](../../../../../translated_images/sk/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/sk/bing-translate.348aa796d6efe2a9.webp)
 
-1. Pridajte API kľúč prekladateľa a jeho umiestnenie pod `SPEECH_LOCATION`:
+1. Pod položku `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    Nahraďte `<KEY>` API kľúčom pre váš zdroj prekladateľskej služby. Nahraďte `<LOCATION>` umiestnením, ktoré ste použili pri vytváraní zdroja prekladateľskej služby.
+    Nahraďte `<KEY>` kľúčom API pre prostriedok služby Translator. Nahraďte `<LOCATION>` umiestnením, ktoré ste použili pri vytváraní prostriedku služby Translator.
 
-1. Pridajte URL triggera prekladateľa pod `VOICE_URL`:
+1. Pod položku `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    Nahraďte `<URL>` URL adresou pre HTTP trigger `translate-text` vo vašej aplikácii funkcií. Táto bude rovnaká ako hodnota `TEXT_TO_TIMER_FUNCTION_URL`, okrem názvu funkcie, ktorý bude `translate-text` namiesto `text-to-timer`.
+    Nahraďte `<URL>` adresou URL `translate-text` HTTP triggera v aplikácii funkcií. Bude rovnaká ako hodnota pre `TEXT_TO_TIMER_FUNCTION_URL`, ibaže názov funkcie bude `translate-text` namiesto `text-to-timer`.
 
-1. Pridajte nový súbor do priečinka `src` s názvom `text_translator.h`.
+1. Pridajte do priečinka `src` nový súbor s názvom `text_translator.h`.
 
-1. Tento nový hlavičkový súbor `text_translator.h` bude obsahovať triedu na preklad textu. Pridajte do tohto súboru nasledujúce na deklaráciu tejto triedy:
+1. Tento nový `text_translator.h` hlavičkový súbor bude obsahovať triedu na preklad textu. Pridajte doň nasledujúci kód, ktorým túto triedu deklarujete:
 
     ```cpp
     #pragma once
@@ -148,9 +148,9 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
     TextTranslator textTranslator;
     ```
 
-    Toto deklaruje triedu `TextTranslator`, spolu s jej inštanciou. Trieda má jedno pole pre WiFi klienta.
+    Týmto sa deklaruje trieda `TextTranslator` spolu s inštanciou tejto triedy. Trieda má jedno pole pre klienta Wi-Fi.
 
-1. Do sekcie `public` tejto triedy pridajte metódu na preklad textu:
+1. Do časti `public` tejto triedy pridajte metódu na preklad textu:
 
     ```cpp
     String translateText(String text, String from_language, String to_language)
@@ -158,9 +158,9 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
     }
     ```
 
-    Táto metóda prijíma jazyk, z ktorého sa prekladá, a jazyk, do ktorého sa prekladá. Pri práci s rečou sa reč preloží z jazyka používateľa do jazyka servera LUIS a pri odpovediach sa preloží z jazyka servera LUIS do jazyka používateľa.
+    Táto metóda prijíma jazyk, z ktorého sa prekladá, a jazyk, do ktorého sa prekladá. Pri spracovaní reči sa reč preloží z jazyka používateľa do jazyka servera LUIS a pri vytváraní odpovedí sa preloží z jazyka servera LUIS do jazyka používateľa.
 
-1. V tejto metóde pridajte kód na zostavenie JSON tela obsahujúceho text na preklad a jazyky:
+1. V tejto metóde pridajte kód na zostavenie tela JSON obsahujúceho text na preklad a jazyky:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
     Serial.print(to_language);
     ```
 
-1. Pod týmto pridajte nasledujúci kód na odoslanie tela do serverless funkcie:
+1. Pod tento kód pridajte nasledujúci kód, ktorý odošle telo požiadavky do aplikácie bezserverovej funkcie:
 
     ```cpp
     HTTPClient httpClient;
@@ -188,7 +188,7 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Ďalej pridajte kód na získanie odpovede:
+1. Potom pridajte kód na získanie odpovede:
 
     ```cpp
     String translated_text = "";
@@ -206,7 +206,7 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
     }
     ```
 
-1. Nakoniec pridajte kód na uzavretie spojenia a vrátenie preloženého textu:
+1. Nakoniec pridajte kód na ukončenie pripojenia a vrátenie preloženého textu:
 
     ```cpp
     httpClient.end();
@@ -214,34 +214,34 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
     return translated_text;
     ```
 
-### Úloha - preložte rozpoznanú reč a odpovede
+### Úloha – preklad rozpoznanej reči a odpovedí
 
-1. Otvorte súbor `main.cpp`.
+1. Otvorte súbor `main.cpp` .
 
-1. Pridajte direktívu `include` na začiatku súboru pre hlavičkový súbor triedy `TextTranslator`:
+1. Na začiatok súboru pridajte direktívu include pre `TextTranslator` súbor hlavičky triedy:
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. Text, ktorý sa hovorí, keď je časovač nastavený alebo vyprší, je potrebné preložiť. Na tento účel pridajte nasledujúce ako prvý riadok funkcie `say`:
+1. Text, ktorý sa vysloví pri nastavení časovača alebo po jeho uplynutí, je potrebné preložiť. Urobíte to tak, že ako prvý riadok funkcie `say` pridáte nasledujúci kód:
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Týmto sa text preloží do jazyka používateľa.
+    Tým sa text preloží do jazyka používateľa.
 
-1. Vo funkcii `processAudio` sa text získava z nahraného zvuku pomocou volania `String text = speechToText.convertSpeechToText();`. Po tomto volaní preložte text:
+1. Vo funkcii `processAudio` sa text získa zo zachyteného zvuku pomocou volania `String text = speechToText.convertSpeechToText();` . Po tomto volaní preložte text:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Týmto sa text preloží z jazyka používateľa do jazyka používaného na serveri.
+    Tým sa text preloží z jazyka používateľa do jazyka používaného na serveri.
 
-1. Zostavte tento kód, nahrajte ho do vášho Wio Terminal a otestujte ho cez sériový monitor. Keď uvidíte `Ready` v sériovom monitore, stlačte tlačidlo C (to na ľavej strane, najbližšie k vypínaču) a hovorte. Uistite sa, že vaša aplikácia funkcií beží, a požiadajte o časovač v jazyku používateľa, buď hovorením týmto jazykom, alebo použitím prekladovej aplikácie.
+1. Zostavte tento kód, nahrajte ho do zariadenia Wio Terminal a otestujte ho prostredníctvom sériového monitora. Keď sa v sériovom monitore zobrazí `Ready` , stlačte tlačidlo C ((to na ľavej strane, najbližšie k vypínaču))a hovorte. Uistite sa, že aplikácia funkcií je spustená, a požiadajte o nastavenie časovača v jazyku používateľa. Môžete týmto jazykom hovoriť sami alebo použiť prekladateľskú aplikáciu.
 
     ```output
     Connecting to WiFi..
@@ -265,11 +265,13 @@ REST API služby reči nepodporuje priame preklady, namiesto toho môžete použ
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 Tento kód nájdete v priečinku [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal).
+> 💁 Tento kód nájdete v priečinku [kód/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) .
 
-😀 Váš viacjazyčný program časovača bol úspešný!
+😀 Program viacjazyčného časovača funguje správne!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

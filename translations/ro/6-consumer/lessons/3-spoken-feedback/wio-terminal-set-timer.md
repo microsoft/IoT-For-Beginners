@@ -1,28 +1,28 @@
-# Setează un cronometru - Wio Terminal
+# Setarea unui temporizator – Wio Terminal
 
-În această parte a lecției, vei apela codul tău serverless pentru a înțelege vorbirea și vei seta un cronometru pe Wio Terminal pe baza rezultatelor.
+În această parte a lecției, veți apela codul fără server pentru a interpreta vorbirea și, pe baza rezultatelor, veți seta un temporizator pe Wio Terminal.
 
-## Setează un cronometru
+## Setarea unui temporizator
 
-Textul care este returnat din apelul de conversie vorbire-la-text trebuie trimis către codul tău serverless pentru a fi procesat de LUIS, obținând astfel numărul de secunde pentru cronometru. Acest număr de secunde poate fi folosit pentru a seta un cronometru.
+Textul obținut în urma apelului de conversie a vorbirii în text trebuie trimis codului fără server pentru a fi procesat de LUIS, care va returna numărul de secunde pentru temporizator. Acest număr de secunde poate fi folosit pentru a seta un temporizator.
 
-Microcontrolerele nu au suport nativ pentru fire multiple în Arduino, așa că nu există clase standard pentru cronometre, cum ai putea găsi atunci când programezi în Python sau alte limbaje de nivel înalt. În schimb, poți folosi biblioteci pentru cronometre care funcționează prin măsurarea timpului scurs în funcția `loop` și apelarea funcțiilor atunci când timpul expiră.
+Microcontrolerele nu oferă în mod nativ suport pentru mai multe fire de execuție în Arduino, așa că nu există clase standard pentru temporizatoare, precum cele pe care le-ați putea întâlni când programați în Python sau în alte limbaje de nivel înalt. În schimb, puteți folosi biblioteci pentru temporizatoare care măsoară timpul scurs în funcția `loop` și apelează funcții când timpul expiră.
 
-### Sarcină - trimite textul către funcția serverless
+### Sarcină – trimiterea textului către funcția fără server
 
-1. Deschide proiectul `smart-timer` în VS Code dacă nu este deja deschis.
+1. Deschideți `smart-timer` în VS Code, dacă nu este deja deschis.
 
-1. Deschide fișierul header `config.h` și adaugă URL-ul pentru aplicația ta de funcții:
+1. Deschideți fișierul `config.h` și adăugați URL-ul aplicației funcționale:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Înlocuiește `<URL>` cu URL-ul aplicației tale de funcții pe care l-ai obținut în ultimul pas al lecției anterioare, indicând adresa IP a mașinii tale locale care rulează aplicația de funcții.
+    Înlocuiți `<URL>` cu URL-ul aplicației funcționale pe care l-ați obținut în ultimul pas al lecției anterioare, indicând adresa IP a mașinii locale pe care rulează aplicația funcțională.
 
-1. Creează un fișier nou în folderul `src` numit `language_understanding.h`. Acesta va fi folosit pentru a defini o clasă care trimite vorbirea recunoscută către aplicația ta de funcții pentru a fi convertită în secunde folosind LUIS.
+1. Creați un fișier nou în folderul `src` numit `language_understanding.h`. Acesta va fi folosit pentru a defini o clasă care trimite vorbirea recunoscută către aplicația funcțională, pentru a o converti în secunde folosind LUIS.
 
-1. Adaugă următoarele la începutul acestui fișier:
+1. Adăugați următoarele în partea de sus a acestui fișier:
 
     ```cpp
     #pragma once
@@ -35,9 +35,9 @@ Microcontrolerele nu au suport nativ pentru fire multiple în Arduino, așa că 
     #include "config.h"
     ```
 
-    Acest lucru include câteva fișiere header necesare.
+    Acestea includ câteva fișiere antet necesare.
 
-1. Definește o clasă numită `LanguageUnderstanding` și declară o instanță a acestei clase:
+1. Definiți o clasă numită `LanguageUnderstanding`și declarați o instanță a acestei clase:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Microcontrolerele nu au suport nativ pentru fire multiple în Arduino, așa că 
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Pentru a apela aplicația de funcții, trebuie să declari un client WiFi. Adaugă următoarele în secțiunea `private` a clasei:
+1. Pentru a apela aplicația Functions, trebuie să declarați un client WiFi. Adăugați următoarele în secțiunea `private` a clasei:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. În secțiunea `public`, declară o metodă numită `GetTimerDuration` pentru a apela aplicația de funcții:
+1. În secțiunea `public` declarați o metodă numită `GetTimerDuration` pentru a apela aplicația Functions:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Microcontrolerele nu au suport nativ pentru fire multiple în Arduino, așa că 
     }
     ```
 
-1. În metoda `GetTimerDuration`, adaugă următorul cod pentru a construi JSON-ul care va fi trimis către aplicația de funcții:
+1. În metoda `GetTimerDuration` adăugați următorul cod pentru a crea JSON-ul care va fi trimis aplicației Functions:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Microcontrolerele nu au suport nativ pentru fire multiple în Arduino, așa că 
     serializeJson(doc, body);
     ```
 
-    Acest lucru convertește textul transmis metodei `GetTimerDuration` în următorul JSON:
+    Acesta convertește textul transmis metodei `GetTimerDuration` în următorul JSON:
 
     ```json
     {
@@ -83,7 +83,7 @@ Microcontrolerele nu au suport nativ pentru fire multiple în Arduino, așa că 
 
     unde `<text>` este textul transmis funcției.
 
-1. Sub acest cod, adaugă următorul cod pentru a face apelul către aplicația de funcții:
+1. Sub acesta, adăugați următorul cod pentru a apela aplicația Functions:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Microcontrolerele nu au suport nativ pentru fire multiple în Arduino, așa că 
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Acest lucru face o cerere POST către aplicația de funcții, transmițând corpul JSON și obținând codul de răspuns.
+    Acesta trimite o solicitare POST către aplicația Functions, transmițând corpul JSON și obținând codul de răspuns.
 
-1. Adaugă următorul cod sub acesta:
+1. Adăugați următorul cod mai jos:
 
     ```cpp
     int seconds = 0;
@@ -116,9 +116,9 @@ Microcontrolerele nu au suport nativ pentru fire multiple în Arduino, așa că 
     }
     ```
 
-    Acest cod verifică codul de răspuns. Dacă este 200 (succes), atunci numărul de secunde pentru cronometru este preluat din corpul răspunsului. În caz contrar, o eroare este trimisă către monitorul serial, iar numărul de secunde este setat la 0.
+    Acest cod verifică codul de răspuns. Dacă este 200 (succes), atunci numărul de secunde al temporizatorului este preluat din corpul răspunsului. În caz contrar, se trimite o eroare la monitorul serial, iar numărul de secunde este setat la 0.
 
-1. Adaugă următorul cod la sfârșitul acestei metode pentru a închide conexiunea HTTP și a returna numărul de secunde:
+1. Adăugați următorul cod la sfârșitul acestei metode pentru a închide conexiunea HTTP și a returna numărul de secunde:
 
     ```cpp
     httpClient.end();
@@ -126,45 +126,45 @@ Microcontrolerele nu au suport nativ pentru fire multiple în Arduino, așa că 
     return seconds;
     ```
 
-1. În fișierul `main.cpp`, include acest nou header:
+1. În fișierul `main.cpp` includeți acest nou fișier antet:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. La sfârșitul funcției `processAudio`, apelează metoda `GetTimerDuration` pentru a obține durata cronometrului:
+1. La sfârșitul funcției `processAudio` apelați metoda `GetTimerDuration` pentru a obține durata temporizatorului:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Acest lucru convertește textul din apelul către clasa `SpeechToText` în numărul de secunde pentru cronometru.
+    Aceasta convertește textul din apelul către clasa `SpeechToText` în numărul de secunde al temporizatorului.
 
-### Sarcină - setează un cronometru
+### Sarcină – setarea unui temporizator
 
-Numărul de secunde poate fi folosit pentru a seta un cronometru.
+Numărul de secunde poate fi folosit pentru a seta un temporizator.
 
-1. Adaugă următoarea dependență de bibliotecă în fișierul `platformio.ini` pentru a adăuga o bibliotecă pentru setarea unui cronometru:
+1. Adăugați următoarea dependență de bibliotecă în fișierul `platformio.ini` pentru a adăuga o bibliotecă de setare a temporizatoarelor:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Adaugă o directivă include pentru această bibliotecă în fișierul `main.cpp`:
+1. Adăugați o directivă include pentru această bibliotecă în fișierul `main.cpp` :
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. Deasupra funcției `processAudio`, adaugă următorul cod:
+1. Deasupra funcției `processAudio` adăugați următorul cod:
 
     ```cpp
     auto timer = timer_create_default();
     ```
 
-    Acest cod declară un cronometru numit `timer`.
+    Acest cod declară un temporizator numit `timer`.
 
-1. Sub acesta, adaugă următorul cod:
+1. Mai jos, adăugați următorul cod:
 
     ```cpp
     void say(String text)
@@ -174,9 +174,9 @@ Numărul de secunde poate fi folosit pentru a seta un cronometru.
     }
     ```
 
-    Această funcție `say` va converti în cele din urmă textul în vorbire, dar pentru moment va scrie doar textul transmis pe monitorul serial.
+    Această `say` funcție va converti în cele din urmă textul în vorbire, dar deocamdată va scrie doar textul transmis în monitorul serial.
 
-1. Sub funcția `say`, adaugă următorul cod:
+1. Sub funcția `say` adăugați următorul cod:
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ Numărul de secunde poate fi folosit pentru a seta un cronometru.
     }
     ```
 
-    Aceasta este o funcție de callback care va fi apelată atunci când un cronometru expiră. Este transmis un mesaj care va fi afișat când cronometru expiră. Cronometrele pot fi repetate, iar acest lucru poate fi controlat prin valoarea returnată a acestui callback - acesta returnează `false`, pentru a indica faptul că cronometrul nu trebuie să ruleze din nou.
+    Aceasta este o funcție callback care va fi apelată la expirarea temporizatorului. Primește un mesaj care va fi rostit la expirarea temporizatorului. Temporizatoarele se pot repeta, iar acest lucru poate fi controlat prin valoarea returnată de această funcție callback – aceasta returnează `false`, pentru a indica temporizatorului să nu ruleze din nou.
 
-1. Adaugă următorul cod la sfârșitul funcției `processAudio`:
+1. Adăugați următorul cod la sfârșitul funcției `processAudio` :
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Numărul de secunde poate fi folosit pentru a seta un cronometru.
     int seconds = total_seconds % 60;
     ```
 
-    Acest cod verifică numărul total de secunde, iar dacă este 0, se întoarce din apelul funcției, astfel încât să nu fie setate cronometre. Apoi convertește numărul total de secunde în minute și secunde.
+    Acest cod verifică numărul total de secunde și, dacă acesta este 0, iese din apelul funcției, astfel încât să nu fie setate temporizatoare. Apoi convertește numărul total de secunde în minute și secunde.
 
-1. Sub acest cod, adaugă următorul cod pentru a crea un mesaj care să fie afișat când cronometru este pornit:
+1. Sub acest cod, adăugați următoarele pentru a crea un mesaj care anunță pornirea temporizatorului:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Numărul de secunde poate fi folosit pentru a seta un cronometru.
     begin_message += "timer started.";
     ```
 
-1. Sub acesta, adaugă un cod similar pentru a crea un mesaj care să fie afișat când cronometru expiră:
+1. Sub acesta, adăugați un cod similar pentru a crea un mesaj care anunță expirarea temporizatorului:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,29 +238,29 @@ Numărul de secunde poate fi folosit pentru a seta un cronometru.
     end_message += "timer.";
     ```
 
-1. După aceasta, afișează mesajul de pornire a cronometrului:
+1. După aceasta, redați mesajul de pornire a temporizatorului:
 
     ```cpp
     say(begin_message);
     ```
 
-1. La sfârșitul acestei funcții, pornește cronometrul:
+1. La sfârșitul acestei funcții, porniți temporizatorul:
 
     ```cpp
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Acest lucru declanșează cronometrul. Cronometrul este setat folosind milisecunde, așa că numărul total de secunde este înmulțit cu 1.000 pentru a fi convertit în milisecunde. Funcția `timerExpired` este transmisă ca callback, iar `end_message` este transmis ca argument pentru callback. Acest callback acceptă doar argumente de tip `void *`, așa că șirul este convertit corespunzător.
+    Aceasta declanșează temporizatorul. Temporizatorul este setat în milisecunde, așa că numărul total de secunde este înmulțit cu 1.000 pentru a-l converti în milisecunde. Funcția `timerExpired` este transmisă ca funcție callback, iar `end_message` este transmis ca argument pentru funcția callback. Această funcție callback acceptă doar `void *` argumente, așa că șirul este convertit în formatul corespunzător.
 
-1. În cele din urmă, cronometrul trebuie să *ticăie*, iar acest lucru se face în funcția `loop`. Adaugă următorul cod la sfârșitul funcției `loop`:
+1. În cele din urmă, temporizatorul trebuie să *ticheze*, iar acest lucru se face în funcția `loop` . Adăugați următorul cod la sfârșitul funcției `loop` :
 
     ```cpp
     timer.tick();
     ```
 
-1. Construiește acest cod, încarcă-l pe Wio Terminal și testează-l prin monitorul serial. Odată ce vezi `Ready` în monitorul serial, apasă butonul C (cel din partea stângă, cel mai aproape de comutatorul de alimentare) și vorbește. Vor fi capturate 4 secunde de audio, convertite în text, apoi trimise către aplicația ta de funcții, iar un cronometru va fi setat. Asigură-te că aplicația ta de funcții rulează local.
+1. Compilați acest cod, încărcați-l pe Wio Terminal și testați-l folosind monitorul serial. După ce vedeți `Ready` în monitorul serial, apăsați butonul C (cel din stânga, cel mai apropiat de întrerupătorul de alimentare), și vorbiți. Se vor captura 4 secunde de sunet, acesta va fi convertit în text, apoi trimis către aplicația Functions, iar un temporizator va fi setat. Asigurați-vă că aplicația Functions rulează local.
 
-    Vei vedea când cronometru începe și când se termină.
+    Veți vedea când pornește temporizatorul și când se termină.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ Numărul de secunde poate fi folosit pentru a seta un cronometru.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Poți găsi acest cod în folderul [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal).
+> 💁 Puteți găsi acest cod în folderul [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
-😀 Programul tău pentru cronometru a fost un succes!
+😀 Programul pentru temporizator a funcționat cu succes!
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

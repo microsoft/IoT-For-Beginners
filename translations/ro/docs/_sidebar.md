@@ -4,7 +4,7 @@
   - [3](../1-getting-started/lessons/3-sensors-and-actuators/README.md)
   - [4](../1-getting-started/lessons/4-connect-internet/README.md)
   
-- Fermă
+- Agricultură
   - [5](../2-farm/lessons/1-predict-plant-growth/README.md)
   - [6](../2-farm/lessons/2-detect-soil-moisture/README.md)
   - [7](../2-farm/lessons/3-automated-plant-watering/README.md)
@@ -12,6 +12,7 @@
   - [9](../2-farm/lessons/5-migrate-application-to-the-cloud/README.md)
   - [10](../2-farm/lessons/6-keep-your-plant-secure/README.md)
   
+
 - Transport
   - [11](../3-transport/lessons/1-location-tracking/README.md)
   - [12](../3-transport/lessons/2-store-location-data/README.md)
@@ -23,8 +24,9 @@
   - [16](../4-manufacturing/lessons/2-check-fruit-from-device/README.md)
   - [17](../4-manufacturing/lessons/3-run-fruit-detector-edge/README.md)
   - [18](../4-manufacturing/lessons/4-trigger-fruit-detector/README.md)
+
   
-- Retail
+- Comerț cu amănuntul
   - [19](../5-retail/lessons/1-train-stock-detector/README.md)
   - [20](../5-retail/lessons/2-check-stock-device/README.md)
   
@@ -36,5 +38,7 @@
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru a asigura acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

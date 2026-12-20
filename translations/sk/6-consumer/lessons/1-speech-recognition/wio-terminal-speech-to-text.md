@@ -1,16 +1,16 @@
-# Prevod reči na text - Wio Terminal
+# Prevod reči na text – Wio Terminal
 
-V tejto časti lekcie napíšete kód na konverziu reči zo zachyteného zvuku na text pomocou služby na rozpoznávanie reči.
+V tejto časti lekcie napíšete kód, ktorý pomocou služby reči prevedie reč zo zaznamenaného zvuku na text.
 
-## Odoslanie zvuku do služby na rozpoznávanie reči
+## Odoslanie zvuku do služby reči
 
-Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na použitie tejto služby je najprv potrebné požiadať o prístupový token, ktorý sa následne použije na prístup k REST API. Tieto prístupové tokeny vypršia po 10 minútach, takže váš kód by mal pravidelne žiadať nové tokeny, aby boli vždy aktuálne.
+Zvuk možno odoslať do služby reči pomocou rozhrania REST API. Ak chcete používať službu reči, najprv musíte požiadať o prístupový token a potom tento token použiť na prístup k rozhraniu REST API. Platnosť týchto prístupových tokenov vyprší po 10 minútach, preto by ich váš kód mal pravidelne obnovovať, aby boli vždy aktuálne.
 
-### Úloha - získanie prístupového tokenu
+### Úloha – získanie prístupového tokenu
 
-1. Otvorte projekt `smart-timer`, ak ešte nie je otvorený.
+1. Otvorte `smart-timer` projekt, ak ešte nie je otvorený.
 
-1. Pridajte nasledujúce závislosti knižníc do súboru `platformio.ini`, aby ste získali prístup k WiFi a mohli pracovať s JSON:
+1. Pridajte nasledujúce závislosti knižníc do súboru `platformio.ini` na prístup k Wi-Fi a spracovanie JSON:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Pridajte nasledujúci kód do hlavičkového súboru `config.h`:
+1. Pridajte nasledujúci kód do `config.h` súboru hlavičky:
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Nahraďte `<SSID>` a `<PASSWORD>` relevantnými hodnotami pre vašu WiFi.
+    Nahraďte `<SSID>` a `<PASSWORD>` príslušnými hodnotami pre vašu Wi-Fi.
 
-    Nahraďte `<API_KEY>` API kľúčom pre váš zdroj služby na rozpoznávanie reči. Nahraďte `<LOCATION>` lokalitou, ktorú ste použili pri vytváraní zdroja služby na rozpoznávanie reči.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Nahraďte `<LANGUAGE>` názvom lokalizácie jazyka, v ktorom budete hovoriť, napríklad `en-GB` pre angličtinu alebo `zn-HK` pre kantončinu. Zoznam podporovaných jazykov a ich lokalizácií nájdete v [dokumentácii o podpore jazykov a hlasov na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Konštanta `TOKEN_URL` je URL tokenového vydavateľa bez lokality. Táto URL bude neskôr kombinovaná s lokalitou na získanie úplnej URL.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Rovnako ako pri pripojení k Custom Vision, budete potrebovať HTTPS pripojenie na pripojenie k službe vydávajúcej tokeny. Na koniec súboru `config.h` pridajte nasledujúci kód:
+1. Rovnako ako pri pripájaní k službe Custom Vision sa na pripojenie k službe vydávajúcej tokeny musí použiť pripojenie HTTPS. Na koniec `config.h`, pridajte nasledujúci kód:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Toto je rovnaký certifikát, aký ste použili pri pripojení k Custom Vision.
+    Ide o ten istý certifikát, ktorý ste použili pri pripájaní k službe Custom Vision.
 
-1. Pridajte direktívu na zahrnutie hlavičkového súboru WiFi a hlavičkového súboru config na začiatok súboru `main.cpp`:
+1. Na začiatok súboru `main.cpp` pridajte direktívy include pre súbory hlavičiek Wi-Fi a konfigurácie:
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     #include "config.h"
     ```
 
-1. Pridajte kód na pripojenie k WiFi do súboru `main.cpp` nad funkciu `setup`:
+1. Pridajte kód na pripojenie k Wi-Fi do `main.cpp` nad `setup` funkciu:
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     }
     ```
 
-1. Zavolajte túto funkciu z funkcie `setup` po tom, ako bola nadviazaná sériová komunikácia:
+1. Zavolajte túto funkciu z funkcie `setup` po vytvorení sériového pripojenia:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Vytvorte nový hlavičkový súbor v priečinku `src` s názvom `speech_to_text.h`. Do tohto hlavičkového súboru pridajte nasledujúci kód:
+1. Vytvorte nový súbor hlavičky v priečinku `src` s názvom `speech_to_text.h`. Do tohto súboru hlavičky pridajte nasledujúci kód:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     SpeechToText speechToText;
     ```
 
-    Tento kód zahŕňa potrebné hlavičkové súbory pre HTTP pripojenie, konfiguráciu a hlavičkový súbor `mic.h`, a definuje triedu s názvom `SpeechToText`, predtým ako deklaruje inštanciu tejto triedy, ktorá bude použitá neskôr.
+    Tento kód zahŕňa niektoré potrebné súbory hlavičiek na vytvorenie pripojenia HTTP, konfiguráciu a súbor hlavičky `mic.h` a definuje triedu s názvom `SpeechToText`, potom deklaruje jej inštanciu, ktorú možno použiť neskôr.
 
-1. Pridajte nasledujúce 2 polia do sekcie `private` tejto triedy:
+1. Do časti `private` tejto triedy pridajte nasledujúce 2 polia:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    `_token_client` je WiFi klient, ktorý používa HTTPS a bude použitý na získanie prístupového tokenu. Tento token bude následne uložený v `_access_token`.
+    Pole `_token_client` je klient Wi-Fi, ktorý používa HTTPS a slúži na získanie prístupového tokenu. Tento token sa potom uloží do `_access_token`.
 
-1. Pridajte nasledujúcu metódu do sekcie `private`:
+1. Do časti `private` pridajte nasledujúcu metódu:
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     }
     ```
 
-    Tento kód vytvára URL pre API tokenového vydavateľa pomocou lokality zdroja reči. Potom vytvára `HTTPClient` na vykonanie webového požiadavku, nastavuje ho na použitie WiFi klienta nakonfigurovaného s certifikátom tokenového vydavateľa. Nastavuje API kľúč ako hlavičku pre požiadavku. Potom vykonáva POST požiadavku na získanie certifikátu, opakuje pokus v prípade chyby. Nakoniec sa prístupový token vráti.
+    Tento kód zostaví URL rozhrania API na vydávanie tokenov pomocou umiestnenia zdroja reči. Potom vytvorí objekt `HTTPClient` na vykonanie webovej požiadavky a nakonfiguruje ho tak, aby používal klienta Wi-Fi nastaveného s certifikátom koncových bodov tokenov. K požiadavke pridá kľúč API ako hlavičku. Potom odošle požiadavku POST na získanie certifikátu a pri chybách ju opakuje. Nakoniec vráti prístupový token.
 
-1. Do sekcie `public` pridajte metódu na získanie prístupového tokenu. Táto metóda bude potrebná v neskorších lekciách na konverziu textu na reč.
+1. Do časti `public` pridajte metódu na získanie prístupového tokenu. Tá bude potrebná v neskorších lekciách na prevod textu na reč.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     }
     ```
 
-1. Do sekcie `public` pridajte metódu `init`, ktorá nastaví tokenového klienta:
+1. Do časti `public` pridajte metódu `init` na nastavenie klienta tokenov:
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     }
     ```
 
-    Táto metóda nastaví certifikát na WiFi klientovi a potom získa prístupový token.
+    Táto metóda nastaví certifikát klienta Wi-Fi a potom získa prístupový token.
 
-1. V súbore `main.cpp` pridajte tento nový hlavičkový súbor do direktív na zahrnutie:
+1. V súbore `main.cpp`pridajte tento nový súbor hlavičky medzi direktívy include:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Inicializujte triedu `SpeechToText` na konci funkcie `setup`, po volaní `mic.init`, ale pred tým, ako sa do sériového monitora zapíše `Ready`:
+1. Inicializujte triedu `SpeechToText` na konci funkcie `setup` , po volaní `mic.init` , ale predtým, ako sa `Ready` zapíše na sériový monitor:
 
     ```cpp
     speechToText.init();
     ```
 
-### Úloha - čítanie zvuku z flash pamäte
+### Úloha – čítanie zvuku z pamäte flash
 
-1. V predchádzajúcej časti tejto lekcie bol zvuk zaznamenaný do flash pamäte. Tento zvuk bude potrebné odoslať do REST API služby na rozpoznávanie reči, takže ho bude potrebné prečítať z flash pamäte. Nemôže byť načítaný do pamäťového bufferu, pretože by bol príliš veľký. Trieda `HTTPClient`, ktorá vykonáva REST požiadavky, môže streamovať dáta pomocou Arduino Stream - triedy, ktorá dokáže načítať dáta v malých blokoch a odosielať ich jeden po druhom ako súčasť požiadavky. Každé volanie `read` na stream vráti ďalší blok dát. Arduino stream môže byť vytvorený tak, aby čítal z flash pamäte. Vytvorte nový súbor s názvom `flash_stream.h` v priečinku `src` a pridajte do neho nasledujúci kód:
+1. V predchádzajúcej časti tejto lekcie sa zvuk zaznamenal do pamäte flash. Tento zvuk bude treba odoslať do rozhrania REST API služby Speech Services, preto ho treba načítať z pamäte flash. Nemožno ho načítať do vyrovnávacej pamäte v operačnej pamäti, pretože by bol príliš veľký. Trieda `HTTPClient` , ktorá vykonáva volania REST, dokáže prenášať údaje v prúde Arduino Stream – triede, ktorá načítava údaje po malých blokoch a odosiela ich po jednom v rámci požiadavky. Pri každom zavolaní metódy `read` prúdu vráti nasledujúci blok údajov. Možno vytvoriť prúd Arduino, ktorý bude čítať z pamäte flash. Vytvorte nový súbor s názvom `flash_stream.h` v priečinku `src` a pridajte doň nasledujúci kód:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     };
     ```
 
-    Tento kód deklaruje triedu `FlashStream`, ktorá je odvodená od Arduino triedy `Stream`. Táto trieda je abstraktná - odvodené triedy musia implementovať niekoľko metód, aby mohla byť trieda inštanciovaná, a tieto metódy sú definované v tejto triede.
+    Týmto sa deklaruje trieda `FlashStream` , odvodená od triedy Arduino `Stream` . Ide o abstraktnú triedu – odvodené triedy musia implementovať niekoľko metód, aby bolo možné vytvoriť ich inštanciu, a tieto metódy sú definované v tejto triede.
 
-    ✅ Viac o Arduino Streams si môžete prečítať v [dokumentácii Arduino Stream](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Pridajte nasledujúce polia do sekcie `private`:
+1. Do časti `private` pridajte nasledujúce polia:
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Tieto polia definujú dočasný buffer na ukladanie dát načítaných z flash pamäte, spolu s poľami na ukladanie aktuálnej pozície pri čítaní z bufferu, aktuálnej adresy na čítanie z flash pamäte a flash pamäťového zariadenia.
+    Týmto sa definuje dočasná vyrovnávacia pamäť na ukladanie údajov načítaných z pamäte flash spolu s poľami na uloženie aktuálnej pozície pri čítaní z vyrovnávacej pamäte, aktuálnej adresy na čítanie z pamäte flash a zariadenia s pamäťou flash.
 
-1. Do sekcie `private` pridajte nasledujúcu metódu:
+1. Do časti `private` pridajte nasledujúcu metódu:
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     }
     ```
 
-    Tento kód číta z flash pamäte na aktuálnej adrese a ukladá dáta do bufferu. Potom inkrementuje adresu, takže ďalšie volanie načíta ďalší blok pamäte. Buffer je veľký podľa najväčšieho bloku, ktorý `HTTPClient` odošle do REST API naraz.
+    Tento kód číta údaje z pamäte flash na aktuálnej adrese a ukladá ich do vyrovnávacej pamäte. Potom zvýši adresu, takže nasledujúce volanie načíta ďalší blok pamäte. Veľkosť vyrovnávacej pamäte sa určuje podľa najväčšieho bloku, ktorý `HTTPClient` odošle do rozhrania REST API naraz.
 
-    > 💁 Mazanie flash pamäte musí byť vykonané pomocou veľkosti zrna, čítanie však nie.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. Do sekcie `public` tejto triedy pridajte konštruktor:
+1. Do časti `public` tejto triedy pridajte konštruktor:
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     }
     ```
 
-    Tento konštruktor nastaví všetky polia na začiatok čítania z flash pamäťového bloku a načíta prvý blok dát do bufferu.
+    Tento konštruktor nastaví všetky polia tak, aby sa začalo čítať od začiatku bloku pamäte flash, a načíta prvý blok údajov do vyrovnávacej pamäte.
 
-1. Implementujte metódu `write`. Tento stream bude iba čítať dáta, takže táto metóda môže nič nerobiť a vrátiť 0:
+1. Implementujte metódu `write` . Tento prúd bude slúžiť iba na čítanie údajov, takže táto metóda nemusí nič robiť a môže vrátiť hodnotu 0:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     }
     ```
 
-1. Implementujte metódu `peek`. Táto metóda vráti dáta na aktuálnej pozícii bez posunutia streamu. Opakované volanie `peek` vždy vráti rovnaké dáta, pokiaľ sa zo streamu nečítajú nové dáta.
+1. Implementujte metódu `peek` . Táto metóda vráti údaje na aktuálnej pozícii bez posunutia prúdu. Opakované volanie metódy `peek` vždy vráti tie isté údaje, pokiaľ sa z prúdu neprečítajú žiadne údaje.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     }
     ```
 
-1. Implementujte funkciu `available`. Táto funkcia vráti, koľko bajtov je možné prečítať zo streamu, alebo -1, ak je stream dokončený. Pre túto triedu bude maximálne dostupné množstvo nie viac ako veľkosť bloku HTTP klienta. Keď tento stream používa HTTP klient, volá túto funkciu, aby zistil, koľko dát je dostupných, a potom požaduje toľko dát na odoslanie do REST API. Nechceme, aby každý blok bol väčší ako veľkosť bloku HTTP klienta, takže ak je dostupné viac, vráti sa veľkosť bloku. Ak je dostupné menej, vráti sa dostupné množstvo. Keď sú všetky dáta streamované, vráti sa -1.
+1. Implementujte funkciu `available` . Táto funkcia vráti počet bajtov, ktoré možno z prúdu prečítať, alebo hodnotu -1, ak je prúd dokončený. V tejto triede nebude maximálna dostupná veľkosť väčšia než veľkosť bloku klienta HTTPClient. Keď sa tento prúd použije v klientovi HTTP, zavolá túto funkciu, aby zistil, koľko údajov je dostupných, a potom požiada o také množstvo údajov, ktoré odošle do rozhrania REST API. Nechceme, aby bol ktorýkoľvek blok väčší než veľkosť bloku klienta HTTP, takže ak je dostupných viac údajov, vráti sa veľkosť bloku. Ak ich je menej, vráti sa dostupné množstvo. Po prenesení všetkých údajov sa vráti hodnota -1.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     }
     ```
 
-1. Implementujte metódu `read`, ktorá vráti ďalší bajt z bufferu a inkrementuje pozíciu. Ak pozícia presiahne veľkosť bufferu, buffer sa naplní ďalším blokom z flash pamäte a pozícia sa resetuje.
+1. Implementujte metódu `read` , ktorá vráti nasledujúci bajt z vyrovnávacej pamäte a zvýši pozíciu. Ak pozícia prekročí veľkosť vyrovnávacej pamäte, naplní sa ďalším blokom z pamäte flash a pozícia sa vynuluje.
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     }
     ```
 
-1. V hlavičkovom súbore `speech_to_text.h` pridajte direktívu na zahrnutie tohto nového hlavičkového súboru:
+1. Do súboru hlavičky `speech_to_text.h` pridajte direktívu include pre tento nový súbor hlavičky:
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Úloha - konverzia reči na text
+### Úloha – prevod reči na text
 
-1. Reč môže byť konvertovaná na text odoslaním zvuku do služby na rozpoznávanie reči cez REST API. Toto REST API má iný certifikát ako tokenový vydavateľ, takže pridajte nasledujúci kód do hlavičkového súboru `config.h`, aby ste definovali tento certifikát:
+1. Reč možno previesť na text odoslaním zvuku do služby Speech Service cez rozhranie REST API. Toto rozhranie REST API používa iný certifikát než služba vydávajúca tokeny, preto pridajte do súboru `config.h` hlavičky nasledujúci kód, ktorým definujete tento certifikát:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Pridajte konštantu do tohto súboru pre URL služby na rozpoznávanie reči bez lokality. Táto URL bude neskôr kombinovaná s lokalitou a jazykom na získanie úplnej URL.
+1. Do tohto súboru pridajte konštantu pre URL služby reči bez umiestnenia. Neskôr sa skombinuje s umiestnením a jazykom, aby vznikla úplná URL.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. V hlavičkovom súbore `speech_to_text.h`, v sekcii `private` triedy `SpeechToText`, definujte pole pre WiFi klienta používajúceho certifikát služby na rozpoznávanie reči:
+1. Do súboru `speech_to_text.h` hlavičky, do časti `private` triedy `SpeechToText` pridajte pole pre klienta Wi-Fi používajúceho certifikát služby reči:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. V metóde `init` nastavte certifikát na tomto WiFi klientovi:
+1. V metóde `init` nastavte certifikát pre tohto klienta Wi-Fi:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Do sekcie `public` triedy `SpeechToText` pridajte metódu na konverziu reči na text:
+1. Do časti `public` triedy `SpeechToText` pridajte nasledujúci kód, ktorým definujete metódu na prevod reči na text:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     }
     ```
 
-1. Pridajte nasledujúci kód do tejto metódy na vytvorenie HTTP klienta používajúceho WiFi klienta nakonfigurovaného s certifikátom služby na rozpoznávanie reči a používajúceho URL služby nastavenú s lokalitou a jazykom:
+1. Do tejto metódy pridajte nasledujúci kód na vytvorenie klienta HTTP, ktorý používa klienta Wi-Fi nakonfigurovaného s certifikátom služby reči a URL služby reči nastavenú pomocou umiestnenia a jazyka:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     httpClient.begin(_speech_client, url);
     ```
 
-1. Na pripojenie je potrebné nastaviť niektoré hlavičky:
+1. V pripojení treba nastaviť niekoľko hlavičiek:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Tieto hlavičky nastavujú autorizáciu pomocou prístupového tokenu, formát zvuku pomocou vzorkovacej frekvencie a nastavujú, že klient očakáva výsledok vo formáte JSON.
+    Týmto sa nastavia hlavičky pre autorizáciu pomocou prístupového tokenu a formát zvuku pomocou vzorkovacej frekvencie a určí sa, že klient očakáva výsledok vo formáte JSON.
 
-1. Po tomto pridajte nasledujúci kód na vykonanie REST API požiadavky:
+1. Potom pridajte nasledujúci kód na vykonanie volania rozhrania REST API:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     Serial.println("Speech sent!");
     ```
 
-    Tento kód vytvára `FlashStream` a používa ho na streamovanie dát do REST API.
+    Týmto sa vytvorí objekt `FlashStream` a použije sa na prenos údajov do rozhrania REST API.
 
-1. Pod týmto kódom pridajte nasledujúci kód:
+1. Nižšie pridajte nasledujúci kód:
 
     ```cpp
     String text = "";
@@ -483,15 +483,15 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     }
     ```
 
-    Tento kód kontroluje odpovedný kód.
+    Tento kód skontroluje kód odpovede.
 
-    Ak je to 200, kód pre úspech, výsledok sa načíta, dekóduje z JSON a vlastnosť `DisplayText` sa nastaví do premennej `text`. Toto je vlastnosť, v ktorej je vrátená textová verzia reči.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Ak je odpovedný kód 401, prístupový token vypršal (tieto tokeny platia iba 10 minút). Požiada sa o nový prístupový token a požiadavka sa vykoná znova.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    Inak sa chyba odošle do sériového monitora a `text` zostane prázdny.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Na koniec tejto metódy pridajte nasledujúci kód na zatvorenie HTTP klienta a vrátenie textu:
+1. Na koniec tejto metódy pridajte nasledujúci kód, ktorý ukončí klienta HTTP a vráti text:
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     return text;
     ```
 
-1. V súbore `main.cpp` zavolajte novú metódu `convertSpeechToText` vo funkcii `processAudio`, potom vypíšte reč do sériového monitora:
+1. V súbore `main.cpp` zavolajte túto novú metódu `convertSpeechToText` vo funkcii `processAudio` a potom vypíšte rozpoznanú reč na sériový monitor:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Zostavte tento kód, nahrajte ho do vášho Wio Terminalu a otestujte ho cez sériový monitor. Keď uvidíte `Ready` v sériovom monitore, stlačte tlačidlo C (to na ľavej strane, najbližšie k vypínaču) a hovorte. 4 sekundy zvuku budú zachytené a následne konvertované na text.
+1. Zostavte tento kód, nahrajte ho do zariadenia Wio Terminal a otestujte ho pomocou sériového monitora. Keď sa na sériovom monitore zobrazí `Ready` stlačte tlačidlo C (to vľavo, najbližšie k vypínaču)a hovorte. Zaznamenajú sa 4 sekundy zvuku a potom sa prevedú na text.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal).
+> 💁 Tento kód nájdete v priečinku [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) .
 
-😀 Váš program na prevod reči na text bol úspešný!
+😀 Váš program na prevod reči na text úspešne funguje!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

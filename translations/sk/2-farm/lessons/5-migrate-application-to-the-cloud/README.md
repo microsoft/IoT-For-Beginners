@@ -1,92 +1,93 @@
-# Migrujte logiku svojej aplikácie do cloudu
+# Migrujte logiku aplikácie do cloudu
 
-![Prehľad tejto lekcie v sketchnote](../../../../../translated_images/sk/lesson-9.dfe99c8e891f48e1.webp)
+![Prehľad tejto lekcie vo forme sketchnotu](../../../../../translated_images/sk/lesson-9.dfe99c8e891f48e1.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknite na obrázok pre väčšiu verziu.
+> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázok zobrazíte väčšiu verziu.
 
-Táto lekcia bola súčasťou [IoT for Beginners Project 2 - Digital Agriculture series](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) od [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Ovládajte svoje IoT zariadenie pomocou serverless kódu](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
+Táto lekcia bola súčasťou série [Projekt 2 pre začiatočníkov v IoT – Digitálne poľnohospodárstvo](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) od [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-## Kvíz pred prednáškou
+[![Ovládajte svoje IoT zariadenie pomocou bezserverového kódu](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
 
-[Kvíz pred prednáškou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
+## Kvíz pred lekciou
+
+[Kvíz pred lekciou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
 
 ## Úvod
 
-V poslednej lekcii ste sa naučili, ako pripojiť monitorovanie vlhkosti pôdy rastlín a ovládanie relé k cloudovej IoT službe. Ďalším krokom je presunúť serverový kód, ktorý riadi načasovanie relé, do cloudu. V tejto lekcii sa naučíte, ako to urobiť pomocou serverless funkcií.
+V predchádzajúcej lekcii ste sa naučili pripojiť monitorovanie vlhkosti pôdy vo vašej rastline a ovládanie relé ku cloudovej službe IoT. Ďalším krokom je presunúť kód servera, ktorý riadi časovanie relé, do cloudu. V tejto lekcii sa naučíte, ako to urobiť pomocou bezserverových funkcií.
 
-V tejto lekcii sa budeme venovať:
+V tejto lekcii sa budeme venovať týmto témam:
 
-* [Čo je serverless?](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Vytvorenie serverless aplikácie](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Vytvorenie triggeru udalostí IoT Hubu](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Odosielanie požiadaviek na priame metódy zo serverless kódu](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Nasadenie serverless kódu do cloudu](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
+* [Čo znamená bezserverový?](#what-is-serverless)
+* [Vytvorenie bezserverovej aplikácie](#create-a-serverless-application)
+* [Vytvorenie spúšťača udalostí IoT Hub](#create-an-iot-hub-event-trigger)
+* [Odosielanie požiadaviek na priame metódy z bezserverového kódu](#send-direct-method-requests-from-serverless-code)
+* [Nasadenie bezserverového kódu do cloudu](#deploy-your-serverless-code-to-the-cloud)
 
-## Čo je serverless?
+## Čo znamená bezserverový?
 
-Serverless, alebo serverless computing, zahŕňa vytváranie malých blokov kódu, ktoré sa spúšťajú v cloude ako reakcia na rôzne typy udalostí. Keď sa udalosť stane, váš kód sa spustí a dostane údaje o udalosti. Tieto udalosti môžu pochádzať z rôznych zdrojov, vrátane webových požiadaviek, správ v rade, zmien údajov v databáze alebo správ odoslaných IoT zariadeniami do IoT služby.
+Bezserverové výpočty zahŕňajú vytváranie malých blokov kódu, ktoré sa spúšťajú v cloude v reakcii na rôzne druhy udalostí. Keď nastane udalosť, spustí sa váš kód a odovzdajú sa mu údaje o tejto udalosti. Udalosti môžu pochádzať z mnohých rôznych zdrojov vrátane webových požiadaviek, správ vložených do frontu, zmien údajov v databáze alebo správ odoslaných zariadeniami IoT do služby IoT.
 
-![Udalosti odosielané z IoT služby do serverless služby, všetky spracované naraz viacerými funkciami](../../../../../translated_images/sk/iot-messages-to-serverless.0194da1cc0732bb7.webp)
+![Udalosti odosielané zo služby IoT do bezserverovej služby, ktoré sú všetky spracovávané naraz viacerými spúšťanými funkciami](../../../../../translated_images/sk/iot-messages-to-serverless.0194da1cc0732bb7.webp)
 
-> 💁 Ak ste už používali databázové triggery, môžete si to predstaviť ako podobný koncept, kód spúšťaný udalosťou, ako je napríklad vloženie riadku.
+> 💁 Ak ste už používali databázové spúšťače, môžete si to predstaviť ako rovnaký princíp: kód sa spustí na základe udalosti, napríklad vloženia riadka.
 
-![Keď sa naraz odošle veľa udalostí, serverless služba sa škáluje tak, aby ich všetky spracovala naraz](../../../../../translated_images/sk/serverless-scaling.f8c769adf0413fd1.webp)
+![Keď sa naraz odošle veľa udalostí, bezserverová služba sa škáluje tak, aby ich všetky spracovala súčasne](../../../../../translated_images/sk/serverless-scaling.f8c769adf0413fd1.webp)
 
-Váš kód sa spúšťa iba vtedy, keď sa udalosť stane, inak nie je aktívny. Udalosť sa stane, váš kód sa načíta a spustí. To robí serverless veľmi škálovateľným - ak sa naraz stane veľa udalostí, poskytovateľ cloudu môže spustiť vašu funkciu toľkokrát, koľko je potrebné, na dostupných serveroch. Nevýhodou je, že ak potrebujete zdieľať informácie medzi udalosťami, musíte ich uložiť niekde, napríklad do databázy, namiesto ukladania do pamäte.
+Váš kód sa spustí iba vtedy, keď nastane udalosť; inokedy sa neudržiava v činnosti. Nastane udalosť, kód sa načíta a spustí. Vďaka tomu sa bezserverové riešenie veľmi dobre škáluje – ak sa naraz vyskytne veľa udalostí, poskytovateľ cloudu môže vašu funkciu spustiť toľkokrát, koľkokrát potrebujete, súčasne na ľubovoľných dostupných serveroch. Nevýhodou je, že ak potrebujete zdieľať informácie medzi udalosťami, musíte ich niekam uložiť, napríklad do databázy, namiesto toho, aby ste ich uchovávali v pamäti.
 
-Váš kód je napísaný ako funkcia, ktorá prijíma podrobnosti o udalosti ako parameter. Na písanie týchto serverless funkcií môžete použiť širokú škálu programovacích jazykov.
+Kód napíšete ako funkciu, ktorá ako parameter prijíma podrobnosti o udalosti. Na písanie týchto bezserverových funkcií môžete použiť širokú škálu programovacích jazykov.
 
-> 🎓 Serverless sa tiež označuje ako Funkcie ako služba (FaaS), pretože každý trigger udalosti je implementovaný ako funkcia v kóde.
+> 🎓 Bezserverové riešenie sa označuje aj ako Functions as a Service (FaaS) pretože každý spúšťač udalosti je implementovaný ako funkcia v kóde.
 
-Napriek názvu serverless skutočne používa servery. Názov je odvodený od toho, že ako vývojár sa nestaráte o servery potrebné na spustenie vášho kódu, ale len o to, že váš kód sa spustí ako reakcia na udalosť. Poskytovateľ cloudu má serverless *runtime*, ktorý spravuje prideľovanie serverov, sieť, úložisko, CPU, pamäť a všetko ostatné potrebné na spustenie vášho kódu. Tento model znamená, že neplatíte za server, ale za čas, počas ktorého váš kód beží, a za množstvo použitej pamäte.
+Napriek svojmu názvu bezserverové riešenie v skutočnosti používa servery. Tento názov vychádza z toho, že ako vývojár sa nemusíte starať o servery potrebné na spustenie kódu; záleží vám iba na tom, aby sa váš kód spustil v reakcii na udalosť. Poskytovateľ cloudu ponúka bezserverové *prostredie runtime* ktoré spravuje prideľovanie serverov, siete, úložiska, procesora, pamäte a všetkého ostatného potrebného na spustenie vášho kódu. Pri tomto modeli neplatíte za každý server, pretože žiadny server nevlastníte. Platíte za čas, počas ktorého váš kód beží, a za množstvo použitej pamäte.
 
-> 💰 Serverless je jeden z najlacnejších spôsobov, ako spustiť kód v cloude. Napríklad, v čase písania tohto textu, jeden poskytovateľ cloudu umožňuje všetkým vašim serverless funkciám vykonať kombinovane 1 000 000 krát mesačne predtým, než vám začne účtovať, a potom účtuje 0,20 USD za každých 1 000 000 vykonaní. Keď váš kód nebeží, neplatíte.
+> 💰 Bezserverové riešenie patrí medzi najlacnejšie spôsoby spúšťania kódu v cloude. Napríklad v čase písania tohto textu jeden poskytovateľ cloudu umožňuje, aby sa všetky vaše bezserverové funkcie spustili spolu 1 000 000-krát mesačne, kým vám začne účtovať poplatky. Potom vám bude účtovať$0,20 za každých 1 000 000 spustení. Keď váš kód nebeží, nič neplatíte.
 
-Ako IoT vývojár je serverless model ideálny. Môžete napísať funkciu, ktorá sa spustí ako reakcia na správy odoslané z akéhokoľvek IoT zariadenia pripojeného k vašej cloudovej IoT službe. Váš kód spracuje všetky odoslané správy, ale bude bežať iba vtedy, keď to bude potrebné.
+Pre vývojára IoT je bezserverový model ideálny. Môžete napísať funkciu, ktorá sa zavolá v reakcii na správy odoslané z ľubovoľného zariadenia IoT pripojeného k vašej cloudovej službe IoT. Váš kód spracuje všetky odoslané správy, ale bude bežať iba vtedy, keď to bude potrebné.
 
-✅ Pozrite sa späť na kód, ktorý ste napísali ako serverový kód počúvajúci správy cez MQTT. Ako by mohol tento kód bežať v cloude pomocou serverless? Ako si myslíte, že by sa kód mohol zmeniť, aby podporoval serverless computing?
+✅ Pozrite sa na kód, ktorý ste napísali ako kód servera počúvajúci správy cez MQTT. Ako by mohol fungovať v cloude pomocou bezserverového riešenia? Ako by sa podľa vás musel kód zmeniť, aby podporoval bezserverové výpočty?
 
-> 💁 Serverless model sa presúva aj do iných cloudových služieb okrem spúšťania kódu. Napríklad serverless databázy sú dostupné v cloude s cenovým modelom serverless, kde platíte za každú požiadavku na databázu, ako je dotaz alebo vloženie, zvyčajne na základe toho, koľko práce je potrebné na obsluhu požiadavky. Napríklad jednoduchý výber jedného riadku podľa primárneho kľúča bude stáť menej ako komplikovaná operácia spájajúca mnoho tabuliek a vracajúca tisíce riadkov.
+> 💁 Bezserverový model sa rozširuje aj na ďalšie cloudové služby, nielen na spúšťanie kódu. V cloude sú napríklad dostupné bezserverové databázy s cenovým modelom, pri ktorom platíte za každú požiadavku voči databáze, napríklad dopyt alebo vloženie údajov. Cena sa zvyčajne odvíja od množstva práce potrebnej na spracovanie požiadavky. Napríklad výber jedného riadka podľa primárneho kľúča bude stáť menej než zložitá operácia, ktorá spája viacero tabuliek a vracia tisíce riadkov.
 
-## Vytvorenie serverless aplikácie
+## Vytvorenie bezserverovej aplikácie
 
-Serverless computing služba od Microsoftu sa nazýva Azure Functions.
+Bezserverová výpočtová služba od spoločnosti Microsoft sa nazýva Azure Functions.
 
 ![Logo Azure Functions](../../../../../translated_images/sk/azure-functions-logo.1cfc8e3204c9c44a.webp)
 
-Krátke video nižšie poskytuje prehľad Azure Functions.
+Krátke video nižšie predstavuje Azure Functions
 
-[![Prehľad Azure Functions](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
+[![Prehľadové video o Azure Functions](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
 
-> 🎥 Kliknite na obrázok vyššie pre sledovanie videa.
+> 🎥 Kliknutím na obrázok vyššie si pozriete video
 
-✅ Venujte chvíľu výskumu a prečítajte si prehľad Azure Functions v [dokumentácii Microsoft Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
+✅ Venujte chvíľu prieskumu a prečítajte si prehľad služby Azure Functions v dokumentácii [Microsoft Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
 
-Na písanie Azure Functions začnete s aplikáciou Azure Functions v jazyku podľa vášho výberu. Azure Functions podporuje Python, JavaScript, TypeScript, C#, F#, Java a Powershell. V tejto lekcii sa naučíte, ako napísať aplikáciu Azure Functions v Pythone.
+Ak chcete písať funkcie Azure, začnite vytvorením aplikácie Azure Functions v jazyku podľa vlastného výberu. Azure Functions štandardne podporuje jazyky Python, JavaScript, TypeScript, C#, F#, Java a Powershell. V tejto lekcii sa naučíte vytvárať aplikáciu Azure Functions v jazyku Python.
 
-> 💁 Azure Functions tiež podporuje vlastné handlery, takže môžete písať svoje funkcie v akomkoľvek jazyku, ktorý podporuje HTTP požiadavky, vrátane starších jazykov, ako je COBOL.
+> 💁 Azure Functions podporuje aj vlastné obslužné programy, takže funkcie môžete písať v ľubovoľnom jazyku, ktorý podporuje požiadavky HTTP, vrátane starších jazykov, ako je COBOL.
 
-Aplikácie funkcií pozostávajú z jednej alebo viacerých *triggerov* - funkcií, ktoré reagujú na udalosti. Môžete mať viacero triggerov v jednej aplikácii funkcií, ktoré zdieľajú spoločnú konfiguráciu. Napríklad v konfiguračnom súbore vašej aplikácie funkcií môžete mať detaily pripojenia k IoT Hubu a všetky funkcie v aplikácii môžu toto pripojenie použiť na počúvanie udalostí.
+Aplikácie Functions pozostávajú z jedného alebo viacerých *spúšťačov* – funkcií, ktoré reagujú na udalosti. V jednej aplikácii Functions môžete mať viacero spúšťačov, ktoré zdieľajú spoločnú konfiguráciu. Napríklad v konfiguračnom súbore aplikácie Functions môžete uviesť podrobnosti o pripojení k službe IoT Hub a všetky funkcie v aplikácii ich môžu použiť na pripojenie a počúvanie udalostí.
 
-### Úloha - inštalácia nástrojov Azure Functions
+### Úloha – inštalácia nástrojov Azure Functions
 
-> V čase písania tohto textu nástroje Azure Functions nie sú plne funkčné na Apple Silicon s projektmi v Pythone. Budete musieť použiť Mac s Intel procesorom, Windows PC alebo Linux PC.
+> V čase písania tohto textu nástroje Azure Functions na prácu s kódom nefungujú správne na počítačoch Apple Silicon pri projektoch v jazyku Python. Namiesto toho budete potrebovať počítač Mac s procesorom Intel, počítač so systémom Windows alebo počítač so systémom Linux.
 
-Jednou z výhod Azure Functions je, že ich môžete spustiť lokálne. Rovnaký runtime, ktorý sa používa v cloude, môže bežať na vašom počítači, čo vám umožňuje písať kód, ktorý reaguje na IoT správy, a spustiť ho lokálne. Dokonca môžete debugovať svoj kód počas spracovania udalostí. Keď budete spokojní so svojím kódom, môžete ho nasadiť do cloudu.
+Jednou zo skvelých funkcií Azure Functions je možnosť spúšťať ich lokálne. Rovnaké prostredie runtime, aké sa používa v cloude, môžete spustiť aj na svojom počítači. Môžete tak písať kód reagujúci na správy IoT a spúšťať ho lokálne. Počas spracovania udalostí môžete svoj kód dokonca aj ladiť. Keď budete s kódom spokojní, môžete ho nasadiť do cloudu.
 
-Nástroje Azure Functions sú dostupné ako CLI, známe ako Azure Functions Core Tools.
+Nástroje Azure Functions sú dostupné ako rozhranie príkazového riadka s názvom Azure Functions Core Tools.
 
-1. Nainštalujte Azure Functions Core Tools podľa pokynov v [dokumentácii Azure Functions Core Tools](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn).
+1. Nainštalujte si nástroje Azure Functions Core Tools podľa pokynov v dokumentácii [Azure Functions Core Tools](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn)
 
-1. Nainštalujte rozšírenie Azure Functions pre VS Code. Toto rozšírenie poskytuje podporu pre vytváranie, debugovanie a nasadzovanie Azure Functions. Pozrite si [dokumentáciu rozšírenia Azure Functions](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) pre pokyny na inštaláciu tohto rozšírenia vo VS Code.
+1. Nainštalujte rozšírenie Azure Functions pre VS Code. Toto rozšírenie poskytuje podporu na vytváranie, ladenie a nasadzovanie funkcií Azure. Pozrite si [dokumentáciu k rozšíreniu Azure Functions](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) s pokynmi na inštaláciu tohto rozšírenia vo VS Code.
 
-Keď nasadíte svoju aplikáciu Azure Functions do cloudu, bude potrebovať malé množstvo cloudového úložiska na ukladanie vecí, ako sú aplikačné súbory a log súbory. Keď spustíte svoju aplikáciu funkcií lokálne, stále sa musíte pripojiť k cloudovému úložisku, ale namiesto použitia skutočného cloudového úložiska môžete použiť emulátor úložiska nazývaný [Azurite](https://github.com/Azure/Azurite). Tento emulátor beží lokálne, ale správa sa ako cloudové úložisko.
+Pri nasadení aplikácie Azure Functions do cloudu potrebuje aplikácia malé množstvo cloudového úložiska na ukladanie položiek, ako sú súbory aplikácie a súbory denníka. Aj pri lokálnom spúšťaní aplikácie Functions sa musíte pripojiť ku cloudovému úložisku, ale namiesto skutočného cloudového úložiska môžete použiť emulátor úložiska s názvom [Azurite](https://github.com/Azure/Azurite). Beží lokálne, ale správa sa ako cloudové úložisko.
 
-> 🎓 V Azure je úložisko, ktoré Azure Functions používa, Azure Storage Account. Tieto účty môžu ukladať súbory, blob, údaje v tabuľkách alebo údaje v radoch. Jeden úložný účet môžete zdieľať medzi mnohými aplikáciami, ako je aplikácia funkcií a webová aplikácia.
+> 🎓 V Azure sa úložisko používané službou Azure Functions nazýva Azure Storage Account. Tieto účty môžu ukladať súbory, objekty blob, údaje v tabuľkách alebo údaje vo frontoch. Jeden účet úložiska môžete zdieľať medzi viacerými aplikáciami, napríklad medzi aplikáciou Functions a webovou aplikáciou.
 
-1. Azurite je aplikácia v Node.js, takže budete musieť nainštalovať Node.js. Návod na stiahnutie a inštaláciu nájdete na [webovej stránke Node.js](https://nodejs.org/). Ak používate Mac, môžete ho tiež nainštalovať cez [Homebrew](https://formulae.brew.sh/formula/node).
+1. Azurite je aplikácia Node.js, preto si budete musieť nainštalovať Node.js. Pokyny na stiahnutie a inštaláciu nájdete na webovej lokalite [Node.js](https://nodejs.org/). Ak používate Mac, môžete ho nainštalovať aj pomocou [Homebrew](https://formulae.brew.sh/formula/node).
 
 1. Nainštalujte Azurite pomocou nasledujúceho príkazu (`npm` je nástroj, ktorý sa nainštaluje spolu s Node.js):
 
@@ -94,19 +95,19 @@ Keď nasadíte svoju aplikáciu Azure Functions do cloudu, bude potrebovať mal�
     npm install -g azurite
     ```
 
-1. Vytvorte priečinok nazvaný `azurite` pre Azurite na ukladanie údajov:
+1. Vytvorte priečinok s názvom `azurite` ktorý bude Azurite používať na ukladanie údajov:
 
     ```sh
     mkdir azurite
     ```
 
-1. Spustite Azurite a odovzdajte mu tento nový priečinok:
+1. Spustite Azurite a zadajte mu tento nový priečinok:
 
     ```sh
     azurite --location azurite
     ```
 
-    Emulátor úložiska Azurite sa spustí a bude pripravený na pripojenie lokálneho runtime funkcií.
+    Emulátor úložiska Azurite sa spustí a bude pripravený na pripojenie k lokálnemu prostrediu runtime Functions.
 
     ```output
     ➜  ~ azurite --location azurite  
@@ -118,18 +119,18 @@ Keď nasadíte svoju aplikáciu Azure Functions do cloudu, bude potrebovať mal�
     Azurite Table service is successfully listening at http://127.0.0.1:10002
     ```
 
-### Úloha - vytvorenie projektu Azure Functions
+### Úloha – vytvorenie projektu Azure Functions
 
-CLI Azure Functions môže byť použité na vytvorenie novej aplikácie funkcií.
+Rozhranie Azure Functions CLI možno použiť na vytvorenie novej aplikácie Functions.
 
-1. Vytvorte priečinok pre svoju aplikáciu funkcií a prejdite do neho. Nazvite ho `soil-moisture-trigger`.
+1. Vytvorte priečinok pre aplikáciu Functions a prejdite doň. Pomenujte ho `soil-moisture-trigger`
 
     ```sh
     mkdir soil-moisture-trigger
     cd soil-moisture-trigger
     ```
 
-1. Vytvorte virtuálne prostredie Pythonu v tomto priečinku:
+1. V tomto priečinku vytvorte virtuálne prostredie Pythonu:
 
     ```sh
     python3 -m venv .venv
@@ -137,8 +138,8 @@ CLI Azure Functions môže byť použité na vytvorenie novej aplikácie funkci�
 
 1. Aktivujte virtuálne prostredie:
 
-    * Na Windows:
-        * Ak používate Command Prompt alebo Command Prompt cez Windows Terminal, spustite:
+    * V systéme Windows:
+        * Ak používate príkazový riadok alebo príkazový riadok v aplikácii Windows Terminal, spustite:
 
             ```cmd
             .venv\Scripts\activate.bat
@@ -150,15 +151,15 @@ CLI Azure Functions môže byť použité na vytvorenie novej aplikácie funkci�
             .\.venv\Scripts\Activate.ps1
             ```
 
-    * Na macOS alebo Linux spustite:
+    * V systéme macOS alebo Linux spustite:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Tieto príkazy by mali byť spustené z rovnakého miesta, kde ste spustili príkaz na vytvorenie virtuálneho prostredia. Nikdy nebudete musieť prejsť do priečinka `.venv`, vždy by ste mali spustiť príkaz na aktiváciu a akékoľvek príkazy na inštaláciu balíkov alebo spustenie kódu z priečinka, kde ste vytvorili virtuálne prostredie.
+    > 💁 Tieto príkazy spúšťajte z rovnakého umiestnenia, z ktorého ste spustili príkaz na vytvorenie virtuálneho prostredia. Nikdy nebudete musieť prejsť do priečinka `.venv` . Príkaz na aktiváciu, príkazy na inštaláciu balíkov aj príkazy na spúšťanie kódu vždy spúšťajte z priečinka, v ktorom ste vytvorili virtuálne prostredie.
 
-1. Spustite nasledujúci príkaz na vytvorenie aplikácie funkcií v tomto priečinku:
+1. Spustením nasledujúceho príkazu vytvorte v tomto priečinku aplikáciu Functions:
 
     ```sh
     func init --worker-runtime python soil-moisture-trigger
@@ -166,31 +167,31 @@ CLI Azure Functions môže byť použité na vytvorenie novej aplikácie funkci�
 
     Tým sa v aktuálnom priečinku vytvoria tri súbory:
 
-    * `host.json` - tento JSON dokument obsahuje nastavenia pre vašu aplikáciu funkcií. Nebudete musieť upravovať tieto nastavenia.
-    * `local.settings.json` - tento JSON dokument obsahuje nastavenia, ktoré vaša aplikácia používa pri lokálnom spustení, ako sú reťazce pripojenia k IoT Hubu. Tieto nastavenia sú iba lokálne a nemali by byť pridané do zdrojového kódu. Keď aplikáciu nasadíte do cloudu, tieto nastavenia sa nenasadia, namiesto toho sa vaše nastavenia načítajú z aplikačných nastavení. To bude pokryté neskôr v tejto lekcii.
-    * `requirements.txt` - toto je [Pip requirements file](https://pip.pypa.io/en/stable/user_guide/#requirements-files), ktorý obsahuje Pip balíky potrebné na spustenie vašej aplikácie funkcií.
+    * `host.json` - this JSON document contains settings for your Functions app. You won't need to modify these settings.
+    * `local.settings.json` - this JSON document contains settings your app would use when running locally, such as connection strings for your IoT Hub. These settings are local only, and should not be added to source code control. When you deploy the app to the cloud, these settings are not deployed, instead your settings are loaded from application settings. This will be covered later in this lesson.
+    * `requirements.txt` - this is a [Pip requirements file](https://pip.pypa.io/en/stable/user_guide/#requirements-files) that contains the Pip packages needed to run your Functions app.
 
-1. Súbor `local.settings.json` má nastavenie pre úložný účet, ktorý aplikácia funkcií použije. Toto nastavenie je predvolene prázdne, takže ho treba nastaviť. Na pripojenie k lokálnemu emulátoru úložiska Azurite nastavte túto hodnotu na:
+1. Súbor `local.settings.json` obsahuje nastavenie účtu úložiska, ktorý bude aplikácia Functions používať. Predvolená hodnota tohto nastavenia je prázdna, preto ju treba nastaviť. Ak sa chcete pripojiť k lokálnemu emulátoru úložiska Azurite, nastavte túto hodnotu takto:
 
     ```json
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     ```
 
-1. Nainštalujte potrebné Pip balíky pomocou súboru requirements:
+1. Nainštalujte potrebné balíky Pip pomocou súboru requirements:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Potrebné Pip balíky musia byť v tomto súbore, aby runtime aplikácie funkcií pri nasadení do cloudu mohol zabezpečiť inštaláciu správnych balíkov.
+    > 💁 Požadované balíky Pip musia byť uvedené v tomto súbore, aby prostredie runtime pri nasadení aplikácie Functions do cloudu mohlo zabezpečiť inštaláciu správnych balíkov.
 
-1. Na otestovanie, či všetko funguje správne, môžete spustiť runtime funkcií. Spustite nasledujúci príkaz:
+1. Ak chcete overiť, či všetko funguje správne, môžete spustiť prostredie runtime Functions. Urobíte to spustením nasledujúceho príkazu:
 
     ```sh
     func start
     ```
 
-    Uvidíte, že runtime sa spustí a oznámi, že nenašiel žiadne funkcie (triggery).
+    Uvidíte, ako sa prostredie runtime spustí a oznámi, že nenašlo žiadne úlohové funkcie (spúšťače).
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -202,10 +203,12 @@ CLI Azure Functions môže byť použité na vytvorenie novej aplikácie funkci�
     
     [2021-05-05T01:24:46.795Z] No job functions found.
     ```
-> ⚠️ Ak dostanete upozornenie na firewall, povoľte prístup, pretože aplikácia `func` potrebuje mať možnosť čítať a zapisovať do vašej siete.
-> ⚠️ Ak používate macOS, v výstupe sa môžu zobraziť varovania:
->
-> ```output
+
+    > ⚠️ Ak sa zobrazí upozornenie brány firewall, povoľte prístup, pretože aplikácia `func` potrebuje mať možnosť čítať údaje vo vašej sieti a zapisovať do nej.
+
+    > ⚠️ If you are using macOS, there may be warnings in the output:
+    >
+    > ```output
     > (.venv) ➜  soil-moisture-trigger func start
     > Found Python version 3.9.1 (python3).
     >
@@ -217,18 +220,18 @@ CLI Azure Functions môže byť použité na vytvorenie novej aplikácie funkci�
     > [2021-06-16T08:18:28.316Z] System.IO.FileSystem: Access to the path '/dev/shm/AzureFunctions' is denied. Operation not permitted.
     > [2021-06-16T08:18:30.361Z] No job functions found.
     > ```
->
-> Tieto varovania môžete ignorovať, pokiaľ sa aplikácia Functions správne spustí a zobrazí zoznam bežiacich funkcií. Ako je uvedené v [tomto vlákne na Microsoft Docs Q&A](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn), tieto varovania nie sú podstatné.
+    >
+    > Tieto upozornenia môžete ignorovať, ak sa aplikácia Functions správne spustí a zobrazí zoznam spustených funkcií. Ako sa uvádza v [tejto otázke na fóre Microsoft Docs Q&A](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) , upozornenie možno ignorovať.
 
 1. Zastavte aplikáciu Functions stlačením `ctrl+c`.
 
-1. Otvorte aktuálny priečinok vo VS Code, buď spustením VS Code a následným otvorením tohto priečinka, alebo spustením nasledujúceho príkazu:
+1. Otvorte aktuálny priečinok vo VS Code: buď spustite VS Code a potom v ňom otvorte tento priečinok, alebo spustite nasledujúci príkaz:
 
     ```sh
     code .
     ```
 
-    VS Code rozpozná váš projekt Functions a zobrazí upozornenie:
+    VS Code rozpozná váš projekt Functions a zobrazí upozornenie s textom:
 
     ```output
     Detected an Azure Functions Project in folder "soil-moisture-trigger" that may have been created outside of
@@ -237,27 +240,27 @@ CLI Azure Functions môže byť použité na vytvorenie novej aplikácie funkci�
 
     ![Upozornenie](../../../../../translated_images/sk/vscode-azure-functions-init-notification.bd19b49229963edb.webp)
 
-    V tomto upozornení vyberte **Áno**.
+    Select **Yes** from this notification.
 
-1. Uistite sa, že vo VS Code termináli beží Python virtuálne prostredie. Ak je to potrebné, ukončite ho a znova spustite.
+1. Uistite sa, že vo virtuálnom prostredí Pythonu v termináli VS Code pracujete. Ak je to potrebné, ukončite ho a znova spustite.
 
-## Vytvorenie triggera pre udalosti IoT Hubu
+## Vytvorenie spúšťača udalostí IoT Hub
 
-Aplikácia Functions je obal pre váš serverless kód. Na reagovanie na udalosti IoT Hubu môžete do tejto aplikácie pridať trigger pre IoT Hub. Tento trigger sa musí pripojiť k prúdu správ, ktoré sú odosielané do IoT Hubu, a reagovať na ne. Aby ste získali tento prúd správ, váš trigger sa musí pripojiť k *event hub kompatibilnému endpointu* IoT Hubu.
+Aplikácia Functions tvorí základ vášho serverless kódu. Ak chcete reagovať na udalosti IoT Hub, môžete do nej pridať spúšťač IoT Hub. Tento spúšťač sa musí pripojiť k prúdu správ odosielaných do IoT Hub a reagovať na ne. Na získanie tohto prúdu správ sa musí pripojiť ku *koncovému bodu IoT Hub kompatibilnému s Event Hub*.
 
-IoT Hub je založený na inej Azure službe s názvom Azure Event Hubs. Event Hubs umožňuje odosielať a prijímať správy, pričom IoT Hub pridáva funkcie špecifické pre IoT zariadenia. Spôsob pripojenia na čítanie správ z IoT Hubu je rovnaký ako pri použití Event Hubs.
+IoT Hub je založený na ďalšej službe Azure s názvom Azure Event Hubs. Event Hubs umožňuje odosielať a prijímať správy, pričom IoT Hub ju rozširuje o funkcie pre zariadenia IoT. Pri čítaní správ z IoT Hub sa pripájate rovnakým spôsobom ako pri používaní Event Hubs.
 
-✅ Urobte si prieskum: Prečítajte si prehľad Event Hubs v [dokumentácii Azure Event Hubs](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Ako sa základné funkcie porovnávajú s IoT Hubom?
+✅ Preskúmajte: Prečítajte si prehľad Event Hubs v [dokumentácii Azure Event Hubs](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Ako sa základné funkcie porovnávajú s IoT Hub?
 
-Aby sa IoT zariadenie mohlo pripojiť k IoT Hubu, musí použiť tajný kľúč, ktorý zabezpečí, že sa môžu pripojiť iba povolené zariadenia. To isté platí pri pripojení na čítanie správ – váš kód bude potrebovať pripojovací reťazec obsahujúci tajný kľúč spolu s detailmi o IoT Hube.
+Aby sa zariadenie IoT mohlo pripojiť k IoT Hub, musí použiť tajný kľúč, ktorý zabezpečuje, že sa môžu pripojiť iba povolené zariadenia. To isté platí pri pripájaní na čítanie správ: váš kód bude potrebovať pripájací reťazec obsahujúci tajný kľúč a údaje o IoT Hub.
 
-> 💁 Predvolený pripojovací reťazec, ktorý získate, má oprávnenia **iothubowner**, čo umožňuje akémukoľvek kódu, ktorý ho používa, plný prístup k IoT Hubu. Ideálne by ste sa mali pripojiť s najnižšou úrovňou potrebných oprávnení. Toto bude pokryté v ďalšej lekcii.
+> 💁 Predvolený pripájací reťazec, ktorý získate, má **iothubowner** oprávnenia, ktoré každému kódu používajúcemu tento reťazec poskytujú úplné oprávnenia v IoT Hub. Ideálne je pripájať sa s najnižšou potrebnou úrovňou oprávnení. Tomu sa bude venovať nasledujúca lekcia.
 
-Keď sa váš trigger pripojí, kód vo funkcii sa spustí pre každú správu odoslanú do IoT Hubu, bez ohľadu na to, ktoré zariadenie ju odoslalo. Trigger dostane správu ako parameter.
+Keď sa spúšťač pripojí, kód vo funkcii sa zavolá pri každej správe odoslanej do IoT Hub bez ohľadu na to, ktoré zariadenie ju odoslalo. Správa sa spúšťaču odovzdá ako parameter.
 
-### Úloha – získanie pripojovacieho reťazca pre event hub kompatibilný endpoint
+### Úloha – získanie pripájacieho reťazca koncového bodu kompatibilného s Event Hub
 
-1. V termináli VS Code spustite nasledujúci príkaz na získanie pripojovacieho reťazca pre event hub kompatibilný endpoint IoT Hubu:
+1. V termináli VS Code spustite nasledujúci príkaz na získanie pripájacieho reťazca koncového bodu IoT Hub kompatibilného s Event Hub:
 
     ```sh
     az iot hub connection-string show --default-eventhub \
@@ -265,31 +268,31 @@ Keď sa váš trigger pripojí, kód vo funkcii sa spustí pre každú správu o
                                       --hub-name <hub_name>
     ```
 
-    Nahraďte `<hub_name>` názvom, ktorý ste použili pre váš IoT Hub.
+    Nahraďte `<hub_name>` názvom, ktorý ste použili pre svoj IoT Hub.
 
-1. Vo VS Code otvorte súbor `local.settings.json`. Pridajte nasledujúcu hodnotu do sekcie `Values`:
+1. Vo VS Code otvorte súbor `local.settings.json` . Do sekcie `Values` pridajte nasledujúcu ďalšiu hodnotu:
 
     ```json
     "IOT_HUB_CONNECTION_STRING": "<connection string>"
     ```
 
-    Nahraďte `<connection string>` hodnotou z predchádzajúceho kroku. Aby bol JSON platný, budete musieť pridať čiarku za predchádzajúci riadok.
+    Nahraďte `<connection string>` hodnotou z predchádzajúceho kroku. Aby bol JSON platný, budete musieť za predchádzajúci riadok pridať čiarku.
 
-### Úloha – vytvorenie triggera pre udalosti
+### Úloha – vytvorenie spúšťača udalostí
 
-Teraz ste pripravení vytvoriť trigger pre udalosti.
+Teraz môžete vytvoriť spúšťač udalostí.
 
-1. V termináli VS Code spustite nasledujúci príkaz z priečinka `soil-moisture-trigger`:
+1. V termináli VS Code spustite z priečinka `soil-moisture-trigger` nasledujúci príkaz:
 
     ```sh
     func new --name iot-hub-trigger --template "Azure Event Hub trigger"
     ```
 
-    Tento príkaz vytvorí novú funkciu s názvom `iot-hub-trigger`. Trigger sa pripojí k event hub kompatibilnému endpointu IoT Hubu, takže môžete použiť trigger pre Event Hub. Neexistuje špecifický trigger pre IoT Hub.
+    Tým sa vytvorí nová funkcia s názvom `iot-hub-trigger`. Spúšťač sa pripojí ku koncovému bodu IoT Hub kompatibilnému s Event Hub, takže môžete použiť spúšťač Event Hub. Samostatný spúšťač IoT Hub neexistuje.
 
-Týmto sa v priečinku `soil-moisture-trigger` vytvorí priečinok s názvom `iot-hub-trigger`, ktorý obsahuje túto funkciu. Tento priečinok bude obsahovať nasledujúce súbory:
+Tým sa v priečinku `soil-moisture-trigger` vytvorí priečinok s názvom `iot-hub-trigger` , ktorý obsahuje túto funkciu. Tento priečinok bude obsahovať nasledujúce súbory:
 
-* `__init__.py` – Python súbor, ktorý obsahuje trigger, pričom používa štandardný názov súboru na označenie priečinka ako Python modulu.
+* `__init__.py` – súbor s kódom Pythonu obsahujúci spúšťač; používa štandardnú konvenciu názvov súborov Pythonu, aby sa z tohto priečinka stal modul Pythonu.
 
     Tento súbor bude obsahovať nasledujúci kód:
 
@@ -304,58 +307,58 @@ Týmto sa v priečinku `soil-moisture-trigger` vytvorí priečinok s názvom `io
                     event.get_body().decode('utf-8'))
     ```
 
-    Jadro triggera je funkcia `main`. Táto funkcia sa volá s udalosťami z IoT Hubu. Funkcia má parameter `event`, ktorý obsahuje `EventHubEvent`. Pri každej správe odoslanej do IoT Hubu sa táto funkcia zavolá a odovzdá správu ako `event` spolu s vlastnosťami, ktoré sú rovnaké ako anotácie, ktoré ste videli v predchádzajúcej lekcii.
+    Jadrom spúšťača je funkcia `main` . Práve táto funkcia sa volá s udalosťami z IoT Hub. Má parameter s názvom `event` , ktorý obsahuje `EventHubEvent`. Vždy, keď sa do IoT Hub odošle správa, táto funkcia sa zavolá a správa sa jej odovzdá ako `event`spolu s vlastnosťami, ktoré sú rovnaké ako anotácie z predchádzajúcej lekcie.
 
-    Jadro tejto funkcie zapisuje udalosť do logu.
+    The core of this function logs the event.
 
-* `function.json` – obsahuje konfiguráciu pre trigger. Hlavná konfigurácia je v sekcii `bindings`. Binding je termín pre spojenie medzi Azure Functions a inými Azure službami. Táto funkcia má vstupný binding na event hub – pripája sa na event hub a prijíma dáta.
+* `function.json` – obsahuje konfiguráciu spúšťača. Hlavná konfigurácia je v sekcii s názvom `bindings`. Väzba označuje spojenie medzi Azure Functions a inými službami Azure. Táto funkcia má vstupnú väzbu na Event Hub – pripája sa k nemu a prijíma údaje.
 
-    > 💁 Môžete mať aj výstupné bindingy, takže výstup funkcie sa odošle do inej služby. Napríklad môžete pridať výstupný binding do databázy a vrátiť udalosť IoT Hubu z funkcie, ktorá sa automaticky vloží do databázy.
+    > 💁 Môžete mať aj výstupné väzby, aby sa výstup funkcie odoslal do inej služby. Môžete napríklad pridať výstupnú väzbu na databázu a z funkcie vrátiť udalosť IoT Hub, ktorá sa automaticky vloží do databázy.
 
-    ✅ Urobte si prieskum: Prečítajte si o bindingoch v [dokumentácii o triggeroch a bindingoch Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
+    ✅ Preskúmajte: Prečítajte si o väzbách v [dokumentácii ku konceptom spúšťačov a väzieb Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
 
-    Sekcia `bindings` obsahuje konfiguráciu pre binding. Zaujímavé hodnoty sú:
+    Sekcia `bindings` obsahuje konfiguráciu väzby. Dôležité sú tieto hodnoty:
 
-  * `"type": "eventHubTrigger"` – určuje, že funkcia má počúvať udalosti z Event Hubu
-  * `"name": "events"` – názov parametra pre udalosti Event Hubu. Tento názov zodpovedá názvu parametra vo funkcii `main` v Python kóde.
-  * `"direction": "in"` – ide o vstupný binding, dáta z Event Hubu prichádzajú do funkcie
-  * `"connection": ""` – definuje názov nastavenia, z ktorého sa číta pripojovací reťazec. Pri lokálnom spustení sa toto nastavenie číta zo súboru `local.settings.json`.
+  * `"type": "eventHubTrigger"` – určuje, že funkcia má počúvať udalosti z Event Hub
+  * `"name": "events"` – názov parametra používaného pre udalosti Event Hub. Zodpovedá názvu parametra vo funkcii `main` v kóde Pythonu.
+  * `"direction": "in"` – ide o vstupnú väzbu, údaje z Event Hub vstupujú do funkcie
+  * `"connection": ""` – určuje názov nastavenia, z ktorého sa má načítať pripájací reťazec. Pri lokálnom spustení sa toto nastavenie načíta zo súboru `local.settings.json` .
 
-    > 💁 Pripojovací reťazec nemôže byť uložený v súbore `function.json`, musí byť čítaný z nastavení. Toto je na ochranu pred náhodným zverejnením pripojovacieho reťazca.
+    > 💁 Pripájací reťazec nemožno uložiť do súboru `function.json` , musí sa načítať z nastavení. Tým sa zabráni jeho náhodnému zverejneniu.
 
-1. Kvôli [chybe v šablóne Azure Functions](https://github.com/Azure/azure-functions-templates/issues/1250) má `function.json` nesprávnu hodnotu pre pole `cardinality`. Aktualizujte toto pole z hodnoty `many` na `one`:
+1. Kvôli [chybe v šablóne Azure Functions](https://github.com/Azure/azure-functions-templates/issues/1250)má `function.json` nesprávnu hodnotu v poli `cardinality` . Zmeňte hodnotu tohto poľa z `many` na `one`:
 
     ```json
     "cardinality": "one",
     ```
 
-1. Aktualizujte hodnotu `"connection"` v súbore `function.json`, aby ukazovala na novú hodnotu, ktorú ste pridali do súboru `local.settings.json`:
+1. Zmeňte hodnotu `"connection"` v súbore `function.json` tak, aby odkazovala na novú hodnotu, ktorú ste pridali do súboru `local.settings.json` :
 
     ```json
     "connection": "IOT_HUB_CONNECTION_STRING",
     ```
 
-    > 💁 Pamätajte – toto musí ukazovať na nastavenie, nie obsahovať samotný pripojovací reťazec.
+    > 💁 Pamätajte – musí odkazovať na nastavenie, nie obsahovať samotný pripájací reťazec.
 
-1. Pripojovací reťazec obsahuje hodnotu `eventHubName`, takže hodnota pre toto pole v súbore `function.json` musí byť vymazaná. Aktualizujte túto hodnotu na prázdny reťazec:
+1. Pripájací reťazec obsahuje hodnotu `eventHubName` , preto treba príslušnú hodnotu v súbore `function.json` vymazať. Zmeňte ju na prázdny reťazec:
 
     ```json
     "eventHubName": "",
     ```
 
-### Úloha – spustenie triggera pre udalosti
+### Úloha – spustenie spúšťača udalostí
 
-1. Uistite sa, že nemonitorujete udalosti IoT Hubu. Ak je tento monitor spustený súčasne s aplikáciou Functions, aplikácia Functions sa nebude môcť pripojiť a spracovať udalosti.
+1. Uistite sa, že monitor udalostí IoT Hub nie je spustený. Ak beží súčasne s aplikáciou Functions, aplikácia sa nebude môcť pripojiť a spracovávať udalosti.
 
-    > 💁 Viacero aplikácií sa môže pripojiť k endpointom IoT Hubu pomocou rôznych *consumer groups*. Tieto budú pokryté v neskoršej lekcii.
+    > 💁 K koncovým bodom IoT Hub sa môže pripojiť viacero aplikácií pomocou rôznych *skupín príjemcov*. Tie sú vysvetlené v neskoršej lekcii.
 
-1. Na spustenie aplikácie Functions spustite nasledujúci príkaz z terminálu VS Code:
+1. Ak chcete spustiť aplikáciu Functions, spustite v termináli VS Code nasledujúci príkaz
 
     ```sh
     func start
     ```
 
-    Aplikácia Functions sa spustí, objaví funkciu `iot-hub-trigger` a začne spracovávať všetky udalosti, ktoré boli odoslané do IoT Hubu za posledný deň.
+    Aplikácia Functions sa spustí a nájde funkciu `iot-hub-trigger` . Potom spracuje všetky udalosti, ktoré boli do IoT Hub odoslané počas uplynulého dňa.
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -378,49 +381,49 @@ Týmto sa v priečinku `soil-moisture-trigger` vytvorí priečinok s názvom `io
     [2021-05-05T02:44:09.395Z] Executed 'Functions.iot-hub-trigger' (Succeeded, Id=802803a5-eae9-4401-a1f4-176631456ce4, Duration=245ms)
     ```
 
-    Každé volanie funkcie bude obklopené blokmi `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` vo výstupe, takže uvidíte, koľko správ bolo spracovaných pri každom volaní funkcie.
+    Každé volanie funkcie bude vo výstupe ohraničené blokom `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` , takže uvidíte, koľko správ sa spracovalo pri každom volaní funkcie.
 
-1. Uistite sa, že vaše IoT zariadenie beží. V aplikácii Functions sa začnú objavovať nové správy o vlhkosti pôdy.
+1. Uistite sa, že vaše zariadenie IoT beží. V aplikácii Functions sa začnú zobrazovať nové správy o vlhkosti pôdy.
 
-1. Zastavte a znova spustite aplikáciu Functions. Uvidíte, že predchádzajúce správy už nebudú spracované, spracujú sa iba nové správy.
+1. Zastavte a znova spustite aplikáciu Functions. Uvidíte, že predchádzajúce správy už znova nespracuje, bude spracovávať iba nové správy.
 
-> 💁 VS Code podporuje aj ladenie vašich funkcií. Môžete nastaviť breakpointy kliknutím na okraj pri začiatku každého riadku kódu, umiestnením kurzora na riadok kódu a výberom *Run -> Toggle breakpoint*, alebo stlačením `F9`. Debugger môžete spustiť výberom *Run -> Start debugging*, stlačením `F5`, alebo výberom panela *Run and debug* a kliknutím na tlačidlo **Start debugging**. Týmto spôsobom môžete vidieť detaily spracovávaných udalostí.
+> 💁 VS Code podporuje aj ladenie funkcií. Body prerušenia môžete nastaviť kliknutím na okraj pri začiatku riadka kódu alebo umiestnením kurzora na riadok a výberom možnosti *Spustiť –> Prepnúť bod prerušenia*, alebo stlačením `F9`. Ladiaci nástroj môžete spustiť výberom možnosti *Spustiť –> Spustiť ladenie*, , stlačením `F5`alebo otvorením panela *Spustiť a ladiť* a výberom tlačidla **Spustiť ladenie** . Takto môžete zobraziť podrobnosti o spracovávaných udalostiach.
 
 #### Riešenie problémov
 
-* Ak dostanete nasledujúcu chybu:
+* Ak sa zobrazí nasledujúca chyba:
 
     ```output
     The listener for function 'Functions.iot-hub-trigger' was unable to start. Microsoft.WindowsAzure.Storage: Connection refused. System.Net.Http: Connection refused. System.Private.CoreLib: Connection refused.
     ```
 
-    Skontrolujte, či Azurite beží a či máte v súbore `local.settings.json` nastavené `AzureWebJobsStorage` na `UseDevelopmentStorage=true`.
+    Skontrolujte, či je Azurite spustený a či ste hodnotu `AzureWebJobsStorage` v súbore `local.settings.json` nastavili na `UseDevelopmentStorage=true`.
 
-* Ak dostanete nasledujúcu chybu:
+* Ak sa zobrazí nasledujúca chyba:
 
     ```output
     System.Private.CoreLib: Exception while executing function: Functions.iot-hub-trigger. System.Private.CoreLib: Result: Failure Exception: AttributeError: 'list' object has no attribute 'get_body'
     ```
 
-    Skontrolujte, či máte v súbore `function.json` nastavené `cardinality` na `one`.
+    Skontrolujte, či ste hodnotu `cardinality` v súbore `function.json` nastavili na `one`.
 
-* Ak dostanete nasledujúcu chybu:
+* Ak sa zobrazí nasledujúca chyba:
 
     ```output
     Azure.Messaging.EventHubs: The path to an Event Hub may be specified as part of the connection string or as a separate value, but not both.  Please verify that your connection string does not have the `EntityPath` token if you are passing an explicit Event Hub name. (Parameter 'connectionString').
     ```
 
-    Skontrolujte, či máte v súbore `function.json` nastavené `eventHubName` na prázdny reťazec.
+    Skontrolujte, či ste hodnotu `eventHubName` v súbore `function.json` nastavili na prázdny reťazec.
 
 ## Odosielanie požiadaviek na priame metódy zo serverless kódu
 
-Doteraz vaša aplikácia Functions počúvala správy z IoT Hubu pomocou event hub kompatibilného endpointu. Teraz potrebujete odosielať príkazy do IoT zariadenia. Toto sa vykonáva pomocou iného pripojenia k IoT Hubu cez *Registry Manager*. Registry Manager je nástroj, ktorý umožňuje vidieť, aké zariadenia sú registrované v IoT Hube, a komunikovať s týmito zariadeniami odosielaním správ z cloudu do zariadenia, požiadaviek na priame metódy alebo aktualizáciou zariadenia twin. Tiež ho môžete použiť na registráciu, aktualizáciu alebo odstránenie IoT zariadení z IoT Hubu.
+Vaša aplikácia Functions zatiaľ počúva správy z IoT Hub pomocou koncového bodu kompatibilného s Event Hub. Teraz musíte odosielať príkazy zariadeniu IoT. Na to sa používa iné pripojenie k IoT Hub prostredníctvom nástroja *Registry Manager*. Registry Manager je nástroj, ktorý umožňuje zobraziť zariadenia registrované v IoT Hub a komunikovať s nimi odosielaním správ z cloudu do zariadenia, požiadaviek na priame metódy alebo aktualizáciou digitálneho dvojčaťa zariadenia. Môžete ho použiť aj na registráciu, aktualizáciu alebo odstránenie zariadení IoT v IoT Hub.
 
-Na pripojenie k Registry Manager potrebujete pripojovací reťazec.
+Na pripojenie k Registry Manager potrebujete pripájací reťazec.
 
-### Úloha – získanie pripojovacieho reťazca pre Registry Manager
+### Úloha – získanie pripájacieho reťazca pre Registry Manager
 
-1. Na získanie pripojovacieho reťazca spustite nasledujúci príkaz:
+1. Pripájací reťazec získate spustením nasledujúceho príkazu:
 
     ```sh
     az iot hub connection-string show --policy-name service \
@@ -428,35 +431,35 @@ Na pripojenie k Registry Manager potrebujete pripojovací reťazec.
                                       --hub-name <hub_name>
     ```
 
-    Nahraďte `<hub_name>` názvom, ktorý ste použili pre váš IoT Hub.
+    Nahraďte `<hub_name>` názvom, ktorý ste použili pre svoj IoT Hub.
 
-    Pripojovací reťazec sa požaduje pre politiku *ServiceConnect* pomocou parametra `--policy-name service`. Pri požadovaní pripojovacieho reťazca môžete špecifikovať, aké oprávnenia tento reťazec umožní. Politika ServiceConnect umožňuje vášmu kódu pripojiť sa a odosielať správy do IoT zariadení.
+    The connection string is requested for the *ServiceConnect* policy using the `--policy-name service` parameter. When you request a connection string, you can specify what permissions that connection string will allow. The ServiceConnect policy allows your code to connect and send messages to IoT devices.
 
-    ✅ Urobte si prieskum: Prečítajte si o rôznych politikách v [dokumentácii o oprávneniach IoT Hubu](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn).
+    ✅ Do some research: Read up on the different policies in the [IoT Hub permissions documentation](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
 
-1. Vo VS Code otvorte súbor `local.settings.json`. Pridajte nasledujúcu hodnotu do sekcie `Values`:
+1. Vo VS Code otvorte súbor `local.settings.json` . Do sekcie `Values` pridajte nasledujúcu ďalšiu hodnotu:
 
     ```json
     "REGISTRY_MANAGER_CONNECTION_STRING": "<connection string>"
     ```
 
-    Nahraďte `<connection string>` hodnotou z predchádzajúceho kroku. Aby bol JSON platný, budete musieť pridať čiarku za predchádzajúci riadok.
+    Nahraďte `<connection string>` hodnotou z predchádzajúceho kroku. Aby bol JSON platný, budete musieť za predchádzajúci riadok pridať čiarku.
 
-### Úloha – odoslanie požiadavky na priamu metódu do zariadenia
+### Úloha – odoslanie požiadavky na priamu metódu zariadeniu
 
-1. SDK pre Registry Manager je dostupné cez balík Pip. Pridajte nasledujúci riadok do súboru `requirements.txt`, aby ste pridali závislosť na tomto balíku:
+1. SDK pre Registry Manager je dostupná prostredníctvom balíka Pip. Do súboru `requirements.txt` pridajte nasledujúci riadok, aby ste pridali závislosť od tohto balíka:
 
     ```sh
     azure-iot-hub
     ```
 
-1. Uistite sa, že terminál VS Code má aktivované virtuálne prostredie, a spustite nasledujúci príkaz na inštaláciu balíkov Pip:
+1. Uistite sa, že v termináli VS Code je aktivované virtuálne prostredie, a spustite nasledujúci príkaz na inštaláciu balíkov Pip:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-1. Pridajte nasledujúce importy do súboru `__init__.py`:
+1. Do súboru `__init__.py` pridajte nasledujúce importy:
 
     ```python
     import json
@@ -465,11 +468,11 @@ Na pripojenie k Registry Manager potrebujete pripojovací reťazec.
     from azure.iot.hub.models import CloudToDeviceMethod
     ```
 
-    Týmto sa importujú niektoré systémové knižnice, ako aj knižnice na interakciu s Registry Manager a odosielanie požiadaviek na priame metódy.
+    Tým sa importujú niektoré systémové knižnice aj knižnice na prácu s Registry Manager a odosielanie požiadaviek na priame metódy.
 
-1. Odstráňte kód z funkcie `main`, ale ponechajte samotnú funkciu.
+1. Odstráňte kód z tela metódy `main` , ale samotnú metódu zachovajte.
 
-1. Do funkcie `main` pridajte nasledujúci kód:
+1. Do metódy `main` pridajte nasledujúci kód:
 
     ```python
     body = json.loads(event.get_body().decode('utf-8'))
@@ -478,11 +481,11 @@ Na pripojenie k Registry Manager potrebujete pripojovací reťazec.
     logging.info(f'Received message: {body} from {device_id}')
     ```
 
-    Tento kód extrahuje telo udalosti, ktoré obsahuje JSON správu odoslanú IoT zariadením.
+    Tento kód získa telo udalosti, ktoré obsahuje správu JSON odoslanú zariadením IoT.
 
-    Potom získa ID zariadenia z anotácií odovzdaných so správou. Telo udalosti obsahuje správu odoslanú ako telemetriu, zatiaľ čo slovník `iothub_metadata` obsahuje vlastnosti nastavené IoT Hubom, ako je ID zariadenia odosielateľa a čas odoslania správy.
+    It then gets the device ID from the annotations passed with the message. The body of the event contains the message sent as telemetry, the `iothub_metadata` dictionary contains properties set by the IoT Hub such as the device ID of the sender, and the time that the message was sent.
 
-    Tieto informácie sa potom zapisujú do logu. Tento log uvidíte v termináli pri lokálnom spustení aplikácie Functions.
+    This information is then logged. You will see this logging in the terminal when you run the Function app locally.
 
 1. Pod tento kód pridajte nasledujúci kód:
 
@@ -495,7 +498,7 @@ Na pripojenie k Registry Manager potrebujete pripojovací reťazec.
         direct_method = CloudToDeviceMethod(method_name='relay_off', payload='{}')
     ```
 
-    Tento kód získa vlhkosť pôdy zo správy. Potom skontroluje vlhkosť pôdy a v závislosti od hodnoty vytvorí pomocnú triedu pre požiadavku na priamu metódu `relay_on` alebo `relay_off`. Požiadavka na metódu nepotrebuje payload, takže sa odosiela prázdny JSON dokument.
+    Tento kód získa zo správy vlhkosť pôdy. Potom ju skontroluje a podľa jej hodnoty vytvorí pomocnú triedu pre požiadavku na priamu metódu `relay_on` alebo `relay_off` . Požiadavka na metódu nepotrebuje užitočné zaťaženie, preto sa odošle prázdny dokument JSON.
 
 1. Pod tento kód pridajte nasledujúci kód:
 
@@ -505,11 +508,12 @@ Na pripojenie k Registry Manager potrebujete pripojovací reťazec.
     registry_manager_connection_string = os.environ['REGISTRY_MANAGER_CONNECTION_STRING']
     registry_manager = IoTHubRegistryManager(registry_manager_connection_string)
     ```
-Tento kód načíta `REGISTRY_MANAGER_CONNECTION_STRING` zo súboru `local.settings.json`. Hodnoty v tomto súbore sú dostupné ako environmentálne premenné, ktoré je možné čítať pomocou funkcie `os.environ`, ktorá vracia slovník všetkých environmentálnych premenných.
 
-> 💁 Keď je tento kód nasadený do cloudu, hodnoty zo súboru `local.settings.json` budú nastavené ako *Application Settings* a je možné ich čítať z environmentálnych premenných.
+    Tento kód načíta `REGISTRY_MANAGER_CONNECTION_STRING` zo súboru `local.settings.json` . Hodnoty v tomto súbore sú dostupné ako premenné prostredia a možno ich čítať pomocou funkcie `os.environ` , ktorá vracia slovník všetkých premenných prostredia.
 
-Kód potom vytvorí inštanciu pomocnej triedy Registry Manager pomocou reťazca pripojenia.
+    > 💁 When this code is deployed to the cloud, the values in the `local.settings.json` file will be set as *Application Settings*, and these can be read from environment variables.
+
+    The code then creates an instance of the Registry Manager helper class using the connection string.
 
 1. Pod toto pridajte nasledujúci kód:
 
@@ -519,23 +523,23 @@ Kód potom vytvorí inštanciu pomocnej triedy Registry Manager pomocou reťazca
     logging.info('Direct method request sent!')
     ```
 
-    Tento kód hovorí registry managerovi, aby poslal požiadavku na priamu metódu zariadeniu, ktoré odoslalo telemetriu.
+    Tento kód prikáže správcovi registra odoslať požiadavku na priamu metódu zariadeniu, ktoré odoslalo telemetriu.
 
-    > 💁 V predchádzajúcich verziách aplikácie, ktoré ste vytvorili v skorších lekciách pomocou MQTT, boli príkazy na ovládanie relé odosielané všetkým zariadeniam. Kód predpokladal, že budete mať iba jedno zariadenie. Táto verzia kódu posiela požiadavku na metódu iba jednému zariadeniu, takže by fungovala aj v prípade, že by ste mali viacero nastavení senzorov vlhkosti a relé, pričom posiela správnu požiadavku na priamu metódu správnemu zariadeniu.
+    > 💁 In the versions of the app you created in earlier lessons using MQTT, the relay control commands were sent to all devices. The code assumed you would only have one device. This version of the code sends the method request to a single device, so would work if you had multiple setups of moisture sensors and relays, sending the right direct method request to the right device.
 
-1. Spustite aplikáciu Functions a uistite sa, že vaše IoT zariadenie odosiela dáta. Uvidíte správy, ktoré sa spracovávajú, a požiadavky na priame metódy, ktoré sa odosielajú. Presúvajte senzor vlhkosti pôdy dovnútra a von z pôdy, aby ste videli, ako sa hodnoty menia a relé sa zapína a vypína.
+1. Spustite aplikáciu Functions a uistite sa, že vaše zariadenie IoT odosiela údaje. Uvidíte spracúvané správy a odosielané požiadavky na priame metódy. Pohybujte snímačom vlhkosti pôdy dovnútra a von z pôdy a sledujte, ako sa menia hodnoty a zapína a vypína relé.
 
-> 💁 Tento kód nájdete v priečinku [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions).
+> 💁 Tento kód nájdete v [kóde/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) priečinku.
 
-## Nasadenie vášho serverless kódu do cloudu
+## Nasadenie bezserverového kódu do cloudu
 
-Váš kód teraz funguje lokálne, takže ďalším krokom je nasadenie aplikácie Functions do cloudu.
+Váš kód teraz funguje lokálne, takže ďalším krokom je nasadiť aplikáciu Functions do cloudu.
 
-### Úloha - vytvorte cloudové zdroje
+### Úloha – vytvorenie cloudových prostriedkov
 
-Vaša aplikácia Functions musí byť nasadená do zdroja Functions App v Azure, ktorý sa nachádza v Resource Group, ktorú ste vytvorili pre váš IoT Hub. Budete tiež potrebovať Storage Account vytvorený v Azure, ktorý nahradí emulovaný účet, ktorý máte spustený lokálne.
+Aplikáciu Functions treba nasadiť do prostriedku Functions App v Azure, ktorý sa nachádza v skupine prostriedkov vytvorenej pre vaše IoT Hub. Budete tiež potrebovať konto úložiska vytvorené v Azure, ktoré nahradí emulované konto spustené lokálne.
 
-1. Spustite nasledujúci príkaz na vytvorenie Storage Account:
+1. Spustením nasledujúceho príkazu vytvorte konto úložiska:
 
     ```sh
     az storage account create --resource-group soil-moisture-sensor \
@@ -543,13 +547,13 @@ Vaša aplikácia Functions musí byť nasadená do zdroja Functions App v Azure,
                               --name <storage_name> 
     ```
 
-    Nahraďte `<storage_name>` názvom pre váš Storage Account. Tento názov musí byť globálne jedinečný, pretože tvorí časť URL, ktorá sa používa na prístup k Storage Account. Môžete použiť iba malé písmená a čísla, žiadne iné znaky, a je obmedzený na 24 znakov. Použite niečo ako `sms` a pridajte jedinečný identifikátor na koniec, napríklad náhodné slová alebo vaše meno.
+    Nahraďte `<storage_name>` názvom svojho konta úložiska. Tento názov musí byť jedinečný v rámci celého sveta, pretože tvorí súčasť URL používanej na prístup ku kontu úložiska. V názve môžete použiť iba malé písmená a číslice, žiadne iné znaky, a jeho dĺžka je obmedzená na 24 znakov. Použite napríklad `sms` a na koniec pridajte jedinečný identifikátor, napríklad niekoľko náhodných slov alebo svoje meno.
 
-    `--sku Standard_LRS` vyberá cenovú úroveň, pričom vyberá najlacnejší všeobecný účet. Neexistuje bezplatná úroveň úložiska a platíte za to, čo používate. Náklady sú relatívne nízke, pričom najdrahšie úložisko stojí menej ako 0,05 USD mesačne za gigabajt uložených dát.
+    The `--sku Standard_LRS` selects the pricing tier, selecting the lowest cost general-purpose account. There isn't a free tier of storage, and you pay for what you use. The costs are relatively low, with the most expensive storage at less than US$0.05 per month per gigabyte stored.
 
-    ✅ Prečítajte si o cenách na [stránke s cenami Azure Storage Account](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
+    ✅ Read up on pricing on the [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
 
-1. Spustite nasledujúci príkaz na vytvorenie Function App:
+1. Spustením nasledujúceho príkazu vytvorte aplikáciu Function App:
 
     ```sh
     az functionapp create --resource-group soil-moisture-sensor \
@@ -561,23 +565,23 @@ Vaša aplikácia Functions musí byť nasadená do zdroja Functions App v Azure,
                           --name <functions_app_name>
     ```
 
-    Nahraďte `<location>` lokalitou, ktorú ste použili pri vytváraní Resource Group v predchádzajúcej lekcii.
+    Nahraďte `<location>` umiestnením, ktoré ste použili pri vytváraní skupiny prostriedkov v predchádzajúcej lekcii.
 
-    Nahraďte `<storage_name>` názvom Storage Account, ktorý ste vytvorili v predchádzajúcom kroku.
+    Replace `<storage_name>` with the name of the storage account you created in the previous step.
 
-    Nahraďte `<functions_app_name>` jedinečným názvom pre vašu Function App. Tento názov musí byť globálne jedinečný, pretože tvorí časť URL, ktorá sa používa na prístup k Function App. Použite niečo ako `soil-moisture-sensor-` a pridajte jedinečný identifikátor na koniec, napríklad náhodné slová alebo vaše meno.
+    Replace `<functions_app_name>` with a unique name for your Functions App. This will need to be globally unique as it forms part of a URL that can be used to access the Functions App. Use something like `soil-moisture-sensor-` and add a unique identifier on the end, like some random words or your name.
 
-    `--functions-version 3` nastavuje verziu Azure Functions, ktorá sa má použiť. Verzia 3 je najnovšia verzia.
+    The `--functions-version 3` option sets the version of Azure Functions to use. Version 3 is the latest version.
 
-    `--os-type Linux` hovorí runtime Functions, aby použil Linux ako operačný systém na hosťovanie týchto funkcií. Funkcie môžu byť hosťované na Linuxe alebo Windows, v závislosti od použitého programovacieho jazyka. Python aplikácie sú podporované iba na Linuxe.
+    The `--os-type Linux` tells the Functions runtime to use Linux as the OS to host these functions. Functions can be hosted on Linux or Windows, depending on the programming language used. Python apps are only supported on Linux.
 
-### Úloha - nahrajte nastavenia aplikácie
+### Úloha – nahratie nastavení aplikácie
 
-Keď ste vyvíjali svoju Function App, uložili ste niektoré nastavenia do súboru `local.settings.json` pre reťazce pripojenia k vášmu IoT Hub. Tieto je potrebné zapísať do Application Settings vo vašej Function App v Azure, aby ich váš kód mohol používať.
+Pri vytváraní aplikácie Functions ste uložili niektoré nastavenia do súboru `local.settings.json` pre pripájacie reťazce vášho IoT Hub. Tieto nastavenia treba zapísať do nastavení aplikácie v aplikácii Function App v Azure, aby ich váš kód mohol používať.
 
-> 🎓 Súbor `local.settings.json` je určený iba pre lokálne vývojové nastavenia a nemal by byť kontrolovaný do systému na správu zdrojového kódu, ako je GitHub. Pri nasadení do cloudu sa používajú Application Settings. Application Settings sú páry kľúč/hodnota hosťované v cloude a čítajú sa z environmentálnych premenných buď vo vašom kóde, alebo runtime pri pripájaní vášho kódu k IoT Hub.
+> 🎓 Súbor `local.settings.json` slúži iba na nastavenia lokálneho vývoja a nemal by sa ukladať do správy zdrojového kódu, napríklad na GitHub. Pri nasadení do cloudu sa používajú nastavenia aplikácie. Nastavenia aplikácie sú dvojice kľúč/hodnota uložené v cloude, ktoré sa načítavajú z premenných prostredia buď vo vašom kóde, alebo prostredím runtime pri pripájaní kódu k IoT Hub.
 
-1. Spustite nasledujúci príkaz na nastavenie `IOT_HUB_CONNECTION_STRING` v Application Settings pre Function App:
+1. Spustením nasledujúceho príkazu nastavte `IOT_HUB_CONNECTION_STRING` nastavenie v nastaveniach aplikácie Function App:
 
     ```sh
     az functionapp config appsettings set --resource-group soil-moisture-sensor \
@@ -585,29 +589,29 @@ Keď ste vyvíjali svoju Function App, uložili ste niektoré nastavenia do súb
                                           --settings "IOT_HUB_CONNECTION_STRING=<connection string>"
     ```
 
-    Nahraďte `<functions_app_name>` názvom, ktorý ste použili pre vašu Function App.
+    Nahraďte `<functions_app_name>` názvom, ktorý ste použili pre svoju aplikáciu Functions.
 
-    Nahraďte `<connection string>` hodnotou `IOT_HUB_CONNECTION_STRING` zo súboru `local.settings.json`.
+    Replace `<connection string>` with the value of `IOT_HUB_CONNECTION_STRING` from your `local.settings.json` file.
 
-1. Opakujte vyššie uvedený krok, ale nastavte hodnotu `REGISTRY_MANAGER_CONNECTION_STRING` na zodpovedajúcu hodnotu zo súboru `local.settings.json`.
+1. Zopakujte predchádzajúci krok, ale nastavte hodnotu `REGISTRY_MANAGER_CONNECTION_STRING` na zodpovedajúcu hodnotu zo svojho `local.settings.json` súboru.
 
-Keď spustíte tieto príkazy, zobrazí sa aj zoznam všetkých Application Settings pre Function App. Môžete ho použiť na kontrolu, či sú vaše hodnoty nastavené správne.
+Pri spustení týchto príkazov sa zobrazí aj zoznam všetkých nastavení aplikácie pre aplikáciu Function App. Môžete ho použiť na kontrolu, či sú vaše hodnoty nastavené správne.
 
-> 💁 Uvidíte hodnotu už nastavenú pre `AzureWebJobsStorage`. Vo vašom súbore `local.settings.json` bola táto hodnota nastavená na použitie lokálneho emulátora úložiska. Keď ste vytvorili Function App, zadali ste Storage Account ako parameter, a táto hodnota sa automaticky nastaví v tomto nastavení.
+> 💁 Uvidíte, že hodnota je už nastavená pre `AzureWebJobsStorage`. Vo svojom `local.settings.json` súbore bola nastavená hodnota, ktorá používa lokálny emulátor úložiska. Pri vytváraní aplikácie Functions ste konto úložiska odovzdali ako parameter a toto nastavenie sa nastaví automaticky.
 
-### Úloha - nasadenie vašej Function App do cloudu
+### Úloha – nasadenie aplikácie Functions do cloudu
 
-Teraz, keď je Function App pripravená, váš kód môže byť nasadený.
+Keďže je aplikácia Functions pripravená, môžete nasadiť svoj kód.
 
-1. Spustite nasledujúci príkaz z terminálu VS Code na publikovanie vašej Function App:
+1. Spustením nasledujúceho príkazu v termináli VS Code publikujte aplikáciu Functions:
 
     ```sh
     func azure functionapp publish <functions_app_name>
     ```
 
-    Nahraďte `<functions_app_name>` názvom, ktorý ste použili pre vašu Function App.
+    Nahraďte `<functions_app_name>` názvom, ktorý ste použili pre svoju aplikáciu Functions.
 
-Kód bude zabalený a odoslaný do Function App, kde bude nasadený a spustený. Zobrazí sa veľa výstupu v konzole, ktorý skončí potvrdením nasadenia a zoznamom nasadených funkcií. V tomto prípade bude zoznam obsahovať iba trigger.
+Kód sa zabalí a odošle do aplikácie Functions, kde sa nasadí a spustí. Zobrazí sa veľa výstupu v konzole, ktorý sa skončí potvrdením nasadenia a zoznamom nasadených funkcií. V tomto prípade bude zoznam obsahovať iba spúšťač.
 
 ```output
 Deployment successful.
@@ -617,31 +621,33 @@ Functions in soil-moisture-sensor:
     iot-hub-trigger - [eventHubTrigger]
 ```
 
-Uistite sa, že vaše IoT zariadenie je spustené. Zmeňte úroveň vlhkosti pôdy úpravou vlhkosti alebo presúvaním senzora dovnútra a von z pôdy. Uvidíte, ako sa relé zapína a vypína, keď sa vlhkosť pôdy mení.
+Uistite sa, že vaše zariadenie IoT je spustené. Zmeňte úroveň vlhkosti úpravou vlhkosti pôdy alebo pohybom snímača dovnútra a von z pôdy. Pri zmene vlhkosti pôdy sa bude relé zapínať a vypínať.
 
 ---
 
 ## 🚀 Výzva
 
-V predchádzajúcej lekcii ste spravovali časovanie relé odhlásením sa z MQTT správ, zatiaľ čo relé bolo zapnuté, a krátko po jeho vypnutí. Tento spôsob tu nemôžete použiť - nemôžete odhlásiť váš IoT Hub trigger.
+V predchádzajúcej lekcii ste riadili časovanie relé tak, že ste odoberali prihlásenie na odber správ MQTT, kým bolo relé zapnuté, a ešte krátko po jeho vypnutí. Túto metódu tu použiť nemôžete – spúšťač IoT Hub nemôžete odhlásiť z odberu.
 
-Premýšľajte o rôznych spôsoboch, ako by ste mohli tento problém riešiť vo vašej Function App.
+Zamyslite sa nad rôznymi spôsobmi, ako by ste to mohli riešiť v aplikácii Functions.
 
-## Kvíz po prednáške
+## Kvíz po lekcii
 
-[Kvíz po prednáške](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
+[Kvíz po lekcii](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
 
-## Prehľad a samoštúdium
+## Opakovanie a samoštúdium
 
-* Prečítajte si o serverless computingu na [stránke Serverless Computing na Wikipédii](https://wikipedia.org/wiki/Serverless_computing)
-* Prečítajte si o používaní serverless v Azure vrátane ďalších príkladov na [blogovom príspevku Azure Go serverless for your IoT needs](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
-* Naučte sa viac o Azure Functions na [YouTube kanáli Azure Functions](https://www.youtube.com/c/AzureFunctions)
+* Prečítajte si o bezserverovom počítaní na stránke [Bezserverové počítanie na Wikipédii](https://wikipedia.org/wiki/Serverless_computing)
+* Prečítajte si o používaní bezserverového počítania v Azure vrátane ďalších príkladov v príspevku na blogu [Prejdite na bezserverové riešenia pre svoje potreby IoT](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
+* Viac informácií o Azure Functions nájdete na [kanáli YouTube Azure Functions](https://www.youtube.com/c/AzureFunctions)
 
 ## Zadanie
 
-[Pridajte manuálne ovládanie relé](assignment.md)
+[Pridanie manuálneho ovládania relé](assignment.md)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

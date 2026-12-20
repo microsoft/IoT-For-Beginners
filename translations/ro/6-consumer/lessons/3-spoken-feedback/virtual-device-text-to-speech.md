@@ -1,24 +1,24 @@
-# Text to speech - Dispozitiv IoT virtual
+# Text-to-speech - dispozitiv IoT virtual
 
 În această parte a lecției, vei scrie cod pentru a converti textul în vorbire folosind serviciul de vorbire.
 
 ## Conversia textului în vorbire
 
-SDK-ul serviciilor de vorbire pe care l-ai utilizat în lecția anterioară pentru a converti vorbirea în text poate fi folosit și pentru a converti textul înapoi în vorbire. Când soliciți generarea vorbirii, trebuie să specifici vocea care va fi utilizată, deoarece vorbirea poate fi generată folosind o varietate de voci diferite.
+SDK-ul serviciilor de vorbire pe care l-ai folosit în lecția anterioară pentru a converti vorbirea în text poate fi folosit și pentru a converti textul înapoi în vorbire. Când soliciți vorbire, trebuie să specifici vocea care va fi folosită, deoarece vorbirea poate fi generată cu o varietate de voci.
 
-Fiecare limbă acceptă o gamă de voci diferite, iar lista vocilor disponibile pentru fiecare limbă poate fi obținută din SDK-ul serviciilor de vorbire.
+Fiecare limbă acceptă o serie de voci diferite și poți obține lista vocilor acceptate pentru fiecare limbă din SDK-ul serviciilor de vorbire.
 
 ### Sarcină - conversia textului în vorbire
 
-1. Deschide proiectul `smart-timer` în VS Code și asigură-te că mediul virtual este încărcat în terminal.
+1. Deschide `smart-timer` proiectul în VS Code și asigură-te că mediul virtual este activat în terminal.
 
-1. Importează `SpeechSynthesizer` din pachetul `azure.cognitiveservices.speech` adăugându-l la importurile existente:
+1. Importă `SpeechSynthesizer` din pachetul `azure.cognitiveservices.speech` adăugându-l la importurile existente:
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. Deasupra funcției `say`, creează o configurație de vorbire pentru a fi utilizată cu sintetizatorul de vorbire:
+1. Deasupra funcției `say` , creează o configurație de vorbire pe care să o folosești cu sintetizatorul vocal:
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,7 +27,7 @@ Fiecare limbă acceptă o gamă de voci diferite, iar lista vocilor disponibile 
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    Aceasta folosește aceeași cheie API, locație și limbă care au fost utilizate de recunoașterea vocală.
+    Aceasta folosește aceeași cheie API, aceeași locație și aceeași limbă ca cele folosite de componenta de recunoaștere.
 
 1. Sub aceasta, adaugă următorul cod pentru a obține o voce și a o seta în configurația de vorbire:
 
@@ -37,9 +37,9 @@ Fiecare limbă acceptă o gamă de voci diferite, iar lista vocilor disponibile 
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    Acest cod recuperează o listă cu toate vocile disponibile, apoi găsește prima voce care se potrivește cu limba utilizată.
+    Acesta preia o listă cu toate vocile disponibile, apoi găsește prima voce care corespunde limbii folosite.
 
-    > 💁 Poți obține lista completă a vocilor acceptate din [documentația despre suportul pentru limbi și voci pe Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Dacă dorești să utilizezi o voce specifică, poți elimina această funcție și seta manual vocea folosind numele vocii din această documentație. De exemplu:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
@@ -55,7 +55,7 @@ Fiecare limbă acceptă o gamă de voci diferite, iar lista vocilor disponibile 
     ssml += '</speak>'
     ```
 
-1. Sub aceasta, oprește recunoașterea vocală, redă SSML-ul, apoi pornește din nou recunoașterea:
+1. Sub aceasta, oprește recunoașterea vorbirii, redă SSML-ul, apoi pornește din nou recunoașterea:
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,17 +63,19 @@ Fiecare limbă acceptă o gamă de voci diferite, iar lista vocilor disponibile 
     recognizer.start_continuous_recognition()
     ```
 
-    Recunoașterea este oprită în timp ce textul este redat pentru a evita ca anunțul despre pornirea cronometrului să fie detectat, trimis către LUIS și interpretat posibil ca o cerere de a seta un nou cronometru.
+    Recunoașterea este oprită în timp ce textul este rostit, pentru a evita detectarea anunțului privind pornirea temporizatorului, trimiterea acestuia către LUIS și posibila interpretare ca solicitare de setare a unui temporizator nou.
 
-    > 💁 Poți testa acest lucru comentând liniile care opresc și repornesc recunoașterea. Setează un cronometru și este posibil să descoperi că anunțul setează un nou cronometru, ceea ce duce la un nou anunț, care setează un alt cronometru, și așa mai departe la nesfârșit!
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. Rulează aplicația și asigură-te că aplicația funcțională rulează de asemenea. Setează câțiva timpi, iar răspunsurile vorbite vor confirma că cronometrul tău a fost setat, urmate de un alt răspuns vorbit când cronometrul se finalizează.
+1. Rulează aplicația și asigură-te că aplicația funcțională rulează și ea. Setează câteva temporizatoare și vei auzi un răspuns vocal care anunță că temporizatorul a fost setat, apoi un alt răspuns vocal când acesta expiră.
 
-> 💁 Poți găsi acest cod în folderul [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device).
+> 💁 Poți găsi acest cod în folderul [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) .
 
-😀 Programul tău pentru cronometru a fost un succes!
+😀 Programul tău de temporizare a fost un succes!!
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

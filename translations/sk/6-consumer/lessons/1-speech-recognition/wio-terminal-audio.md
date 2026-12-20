@@ -1,26 +1,26 @@
-# Zachytávanie zvuku - Wio Terminal
+# Zachytávanie zvuku – Wio Terminal
 
-V tejto časti lekcie napíšete kód na zachytávanie zvuku na vašom zariadení Wio Terminal. Zachytávanie zvuku bude ovládané jedným z tlačidiel na vrchnej strane Wio Terminalu.
+V tejto časti lekcie napíšete kód na zachytávanie zvuku pomocou zariadenia Wio Terminal. Zachytávanie zvuku sa bude ovládať jedným z tlačidiel na hornej strane zariadenia Wio Terminal.
 
 ## Naprogramujte zariadenie na zachytávanie zvuku
 
-Zvuk môžete zachytávať z mikrofónu pomocou kódu v jazyku C++. Wio Terminal má iba 192 KB RAM, čo nestačí na zachytenie viac ako niekoľkých sekúnd zvuku. Má však 4 MB flash pamäte, ktorá sa dá použiť na uloženie zachyteného zvuku.
+Zvuk z mikrofónu môžete zachytávať pomocou kódu v jazyku C++. Wio Terminal má iba 192 KB pamäte RAM, čo nestačí na zachytenie viac než niekoľkých sekúnd zvuku. Má však aj 4 MB pamäte flash, ktorú možno použiť namiesto nej a ukladať do nej zachytený zvuk.
 
-Vstavaný mikrofón zachytáva analógový signál, ktorý sa konvertuje na digitálny signál, ktorý môže Wio Terminal spracovať. Pri zachytávaní zvuku je potrebné dáta zachytávať v správnych časových intervaloch – napríklad na zachytávanie zvuku pri 16 kHz je potrebné zachytávať zvuk presne 16 000-krát za sekundu, s rovnakými intervalmi medzi jednotlivými vzorkami. Namiesto toho, aby ste na to použili svoj kód, môžete využiť radič priameho prístupu do pamäte (DMAC). Ide o obvod, ktorý dokáže zachytiť signál a zapísať ho do pamäte bez prerušenia kódu bežiaceho na procesore.
+Vstavaný mikrofón zachytáva analógový signál, ktorý sa prevedie na digitálny signál použiteľný zariadením Wio Terminal. Pri zachytávaní zvuku je potrebné zachytiť údaje v správnom čase – napríklad pri vzorkovacej frekvencii 16 kHz treba zvuk zachytiť presne 16 000-krát za sekundu, pričom intervaly medzi jednotlivými vzorkami musia byť rovnaké. Namiesto toho, aby ste na to použili svoj kód, môžete použiť riadič priameho prístupu do pamäte (DMAC). Ide o obvod, ktorý dokáže zachytiť signál z určitého zdroja a zapísať ho do pamäte bez prerušenia kódu spusteného procesorom.
 
-✅ Prečítajte si viac o DMA na [stránke o priamom prístupe do pamäte na Wikipédii](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Viac informácií o DMA nájdete na stránke [Direct Memory Access na Wikipédii](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Zvuk z mikrofónu prechádza do ADC a potom do DMAC. DMAC zapisuje do jedného bufferu. Keď je tento buffer plný, spracuje sa a DMAC zapisuje do druhého bufferu](../../../../../translated_images/sk/dmac-adc-buffers.4509aee49145c90b.webp)
+![Zvuk z mikrofónu smeruje do ADC a potom do DMAC. Ten ho zapisuje do jednej vyrovnávacej pamäte. Keď sa táto pamäť zaplní, jej obsah sa spracuje a DMAC začne zapisovať do druhej vyrovnávacej pamäte](../../../../../translated_images/sk/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC dokáže zachytávať zvuk z ADC v pevných intervaloch, napríklad 16 000-krát za sekundu pre zvuk pri 16 kHz. Zachytené dáta môže zapisovať do predalokovaného pamäťového bufferu, a keď je tento buffer plný, sprístupní ho vášmu kódu na spracovanie. Používanie tejto pamäte môže oneskoriť zachytávanie zvuku, ale môžete nastaviť viacero bufferov. DMAC zapisuje do bufferu 1, a keď je tento plný, upozorní váš kód na spracovanie bufferu 1, zatiaľ čo DMAC zapisuje do bufferu 2. Keď je buffer 2 plný, upozorní váš kód a vráti sa k zapisovaniu do bufferu 1. Takto, pokiaľ spracujete každý buffer rýchlejšie, než sa naplní, nestratíte žiadne dáta.
+DMAC dokáže zachytávať zvuk z ADC v pevne stanovených intervaloch, napríklad 16 000-krát za sekundu pri zvuku s frekvenciou 16 kHz. Zachytené údaje môže zapisovať do vopred vyhradenej vyrovnávacej pamäte. Keď sa táto zaplní, sprístupní ju vášmu kódu na spracovanie. Použitie tejto pamäte môže oneskoriť zachytávanie zvuku, môžete však nastaviť viacero vyrovnávacích pamätí. DMAC zapisuje do vyrovnávacej pamäte 1 a po jej zaplnení upozorní váš kód, aby ju spracoval, zatiaľ čo DMAC zapisuje do vyrovnávacej pamäte 2. Keď sa zaplní vyrovnávacia pamäť 2, upozorní váš kód a začne znova zapisovať do vyrovnávacej pamäte 1. Ak teda každú vyrovnávaciu pamäť spracujete rýchlejšie, než sa stihne zaplniť, nestratíte žiadne údaje.
 
-Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash pamäť je potrebné zapisovať pomocou definovaných adries, ktoré špecifikujú, kam a akú veľkú časť zapísať, podobne ako pri aktualizácii poľa bajtov v pamäti. Flash pamäť má granularitu, čo znamená, že operácie mazania a zapisovania závisia nielen od pevnej veľkosti, ale aj od zarovnania na túto veľkosť. Napríklad, ak je granularita 4096 bajtov a požiadate o vymazanie na adrese 4200, môže sa vymazať všetky dáta od adresy 4096 do 8192. To znamená, že keď zapisujete zvukové dáta do flash pamäte, musia byť v správne veľkých blokoch.
+Po zachytení obsahu každej vyrovnávacej pamäte ho možno zapísať do pamäte flash. Zápis do pamäte flash vyžaduje určenie adries, na ktoré sa má zapisovať, a veľkosti zápisu, podobne ako pri úprave poľa bajtov v pamäti. Pamäť flash má stanovenú granularitu, čo znamená, že operácie mazania a zápisu musia mať pevnú veľkosť a zároveň byť zarovnané na túto veľkosť. Ak je napríklad granularita 4096 bajtov a požiadate o vymazanie na adrese 4200, môžu sa vymazať všetky údaje od adresy 4096 až po 8192. To znamená, že pri zápise zvukových údajov do pamäte flash ich treba rozdeliť na bloky správnej veľkosti.
 
-### Úloha - konfigurácia flash pamäte
+### Úloha – konfigurácia pamäte flash
 
-1. Vytvorte nový projekt pre Wio Terminal pomocou PlatformIO. Nazvite tento projekt `smart-timer`. Pridajte kód do funkcie `setup` na konfiguráciu sériového portu.
+1. Vytvorte úplne nový projekt Wio Terminal pomocou PlatformIO. Nazvite tento projekt `smart-timer`. Pridajte kód do `setup` funkcie na konfiguráciu sériového portu.
 
-1. Pridajte nasledujúce knižničné závislosti do súboru `platformio.ini`, aby ste získali prístup k flash pamäti:
+1. Pridajte nasledujúce závislosti knižníc do `platformio.ini` súboru, aby ste získali prístup k pamäti flash:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Otvorte súbor `main.cpp` a pridajte nasledujúci príkaz `include` pre knižnicu flash pamäte na začiatok súboru:
+1. Otvorte `main.cpp` súbor a pridajte na jeho začiatok nasledujúci direktív include pre knižnicu pamäte flash:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD znamená Serial Flash Universal Driver, čo je knižnica navrhnutá na prácu so všetkými čipmi flash pamäte.
+    > 🎓 SFUD je skratka pre Serial Flash Universal Driver. Ide o knižnicu navrhnutú na prácu so všetkými čipmi pamäte flash
 
-1. Vo funkcii `setup` pridajte nasledujúci kód na nastavenie knižnice pre flash pamäť:
+1. Do `setup` funkcie pridajte nasledujúci kód na nastavenie knižnice na prácu s pamäťou flash:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Tento kód sa opakuje, kým sa knižnica SFUD neinitializuje, a potom zapne rýchle čítanie. Vstavaná flash pamäť môže byť prístupná pomocou Queued Serial Peripheral Interface (QSPI), čo je typ SPI radiča, ktorý umožňuje kontinuálny prístup cez frontu s minimálnym využitím procesora. To umožňuje rýchlejšie čítanie a zapisovanie do flash pamäte.
+    Týmto sa opakuje cyklus, kým sa knižnica SFUD neinicializuje, a potom sa zapnú rýchle čítania. K vstavanej pamäti flash možno pristupovať pomocou rozhrania Queued Serial Peripheral Interface (QSPI), čo je typ radiča SPI umožňujúci nepretržitý prístup prostredníctvom fronty pri minimálnom využití procesora. Vďaka tomu je čítanie a zápis do pamäte flash rýchlejší.
 
 1. Vytvorte nový súbor v priečinku `src` s názvom `flash_writer.h`.
 
-1. Pridajte nasledujúci kód na začiatok tohto súboru:
+1. Na začiatok tohto súboru pridajte nasledujúci kód:
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     #include <sfud.h>
     ```
 
-    Tento kód obsahuje niektoré potrebné hlavičkové súbory, vrátane hlavičkového súboru pre knižnicu SFUD na interakciu s flash pamäťou.
+    Týmto sa zahrnie niekoľko potrebných hlavičkových súborov vrátane hlavičkového súboru knižnice SFUD, ktorý umožňuje pracovať s pamäťou flash
 
-1. Definujte triedu v tomto novom hlavičkovom súbore s názvom `FlashWriter`:
+1. V tomto novom hlavičkovom súbore definujte triedu s názvom `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     };
     ```
 
-1. V sekcii `private` pridajte nasledujúci kód:
+1. Do časti `private` pridajte nasledujúci kód:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     const sfud_flash *_flash;
     ```
 
-    Tento kód definuje niektoré polia pre buffer, ktorý sa použije na ukladanie dát pred ich zapisovaním do flash pamäte. Je tu pole bajtov `_sfudBuffer`, do ktorého sa zapisujú dáta, a keď je toto pole plné, dáta sa zapíšu do flash pamäte. Pole `_sfudBufferPos` uchováva aktuálnu pozíciu na zapisovanie v tomto buffere a `_sfudBufferWritePos` uchováva pozíciu vo flash pamäti na zapisovanie. `_flash` je ukazovateľ na flash pamäť, do ktorej sa zapisuje – niektoré mikrokontroléry majú viacero čipov flash pamäte.
+    Týmto sa definujú niektoré polia pre vyrovnávaciu pamäť, v ktorej sa budú ukladať údaje pred zápisom do pamäte flash. Ide o pole bajtov, `_sfudBuffer`, do ktorého sa zapisujú údaje. Keď sa zaplní, údaje sa zapíšu do pamäte flash. Pole `_sfudBufferPos` uchováva aktuálnu pozíciu, na ktorú sa má zapisovať v tejto vyrovnávacej pamäti, a pole `_sfudBufferWritePos` uchováva pozíciu v pamäti flash, na ktorú sa má zapisovať. `_flash` je ukazovateľ na pamäť flash, do ktorej sa má zapisovať – niektoré mikrokontroléry majú viacero čipov pamäte flash.
 
-1. Pridajte nasledujúcu metódu do sekcie `public` na inicializáciu tejto triedy:
+1. Pridajte nasledujúcu metódu do časti `public` na inicializáciu tejto triedy:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     }
     ```
 
-    Tento kód konfiguruje flash pamäť na Wio Terminal na zapisovanie a nastavuje buffery na základe veľkosti zrna flash pamäte. Je to v metóde `init`, a nie v konštruktore, pretože táto metóda musí byť volaná po nastavení flash pamäte vo funkcii `setup`.
+    Týmto sa nakonfiguruje pamäť flash zariadenia Wio Terminal, do ktorej sa bude zapisovať, a nastavia sa vyrovnávacie pamäte podľa veľkosti granularity pamäte flash. Ide o metódu `init` , nie o konštruktor, pretože ju treba zavolať až po nastavení pamäte flash vo `setup` funkcii.
 
-1. Pridajte nasledujúci kód do sekcie `public`:
+1. Do časti `public` pridajte nasledujúci kód:
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     }
     ```
 
-    Tento kód definuje metódy na zapisovanie bajtov do systému flash pamäte. Funguje tak, že zapisuje do pamäťového bufferu, ktorý má správnu veľkosť pre flash pamäť, a keď je tento buffer plný, zapíše sa do flash pamäte, pričom sa vymažú všetky existujúce dáta na tejto pozícii. Je tu aj metóda `flushSfudBuffer` na zapisovanie neúplného bufferu, pretože zachytávané dáta nebudú presnými násobkami veľkosti zrna, takže koncová časť dát musí byť zapísaná.
+    Tento kód definuje metódy na zápis bajtov do úložiska flash. Zápis prebieha do vyrovnávacej pamäte v operačnej pamäti, ktorá má správnu veľkosť pre pamäť flash. Keď sa zaplní, jej obsah sa zapíše do pamäte flash a existujúce údaje na danom mieste sa vymažú. K dispozícii je aj metóda `flushSfudBuffer` na zápis neúplnej vyrovnávacej pamäte, pretože zachytené údaje nebudú presným násobkom veľkosti granularity, a preto treba zapísať aj záverečnú časť údajov.
 
-    > 💁 Koncová časť dát zapíše aj ďalšie nechcené dáta, ale to je v poriadku, pretože sa prečíta iba potrebná časť dát.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Úloha - nastavenie zachytávania zvuku
+### Úloha – nastavenie zachytávania zvuku
 
 1. Vytvorte nový súbor v priečinku `src` s názvom `config.h`.
 
-1. Pridajte nasledujúci kód na začiatok tohto súboru:
+1. Na začiatok tohto súboru pridajte nasledujúci kód:
 
     ```cpp
     #pragma once
@@ -153,21 +153,21 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     #define ADC_BUF_LEN 1600
     ```
 
-    Tento kód nastavuje niektoré konštanty pre zachytávanie zvuku.
+    Tento kód nastavuje niekoľko konštánt pre zachytávanie zvuku.
 
-    | Konštanta             | Hodnota | Popis |
-    | --------------------- | ------: | - |
-    | RATE                  | 16000   | Vzorkovacia frekvencia zvuku. 16 000 je 16 kHz |
-    | SAMPLE_LENGTH_SECONDS | 4       | Dĺžka zachytávaného zvuku. Nastavené na 4 sekundy. Ak chcete nahrávať dlhší zvuk, zvýšte túto hodnotu. |
-    | SAMPLES               | 64000   | Celkový počet zvukových vzoriek, ktoré sa zachytia. Nastavené na vzorkovaciu frekvenciu * počet sekúnd |
-    | BUFFER_SIZE           | 128044  | Veľkosť bufferu na zachytávanie zvuku. Zvuk sa bude zachytávať ako WAV súbor, ktorý má 44 bajtov hlavičky a 128 000 bajtov zvukových dát (každá vzorka má 2 bajty) |
-    | ADC_BUF_LEN           | 1600    | Veľkosť bufferov na zachytávanie zvuku z DMAC |
+    | Constant              | Value  | Description |
+    | --------------------- | -----: | - |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Ak zistíte, že 4 sekundy sú príliš krátke na požiadanie časovača, môžete zvýšiť hodnotu `SAMPLE_LENGTH_SECONDS` a všetky ostatné hodnoty sa prepočítajú.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
 1. Vytvorte nový súbor v priečinku `src` s názvom `mic.h`.
 
-1. Pridajte nasledujúci kód na začiatok tohto súboru:
+1. Na začiatok tohto súboru pridajte nasledujúci kód:
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     #include "flash_writer.h"
     ```
 
-    Tento kód obsahuje niektoré potrebné hlavičkové súbory, vrátane `config.h` a hlavičkového súboru `FlashWriter`.
+    Týmto sa zahrnie niekoľko potrebných hlavičkových súborov vrátane súborov `config.h` a `FlashWriter` .
 
-1. Pridajte nasledujúci kód na definovanie triedy `Mic`, ktorá dokáže zachytávať zvuk z mikrofónu:
+1. Pridajte nasledujúci kód na definovanie triedy `Mic` , ktorá dokáže zachytávať zvuk z mikrofónu:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     Mic mic;
     ```
 
-    Táto trieda momentálne obsahuje iba niekoľko polí na sledovanie, či sa nahrávanie začalo, a či je nahrávka pripravená na použitie. Keď je DMAC nastavený, nepretržite zapisuje do pamäťových bufferov, takže príznak `_isRecording` určuje, či by sa tieto mali spracovať alebo ignorovať. Príznak `_isRecordingReady` sa nastaví, keď sa zachytí požadovaných 4 sekundy zvuku. Pole `_writer` sa používa na ukladanie zvukových dát do flash pamäte.
+    Táto trieda má zatiaľ iba niekoľko polí, ktoré sledujú, či sa začalo nahrávanie a či je nahrávka pripravená na použitie. Keď je DMAC nastavený, nepretržite zapisuje do vyrovnávacích pamätí v pamäti, takže príznak `_isRecording` určuje, či sa majú spracovať, alebo ignorovať. Príznak `_isRecordingReady` sa nastaví po zachytení požadovaných 4 sekúnd zvuku. Pole `_writer` sa používa na ukladanie zvukových údajov do pamäte flash.
 
-    Potom sa deklaruje globálna premenná pre inštanciu triedy `Mic`.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Pridajte nasledujúci kód do sekcie `private` triedy `Mic`:
+1. Pridajte nasledujúci kód do časti `private` triedy `Mic` :
 
     ```cpp
     typedef struct
@@ -315,9 +315,9 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Tento kód definuje metódu `configureDmaAdc`, ktorá konfiguruje DMAC, pripojí ho k ADC a nastaví ho na striedavé vypĺňanie dvoch rôznych bufferov, `_adc_buf_0` a `_adc_buf_1`.
+    Tento kód definuje metódu `configureDmaAdc` , ktorá nakonfiguruje DMAC, pripojí ho k ADC a nastaví ho tak, aby striedavo napĺňal dve rôzne vyrovnávacie pamäte, `_adc_buf_0` a `_adc_buf_0`.
 
-    > 💁 Jednou z nevýhod vývoja pre mikrokontroléry je zložitosť kódu potrebného na interakciu s hardvérom, pretože váš kód beží na veľmi nízkej úrovni a priamo komunikuje s hardvérom. Tento kód je zložitejší ako to, čo by ste napísali pre jednodeskový počítač alebo stolný počítač, pretože tu nie je operačný systém, ktorý by pomohol. Existujú niektoré knižnice, ktoré to môžu zjednodušiť, ale stále je tu veľa zložitostí.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
 1. Nižšie pridajte nasledujúci kód:
 
@@ -363,9 +363,9 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     }
     ```
 
-    Tento kód definuje hlavičku WAV ako štruktúru, ktorá zaberá 44 bajtov pamäte. Do tejto hlavičky sa zapisujú podrobnosti o vzorkovacej frekvencii, veľkosti a počte kanálov zvukového súboru. Táto hlavička sa potom zapíše do flash pamäte.
+    Tento kód definuje hlavičku WAV ako štruktúru, ktorá zaberá 44 bajtov pamäte. Zapisujú sa do nej informácie o vzorkovacej frekvencii zvukového súboru, jeho veľkosti a počte kanálov. Táto hlavička sa potom zapíše do pamäte flash
 
-1. Nižšie pridajte nasledujúci kód na deklaráciu metódy, ktorá sa zavolá, keď sú zvukové buffery pripravené na spracovanie:
+1. Pod tento kód pridajte nasledujúci kód na deklarovanie metódy, ktorá sa zavolá, keď sú zvukové vyrovnávacie pamäte pripravené na spracovanie:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     }
     ```
 
-    Zvukové buffery sú polia 16-bitových celých čísel obsahujúcich zvuk z ADC. ADC vracia 12-bitové neznamienkové hodnoty (0-1023), takže tieto je potrebné konvertovať na 16-bitové znamienkové hodnoty a potom na 2 bajty, aby sa uložili ako surové binárne dáta.
+    Zvukové vyrovnávacie pamäte sú polia 16-bitových celých čísel obsahujúce zvuk z ADC. ADC vracia 12-bitové hodnoty bez znamienka (0-1023), takže ich treba previesť na 16-bitové hodnoty so znamienkom a potom na 2 bajty, ktoré sa uložia ako nespracované binárne údaje.
 
-    Tieto bajty sa zapisujú do bufferov flash pamäte. Zápis začína na indexe 44 – to je posun od 44 bajtov zapísaných ako hlavička WAV súboru. Keď sa zachytí všetky potrebné bajty pre požadovanú dĺžku zvuku, zvyšné dáta sa zapíšu do flash pamäte.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. V sekcii `public` triedy `Mic` pridajte nasledujúci kód:
+1. Do časti `public` triedy `Mic` pridajte nasledujúci kód:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     }
     ```
 
-    Tento kód zavolá DMAC, aby oznámil vášmu kódu, že buffery sú pripravené na spracovanie. Skontroluje, či sú dáta na spracovanie, a zavolá metódu `audioCallback` s príslušným bufferom.
+    DMAC zavolá tento kód, aby váš kód spracoval vyrovnávacie pamäte. Skontroluje, či sú k dispozícii údaje na spracovanie, a zavolá metódu `audioCallback` s príslušnou vyrovnávacou pamäťou.
 
-1. Mimo triedy, po deklarácii `Mic mic;`, pridajte nasledujúci kód:
+1. Mimo triedy, za deklaráciu `Mic mic;` pridajte nasledujúci kód:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     }
     ```
 
-    Funkcia `DMAC_1_Handler` bude zavolaná DMAC, keď budú buffery pripravené na spracovanie. Táto funkcia je nájdená podľa názvu, takže stačí, aby existovala, aby bola zavolaná.
+    Metódu `DMAC_1_Handler` zavolá DMAC, keď budú vyrovnávacie pamäte pripravené na spracovanie. Funkcia sa vyhľadáva podľa názvu, takže na jej zavolanie stačí, aby existovala.
 
-1. Pridajte nasledujúce dve metódy do sekcie `public` triedy `Mic`:
+1. Pridajte nasledujúce dve metódy do časti `public` triedy `Mic` :
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     }
     ```
 
-    Metóda `init` obsahuje kód na inicializáciu triedy `Mic`. Táto metóda nastaví správne napätie pre pin mikrofónu, nastaví zapisovač flash pamäte, zapíše hlavičku WAV súboru a nakonfiguruje DMAC. Metóda `reset` resetuje flash pamäť a znovu zapíše hlavičku po tom, čo sa zvuk zachytí a použije.
+    Metóda `init` obsahuje kód na inicializáciu triedy `Mic` . Táto metóda nastaví správne napätie pre pin mikrofónu, nastaví zapisovač do pamäte flash, zapíše hlavičku súboru WAV a nakonfiguruje DMAC. Metóda `reset` obnoví pamäť flash a po zachytení a použití zvuku znova zapíše hlavičku.
 
-### Úloha - zachytávanie zvuku
+### Úloha – zachytenie zvuku
 
-1. V súbore `main.cpp` pridajte príkaz `include` pre hlavičkový súbor `mic.h`:
+1. V súbore `main.cpp` pridajte direktívu include pre hlavičkový súbor `mic.h` :
 
     ```cpp
     #include "mic.h"
     ```
 
-1. Vo funkcii `setup` inicializujte tlačidlo C. Zachytávanie zvuku sa začne, keď stlačíte toto tlačidlo, a bude pokračovať 4 sekundy:
+1. Vo funkcii `setup` inicializujte tlačidlo C. Zachytávanie zvuku sa spustí po stlačení tohto tlačidla a bude pokračovať 4 sekundy:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Nižšie inicializujte mikrofón a potom vypíšte do konzoly, že zvuk je pripravený na zachytávanie:
+1. Nižšie inicializujte mikrofón a potom vypíšte do konzoly, že zvuk je pripravený na zachytenie:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     Serial.println("Ready.");
     ```
 
-1. Nad funkciou `loop` definujte funkciu na spracovanie zachyteného zvuku. Zatiaľ táto funkcia nič nerobí, ale neskôr v tejto lekcii pošle reč na konverziu na text:
+1. Nad funkciu `loop` definujte funkciu na spracovanie zachyteného zvuku. Zatiaľ nebude nič robiť, ale neskôr v tejto lekcii sa prostredníctvom nej odošle reč na prevod na text:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     }
     ```
 
-1. Pridajte nasledujúci kód do funkcie `loop`:
+1. Do funkcie `loop` pridajte nasledujúci kód:
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     }
     ```
 
-    Tento kód kontroluje tlačidlo C, a ak je stlačené a nahrávanie sa ešte nezačalo, nastaví pole `_isRecording` triedy `Mic` na hodnotu true. To spôsobí, že metóda `audioCallback` triedy `Mic` bude ukladať zvuk, kým sa nezachytí 4 sekundy. Keď sa zachytí 4 sekundy zvuku, pole `_isRecording` sa nastaví na hodnotu false a pole `_isRecordingReady` sa nastaví na hodnotu true. Toto sa potom skontroluje vo funkcii `loop`, a keď je hodnota true, zavolá sa funkcia `processAudio` a potom sa trieda `Mic` resetuje.
+    Tento kód kontroluje tlačidlo C. Ak je stlačené a nahrávanie sa ešte nezačalo, pole `_isRecording` triedy `Mic` sa nastaví na hodnotu true. Tým sa spôsobí, že metóda `audioCallback` triedy `Mic` bude ukladať zvuk, kým sa nezachytia 4 sekundy. Po zachytení 4 sekúnd zvuku sa pole `_isRecording` nastaví na hodnotu false a pole `_isRecordingReady` na hodnotu true. Táto hodnota sa potom kontroluje vo funkcii `loop` a ak je true, zavolá sa funkcia `processAudio` , po čom sa trieda mikrofónu obnoví.
 
-1. Zostavte tento kód, nahrajte ho do vášho Wio Terminal a otestujte ho cez sériový monitor. Stlačte tlačidlo C (to na ľavej strane, najbližšie k vypínaču) a hovorte. Zachytí sa 4 sekundy zvuku.
+1. Zostavte tento kód, nahrajte ho do zariadenia Wio Terminal a otestujte ho v sériovom monitore. Stlačte tlačidlo C (to, ktoré sa nachádza na ľavej strane najbližšie k vypínaču), a hovorte. Zachytia sa 4 sekundy zvuku.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ Keď je každý buffer zachytený, môže sa zapísať do flash pamäte. Flash p
     Starting recording...
     Finished recording
     ```
-💁 Tento kód nájdete v priečinku [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal).
+
+> 💁 Tento kód nájdete v [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) priečinku.
+
 😀 Váš program na nahrávanie zvuku bol úspešný!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

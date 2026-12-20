@@ -1,42 +1,42 @@
 # Vizualizácia údajov o polohe
 
-![Prehľad tejto lekcie v sketchnote](../../../../../translated_images/sk/lesson-13.a259db1485021be7.webp)
+![Prehľad tejto lekcie vo forme sketchnote](../../../../../translated_images/sk/lesson-13.a259db1485021be7.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknite na obrázok pre väčšiu verziu.
+> Sketchnote vytvorila [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázok zobrazíte jeho väčšiu verziu.
 
-Toto video poskytuje prehľad Azure Maps s IoT, služby, ktorá bude pokrytá v tejto lekcii.
+Toto video poskytuje prehľad služby Azure Maps s IoT, ktorej sa budeme venovať v tejto lekcii.
 
-[![Azure Maps - Platforma pre lokalizačné služby Microsoft Azure](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
+[![Azure Maps – podniková platforma Microsoft Azure na určovanie polohy](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
-> 🎥 Kliknite na obrázok vyššie a pozrite si video
+> 🎥 Kliknutím na obrázok vyššie si pozriete video
 
-## Kvíz pred prednáškou
+## Kvíz pred lekciou
 
-[Kvíz pred prednáškou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
+[Kvíz pred lekciou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
 
 ## Úvod
 
-V poslednej lekcii ste sa naučili, ako získať GPS údaje zo svojich senzorov a uložiť ich do cloudu v úložnom kontajneri pomocou serverless kódu. Teraz objavíte, ako tieto body vizualizovať na mape Azure. Naučíte sa, ako vytvoriť mapu na webovej stránke, zoznámite sa s formátom GeoJSON a ako ho použiť na vykreslenie všetkých zachytených GPS bodov na mape.
+V predchádzajúcej lekcii ste sa naučili získavať údaje GPS zo senzorov a ukladať ich do cloudu v kontajneri úložiska pomocou bezserverového kódu. Teraz zistíte, ako tieto body zobraziť na mape Azure. Naučíte sa vytvoriť mapu na webovej stránke, oboznámite sa s formátom údajov GeoJSON a zistíte, ako ho použiť na vykreslenie všetkých zaznamenaných bodov GPS na mape.
 
-V tejto lekcii sa budeme venovať:
+V tejto lekcii sa budeme venovať týmto témam:
 
-* [Čo je vizualizácia údajov](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Mapové služby](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Vytvorenie zdroja Azure Maps](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Zobrazenie mapy na webovej stránke](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Formát GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Vykreslenie GPS údajov na mape pomocou GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
+* [Čo je vizualizácia údajov](#what-is-data-visualization)
+* [Mapové služby](#map-services)
+* [Vytvorenie prostriedku Azure Maps](#create-an-azure-maps-resource)
+* [Zobrazenie mapy na webovej stránke](#show-a-map-on-a-web-page)
+* [Formát GeoJSON](#the-geojson-format)
+* [Vykreslenie údajov GPS na mape pomocou GeoJSON](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 Táto lekcia bude zahŕňať malé množstvo HTML a JavaScriptu. Ak by ste sa chceli dozvedieť viac o vývoji webu pomocou HTML a JavaScriptu, pozrite si [Web development for beginners](https://github.com/microsoft/Web-Dev-For-Beginners).
+> 💁 V tejto lekcii použijeme malé množstvo HTML a JavaScriptu. Ak sa chcete dozvedieť viac o vývoji webových aplikácií pomocou HTML a JavaScriptu, pozrite si kurz [Vývoj webových aplikácií pre začiatočníkov](https://github.com/microsoft/Web-Dev-For-Beginners).
 
 ## Čo je vizualizácia údajov
 
-Vizualizácia údajov, ako naznačuje názov, je o vizualizácii údajov spôsobmi, ktoré uľahčujú ich pochopenie pre ľudí. Zvyčajne sa spája s grafmi a diagramami, ale ide o akýkoľvek spôsob obrazového znázornenia údajov, ktorý pomáha ľuďom nielen lepšie pochopiť údaje, ale aj robiť rozhodnutia.
+Ako už názov napovedá, vizualizácia údajov znamená znázorňovanie údajov tak, aby im ľudia ľahšie porozumeli. Zvyčajne sa spája s diagramami a grafmi, no zahŕňa akýkoľvek spôsob obrazového znázornenia údajov, ktorý ľuďom pomáha nielen lepšie im porozumieť, ale aj rozhodovať sa.
 
-Jednoduchý príklad - v projekte farmy ste zachytili údaje o vlhkosti pôdy. Tabuľka údajov o vlhkosti pôdy zachytených každú hodinu 1. júna 2021 môže vyzerať takto:
+Jednoduchý príklad: v projekte o farme ste zaznamenávali údaje o vlhkosti pôdy. Tabuľka údajov o vlhkosti pôdy zaznamenávaných každú hodinu 1. júna 2021 by mohla vyzerať takto:
 
-| Dátum            | Hodnota |
-| ----------------- | ------: |
+| Dátum             | Nameraná hodnota |
+| ---------------- | ------: |
 | 01/06/2021 00:00 |     257 |
 | 01/06/2021 01:00 |     268 |
 | 01/06/2021 02:00 |     295 |
@@ -62,47 +62,47 @@ Jednoduchý príklad - v projekte farmy ste zachytili údaje o vlhkosti pôdy. T
 | 01/06/2021 22:00 |     356 |
 | 01/06/2021 23:00 |     362 |
 
-Ako človek môže byť pochopenie týchto údajov náročné. Je to stena čísel bez akéhokoľvek významu. Ako prvý krok k vizualizácii týchto údajov ich možno vykresliť na čiarovom grafe:
+Pre človeka môže byť ťažké porozumieť týmto údajom. Je to množstvo čísel bez zjavného významu. Prvým krokom k ich vizualizácii môže byť zobrazenie v čiarovom grafe:
 
-![Čiarový graf vyššie uvedených údajov](../../../../../translated_images/sk/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
+![Čiarový graf s vyššie uvedenými údajmi](../../../../../translated_images/sk/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-Tento graf možno ďalej vylepšiť pridaním čiary, ktorá označuje, kedy bol automatický zavlažovací systém zapnutý pri hodnote vlhkosti pôdy 450:
+Graf možno ešte vylepšiť pridaním čiary, ktorá označuje, kedy sa zapol automatický zavlažovací systém pri nameranej vlhkosti pôdy 450:
 
-![Čiarový graf vlhkosti pôdy s čiarou na hodnote 450](../../../../../translated_images/sk/chart-soil-moisture-relay.fbb391236d34a64d.webp)
+![Čiarový graf vlhkosti pôdy s čiarou pri hodnote 450](../../../../../translated_images/sk/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-Tento graf veľmi rýchlo ukazuje nielen to, aké boli úrovne vlhkosti pôdy, ale aj body, kde bol zavlažovací systém zapnutý.
+Tento graf rýchlo ukazuje nielen úroveň vlhkosti pôdy, ale aj body, v ktorých sa zapol zavlažovací systém.
 
-Grafy nie sú jediným nástrojom na vizualizáciu údajov. IoT zariadenia, ktoré sledujú počasie, môžu mať webové aplikácie alebo mobilné aplikácie, ktoré vizualizujú poveternostné podmienky pomocou symbolov, ako je symbol oblaku pre zamračené dni, dažďový oblak pre daždivé dni a podobne. Existuje obrovské množstvo spôsobov, ako vizualizovať údaje, niektoré vážne, iné zábavné.
+Grafy nie sú jediným nástrojom na vizualizáciu údajov. Zariadenia IoT, ktoré sledujú počasie, môžu mať webové alebo mobilné aplikácie znázorňujúce poveternostné podmienky pomocou symbolov, napríklad obláčika pre zamračené dni či dažďového oblaku pre daždivé dni. Existuje nespočetné množstvo spôsobov vizualizácie údajov – niektoré sú vážne, iné zábavné.
 
-✅ Zamyslite sa nad spôsobmi, akými ste videli vizualizované údaje. Ktoré metódy boli najjasnejšie a umožnili vám najrýchlejšie rozhodovanie?
+✅ Zamyslite sa nad tým, akými spôsobmi ste už videli vizualizované údaje. Ktoré metódy boli najzrozumiteľnejšie a umožnili vám najrýchlejšie sa rozhodnúť?
 
-Najlepšie vizualizácie umožňujú ľuďom robiť rozhodnutia rýchlo. Napríklad mať stenu ukazovateľov zobrazujúcich všetky možné hodnoty z priemyselných strojov je ťažké spracovať, ale blikajúce červené svetlo, keď sa niečo pokazí, umožňuje človeku urobiť rozhodnutie. Niekedy je najlepšou vizualizáciou blikajúce svetlo!
+Najlepšie vizualizácie umožňujú ľuďom rýchlo sa rozhodovať. Napríklad rad ukazovateľov zobrazujúcich najrôznejšie údaje z priemyselných strojov sa ťažko vyhodnocuje, zatiaľ čo blikajúce červené svetlo pri poruche umožní človeku rozhodnúť sa. Niekedy je najlepšou vizualizáciou blikajúce svetlo!
 
-Pri práci s GPS údajmi môže byť najjasnejšou vizualizáciou vykreslenie údajov na mape. Mapa zobrazujúca napríklad doručovacie kamióny môže pomôcť pracovníkom v spracovateľskom závode vidieť, kedy kamióny dorazia. Ak táto mapa zobrazuje viac než len obrázky kamiónov na ich aktuálnych polohách, ale poskytuje predstavu o obsahu kamiónu, pracovníci závodu môžu podľa toho plánovať - ak vidia blízko chladený kamión, vedia pripraviť miesto v chladničke.
+Pri práci s údajmi GPS môže byť najzrozumiteľnejším spôsobom vizualizácie ich vykreslenie na mape. Mapa zobrazujúca napríklad dodávkové vozidlá môže pracovníkom v spracovateľskom závode pomôcť zistiť, kedy vozidlá dorazia. Ak mapa zobrazuje viac než len obrázky vozidiel na ich aktuálnych miestach a poskytuje aj informácie o ich náklade, pracovníci v závode sa môžu podľa toho pripraviť. Ak vidia, že sa blíži chladiarenské vozidlo, vedia pripraviť miesto v chladničke.
 
 ## Mapové služby
 
-Práca s mapami je zaujímavé cvičenie a existuje mnoho možností, ako napríklad Bing Maps, Leaflet, Open Street Maps a Google Maps. V tejto lekcii sa naučíte o [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) a ako môžu zobrazovať vaše GPS údaje.
+Práca s mapami je zaujímavá a na výber je ich veľa, napríklad Bing Maps, Leaflet, Open Street Maps a Google Maps. V tejto lekcii sa dozviete viac o službe [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) a o tom, ako dokáže zobrazovať vaše údaje GPS.
 
 ![Logo Azure Maps](../../../../../translated_images/sk/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Azure Maps je "kolekcia geopriestorových služieb a SDK, ktoré používajú aktuálne mapové údaje na poskytovanie geografického kontextu webovým a mobilným aplikáciám." Vývojári majú k dispozícii nástroje na vytváranie krásnych, interaktívnych máp, ktoré dokážu robiť veci ako poskytovať odporúčané dopravné trasy, informácie o dopravných incidentoch, navigáciu v interiéri, vyhľadávacie schopnosti, informácie o nadmorskej výške, služby počasia a ďalšie.
+Azure Maps je „súbor geopriestorových služieb a súprav SDK, ktoré využívajú aktuálne mapové údaje na poskytovanie geografického kontextu webovým a mobilným aplikáciám“. Vývojári majú k dispozícii nástroje na tvorbu pôsobivých interaktívnych máp, ktoré dokážu napríklad navrhovať dopravné trasy, poskytovať informácie o dopravných nehodách, navigáciu v interiéri, možnosti vyhľadávania, údaje o nadmorskej výške, predpoveď počasia a mnoho ďalšieho.
 
-✅ Experimentujte s niektorými [ukážkami kódu pre mapy](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
+✅ Vyskúšajte niekoľko [ukážok mapového kódu](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-Mapy môžete zobrazovať ako prázdne plátno, dlaždice, satelitné snímky, satelitné snímky s prekrytými cestami, rôzne typy šedotónových máp, mapy s tieňovaným reliéfom na zobrazenie nadmorskej výšky, nočné mapy a mapy s vysokým kontrastom. Môžete získať aktualizácie v reálnom čase na svojich mapách integráciou s [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Môžete ovládať správanie a vzhľad svojich máp povolením rôznych ovládacích prvkov, ktoré umožňujú mape reagovať na udalosti ako priblíženie, posun a kliknutie. Na ovládanie vzhľadu mapy môžete pridávať vrstvy, ktoré zahŕňajú bubliny, čiary, polygóny, teplotné mapy a ďalšie. Štýl mapy, ktorý implementujete, závisí od vášho výberu SDK.
+Mapy môžete zobrazovať ako prázdne plátno, dlaždice, satelitné snímky, satelitné snímky s prekrytými cestami, rôzne typy map v odtieňoch sivej, mapy s tieňovaným reliéfom znázorňujúcim nadmorskú výšku, mapy s nočným zobrazením či mapy s vysokým kontrastom. Mapy môžete aktualizovať v reálnom čase integráciou so službou [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Správanie a vzhľad máp môžete ovládať zapnutím rôznych ovládacích prvkov, ktoré umožnia mape reagovať na gestá, ako sú približovanie a odďaľovanie dvoma prstami, ťahanie či kliknutie. Vzhľad mapy môžete upraviť pridaním vrstiev s bublinami, čiarami, mnohouholníkmi, teplotnými mapami a ďalšími prvkami. Výber štýlu mapy závisí od toho, ktorú súpravu SDK použijete.
 
-K API Azure Maps môžete pristupovať využitím jeho [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), jeho [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn), alebo, ak vytvárate mobilnú aplikáciu, jeho [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
+K rozhraniam API služby Azure Maps môžete pristupovať pomocou [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn)alebo, ak vytvárate mobilnú aplikáciu, pomocou [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-V tejto lekcii použijete webové SDK na nakreslenie mapy a zobrazenie cesty GPS polohy vášho senzora.
+V tejto lekcii použijete webovú súpravu SDK na vykreslenie mapy a zobrazenie trasy prejdenej podľa polohy GPS vášho senzora.
 
-## Vytvorenie zdroja Azure Maps
+## Vytvorenie prostriedku Azure Maps
 
-Vaším prvým krokom je vytvorenie účtu Azure Maps.
+Najprv si vytvorte účet Azure Maps.
 
-### Úloha - vytvorenie zdroja Azure Maps
+### Úloha – vytvorenie prostriedku Azure Maps
 
-1. Spustite nasledujúci príkaz z vášho Terminálu alebo Command Prompt na vytvorenie zdroja Azure Maps v skupine zdrojov `gps-sensor`:
+1. Ak chcete vytvoriť prostriedok Azure Maps vo svojej `gps-sensor` , spustite v termináli alebo príkazovom riadku nasledujúci príkaz:
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,11 +111,11 @@ Vaším prvým krokom je vytvorenie účtu Azure Maps.
                            --sku S1
     ```
 
-    Týmto sa vytvorí zdroj Azure Maps s názvom `gps-sensor`. Používaná úroveň je `S1`, čo je platená úroveň, ktorá zahŕňa množstvo funkcií, ale s veľkorysým množstvom bezplatných volaní.
+    Týmto sa vytvorí prostriedok Azure Maps s názvom `gps-sensor`. Používa sa úroveň `S1`, ktorá je platená, zahŕňa množstvo funkcií a zároveň ponúka štedrý počet bezplatných volaní.
 
-    > 💁 Ak chcete vidieť náklady na používanie Azure Maps, pozrite si [stránku s cenami Azure Maps](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-1. Budete potrebovať API kľúč pre zdroj máp. Použite nasledujúci príkaz na získanie tohto kľúča:
+1. Pre prostriedok máp budete potrebovať kľúč API. Získate ho spustením nasledujúceho príkazu:
 
     ```sh
     az maps account keys list --name gps-sensor \
@@ -123,15 +123,15 @@ Vaším prvým krokom je vytvorenie účtu Azure Maps.
                               --output table
     ```
 
-    Skopírujte hodnotu `PrimaryKey`.
+    Skopírujte si `PrimaryKey` hodnotu.
 
 ## Zobrazenie mapy na webovej stránke
 
-Teraz môžete urobiť ďalší krok, ktorým je zobrazenie mapy na webovej stránke. Použijeme len jeden súbor `html` pre vašu malú webovú aplikáciu; majte na pamäti, že v produkčnom alebo tímovom prostredí bude vaša webová aplikácia pravdepodobne obsahovať viac častí!
+Teraz môžete prejsť k ďalšiemu kroku, ktorým je zobrazenie mapy na webovej stránke. Použijeme iba jeden `html` súbor pre vašu malú webovú aplikáciu; majte však na pamäti, že v produkčnom alebo tímovom prostredí bude vaša webová aplikácia pravdepodobne pozostávať z viacerých častí!
 
-### Úloha - zobrazenie mapy na webovej stránke
+### Úloha – zobrazenie mapy na webovej stránke
 
-1. Vytvorte súbor s názvom index.html v priečinku niekde na vašom lokálnom počítači. Pridajte HTML značky na umiestnenie mapy:
+1. Vytvorte súbor s názvom index.html v niektorom priečinku v lokálnom počítači. Pridajte HTML značky, v ktorých bude umiestnená mapa:
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Teraz môžete urobiť ďalší krok, ktorým je zobrazenie mapy na webovej str�
     </html>
     ```
 
-    Mapa sa načíta v `div` s názvom `myMap`. Niekoľko štýlov umožňuje, aby pokryla šírku a výšku stránky.
+    Mapa sa načíta do `myMap` `div`. Niekoľko štýlov jej umožní vyplniť šírku aj výšku stránky.
 
-    > 🎓 `div` je sekcia webovej stránky, ktorú je možné pomenovať a štýlovať.
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-1. Pod otváracou značkou `<head>` pridajte externý štýlový súbor na ovládanie zobrazenia mapy a externý skript z Web SDK na správu jej správania:
+1. Pod úvodnú značku `<head>` pridajte externú šablónu štýlov na úpravu zobrazenia mapy a externý skript zo súpravy Web SDK na riadenie jej správania:
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    Tento štýlový súbor obsahuje nastavenia vzhľadu mapy a skriptový súbor obsahuje kód na načítanie mapy. Pridanie tohto kódu je podobné ako zahrnutie hlavičkových súborov v C++ alebo importovanie modulov v Pythone.
+    Táto šablóna štýlov obsahuje nastavenia vzhľadu mapy a súbor skriptu obsahuje kód na jej načítanie. Pridanie tohto kódu je podobné ako zahrnutie hlavičkových súborov C++ alebo importovanie modulov Pythonu.
 
-1. Pod týmto skriptom pridajte blok skriptu na spustenie mapy.
+1. Pod tento skript pridajte blok skriptu, ktorý spustí mapu.
 
     ```javascript
     <script type='text/javascript'>
@@ -181,23 +181,23 @@ Teraz môžete urobiť ďalší krok, ktorým je zobrazenie mapy na webovej str�
     </script>
     ```
 
-    Nahraďte `<subscription_key>` API kľúčom pre váš účet Azure Maps.
+    Nahraďte `<subscription_key>` kľúčom API vášho účtu Azure Maps.
 
-    Ak otvoríte svoju stránku `index.html` v webovom prehliadači, mali by ste vidieť načítanú mapu, zameranú na oblasť Seattle.
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
-    ![Mapa zobrazujúca Seattle, mesto v štáte Washington, USA](../../../../../translated_images/sk/map-image.8fb2c53eb23ef39c.webp)
+    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/sk/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ Experimentujte s parametrami priblíženia a centra na zmenu zobrazenia mapy. Môžete pridať rôzne súradnice zodpovedajúce zemepisnej šírke a dĺžke vašich údajov na opätovné zameranie mapy.
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 Lepší spôsob práce s webovými aplikáciami lokálne je nainštalovať [http-server](https://www.npmjs.com/package/http-server). Budete potrebovať [node.js](https://nodejs.org/) a [npm](https://www.npmjs.com/) nainštalované pred použitím tohto nástroja. Po nainštalovaní týchto nástrojov môžete prejsť na umiestnenie vášho súboru `index.html` a zadať `http-server`. Webová aplikácia sa otvorí na lokálnom webovom serveri [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+> 💁 Jednoduchší spôsob lokálnej práce s webovými aplikáciami je nainštalovať [http-server](https://www.npmjs.com/package/http-server). Budete potrebovať [node.js](https://nodejs.org/) a [npm](https://www.npmjs.com/) nainštalované ešte pred použitím tohto nástroja. Po nainštalovaní týchto nástrojov prejdite do umiestnenia svojho `index.html` súboru a zadajte `http-server`. Webová aplikácia sa otvorí na lokálnom webovom serveri [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
 ## Formát GeoJSON
 
-Teraz, keď máte svoju webovú aplikáciu pripravenú s mapou, ktorá sa zobrazuje, potrebujete extrahovať GPS údaje z vášho úložného účtu a zobraziť ich vo vrstve značiek na mape. Predtým, než to urobíme, pozrime sa na formát [GeoJSON](https://wikipedia.org/wiki/GeoJSON), ktorý je požadovaný Azure Maps.
+Teraz, keď máte pripravenú webovú aplikáciu so zobrazenou mapou, potrebujete získať údaje GPS zo svojho účtu úložiska a zobraziť ich ako vrstvu značiek nad mapou. Predtým sa pozrime na formát [GeoJSON](https://wikipedia.org/wiki/GeoJSON) , ktorý vyžaduje Azure Maps.
 
-[GeoJSON](https://geojson.org/) je otvorený štandard JSON špecifikácie so špeciálnym formátovaním navrhnutým na spracovanie geograficky špecifických údajov. Môžete sa o ňom dozvedieť testovaním vzorových údajov pomocou [geojson.io](https://geojson.io), čo je tiež užitočný nástroj na ladenie súborov GeoJSON.
+[GeoJSON](https://geojson.org/) je otvorená štandardná špecifikácia JSON so špeciálnym formátovaním určeným na prácu s geografickými údajmi. Môžete sa s ním oboznámiť otestovaním ukážkových údajov na stránke [geojson.io](https://geojson.io), ktorá je užitočným nástrojom aj na ladenie súborov GeoJSON.
 
-Vzorové údaje GeoJSON vyzerajú takto:
+Ukážkové údaje GeoJSON vyzerajú takto:
 
 ```json
 {
@@ -217,24 +217,25 @@ Vzorové údaje GeoJSON vyzerajú takto:
 }
 ```
 
-Zvlášť zaujímavé je, ako sú údaje vnorené ako `Feature` v rámci `FeatureCollection`. V rámci tohto objektu sa nachádza `geometry` s `coordinates`, ktoré označujú zemepisnú šírku a dĺžku.
+Zvlášť zaujímavé je vnorenie údajov: `Feature` v rámci objektu `FeatureCollection`. V tomto objekte nájdete `geometry` s položkou `coordinates` , ktorá označuje zemepisnú šírku a dĺžku.
 
-✅ Pri vytváraní vášho geoJSON dávajte pozor na poradie `latitude` a `longitude` v objekte, inak sa vaše body nezobrazia tam, kde by mali! GeoJSON očakáva údaje v poradí `lon,lat` pre body, nie `lat,lon`.
+✅ Pri vytváraní súboru GeoJSON dávajte pozor na poradie položiek `latitude` a `longitude` v objekte, inak sa vaše body nezobrazia na správnych miestach! GeoJSON očakáva pri bodoch poradie údajov `lon,lat` a nie `lat,lon`.
 
-`Geometry` môže mať rôzne typy, ako napríklad jeden bod alebo polygon. V tomto príklade ide o bod s dvoma určenými súradnicami, zemepisnou dĺžkou a šírkou.
-✅ Azure Maps podporuje štandardný GeoJSON a navyše niektoré [rozšírené funkcie](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn), vrátane možnosti kresliť kruhy a iné geometrické tvary.
+`Geometry` môžu mať rôzne typy, napríklad jeden bod alebo mnohouholník. V tomto príklade ide o bod s dvoma určenými súradnicami: zemepisnou dĺžkou a zemepisnou šírkou.
 
-## Zobrazenie GPS údajov na mape pomocou GeoJSON
+✅ Azure Maps podporuje štandardný GeoJSON aj niektoré [rozšírené funkcie](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) vrátane možnosti vykresľovať kružnice a ďalšie geometrické útvary.
 
-Teraz ste pripravení pracovať s údajmi zo storage, ktorý ste vytvorili v predchádzajúcej lekcii. Pripomíname, že údaje sú uložené ako množstvo súborov v blob storage, takže budete musieť tieto súbory načítať a spracovať, aby ich Azure Maps mohol použiť.
+## Vykreslenie údajov GPS na mape pomocou GeoJSON
 
-### Úloha - nakonfigurovať storage na prístup z webovej stránky
+Teraz môžete načítať údaje z úložiska, ktoré ste vytvorili v predchádzajúcej lekcii. Pripomíname, že sú uložené ako viacero súborov v úložisku objektov blob, preto ich budete musieť načítať a spracovať, aby ich mohla použiť služba Azure Maps.
 
-Ak zavoláte svoj storage na načítanie údajov, môžete byť prekvapení, keď vo svojej konzole prehliadača uvidíte chyby. Je to preto, že musíte nastaviť povolenia pre [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) na tomto storage, aby externé webové aplikácie mohli čítať jeho údaje.
+### Úloha – konfigurácia prístupu webovej stránky k úložisku
 
-> 🎓 CORS znamená „Cross-Origin Resource Sharing“ (zdieľanie zdrojov medzi rôznymi doménami) a zvyčajne je potrebné ho v Azure explicitne nastaviť z bezpečnostných dôvodov. Zabraňuje tomu, aby k vašim údajom pristupovali stránky, ktoré neočakávate.
+Ak zavoláte úložisko a načítate z neho údaje, možno vás prekvapia chyby, ktoré sa zobrazia v konzole prehliadača. Je to preto, že musíte nastaviť povolenia pre [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) v tomto úložisku, aby externé webové aplikácie mohli čítať jeho údaje.
 
-1. Spustite nasledujúci príkaz na povolenie CORS:
+> 🎓 CORS je skratka pre „Cross-Origin Resource Sharing“ (zdieľanie prostriedkov medzi rôznymi doménami) a z bezpečnostných dôvodov ho zvyčajne treba v Azure nastaviť výslovne. Zabraňuje stránkam, od ktorých to neočakávate, v prístupe k vašim údajom.
+
+1. Spustením nasledujúceho príkazu povoľte CORS:
 
     ```sh
     az storage cors add --methods GET \
@@ -244,13 +245,13 @@ Ak zavoláte svoj storage na načítanie údajov, môžete byť prekvapení, ke�
                         --account-key <key1>
     ```
 
-    Nahraďte `<storage_name>` názvom vášho storage účtu. Nahraďte `<key1>` kľúčom účtu pre váš storage účet.
+    Nahraďte `<storage_name>` názvom svojho účtu úložiska. Nahraďte `<key1>` kľúčom svojho účtu úložiska.
 
-    Tento príkaz umožňuje akejkoľvek webovej stránke (zástupný znak `*` znamená akúkoľvek) vykonať požiadavku *GET*, teda načítať údaje z vášho storage účtu. Parameter `--services b` znamená, že toto nastavenie sa vzťahuje iba na blobs.
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
-### Úloha - načítanie GPS údajov zo storage
+### Úloha – načítanie údajov GPS z úložiska
 
-1. Nahraďte celý obsah funkcie `init` nasledujúcim kódom:
+1. Nahraďte celý obsah `init` funkcie nasledujúcim kódom:
 
     ```javascript
     fetch("https://<storage_name>.blob.core.windows.net/gps-data/?restype=container&comp=list")
@@ -281,17 +282,17 @@ Ak zavoláte svoj storage na načítanie údajov, môžete byť prekvapení, ke�
     })
     ```
 
-    Nahraďte `<storage_name>` názvom vášho storage účtu. Nahraďte `<subscription_key>` API kľúčom pre váš Azure Maps účet.
+    Nahraďte `<storage_name>` názvom svojho účtu úložiska. Nahraďte `<subscription_key>` kľúčom API svojho účtu Azure Maps.
 
-    Tu sa deje niekoľko vecí. Najprv kód načíta vaše GPS údaje z blob kontajnera pomocou URL endpointu, ktorý je vytvorený pomocou názvu vášho storage účtu. Táto URL adresa načíta údaje z `gps-data`, čo naznačuje, že typ zdroja je kontajner (`restype=container`), a poskytne informácie o všetkých blobs. Tento zoznam nevráti samotné blobs, ale poskytne URL pre každý blob, ktorý možno použiť na načítanie údajov blobu.
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 Túto URL adresu môžete vložiť do svojho prehliadača, aby ste videli podrobnosti o všetkých blobs vo vašom kontajneri. Každá položka bude mať vlastnosť `Url`, ktorú môžete tiež načítať vo svojom prehliadači na zobrazenie obsahu blobu.
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    Tento kód potom načíta každý blob, pričom volá funkciu `loadJSON`, ktorú vytvoríme ďalej. Následne vytvorí mapový ovládací prvok a pridá kód do udalosti `ready`. Táto udalosť sa vyvolá, keď sa mapa zobrazí na webovej stránke.
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    Udalosť `ready` vytvorí zdroj údajov pre Azure Maps - kontajner, ktorý obsahuje GeoJSON údaje, ktoré budú neskôr naplnené. Tento zdroj údajov sa potom použije na vytvorenie vrstvy bublín - teda sady kruhov na mape, ktoré sú umiestnené nad každým bodom v GeoJSON.
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
-1. Pridajte funkciu `loadJSON` do vášho skriptového bloku, pod funkciu `init`:
+1. Pridajte funkciu `loadJSON` do bloku skriptu pod funkciu `init` :
 
     ```javascript
     var map, features;
@@ -314,37 +315,39 @@ Ak zavoláte svoj storage na načítanie údajov, môžete byť prekvapení, ke�
     }    
     ```
 
-    Táto funkcia je volaná načítacou rutinou na spracovanie JSON údajov a ich konverziu na súradnice zemepisnej dĺžky a šírky ako GeoJSON.
-    Po spracovaní sú údaje nastavené ako súčasť GeoJSON `Feature`. Mapa sa inicializuje a malé bubliny sa zobrazia okolo trasy, ktorú vaše údaje vykresľujú:
+    Túto funkciu volá rutina načítania, aby spracovala údaje JSON a previedla ich na súradnice zemepisnej dĺžky a šírky vo formáte geoJSON.
+    Po spracovaní sa údaje nastavia ako súčasť objektu geoJSON `Feature`. Mapa sa inicializuje a pozdĺž trasy vykreslenej vašimi údajmi sa objavia malé bubliny:
 
-1. Načítajte HTML stránku vo svojom prehliadači. Načíta sa mapa, potom sa načítajú všetky GPS údaje zo storage a zobrazia sa na mape.
+1. Načítajte stránku HTML v prehliadači. Načíta sa mapa, potom sa z úložiska načítajú všetky údaje GPS a vykreslia sa na mape.
 
-    ![Mapa Saint Edward State Park blízko Seattlu, s kruhmi zobrazujúcimi trasu okolo okraja parku](../../../../../translated_images/sk/map-path.896832e72dc696ff.webp)
+    ![Mapa parku Saint Edward State Park neďaleko Seattlu s kruhmi znázorňujúcimi trasu pozdĺž okraja parku](../../../../../translated_images/sk/map-path.896832e72dc696ff.webp)
 
-> 💁 Tento kód nájdete v [code](../../../../../3-transport/lessons/3-visualize-location-data/code) priečinku.
+> 💁 Tento kód nájdete v priečinku [kódu](../../../../../3-transport/lessons/3-visualize-location-data/code) .
 
 ---
 
 ## 🚀 Výzva
 
-Je pekné vedieť zobraziť statické údaje na mape ako značky. Dokážete túto webovú aplikáciu vylepšiť tak, aby pridala animáciu a zobrazila trasu značiek v priebehu času, pomocou časovo označených JSON súborov? Tu sú [niektoré príklady](https://azuremapscodesamples.azurewebsites.net/) použitia animácie v mapách.
+Je praktické zobrazovať statické údaje na mape ako značky. Dokážete túto webovú aplikáciu vylepšiť tak, aby pridala animáciu a zobrazovala trasu značiek v čase pomocou súborov JSON s časovými značkami? Tu je [niekoľko príkladov](https://azuremapscodesamples.azurewebsites.net/) použitia animácie v mapách.
 
-## Kvíz po prednáške
+## Kvíz po lekcii
 
-[Kvíz po prednáške](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
+[Kvíz po lekcii](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
 
-## Prehľad a samoštúdium
+## Opakovanie a samoštúdium
 
 Azure Maps je obzvlášť užitočný pri práci so zariadeniami IoT.
 
-* Preskúmajte niektoré z použití v [dokumentácii Azure Maps na Microsoft docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
-* Prehĺbte si znalosti o tvorbe máp a trasových bodoch pomocou [samostatne vedeného vzdelávacieho modulu na Microsoft Learn o vytvorení vašej prvej aplikácie na vyhľadávanie trás s Azure Maps](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
+* Preskúmajte niektoré možnosti použitia v [dokumentácii Azure Maps na lokalite Microsoft Docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* Rozšírte si vedomosti o tvorbe máp a trasových bodoch pomocou modulu [vytvorte svoju prvú aplikáciu na vyhľadávanie trás pomocou Azure Maps – samoštudijného modulu na Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
 ## Zadanie
 
-[Nasadiť vašu aplikáciu](assignment.md)
+[Nasaďte svoju aplikáciu](assignment.md)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

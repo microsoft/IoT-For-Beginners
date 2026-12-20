@@ -1,8 +1,8 @@
 # Obrázky
 
-Niektoré diagramy používajú ikony z projektu [Noun Project](https://thenounproject.com). Ich autori a kredity sú uvedení v [prehľade autorstva obrázkov](../attributions.md). Neexistuje samostatný `icons` priečinok v tomto repozitári; ako východisko pre konzistentné obrázky použite existujúci [Diagrams.sketch](../../../images/Diagrams.sketch) dokument a pri opätovnom použití ikony zachovajte požadované kredity.
+Niektoré diagramy používajú ikony z projektu [Noun Project](https://thenounproject.com). Ich autori a zdroje sú uvedení v časti [Zdroje obrázkov](../attributions.md). Nie je tu samostatný `icons` priečinok v tomto repozitári; ako východisko na vytváranie konzistentných obrázkov použite existujúci [Diagrams.sketch](../../../images/Diagrams.sketch) dokument a pri opätovnom použití ikony zachovajte požadované uvedenie zdrojov.
 
-Súbor [Diagrams.sketch](../../../images/Diagrams.sketch) je [Sketch](https://www.sketch.com) dokument obsahujúci všetky diagramy použité v lekciách a projektoch. Ak sa podieľate na preklade, preložte ich tiež skopírovaním a aktualizáciou dokumentu alebo uvedením zoznamu slov, ktoré treba preložiť, v issue na GitHube.
+Súbor [Diagrams.sketch](../../../images/Diagrams.sketch) je [Sketch](https://www.sketch.com) dokument obsahujúci všetky diagramy použité v lekciách a projektoch. Ak sa podieľate na preklade, preložte aj tieto diagramy, a to buď skopírovaním a úpravou dokumentu, alebo uvedením zoznamu slov, ktoré treba preložiť, v issue na GitHube.
 
 Ostatné obrázky sa používajú v lekciách a projektoch.
 

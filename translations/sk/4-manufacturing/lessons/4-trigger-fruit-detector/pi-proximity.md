@@ -1,56 +1,56 @@
-# Detekcia blízkosti - Raspberry Pi
+# Detekcia blízkosti – Raspberry Pi
 
-V tejto časti lekcie pridáte k svojmu Raspberry Pi senzor blízkosti a budete z neho čítať vzdialenosť.
+V tejto časti lekcie pridáte k Raspberry Pi snímač blízkosti a budete z neho čítať vzdialenosť.
 
 ## Hardvér
 
-Raspberry Pi potrebuje senzor blízkosti.
+Raspberry Pi potrebuje snímač blízkosti.
 
-Senzor, ktorý budete používať, je [Grove Time of Flight distance sensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Tento senzor používa laserový modul na meranie vzdialenosti. Má rozsah od 10 mm do 2000 mm (1 cm - 2 m) a hodnoty v tomto rozsahu hlási pomerne presne, pričom vzdialenosti nad 1000 mm sú hlásené ako 8109 mm.
+Použijete [snímač vzdialenosti Grove Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Tento snímač využíva laserový modul na meranie vzdialenosti. Má rozsah 10 mm až 2000 mm (1 cm – 2 m)a hodnoty v tomto rozsahu udáva pomerne presne. Pri vzdialenostiach nad 1000 mm však uvádza hodnotu 8109 mm.
 
-Laserový diaľkomer sa nachádza na zadnej strane senzora, na opačnej strane ako konektor Grove.
+Laserový diaľkomer sa nachádza na zadnej strane snímača, teda na opačnej strane, než je konektor Grove.
 
-Toto je I²C senzor.
+Ide o snímač I<sup>2</sup>C.
 
-### Pripojenie senzora Time of Flight
+### Pripojte snímač času preletu
 
-Senzor Grove Time of Flight je možné pripojiť k Raspberry Pi.
+Snímač času preletu Grove možno pripojiť k Raspberry Pi.
 
-#### Úloha - pripojenie senzora Time of Flight
+#### Úloha – pripojenie snímača času preletu
 
-Pripojte senzor Time of Flight.
+Pripojte snímač času preletu.
 
-![Senzor Grove Time of Flight](../../../../../translated_images/sk/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Snímač času preletu Grove](../../../../../translated_images/sk/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Zasuňte jeden koniec Grove kábla do konektora na senzore Time of Flight. Kábel sa dá zasunúť iba jedným spôsobom.
+1. Zasuňte jeden koniec kábla Grove do konektora snímača času preletu. Dá sa zasunúť iba jedným smerom.
 
-1. Pri vypnutom Raspberry Pi pripojte druhý koniec Grove kábla do jedného z I²C konektorov označených **I²C** na Grove Base hat pripojenom k Pi. Tieto konektory sa nachádzajú v dolnom rade, na opačnom konci ako GPIO piny a vedľa slotu pre kamerový kábel.
+1. Keď je Raspberry Pi vypnuté, pripojte druhý koniec kábla Grove k jednej zo zásuviek I<sup>2</sup>C označených **I<sup>2</sup>C** na doske Grove Base HAT pripojenej k Pi. Tieto zásuvky sa nachádzajú v dolnom rade, na opačnom konci než kolíky GPIO a vedľa otvoru pre kábel kamery.
 
-![Senzor Grove Time of Flight pripojený k I²C konektoru](../../../../../translated_images/sk/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
+![Snímač času preletu Grove pripojený k zásuvke I²C](../../../../../translated_images/sk/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
 
-## Naprogramovanie senzora Time of Flight
+## Programovanie snímača času preletu
 
-Raspberry Pi teraz môže byť naprogramované na používanie pripojeného senzora Time of Flight.
+Teraz možno Raspberry Pi naprogramovať tak, aby používalo pripojený snímač času preletu.
 
-### Úloha - naprogramovanie senzora Time of Flight
+### Úloha – naprogramovanie snímača času preletu
 
 Naprogramujte zariadenie.
 
-1. Zapnite Pi a počkajte, kým sa nespustí.
+1. Zapnite Pi a počkajte, kým sa spustí.
 
-1. Otvorte kód `fruit-quality-detector` vo VS Code, buď priamo na Pi, alebo sa pripojte cez rozšírenie Remote SSH.
+1. Otvorte `fruit-quality-detector` kód v aplikácii VS Code, buď priamo na Pi, alebo sa pripojte pomocou rozšírenia Remote SSH.
 
-1. Nainštalujte balík rpi-vl53l0x cez Pip, čo je Python balík na interakciu so senzorom vzdialenosti VL53L0X. Nainštalujte ho pomocou tohto príkazu pip:
+1. Nainštalujte balík rpi-vl53l0x pre Pip, balík Pythonu, ktorý spolupracuje so snímačom vzdialenosti VL53L0X s časom preletu. Nainštalujte ho pomocou tohto príkazu pip
 
     ```sh
     pip install rpi-vl53l0x
     ```
 
-1. Vytvorte nový súbor v tomto projekte s názvom `distance-sensor.py`.
+1. Vytvorte v tomto projekte nový súbor s názvom `distance-sensor.py`.
 
-    > 💁 Jednoduchý spôsob, ako simulovať viacero IoT zariadení, je vytvoriť pre každé zariadenie samostatný Python súbor a spustiť ich súčasne.
+    > 💁 Jednoduchý spôsob simulácie viacerých zariadení IoT je vytvoriť pre každé z nich samostatný súbor Pythonu a potom ich spustiť súčasne.
 
-1. Pridajte do tohto súboru nasledujúci kód:
+1. Do tohto súboru pridajte nasledujúci kód:
 
     ```python
     import time
@@ -59,16 +59,16 @@ Naprogramujte zariadenie.
     from rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Tento kód importuje knižnicu Grove I²C bus a knižnicu senzora pre základný hardvér zabudovaný do senzora Grove Time of Flight.
+    Týmto sa importuje knižnica zbernice Grove I<sup>2</sup>C a knižnica snímača pre základný hardvér snímača zabudovaný v snímači času preletu Grove.
 
-1. Pod tento kód pridajte nasledujúci kód na prístup k senzoru:
+1. Pod tento kód pridajte nasledujúci kód na prístup k snímaču:
 
     ```python
     distance_sensor = VL53L0X(bus = Bus().bus)
     distance_sensor.begin()    
     ```
 
-    Tento kód deklaruje senzor vzdialenosti pomocou Grove I²C bus a potom senzor spustí.
+    Tento kód deklaruje snímač vzdialenosti pomocou zbernice Grove I<sup>2</sup>C a potom spustí snímač.
 
 1. Nakoniec pridajte nekonečnú slučku na čítanie vzdialeností:
 
@@ -79,13 +79,13 @@ Naprogramujte zariadenie.
         time.sleep(1)
     ```
 
-    Tento kód čaká, kým bude hodnota pripravená na čítanie zo senzora, a potom ju vypíše do konzoly.
+    Tento kód počká, kým bude zo snímača pripravená hodnota na čítanie, a potom ju vypíše do konzoly.
 
 1. Spustite tento kód.
 
-    > 💁 Nezabudnite, že tento súbor sa volá `distance-sensor.py`! Uistite sa, že ho spúšťate cez Python, nie `app.py`.
+    > 💁 Nezabudnite, že tento súbor sa volá `distance-sensor.py`! Spustite ho pomocou Pythonu, nie `app.py`.
 
-1. V konzole sa zobrazia merania vzdialenosti. Umiestnite objekty blízko senzora a uvidíte meranie vzdialenosti:
+1. V konzole sa zobrazia namerané vzdialenosti. Umiestnite predmety blízko snímača a uvidíte nameranú vzdialenosť:
 
     ```output
     pi@raspberrypi:~/fruit-quality-detector $ python3 distance_sensor.py 
@@ -95,15 +95,17 @@ Naprogramujte zariadenie.
     Distance = 151 mm
     ```
 
-    Diaľkomer sa nachádza na zadnej strane senzora, takže pri meraní vzdialenosti používajte správnu stranu.
+    Diaľkomer sa nachádza na zadnej strane snímača, preto pri meraní vzdialenosti použite správnu stranu.
 
-    ![Diaľkomer na zadnej strane senzora Time of Flight smerujúci na banán](../../../../../translated_images/sk/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/sk/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Tento kód nájdete v priečinku [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi).
+> 💁 Tento kód nájdete v priečinku [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi) .
 
-😀 Program senzora blízkosti bol úspešný!
+😀 Program snímača blízkosti úspešne funguje!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

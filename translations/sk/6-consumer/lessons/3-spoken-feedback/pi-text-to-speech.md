@@ -1,18 +1,18 @@
-# Text na reč - Raspberry Pi
+# Prevod textu na reč – Raspberry Pi
 
-V tejto časti lekcie napíšete kód na konverziu textu na reč pomocou služby reči.
+V tejto časti lekcie napíšete kód na prevod textu na reč pomocou služby reči.
 
-## Konverzia textu na reč pomocou služby reči
+## Prevod textu na reč pomocou služby reči
 
-Text môže byť odoslaný do služby reči pomocou REST API, aby sa získala reč vo forme zvukového súboru, ktorý je možné prehrať na vašom IoT zariadení. Pri požiadavke na reč je potrebné zadať hlas, ktorý sa má použiť, pretože reč môže byť generovaná pomocou rôznych hlasov.
+Text možno odoslať službe reči pomocou rozhrania REST API a získať tak zvukový súbor, ktorý možno prehrať na zariadení IoT. Pri vyžiadaní reči musíte zadať hlas, ktorý sa má použiť, pretože reč možno generovať pomocou rôznych hlasov.
 
-Každý jazyk podporuje rôzne hlasy a môžete vykonať REST požiadavku na službu reči, aby ste získali zoznam podporovaných hlasov pre každý jazyk.
+Každý jazyk podporuje rôzne hlasy a môžete odoslať požiadavku REST službe reči a získať zoznam podporovaných hlasov pre každý jazyk.
 
-### Úloha - získanie hlasu
+### Úloha – získanie hlasu
 
-1. Otvorte projekt `smart-timer` vo VS Code.
+1. Otvorte `smart-timer` projekt vo VS Code.
 
-1. Pridajte nasledujúci kód nad funkciu `say`, aby ste požiadali o zoznam hlasov pre jazyk:
+1. Pridajte nasledujúci kód nad `say` funkciu, ktorá vyžiada zoznam hlasov pre jazyk:
 
     ```python
     def get_voice():
@@ -32,33 +32,33 @@ Každý jazyk podporuje rôzne hlasy a môžete vykonať REST požiadavku na slu
     print(f'Using voice {voice}')
     ```
 
-    Tento kód definuje funkciu nazvanú `get_voice`, ktorá používa službu reči na získanie zoznamu hlasov. Následne nájde prvý hlas, ktorý zodpovedá používanému jazyku.
+    Tento kód definuje funkciu s názvom `get_voice` ktorá pomocou služby reči získa zoznam hlasov. Potom nájde prvý hlas zodpovedajúci používanému jazyku.
 
-    Táto funkcia je potom volaná na uloženie prvého hlasu a názov hlasu je vytlačený do konzoly. Tento hlas môže byť požadovaný raz a jeho hodnota použitá pri každom volaní na konverziu textu na reč.
+    This function is then called to store the first voice, and the voice name is printed to the console. This voice can be requested once and the value used for every call to convert text to speech.
 
-    > 💁 Kompletný zoznam podporovaných hlasov môžete získať z [dokumentácie o podpore jazykov a hlasov na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Ak chcete použiť konkrétny hlas, môžete túto funkciu odstrániť a pevne zadať hlas podľa názvu hlasu z tejto dokumentácie. Napríklad:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > voice = 'hi-IN-SwaraNeural'
     > ```
 
-### Úloha - konverzia textu na reč
+### Úloha – prevod textu na reč
 
-1. Pod týmto definujte konštantu pre formát zvuku, ktorý sa má získať zo služby reči. Pri požiadavke na zvuk môžete použiť rôzne formáty.
+1. Pod týmto definujte konštantu pre zvukový formát, ktorý sa má získať zo služieb reči. Pri vyžiadaní zvuku si môžete vybrať z rôznych formátov.
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
     ```
 
-    Formát, ktorý môžete použiť, závisí od vášho hardvéru. Ak dostanete chyby `Invalid sample rate` pri prehrávaní zvuku, zmeňte to na inú hodnotu. Zoznam podporovaných hodnôt nájdete v [dokumentácii REST API pre text na reč na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs). Budete musieť použiť zvuk vo formáte `riff` a hodnoty, ktoré môžete vyskúšať, sú `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` a `riff-48khz-16bit-mono-pcm`.
+    Formát, ktorý môžete použiť, závisí od vášho hardvéru. Ak sa pri prehrávaní zvuku zobrazia `Invalid sample rate` chyby, zmeňte túto hodnotu na inú. Zoznam podporovaných hodnôt nájdete v [dokumentácii REST API na prevod textu na reč na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs). Budete musieť použiť `riff` formát zvuku a môžete vyskúšať tieto hodnoty: `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` a `riff-48khz-16bit-mono-pcm`.
 
-1. Pod týmto deklarujte funkciu nazvanú `get_speech`, ktorá bude konvertovať text na reč pomocou REST API služby reči:
+1. Pod týmto deklarujte funkciu s názvom `get_speech` ktorá prevedie text na reč pomocou REST API služby reči:
 
     ```python
     def get_speech(text):
     ```
 
-1. Vo funkcii `get_speech` definujte URL na volanie a hlavičky na odoslanie:
+1. Vo funkcii `get_speech` definujte URL, ktorú treba zavolať, a hlavičky, ktoré treba odovzdať:
 
     ```python
         url = f'https://{location}.tts.speech.microsoft.com/cognitiveservices/v1'
@@ -70,9 +70,9 @@ Každý jazyk podporuje rôzne hlasy a môžete vykonať REST požiadavku na slu
         }
     ```
 
-    Toto nastaví hlavičky na použitie generovaného prístupového tokenu, nastaví obsah na SSML a definuje potrebný formát zvuku.
+    Týmto sa nastavia hlavičky tak, aby sa použil vygenerovaný prístupový token, obsah sa nastavil na SSML a určil sa požadovaný zvukový formát.
 
-1. Pod týmto definujte SSML na odoslanie do REST API:
+1. Pod týmto definujte SSML, ktoré sa má odoslať do REST API:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -82,24 +82,24 @@ Každý jazyk podporuje rôzne hlasy a môžete vykonať REST požiadavku na slu
     ssml += '</speak>'
     ```
 
-    Tento SSML nastaví jazyk a hlas, ktorý sa má použiť, spolu s textom na konverziu.
+    Toto SSML nastavuje jazyk a hlas, ktorý sa má použiť, ako aj text na prevod.
 
-1. Nakoniec pridajte kód do tejto funkcie na vykonanie REST požiadavky a vrátenie binárnych zvukových dát:
+1. Nakoniec do tejto funkcie pridajte kód na vykonanie požiadavky REST a vrátenie binárnych zvukových údajov:
 
     ```python
     response = requests.post(url, headers=headers, data=ssml.encode('utf-8'))
     return io.BytesIO(response.content)
     ```
 
-### Úloha - prehrávanie zvuku
+### Úloha – prehratie zvuku
 
-1. Pod funkciou `get_speech` definujte novú funkciu na prehrávanie zvuku vráteného z REST API volania:
+1. Pod funkciou `get_speech` definujte novú funkciu na prehratie zvuku vráteného volaním REST API:
 
     ```python
     def play_speech(speech):
     ```
 
-1. Parameter `speech` odovzdaný do tejto funkcie bude binárny zvukový údaj vrátený z REST API. Použite nasledujúci kód na otvorenie tohto ako wave súboru a jeho odovzdanie do PyAudio na prehrávanie zvuku:
+1. Údaje `speech` odovzdané tejto funkcii budú binárne zvukové údaje vrátené z REST API. Pomocou nasledujúceho kódu ich otvorte ako súbor wave a odovzdajte ich knižnici PyAudio na prehratie zvuku:
 
     ```python
     def play_speech(speech):
@@ -120,9 +120,9 @@ Každý jazyk podporuje rôzne hlasy a môžete vykonať REST požiadavku na slu
             stream.close()
     ```
 
-    Tento kód používa PyAudio stream, rovnako ako pri zachytávaní zvuku. Rozdiel je v tom, že stream je nastavený ako výstupný stream a údaje sú čítané zo zvukových dát a posúvané do streamu.
+    Tento kód používa stream PyAudio, rovnako ako pri snímaní zvuku. Rozdiel je v tom, že stream je tu nastavený ako výstupný stream a údaje sa čítajú zo zvukových údajov a odosielajú do streamu.
 
-    Namiesto pevného nastavenia detailov streamu, ako je vzorkovacia frekvencia, sú tieto údaje čítané zo zvukových dát.
+    Rather than hard coding the stream details such as the sample rate, it is read from the audio data.
 
 1. Nahraďte obsah funkcie `say` nasledujúcim:
 
@@ -131,17 +131,19 @@ Každý jazyk podporuje rôzne hlasy a môžete vykonať REST požiadavku na slu
     play_speech(speech)
     ```
 
-    Tento kód konvertuje text na reč ako binárne zvukové údaje a prehráva zvuk.
+    Tento kód prevedie text na reč vo forme binárnych zvukových údajov a prehrá zvuk.
 
-1. Spustite aplikáciu a uistite sa, že funkčná aplikácia tiež beží. Nastavte niekoľko časovačov a budete počuť hovorenú odpoveď, ktorá oznámi, že váš časovač bol nastavený, a potom ďalšiu hovorenú odpoveď, keď časovač skončí.
+1. Spustite aplikáciu a uistite sa, že je spustená aj funkcia aplikácie. Nastavte niekoľko časovačov a budete počuť hovorenú odpoveď, že časovač bol nastavený, a potom ďalšiu hovorenú odpoveď po dokončení časovača.
 
-    Ak dostanete chyby `Invalid sample rate`, zmeňte `playback_format` podľa vyššie uvedeného popisu.
+    Ak sa zobrazia `Invalid sample rate` chyby, zmeňte `playback_format` podľa vyššie uvedeného opisu.
 
-> 💁 Tento kód nájdete v priečinku [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi).
+> 💁 Tento kód nájdete v priečinku [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi) .
 
 😀 Váš program časovača bol úspešný!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

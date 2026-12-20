@@ -1,38 +1,38 @@
-# Pridanie senzora - Wio Terminal
+# Pridanie snímača – Wio Terminal
 
-V tejto časti lekcie použijete svetelný senzor na vašom Wio Terminal.
+V tejto časti lekcie použijete svetelný snímač vo svojom zariadení Wio Terminal.
 
 ## Hardvér
 
-Senzor pre túto lekciu je **svetelný senzor**, ktorý používa [fotodiódu](https://wikipedia.org/wiki/Photodiode) na konverziu svetla na elektrický signál. Ide o analógový senzor, ktorý posiela celočíselnú hodnotu od 0 do 1 023, čo indikuje relatívne množstvo svetla, ktoré sa neprekladá do žiadnej štandardnej jednotky merania, ako je napríklad [lux](https://wikipedia.org/wiki/Lux).
+Snímačom použitým v tejto lekcii je **svetelný snímač** využívajúci [fotodiódu](https://wikipedia.org/wiki/Photodiode) na premenu svetla na elektrický signál. Ide o analógový snímač, ktorý odosiela celočíselnú hodnotu od 0 do 1 023 označujúcu relatívnu intenzitu svetla, ktorá sa nedá vyjadriť v žiadnej štandardnej mernej jednotke, ako je napríklad [lux](https://wikipedia.org/wiki/Lux).
 
-Svetelný senzor je zabudovaný do Wio Terminal a je viditeľný cez priehľadné plastové okienko na zadnej strane.
+Svetelný snímač je zabudovaný do zariadenia Wio Terminal a je viditeľný cez priehľadné plastové okienko na zadnej strane.
 
-![Svetelný senzor na zadnej strane Wio Terminal](../../../../../translated_images/sk/wio-light-sensor.b1f529f3c95f5165.webp)
+![Svetelný snímač na zadnej strane zariadenia Wio Terminal](../../../../../translated_images/sk/wio-light-sensor.b1f529f3c95f5165.webp)
 
-## Naprogramovanie svetelného senzora
+## Programovanie svetelného snímača
 
-Zariadenie teraz môže byť naprogramované na použitie zabudovaného svetelného senzora.
+Zariadenie teraz môžete naprogramovať tak, aby používalo vstavaný svetelný snímač.
 
 ### Úloha
 
 Naprogramujte zariadenie.
 
-1. Otvorte projekt nočného svetla vo VS Code, ktorý ste vytvorili v predchádzajúcej časti tejto úlohy.
+1. Vo VS Code otvorte projekt nočného svetla, ktorý ste vytvorili v predchádzajúcej časti tohto zadania
 
-1. Pridajte nasledujúci riadok na koniec funkcie `setup`:
+1. Na koniec funkcie `setup` pridajte nasledujúci riadok:
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
     ```
 
-    Tento riadok konfiguruje piny používané na komunikáciu s hardvérom senzora.
+    Tento riadok nakonfiguruje piny používané na komunikáciu s hardvérom snímača.
 
-    Pin `WIO_LIGHT` je číslo GPIO pinu pripojeného k zabudovanému svetelnému senzoru. Tento pin je nastavený na `INPUT`, čo znamená, že je pripojený k senzoru a údaje budú čítané z pinu.
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
-1. Vymažte obsah funkcie `loop`.
+1. Odstráňte obsah funkcie `loop` .
 
-1. Pridajte nasledujúci kód do teraz prázdnej funkcie `loop`.
+1. Do teraz prázdnej funkcie `loop` pridajte nasledujúci kód.
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -40,17 +40,17 @@ Naprogramujte zariadenie.
     Serial.println(light);
     ```
 
-    Tento kód číta analógovú hodnotu z pinu `WIO_LIGHT`. Táto hodnota je v rozsahu od 0 do 1 023 zo zabudovaného svetelného senzora. Hodnota je potom poslaná na sériový port, aby ste ju mohli čítať v Serial Monitor, keď tento kód beží. `Serial.print` zapisuje text bez nového riadku na konci, takže každý riadok začne s `Light value:` a skončí skutočnou hodnotou svetla.
+    Tento kód načíta analógovú hodnotu z pinu `WIO_LIGHT` . Načíta hodnotu od 0 do 1 023 zo vstavaného svetelného snímača. Táto hodnota sa potom odošle na sériový port, takže si ju môžete prečítať v sériovom monitore, keď sa tento kód spustí. `Serial.print` zapíše text bez nového riadka na konci, takže každý riadok sa začne textom `Light value:` a skončí skutočnou hodnotou intenzity svetla.
 
-1. Pridajte malú pauzu jednej sekundy (1 000 ms) na koniec funkcie `loop`, pretože úrovne svetla nie je potrebné kontrolovať nepretržite. Pauza znižuje spotrebu energie zariadenia.
+1. Na koniec funkcie (1 000 ms) pridajte krátke oneskorenie v trvaní jednej sekundy `loop` , pretože intenzitu svetla netreba kontrolovať nepretržite. Oneskorenie znižuje spotrebu energie zariadenia.
 
     ```cpp
     delay(1000);
     ```
 
-1. Znovu pripojte Wio Terminal k vášmu počítaču a nahrajte nový kód tak, ako ste to urobili predtým.
+1. Znova pripojte zariadenie Wio Terminal k počítaču a nahrajte nový kód rovnako ako predtým.
 
-1. Pripojte Serial Monitor. Hodnoty svetla budú vypisované do terminálu. Zakryte a odkryte svetelný senzor na zadnej strane Wio Terminal a hodnoty sa budú meniť.
+1. Pripojte sériový monitor. Hodnoty intenzity svetla sa budú zobrazovať v termináli. Zakryte a odkryte svetelný snímač na zadnej strane zariadenia Wio Terminal a hodnoty sa zmenia.
 
     ```output
     > Executing task: platformio device monitor <
@@ -68,11 +68,13 @@ Naprogramujte zariadenie.
     Light value: 344
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal).
+> 💁 Tento kód nájdete v priečinku [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) .
 
-😀 Pridanie senzora do vášho programu nočného svetla bolo úspešné!
+😀 Úspešne ste pridali snímač do programu nočného svetla!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

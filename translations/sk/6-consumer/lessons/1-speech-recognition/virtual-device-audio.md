@@ -1,8 +1,10 @@
-# Zachytávanie zvuku - Virtuálne IoT zariadenie
+# Zachytávanie zvuku – virtuálne zariadenie IoT
 
-Python knižnice, ktoré budete neskôr v tejto lekcii používať na prevod reči na text, majú zabudované zachytávanie zvuku na Windows, macOS a Linuxe. Tu nemusíte robiť nič.
+Knižnice Pythonu, ktoré budete neskôr v tejto lekcii používať na prevod reči na text, majú zabudované zachytávanie zvuku v systémoch Windows, macOS a Linux. Tu nemusíte nič robiť.
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,22 @@
-# Vizualizácia údajov GDD pomocou Jupyter Notebooku
+# Vizualizujte údaje GDD pomocou zápisníka Jupyter
 
 ## Pokyny
 
-V tejto lekcii ste získali údaje o GDD pomocou IoT senzora. Na získanie kvalitných údajov o GDD je potrebné zbierať údaje počas viacerých dní. Na vizualizáciu údajov o teplote a výpočet GDD môžete použiť nástroje ako [Jupyter Notebooks](https://jupyter.org) na analýzu údajov.
+V tejto lekcii ste zhromažďovali údaje GDD pomocou snímača IoT. Ak chcete získať kvalitné údaje GDD, musíte ich zhromažďovať počas viacerých dní. Na vizualizáciu údajov o teplote a výpočet GDD môžete použiť nástroje, ako sú [zápisníky Jupyter](https://jupyter.org) na analýzu údajov.
 
-Začnite zbieraním údajov počas niekoľkých dní. Musíte zabezpečiť, aby váš serverový kód bežal nepretržite počas prevádzky vášho IoT zariadenia, buď úpravou nastavení správy napájania, alebo spustením niečoho ako [tento Python skript na udržanie systému aktívneho](https://github.com/jaqsparow/keep-system-active).
+Začnite zhromažďovaním údajov počas niekoľkých dní. Zabezpečte, aby kód servera bežal po celý čas, keď je vaše zariadenie IoT zapnuté, a to buď úpravou nastavení správy napájania, alebo spustením niečoho, ako je [tento skript Pythonu na udržanie systému aktívnym](https://github.com/jaqsparow/keep-system-active).
 
-Keď budete mať údaje o teplote, môžete použiť Jupyter Notebook v tomto repozitári na ich vizualizáciu a výpočet GDD. Jupyter notebooky kombinujú kód a pokyny v blokoch nazývaných *bunky*, často kód v Pythone. Môžete si prečítať pokyny a potom spustiť každý blok kódu, jeden po druhom. Kód môžete tiež upravovať. Napríklad v tomto notebooku môžete upraviť základnú teplotu použitú na výpočet GDD pre vašu rastlinu.
+Keď budete mať údaje o teplote, môžete ich vizualizovať a vypočítať GDD pomocou zápisníka Jupyter v tomto repozitári. Zápisníky Jupyter kombinujú kód a pokyny v blokoch nazývaných *bunky*, ktoré často obsahujú kód v jazyku Python. Môžete si prečítať pokyny a potom spúšťať jednotlivé bloky kódu, jeden po druhom. Kód môžete aj upravovať. V tomto zápisníku môžete napríklad upraviť základnú teplotu, ktorá sa používa na výpočet GDD pre vašu rastlinu.
 
 1. Vytvorte priečinok s názvom `gdd-calculation`
 
-1. Stiahnite súbor [gdd.ipynb](./code-notebook/gdd.ipynb) a skopírujte ho do priečinka `gdd-calculation`.
+1. Stiahnite si súbor [gdd.ipynb](./code-notebook/gdd.ipynb) a skopírujte ho do priečinka `gdd-calculation` .
 
-1. Skopírujte súbor `temperature.csv`, ktorý vytvoril MQTT server.
+1. Skopírujte súbor `temperature.csv` vytvorený serverom MQTT
 
-1. Vytvorte nové virtuálne prostredie Python v priečinku `gdd-calculation`.
+1. Vytvorte nové virtuálne prostredie Pythonu v `gdd-calculation` priečinku.
 
-1. Nainštalujte niektoré balíčky pip pre Jupyter notebooky spolu s knižnicami potrebnými na správu a vizualizáciu údajov:
+1. Nainštalujte niekoľko balíkov pip pre zápisníky Jupyter spolu s knižnicami potrebnými na správu a vykresľovanie údajov:
 
     ```sh
     pip install --upgrade pip
@@ -25,24 +25,26 @@ Keď budete mať údaje o teplote, môžete použiť Jupyter Notebook v tomto re
     pip install jupyter
     ```
 
-1. Spustite notebook v Jupyteri:
+1. Spustite zápisník v Jupyteri:
 
     ```sh
     jupyter notebook gdd.ipynb
     ```
 
-    Jupyter sa spustí a otvorí notebook vo vašom prehliadači. Prejdite si pokyny v notebooku, aby ste vizualizovali namerané teploty a vypočítali rastové stupne dní (GDD).
+    Jupyter sa spustí a otvorí zápisník v prehliadači. Postupujte podľa pokynov v zápisníku, aby ste vizualizovali namerané teploty a vypočítali sumy efektívnych teplôt.
 
-    ![Jupyter notebook](../../../../../translated_images/sk/gdd-jupyter-notebook.c5b52cf21094f158.webp)
+    ![The jupyter notebook](../../../../../translated_images/sk/gdd-jupyter-notebook.c5b52cf21094f158.webp)
 
 ## Hodnotiace kritériá
 
-| Kritérium | Vynikajúce | Dostatočné | Potrebuje zlepšenie |
-| --------- | ---------- | ---------- | ------------------- |
-| Zber údajov | Zber údajov aspoň za 2 kompletné dni | Zber údajov aspoň za 1 kompletný deň | Zber niektorých údajov |
-| Výpočet GDD | Úspešne spustiť notebook a vypočítať GDD | Úspešne spustiť notebook | Nepodarilo sa spustiť notebook |
+| Kritériá | Vynikajúce | Dostatočné | Vyžaduje zlepšenie |
+| -------- | --------- | -------- | ----------------- |
+| Zaznamenávanie údajov | Zaznamenajte údaje za aspoň 2 celé dni | Zaznamenajte údaje aspoň za 1 celý deň | Zaznamenajte nejaké údaje |
+| Výpočet GDD | Úspešne spustite zápisník a vypočítajte GDD | Úspešne spustite zápisník | Zápisník sa nepodarilo spustiť |
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,8 +1,8 @@
-# Verificarea stocului de pe un dispozitiv IoT
+# Verificați stocul de pe un dispozitiv IoT
 
-![O prezentare grafică a lecției](../../../../../translated_images/ro/lesson-20.0211df9551a8abb3.webp)
+![O prezentare generală a lecției sub formă de schiță](../../../../../translated_images/ro/lesson-20.0211df9551a8abb3.webp)
 
-> Prezentare grafică realizată de [Nitya Narasimhan](https://github.com/nitya). Click pe imagine pentru o versiune mai mare.
+> Schiță realizată de [Nitya Narasimhan](https://github.com/nitya). Faceți clic pe imagine pentru o versiune mai mare.
 
 ## Chestionar înainte de lecție
 
@@ -10,158 +10,158 @@
 
 ## Introducere
 
-În lecția anterioară ai învățat despre diferitele utilizări ale detectării obiectelor în retail. De asemenea, ai învățat cum să antrenezi un detector de obiecte pentru a identifica stocul. În această lecție vei învăța cum să folosești detectorul de obiecte de pe dispozitivul tău IoT pentru a număra stocul.
+În lecția precedentă ați învățat despre diferitele utilizări ale detectării obiectelor în comerțul cu amănuntul. De asemenea, ați învățat cum să antrenați un detector de obiecte pentru a identifica stocul. În această lecție veți învăța cum să folosiți detectorul de obiecte de pe dispozitivul IoT pentru a număra stocul.
 
-În această lecție vom acoperi:
+În această lecție vom aborda:
 
-* [Numărarea stocului](../../../../../5-retail/lessons/2-check-stock-device)
-* [Apelarea detectorului de obiecte de pe dispozitivul IoT](../../../../../5-retail/lessons/2-check-stock-device)
-* [Casete delimitatoare](../../../../../5-retail/lessons/2-check-stock-device)
-* [Reantrenarea modelului](../../../../../5-retail/lessons/2-check-stock-device)
-* [Numărarea stocului](../../../../../5-retail/lessons/2-check-stock-device)
+* [Numărarea stocului](#stock-counting)
+* [Apelați detectorul de obiecte de pe dispozitivul IoT](#call-your-object-detector-from-your-iot-device)
+* [Casete de delimitare](#bounding-boxes)
+* [Reantrenați modelul](#retrain-the-model)
+* [Numărați stocul](#count-stock)
 
-> 🗑 Aceasta este ultima lecție din acest proiect, așa că după ce finalizezi lecția și sarcina, nu uita să cureți serviciile cloud. Vei avea nevoie de aceste servicii pentru a finaliza sarcina, așa că asigură-te că o finalizezi mai întâi.
+> 🗑 Aceasta este ultima lecție din acest proiect, așa că după ce terminați lecția și tema, nu uitați să eliminați serviciile cloud. Veți avea nevoie de servicii pentru a finaliza tema, așa că asigurați-vă că o terminați mai întâi.
 >
-> Consultă [ghidul de curățare a proiectului](../../../clean-up.md) dacă este necesar pentru instrucțiuni despre cum să faci acest lucru.
+> Consultați [ghidul pentru curățarea proiectului](../../../clean-up.md) dacă este necesar, pentru instrucțiuni despre cum să faceți acest lucru.
 
 ## Numărarea stocului
 
-Detectoarele de obiecte pot fi utilizate pentru verificarea stocului, fie pentru numărarea acestuia, fie pentru a se asigura că stocul este acolo unde ar trebui să fie. Dispozitivele IoT cu camere pot fi amplasate în tot magazinul pentru a monitoriza stocul, începând cu zonele de interes unde este important să se reumple rafturile, cum ar fi zonele în care sunt stocate articole de valoare mare în cantități mici.
+Detectoarele de obiecte pot fi folosite pentru verificarea stocului, fie pentru a-l număra, fie pentru a vă asigura că produsele se află unde ar trebui. Dispozitivele IoT cu camere pot fi amplasate în tot magazinul pentru a monitoriza stocul, începând cu zonele de interes în care este importantă reaprovizionarea produselor, cum ar fi locurile în care sunt păstrate cantități mici de articole valoroase.
 
-De exemplu, dacă o cameră este îndreptată spre un set de rafturi care pot ține 8 conserve de pastă de tomate, iar un detector de obiecte detectează doar 7 conserve, atunci una lipsește și trebuie reumplută.
+De exemplu, dacă o cameră este îndreptată spre un set de rafturi care pot ține 8 cutii de pastă de tomate, iar un detector de obiecte detectează doar 7 cutii, înseamnă că lipsește una și trebuie reaprovizionată.
 
-![7 conserve de pastă de tomate pe un raft, 4 pe rândul de sus, 3 pe rândul de jos](../../../../../translated_images/ro/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![7 cutii de pastă de tomate pe un raft, 4 pe rândul de sus, 3 deasupra](../../../../../translated_images/ro/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-În imaginea de mai sus, un detector de obiecte a detectat 7 conserve de pastă de tomate pe un raft care poate ține 8 conserve. Dispozitivul IoT nu doar că poate trimite o notificare despre necesitatea reumplerii, dar poate chiar să ofere o indicație despre locația articolului lipsă, informație importantă dacă folosești roboți pentru a reumple rafturile.
+În imaginea de mai sus, un detector de obiecte a detectat 7 cutii de pastă de tomate pe un raft care poate ține 8 cutii. Dispozitivul IoT nu numai că poate trimite o notificare privind necesitatea reaprovizionării, ci poate indica și locul în care lipsește produsul — informație importantă dacă folosiți roboți pentru reaprovizionarea rafturilor.
 
-> 💁 În funcție de magazin și de popularitatea articolului, probabil că reumplerea nu ar avea loc dacă lipsește doar o conservă. Ar trebui să construiești un algoritm care determină când să reumpli rafturile pe baza produselor, clienților și altor criterii.
+> 💁 În funcție de magazin și de popularitatea produsului, probabil că reaprovizionarea nu s-ar face dacă ar lipsi doar 1 cutie. Ar trebui să construiți un algoritm care să determine când să reaprovizioneze, în funcție de produsele dvs., de clienți și de alte criterii.
 
-✅ În ce alte scenarii ai putea combina detectarea obiectelor și roboții?
+✅ În ce alte scenarii ați putea combina detectarea obiectelor și roboții?
 
-Uneori, stocul greșit poate ajunge pe rafturi. Acest lucru poate fi o eroare umană la reumplere sau clienți care se răzgândesc în privința unei achiziții și pun un articol în primul loc disponibil. Când este vorba de un articol neperisabil, cum ar fi conservele, acest lucru este doar o neplăcere. Dacă este vorba de un articol perisabil, cum ar fi produsele congelate sau refrigerate, acest lucru poate însemna că produsul nu mai poate fi vândut, deoarece ar putea fi imposibil de determinat cât timp a fost în afara congelatorului.
+Uneori, pe rafturi se pot afla produse greșite. Acest lucru se poate întâmpla din cauza unei erori umane la reaprovizionare sau pentru că un client se răzgândește în privința unei achiziții și pune produsul înapoi în primul loc disponibil. Dacă este vorba despre un produs neperisabil, cum ar fi conservele, acest lucru este neplăcut. Dacă este un produs perisabil, cum ar fi unul congelat sau refrigerat, produsul poate să nu mai poată fi vândut, deoarece ar putea fi imposibil de aflat cât timp a stat în afara congelatorului.
 
-Detectarea obiectelor poate fi utilizată pentru a detecta articole neașteptate, alertând din nou un om sau un robot să returneze articolul imediat ce este detectat.
+Detectarea obiectelor poate fi folosită pentru a identifica produsele neașteptate, alertând din nou o persoană sau un robot să le pună la loc de îndată ce sunt detectate.
 
-![O conservă de porumb pentru bebeluși pe raftul de pastă de tomate](../../../../../translated_images/ro/stock-rogue-corn.be1f3ada8c457854.webp)
+![O conservă rătăcită de porumb pentru copii pe raftul cu pastă de tomate](../../../../../translated_images/ro/stock-rogue-corn.be1f3ada8c457854.webp)
 
-În imaginea de mai sus, o conservă de porumb pentru bebeluși a fost pusă pe raftul de pastă de tomate. Detectorul de obiecte a detectat acest lucru, permițând dispozitivului IoT să notifice un om sau un robot să returneze conserva la locația corectă.
+În imaginea de mai sus, o conservă de porumb pentru copii a fost pusă pe raft, lângă pasta de tomate. Detectorul de obiecte a detectat-o, permițând dispozitivului IoT să anunțe o persoană sau un robot să pună conserva la locul potrivit.
 
-## Apelarea detectorului de obiecte de pe dispozitivul IoT
+## Apelați detectorul de obiecte de pe dispozitivul IoT
 
-Detectorul de obiecte pe care l-ai antrenat în lecția anterioară poate fi apelat de pe dispozitivul tău IoT.
+Detectorul de obiecte pe care l-ați antrenat în lecția precedentă poate fi apelat de pe dispozitivul IoT.
 
-### Sarcină - publicarea unei iterații a detectorului de obiecte
+### Sarcină - publicați o iterație a detectorului de obiecte
 
 Iterațiile sunt publicate din portalul Custom Vision.
 
-1. Accesează portalul Custom Vision la [CustomVision.ai](https://customvision.ai) și autentifică-te dacă nu l-ai deschis deja. Apoi deschide proiectul `stock-detector`.
+1. Lansați portalul Custom Vision la [CustomVision.ai](https://customvision.ai) și conectați-vă dacă nu este deja deschis. Apoi deschideți `stock-detector` proiectul.
 
-1. Selectează fila **Performance** din opțiunile de sus.
+1. Selectați fila **Performanță** din opțiunile din partea de sus
 
-1. Selectează cea mai recentă iterație din lista *Iterations* din lateral.
+1. Selectați cea mai recentă iterație din lista *Iterații* din lateral
 
-1. Apasă butonul **Publish** pentru iterație.
+1. Selectați butonul **Publicare** pentru iterație
 
-    ![Butonul de publicare](../../../../../translated_images/ro/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
+    ![Butonul Publicare](../../../../../translated_images/ro/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. În dialogul *Publish Model*, setează *Prediction resource* la resursa `stock-detector-prediction` pe care ai creat-o în lecția anterioară. Lasă numele ca `Iteration2` și apasă butonul **Publish**.
+1. În caseta de dialog *Publicare model* , setați *resursa de predicție* la `stock-detector-prediction` resursa pe care ați creat-o în lecția precedentă. Lăsați numele neschimbat, `Iteration2`și selectați butonul **Publicare** .
 
-1. După publicare, apasă butonul **Prediction URL**. Acesta va afișa detalii despre API-ul de predicție, iar tu vei avea nevoie de acestea pentru a apela modelul de pe dispozitivul tău IoT. Secțiunea de jos este etichetată *If you have an image file*, și acestea sunt detaliile de care ai nevoie. Ia o copie a URL-ului afișat, care va arăta ceva de genul:
+1. După publicare, selectați **URL de predicție** butonul. Acesta va afișa detaliile API-ului de predicție, de care veți avea nevoie pentru a apela modelul de pe dispozitivul IoT. Secțiunea de jos este intitulată *Dacă aveți un fișier imagine*, și acestea sunt detaliile de care aveți nevoie. Copiați URL-ul afișat, care va arăta aproximativ astfel:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Unde `<location>` va fi locația pe care ai utilizat-o când ai creat resursa Custom Vision, iar `<id>` va fi un ID lung format din litere și cifre.
+    Unde `<location>` va fi locația pe care ați folosit-o la crearea resursei Custom Vision, iar `<id>` va fi un ID lung alcătuit din litere și cifre.
 
-    De asemenea, ia o copie a valorii *Prediction-Key*. Aceasta este o cheie securizată pe care trebuie să o transmiți când apelezi modelul. Doar aplicațiile care transmit această cheie au permisiunea de a utiliza modelul, orice alte aplicații sunt respinse.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Dialogul API de predicție care arată URL-ul și cheia](../../../../../translated_images/ro/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/ro/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Când o nouă iterație este publicată, aceasta va avea un nume diferit. Cum crezi că ai putea schimba iterația pe care o folosește un dispozitiv IoT?
+✅ Când se publică o iterație nouă, aceasta va avea un nume diferit. Cum credeți că ați putea schimba iterația folosită de un dispozitiv IoT?
 
-### Sarcină - apelarea detectorului de obiecte de pe dispozitivul IoT
+### Sarcină - apelați detectorul de obiecte de pe dispozitivul IoT
 
-Urmează ghidul relevant de mai jos pentru a utiliza detectorul de obiecte de pe dispozitivul tău IoT:
+Urmați ghidul corespunzător de mai jos pentru a folosi detectorul de obiecte de pe dispozitivul IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-object-detector.md)
-* [Computer cu placă unică - Raspberry Pi/dispozitiv virtual](single-board-computer-object-detector.md)
+* [Computer cu o singură placă - Raspberry Pi/Dispozitiv virtual](single-board-computer-object-detector.md)
 
-## Casete delimitatoare
+## Casete de delimitare
 
-Când utilizezi detectorul de obiecte, nu primești doar obiectele detectate cu etichetele și probabilitățile lor, ci primești și casetele delimitatoare ale obiectelor. Acestea definesc unde detectorul de obiecte a detectat obiectul cu probabilitatea dată.
+Când folosiți detectorul de obiecte, primiți nu doar obiectele detectate, împreună cu etichetele și probabilitățile lor, ci și casetele de delimitare ale obiectelor. Acestea indică locul în care detectorul de obiecte a detectat obiectul cu probabilitatea respectivă.
 
-> 💁 O casetă delimitatoare este o casetă care definește zona ce conține obiectul detectat, o casetă care definește limita pentru obiect.
+> 💁 O casetă de delimitare este o casetă care definește zona în care se află obiectul detectat, delimitându-l.
 
-Rezultatele unei predicții în fila **Predictions** din Custom Vision au casetele delimitatoare desenate pe imaginea care a fost trimisă pentru predicție.
+Rezultatele unei predicții din fila **Predicții** din Custom Vision afișează casetele de delimitare desenate pe imaginea trimisă pentru predicție.
 
-![4 conserve de pastă de tomate pe un raft cu predicții pentru cele 4 detectări de 35.8%, 33.5%, 25.7% și 16.6%](../../../../../translated_images/ro/custom-vision-stock-prediction.942266ab1bcca341.webp)
+![4 cutii de pastă de tomate pe un raft, cu casete de delimitare pentru cele 4 detecții, cu probabilități de 35,8%, 33,5%, 25,7% și 16,6%](../../../../../translated_images/ro/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-În imaginea de mai sus, au fost detectate 4 conserve de pastă de tomate. În rezultate, un pătrat roșu este suprapus pentru fiecare obiect detectat în imagine, indicând caseta delimitatoare pentru imagine.
+În imaginea de mai sus au fost detectate 4 cutii de pastă de tomate. În rezultate, peste fiecare obiect detectat în imagine este suprapus un pătrat roșu, care indică caseta de delimitare a obiectului.
 
-✅ Deschide predicțiile în Custom Vision și verifică casetele delimitatoare.
+✅ Deschideți predicțiile în Custom Vision și examinați casetele de delimitare.
 
-Casetele delimitatoare sunt definite cu 4 valori - top, left, height și width. Aceste valori sunt pe o scară de la 0 la 1, reprezentând pozițiile ca procent din dimensiunea imaginii. Originea (poziția 0,0) este colțul din stânga sus al imaginii, astfel încât valoarea top este distanța de sus, iar partea de jos a casetei delimitatoare este top plus height.
+Casetele de delimitare sunt definite prin 4 valori - partea de sus, partea stângă, înălțimea și lățimea. Aceste valori sunt pe o scară de la 0 la 1 și reprezintă pozițiile ca procent din dimensiunea imaginii. Originea ((poziția 0,0)) este colțul din stânga sus al imaginii, așadar valoarea pentru partea de sus reprezintă distanța față de marginea de sus, iar marginea de jos a casetei de delimitare este poziția de sus plus înălțimea.
 
-![O casetă delimitatoare în jurul unei conserve de pastă de tomate](../../../../../translated_images/ro/bounding-box.1420a7ea0d3d15f7.webp)
+![O casetă de delimitare în jurul unei cutii de pastă de tomate](../../../../../translated_images/ro/bounding-box.1420a7ea0d3d15f7.webp)
 
-Imaginea de mai sus are 600 de pixeli lățime și 800 de pixeli înălțime. Caseta delimitatoare începe la 320 de pixeli în jos, oferind o coordonată top de 0.4 (800 x 0.4 = 320). De la stânga, caseta delimitatoare începe la 240 de pixeli în lateral, oferind o coordonată left de 0.4 (600 x 0.4 = 240). Înălțimea casetei delimitatoare este de 240 de pixeli, oferind o valoare height de 0.3 (800 x 0.3 = 240). Lățimea casetei delimitatoare este de 120 de pixeli, oferind o valoare width de 0.2 (600 x 0.2 = 120).
+Imaginea de mai sus are 600 de pixeli lățime și 800 de pixeli înălțime. Caseta de delimitare începe la 320 de pixeli de sus, ceea ce dă o coordonată superioară de 0,4 (800 x 0.4 = 320). Din stânga, caseta de delimitare începe la 240 de pixeli, ceea ce dă o coordonată stângă de 0,4 (600 x 0.4 = 240). Înălțimea casetei de delimitare este de 240 de pixeli, ceea ce dă o valoare a înălțimii de 0,3 (800 x 0.3 = 240). Lățimea casetei de delimitare este de 120 de pixeli, ceea ce dă o valoare a lățimii de 0,2 (600 x 0.2 = 120).
 
 | Coordonată | Valoare |
 | ---------- | ----: |
-| Top        | 0.4   |
-| Left       | 0.4   |
-| Height     | 0.3   |
-| Width      | 0.2   |
+| Sus        | 0.4   |
+| Stânga       | 0.4   |
+| Înălțime     | 0.3   |
+| Lățime      | 0.2   |
 
-Utilizarea valorilor procentuale de la 0 la 1 înseamnă că, indiferent de dimensiunea la care este scalată imaginea, caseta delimitatoare începe la 0.4 din lungime și înălțime și are 0.3 din înălțime și 0.2 din lățime.
+Folosirea valorilor procentuale de la 0 la 1 înseamnă că, indiferent de dimensiunea la care este redimensionată imaginea, caseta de delimitare începe la 0,4 din lățime și înălțime și are 0,3 din înălțimea și 0,2 din lățimea imaginii.
 
-Poți utiliza casetele delimitatoare combinate cu probabilitățile pentru a evalua cât de precisă este o detectare. De exemplu, un detector de obiecte poate detecta mai multe obiecte care se suprapun, de exemplu detectând o conservă în interiorul alteia. Codul tău ar putea analiza casetele delimitatoare, înțelege că acest lucru este imposibil și ignora orice obiecte care au o suprapunere semnificativă cu alte obiecte.
+Puteți folosi casetele de delimitare împreună cu probabilitățile pentru a evalua acuratețea unei detecții. De exemplu, un detector de obiecte poate detecta mai multe obiecte care se suprapun, cum ar fi o conservă aflată în interiorul alteia. Codul dvs. poate examina casetele de delimitare, poate înțelege că acest lucru este imposibil și poate ignora obiectele care se suprapun semnificativ cu alte obiecte.
 
-![Două casete delimitatoare suprapunându-se pe o conservă de pastă de tomate](../../../../../translated_images/ro/overlap-object-detection.d431e03cae75072a.webp)
+![Două casete de delimitare care se suprapun peste o conservă de pastă de tomate](../../../../../translated_images/ro/overlap-object-detection.d431e03cae75072a.webp)
 
-În exemplul de mai sus, o casetă delimitatoare indică o conservă de pastă de tomate prezisă la 78.3%. O a doua casetă delimitatoare este puțin mai mică și se află în interiorul primei casete delimitatoare, cu o probabilitate de 64.3%. Codul tău poate verifica casetele delimitatoare, vedea că se suprapun complet și ignora probabilitatea mai mică, deoarece nu există nicio posibilitate ca una să fie în interiorul celeilalte.
+În exemplul de mai sus, o casetă de delimitare indică o conservă de pastă de tomate prezisă cu o probabilitate de 78,3%. O a doua casetă de delimitare este puțin mai mică și se află în interiorul primei, cu o probabilitate de 64,3%. Codul dvs. poate verifica dacă casetele de delimitare se suprapun complet și poate ignora probabilitatea mai mică, deoarece o conservă nu se poate afla în interiorul alteia.
 
-✅ Poți să te gândești la o situație în care este valid să detectezi un obiect în interiorul altuia?
+✅ Vă puteți gândi la o situație în care este validă detectarea unui obiect în interiorul altuia?
 
-## Reantrenarea modelului
+## Reantrenați modelul
 
-La fel ca în cazul clasificatorului de imagini, poți reantrena modelul folosind date capturate de dispozitivul tău IoT. Utilizarea acestor date din lumea reală va asigura că modelul funcționează bine atunci când este utilizat de pe dispozitivul tău IoT.
+La fel ca în cazul clasificatorului de imagini, vă puteți reantrena modelul folosind datele capturate de dispozitivul IoT. Folosirea acestor date din lumea reală va asigura funcționarea corespunzătoare a modelului atunci când este utilizat de pe dispozitivul IoT.
 
-Spre deosebire de clasificatorul de imagini, nu poți doar să etichetezi o imagine. În schimb, trebuie să revizuiești fiecare casetă delimitatoare detectată de model. Dacă caseta este în jurul unui lucru greșit, trebuie să fie ștearsă, iar dacă este în locația greșită, trebuie ajustată.
+Spre deosebire de clasificatorul de imagini, nu puteți doar să etichetați o imagine. În schimb, trebuie să verificați fiecare casetă de delimitare detectată de model. Dacă o casetă încadrează un obiect greșit, aceasta trebuie ștearsă; dacă se află într-un loc greșit, trebuie ajustată.
 
-### Sarcină - reantrenarea modelului
+### Sarcină - reantrenați modelul
 
-1. Asigură-te că ai capturat o gamă de imagini folosind dispozitivul tău IoT.
+1. Asigurați-vă că ați capturat o serie de imagini folosind dispozitivul IoT.
 
-1. Din fila **Predictions**, selectează o imagine. Vei vedea casete roșii care indică casetele delimitatoare ale obiectelor detectate.
+1. Din fila **Predicții** , selectați o imagine. Veți vedea casete roșii care indică limitele obiectelor detectate.
 
-1. Lucrează prin fiecare casetă delimitatoare. Selectează-o mai întâi și vei vedea un pop-up care arată eticheta. Folosește mânerele de pe colțurile casetei delimitatoare pentru a ajusta dimensiunea, dacă este necesar. Dacă eticheta este greșită, elimin-o cu butonul **X** și adaugă eticheta corectă. Dacă caseta delimitatoare nu conține un obiect, șterge-o cu butonul coș de gunoi.
+1. Verificați fiecare casetă de delimitare. Selectați-o mai întâi și va apărea o fereastră pop-up cu eticheta. Dacă este necesar, folosiți mânerele din colțurile casetei de delimitare pentru a-i ajusta dimensiunea. Dacă eticheta este greșită, eliminați-o folosind butonul **X** și adăugați eticheta corectă. Dacă o casetă de delimitare nu conține un obiect, ștergeți-o folosind butonul coșului de gunoi.
 
-1. Închide editorul când ai terminat, iar imaginea va trece de la fila **Predictions** la fila **Training Images**. Repetă procesul pentru toate predicțiile.
+1. După ce ați terminat, închideți editorul, iar imaginea va fi mutată din fila **Predicții** în fila **Imagini de antrenament** . Repetați procesul pentru toate predicțiile.
 
-1. Folosește butonul **Train** pentru a reantrena modelul. După ce s-a antrenat, publică iterația și actualizează dispozitivul IoT pentru a utiliza URL-ul noii iterații.
+1. Folosiți butonul **Antrenare** pentru a vă reantrena modelul. După antrenare, publicați iterația și actualizați dispozitivul IoT pentru a folosi URL-ul noii iterații.
 
-1. Re-deployează codul și testează dispozitivul IoT.
+1. Implementați din nou codul și testați dispozitivul IoT.
 
-## Numărarea stocului
+## Numărați stocul
 
-Folosind o combinație între numărul de obiecte detectate și casetele delimitatoare, poți număra stocul de pe un raft.
+Combinând numărul de obiecte detectate cu casetele de delimitare, puteți număra stocul de pe un raft.
 
-### Sarcină - numărarea stocului
+### Sarcină - numărați stocul
 
-Urmează ghidul relevant de mai jos pentru a număra stocul folosind rezultatele detectorului de obiecte de pe dispozitivul tău IoT:
+Urmați ghidul corespunzător de mai jos pentru a număra stocul folosind rezultatele detectorului de obiecte de pe dispozitivul IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-count-stock.md)
-* [Computer cu placă unică - Raspberry Pi/dispozitiv virtual](single-board-computer-count-stock.md)
+* [Computer cu o singură placă - Raspberry Pi/Dispozitiv virtual](single-board-computer-count-stock.md)
 
 ---
 
 ## 🚀 Provocare
 
-Poți detecta stocul incorect? Antrenează modelul pe mai multe obiecte, apoi actualizează aplicația pentru a te alerta dacă este detectat stocul greșit.
+Puteți detecta produsele greșite? Antrenați modelul cu mai multe obiecte, apoi actualizați aplicația astfel încât să vă alerteze dacă detectează produse greșite.
 
-Poate chiar du-te mai departe și detectează stocul alăturat pe același raft și vezi dacă ceva a fost pus în locul greșit, definind limite pentru casetele delimitatoare.
+Puteți chiar să duceți ideea mai departe și să detectați produsele așezate unele lângă altele pe același raft, pentru a vedea dacă ceva a fost pus în locul greșit, definind limite pentru casetele de delimitare.
 
 ## Chestionar după lecție
 
@@ -169,14 +169,16 @@ Poate chiar du-te mai departe și detectează stocul alăturat pe același raft 
 
 ## Recapitulare și studiu individual
 
-* Află mai multe despre cum să arhitectezi un sistem complet de detectare a stocului din ghidul [Out of stock detection at the edge pattern guide on Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
-* Descoperă alte modalități de a construi soluții complete pentru retail combinând o gamă de servicii IoT și cloud urmărind acest [Behind the scenes of a retail solution - Hands On! video on YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
+* Aflați mai multe despre proiectarea unui sistem complet de detectare a stocului, folosind ghidul de tipar [Out of stock detection at the edge de pe Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
+* Aflați și alte modalități de a construi soluții complete pentru comerțul cu amănuntul, combinând o serie de servicii IoT și cloud, urmărind acest [Behind the scenes of a retail solution - Hands On! video de pe YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
 
-## Sarcină
+## Temă
 
-[Folosește detectorul de obiecte la margine](assignment.md)
+[Folosiți detectorul de obiecte pe dispozitivul edge](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

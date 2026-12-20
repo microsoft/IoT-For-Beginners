@@ -1,12 +1,12 @@
 # Ovládajte nočné svetlo cez internet – virtuálny hardvér IoT a Raspberry Pi
 
-Zariadenie IoT treba naprogramovať tak, aby komunikovalo so serverom *test.mosquitto.org* pomocou MQTT na odosielanie telemetrických hodnôt s údajmi zo svetelného senzora a prijímanie príkazov na ovládanie LED diódy.
+Zariadenie IoT treba naprogramovať tak, aby komunikovalo so službou *test.mosquitto.org* pomocou MQTT, odosielalo telemetrické hodnoty s údajmi zo svetelného senzora a prijímalo príkazy na ovládanie LED diódy.
 
-V tejto časti lekcie pripojíte Raspberry Pi alebo virtuálne zariadenie IoT k sprostredkovateľovi MQTT.
+V tejto časti lekcie pripojíte svoje Raspberry Pi alebo virtuálne zariadenie IoT k brokeru MQTT.
 
-## Inštalácia balíka klienta MQTT
+## Nainštalujte balík klienta MQTT
 
-Ak chcete komunikovať so sprostredkovateľom MQTT, musíte nainštalovať knižnicu MQTT ako balík pip buď do svojho Pi, alebo do virtuálneho prostredia, ak používate virtuálne zariadenie.
+Ak chcete komunikovať s brokerom MQTT, musíte nainštalovať knižnicu MQTT ako balík pip buď na svoje Pi, alebo do virtuálneho prostredia, ak používate virtuálne zariadenie.
 
 ### Úloha
 
@@ -14,7 +14,7 @@ Nainštalujte balík pip
 
 1. Otvorte projekt nočného svetla vo VS Code.
 
-1. Ak používate virtuálne zariadenie IoT, uistite sa, že terminál používa virtuálne prostredie. Ak používate Raspberry Pi, virtuálne prostredie používať nebudete.
+1. Ak používate virtuálne zariadenie IoT, skontrolujte, či je v termináli spustené virtuálne prostredie. Ak používate Raspberry Pi, virtuálne prostredie používať nebudete.
 
 1. Spustite nasledujúci príkaz na inštaláciu balíka MQTT pip:
 
@@ -30,13 +30,13 @@ Zariadenie je pripravené na programovanie.
 
 Napíšte kód zariadenia.
 
-1. Pridajte nasledujúci import na začiatok súboru `app.py` súboru:
+1. Pridajte nasledujúci import na začiatok `app.py` súboru:
 
     ```python
     import paho.mqtt.client as mqtt
     ```
 
-    Knižnica `paho.mqtt.client` umožňuje vašej aplikácii komunikovať cez MQTT.
+    Knižnica `paho.mqtt.client` umožňuje aplikácii komunikovať cez MQTT.
 
 1. Pridajte nasledujúci kód za definície svetelného senzora a LED diódy:
 
@@ -46,13 +46,13 @@ Napíšte kód zariadenia.
     client_name = id + 'nightlight_client'
     ```
 
-    Nahraďte `<ID>` jedinečným ID, ktoré sa použije ako názov klienta tohto zariadenia a neskôr aj pre témy, do ktorých toto zariadenie publikuje a odoberá ich. Sprostredkovateľ *test.mosquitto.org* je verejný a používa ho veľa ľudí vrátane ďalších študentov, ktorí pracujú na tomto zadaní. Jedinečný názov klienta MQTT a názvy tém zabezpečia, že váš kód nebude kolidovať s kódom nikoho iného. Toto ID budete potrebovať aj pri vytváraní kódu servera v neskoršej časti tohto zadania.
+    Nahraďte `<ID>` jedinečným ID, ktoré sa použije ako názov klienta tohto zariadenia a neskôr aj pre témy, ktoré toto zariadenie publikuje a odoberá. Broker *test.mosquitto.org* je verejný a používa ho veľa ľudí vrátane ďalších študentov, ktorí pracujú na tejto úlohe. Jedinečný názov klienta MQTT a názvy tém zabezpečia, že váš kód nebude kolidovať s kódom nikoho iného. Toto ID budete potrebovať aj pri vytváraní kódu servera neskôr v tejto úlohe.
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
     The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Pridajte pod tento nový kód nasledujúci kód, ktorý vytvorí objekt klienta MQTT a pripojí sa k sprostredkovateľovi MQTT:
+1. Pridajte nasledujúci kód pod tento nový kód, aby ste vytvorili objekt klienta MQTT a pripojili sa k brokeru MQTT:
 
     ```python
     mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
@@ -63,9 +63,9 @@ Napíšte kód zariadenia.
     print("MQTT connected!")
     ```
 
-    Tento kód vytvorí objekt klienta pomocou rozhrania API spätných volaní verzie 2 knižnice Paho, pričom parameter `client_id` je nastavený na váš jedinečný názov klienta. Pripojí sa k verejnému sprostredkovateľovi MQTT a spustí spracovateľskú slučku, ktorá beží vo vlákne na pozadí a počúva správy vo všetkých odoberaných témach. Paho 2 vyžaduje Python 3.7 alebo novší; použite aktuálne podporovanú verziu Pythonu.
+    Tento kód vytvorí objekt klienta pomocou rozhrania API Paho verzie 2 na spracovanie spätných volaní, pričom parameter `client_id` nastaví na váš jedinečný názov klienta. Pripojí sa k verejnému brokeru MQTT a spustí spracovávaciu slučku, ktorá na pozadí počúva správy v témach, ktoré odoberá. Paho 2 vyžaduje Python 3.7 alebo novší; použite aktuálne podporovanú verziu Pythonu.
 
-1. Spustite kód rovnako ako kód z predchádzajúcej časti zadania. Ak používate virtuálne zariadenie IoT, uistite sa, že aplikácia CounterFit je spustená a svetelný senzor aj LED dióda sú vytvorené na správnych pinoch.
+1. Spustite kód rovnakým spôsobom ako kód z predchádzajúcej časti úlohy. Ak používate virtuálne zariadenie IoT, uistite sa, že aplikácia CounterFit je spustená a že svetelný senzor a LED dióda sú vytvorené na správnych pinoch.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -76,7 +76,7 @@ Napíšte kód zariadenia.
 
 > 💁 Tento kód nájdete v priečinku [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) alebo v priečinku [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
 
-😀 Úspešne ste pripojili svoje zariadenie k sprostredkovateľovi MQTT.
+😀 Úspešne ste pripojili svoje zariadenie k brokeru MQTT.
 
 ---
 

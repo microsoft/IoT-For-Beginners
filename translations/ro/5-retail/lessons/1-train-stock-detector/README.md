@@ -1,190 +1,191 @@
-# Antrenează un detector de stocuri
+# Antrenează un detector de obiecte
 
-![O prezentare grafică a lecției](../../../../../translated_images/ro/lesson-19.cf6973cecadf080c.webp)
+![O prezentare generală a lecției sub forma unei schițe vizuale](../../../../../translated_images/ro/lesson-19.cf6973cecadf080c.webp)
 
-> Prezentare grafică de [Nitya Narasimhan](https://github.com/nitya). Click pe imagine pentru o versiune mai mare.
+> Schiță vizuală de [Nitya Narasimhan](https://github.com/nitya). Fă clic pe imagine pentru o versiune mai mare.
 
-Acest videoclip oferă o prezentare generală a detectării obiectelor folosind serviciul Azure Custom Vision, un serviciu care va fi acoperit în această lecție.
+Acest videoclip oferă o prezentare generală a serviciului Azure Custom Vision pentru detectarea obiectelor, un serviciu despre care vei învăța în această lecție.
 
-[![Custom Vision 2 - Detectarea Obiectelor Simplificată | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![Custom Vision 2 - Detectarea obiectelor simplificată | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
-> 🎥 Click pe imaginea de mai sus pentru a viziona videoclipul
+> 🎥 Fă clic pe imaginea de mai sus pentru a viziona videoclipul
 
-## Chestionar înainte de lecție
+## Test înainte de lecție
 
-[Chestionar înainte de lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
+[Test înainte de lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
 
 ## Introducere
 
-În proiectul anterior, ai folosit AI pentru a antrena un clasificator de imagini - un model care poate determina dacă o imagine conține ceva, cum ar fi fructe coapte sau necoapte. Un alt tip de model AI care poate fi utilizat cu imagini este detectarea obiectelor. Aceste modele nu clasifică o imagine prin etichete, ci sunt antrenate să recunoască obiecte și să le găsească în imagini, detectând nu doar prezența obiectului, ci și locația acestuia în imagine. Acest lucru îți permite să numeri obiectele din imagini.
+În proiectul anterior, ai folosit inteligența artificială pentru a antrena un clasificator de imagini — un model care poate determina dacă o imagine conține ceva, cum ar fi fructe coapte sau necoapte. Un alt tip de model AI care poate fi folosit cu imagini este detectorul de obiecte. Aceste modele nu clasifică o imagine după etichete, ci sunt antrenate să recunoască obiecte și să le găsească în imagini; nu doar detectează prezența obiectului în imagine, ci și locul în care se află. Astfel, poți număra obiectele din imagini.
 
-În această lecție vei învăța despre detectarea obiectelor, inclusiv cum poate fi utilizată în retail. De asemenea, vei învăța cum să antrenezi un detector de obiecte în cloud.
+În această lecție vei afla despre detectarea obiectelor, inclusiv cum poate fi folosită în comerțul cu amănuntul. Vei învăța și cum să antrenezi un detector de obiecte în cloud.
 
-În această lecție vom acoperi:
+În această lecție vom aborda:
 
-* [Detectarea obiectelor](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Utilizarea detectării obiectelor în retail](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Antrenarea unui detector de obiecte](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Testarea detectorului de obiecte](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Reantrenarea detectorului de obiecte](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Detectarea obiectelor](#object-detection)
+* [Folosirea detectării obiectelor în comerțul cu amănuntul](#use-object-detection-in-retail)
+* [Antrenarea unui detector de obiecte](#train-an-object-detector)
+* [Testarea detectorului de obiecte](#test-your-object-detector)
+* [Reantrenarea detectorului de obiecte](#retrain-your-object-detector)
 
 ## Detectarea obiectelor
 
-Detectarea obiectelor implică identificarea obiectelor din imagini folosind AI. Spre deosebire de clasificatorul de imagini pe care l-ai antrenat în proiectul anterior, detectarea obiectelor nu se referă la prezicerea celei mai bune etichete pentru o imagine în ansamblu, ci la găsirea unuia sau mai multor obiecte într-o imagine.
+Detectarea obiectelor presupune detectarea obiectelor din imagini cu ajutorul inteligenței artificiale. Spre deosebire de clasificatorul de imagini pe care l-ai antrenat în proiectul anterior, detectarea obiectelor nu urmărește să prezică cea mai potrivită etichetă pentru imaginea în ansamblu, ci să găsească unul sau mai multe obiecte dintr-o imagine.
 
-### Detectarea obiectelor vs clasificarea imaginilor
+### Detectarea obiectelor vs. clasificarea imaginilor
 
-Clasificarea imaginilor se referă la clasificarea unei imagini în ansamblu - care sunt probabilitățile ca întreaga imagine să corespundă fiecărei etichete. Primești înapoi probabilități pentru fiecare etichetă utilizată pentru a antrena modelul.
+Clasificarea imaginilor presupune clasificarea unei imagini în ansamblu — care este probabilitatea ca imaginea întreagă să corespundă fiecărei etichete. Vei primi probabilități pentru fiecare etichetă folosită la antrenarea modelului.
 
-![Clasificarea imaginilor pentru nuci caju și pastă de tomate](../../../../../translated_images/ro/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
+![Clasificarea imaginilor cu nuci caju și pastă de tomate](../../../../../translated_images/ro/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-În exemplul de mai sus, două imagini sunt clasificate folosind un model antrenat să clasifice cutii de nuci caju sau conserve de pastă de tomate. Prima imagine este o cutie de nuci caju și are două rezultate de la clasificatorul de imagini:
+În exemplul de mai sus, două imagini sunt clasificate folosind un model antrenat să clasifice recipiente cu nuci caju sau conserve de pastă de tomate. Prima imagine prezintă un recipient cu nuci caju, iar clasificatorul de imagini oferă două rezultate:
 
-| Etichetă        | Probabilitate |
-| --------------- | ------------: |
-| `nuci caju`     | 98.4%         |
-| `pastă de tomate` | 1.6%         |
+| Etichetă            | Probabilitate |
+| -------------- | ----------: |
+| `cashew nuts`  | 98.4%       |
+| `tomato paste` | 1.6%        |
 
-A doua imagine este o conservă de pastă de tomate, iar rezultatele sunt:
+A doua imagine prezintă o conservă de pastă de tomate, iar rezultatele sunt:
 
-| Etichetă        | Probabilitate |
-| --------------- | ------------: |
-| `nuci caju`     | 0.7%          |
-| `pastă de tomate` | 99.3%         |
+| Etichetă            | Probabilitate |
+| -------------- | ----------: |
+| `cashew nuts`  | 0.7%        |
+| `tomato paste` | 99.3%       |
 
-Ai putea folosi aceste valori cu un prag procentual pentru a prezice ce se află în imagine. Dar ce se întâmplă dacă o imagine conține mai multe conserve de pastă de tomate sau atât nuci caju, cât și pastă de tomate? Rezultatele probabil nu îți vor oferi ceea ce dorești. Aici intervine detectarea obiectelor.
+Ai putea folosi aceste valori împreună cu un prag procentual pentru a prezice ce se află în imagine. Dar dacă o imagine ar conține mai multe conserve de pastă de tomate sau atât nuci caju, cât și pastă de tomate? Probabil că rezultatele nu ți-ar oferi ceea ce dorești. Aici intervine detectarea obiectelor.
 
-Detectarea obiectelor implică antrenarea unui model pentru a recunoaște obiecte. În loc să îi oferi imagini care conțin obiectul și să îi spui că fiecare imagine este o etichetă sau alta, evidențiezi secțiunea unei imagini care conține obiectul specific și o etichetezi. Poți eticheta un singur obiect într-o imagine sau mai multe. În acest fel, modelul învață cum arată obiectul în sine, nu doar cum arată imaginile care conțin obiectul.
+Detectarea obiectelor presupune antrenarea unui model să recunoască obiecte. În loc să-i dai imagini care conțin obiectul și să-i spui că fiecare imagine corespunde unei etichete sau alteia, evidențiezi și etichetezi secțiunea dintr-o imagine care conține obiectul respectiv. Poți eticheta un singur obiect sau mai multe obiecte dintr-o imagine. În acest fel, modelul învață cum arată obiectul în sine, nu doar cum arată imaginile care îl conțin.
 
-Când îl folosești pentru a prezice imagini, în loc să primești o listă de etichete și procente, primești o listă de obiecte detectate, cu caseta de delimitare și probabilitatea ca obiectul să corespundă etichetei atribuite.
+Când îl folosești apoi pentru a prezice ce apare în imagini, în loc să primești o listă de etichete și procente, primești o listă cu obiectele detectate, caseta de delimitare a fiecăruia și probabilitatea ca obiectul să corespundă etichetei atribuite.
 
-> 🎓 *Casetele de delimitare* sunt casetele din jurul unui obiect.
+> 🎓 *Casetele de delimitare* sunt casetele care încadrează un obiect.
 
-![Detectarea obiectelor pentru nuci caju și pastă de tomate](../../../../../translated_images/ro/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
+![Detectarea obiectelor: nuci caju și pastă de tomate](../../../../../translated_images/ro/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-Imaginea de mai sus conține atât o cutie de nuci caju, cât și trei conserve de pastă de tomate. Detectorul de obiecte a detectat nucile caju, returnând caseta de delimitare care conține nucile caju cu procentul de probabilitate că această casetă conține obiectul, în acest caz 97.6%. Detectorul de obiecte a detectat, de asemenea, trei conserve de pastă de tomate și oferă trei casete de delimitare separate, câte una pentru fiecare conservă detectată, fiecare având o probabilitate procentuală că această casetă conține o conservă de pastă de tomate.
+Imaginea de mai sus conține atât un recipient cu nuci caju, cât și trei conserve de pastă de tomate. Detectorul de obiecte a detectat nucile caju și a returnat caseta de delimitare care le încadrează, împreună cu probabilitatea ca aceasta să conțină obiectul — în acest caz, 97,6%. Detectorul a detectat și trei conserve de pastă de tomate și a furnizat trei casete de delimitare separate, câte una pentru fiecare conservă detectată; fiecare include probabilitatea procentuală ca aceasta să conțină o conservă de pastă de tomate.
 
-✅ Gândește-te la câteva scenarii diferite în care ai putea folosi modele AI bazate pe imagini. Care dintre ele ar avea nevoie de clasificare și care de detectare a obiectelor?
+✅ Gândește-te la câteva scenarii diferite în care ai putea folosi modele AI bazate pe imagini. În care ar fi nevoie de clasificare și în care de detectarea obiectelor?
 
 ### Cum funcționează detectarea obiectelor
 
-Detectarea obiectelor folosește modele complexe de ML. Aceste modele funcționează împărțind imaginea în mai multe celule, apoi verifică dacă centrul casetei de delimitare este centrul unei imagini care corespunde uneia dintre imaginile utilizate pentru a antrena modelul. Poți considera acest proces ca fiind similar cu rularea unui clasificator de imagini pe diferite părți ale imaginii pentru a căuta potriviri.
+Detectarea obiectelor folosește modele complexe de învățare automată. Aceste modele împart imaginea în mai multe celule, apoi verifică dacă centrul casetei de delimitare coincide cu centrul unei imagini care corespunde uneia dintre imaginile folosite la antrenarea modelului. Te poți gândi la asta ca la rularea unui clasificator de imagini peste diferite părți ale imaginii, pentru a căuta potriviri.
 
-> 💁 Aceasta este o supra-simplificare drastică. Există multe tehnici pentru detectarea obiectelor, iar tu poți citi mai multe despre ele pe [pagina de detectare a obiectelor de pe Wikipedia](https://wikipedia.org/wiki/Object_detection).
+> 💁 Aceasta este o simplificare foarte mare. Există multe tehnici de detectare a obiectelor și poți citi mai multe despre ele pe pagina [Detectarea obiectelor de pe Wikipedia](https://wikipedia.org/wiki/Object_detection).
 
-Există o serie de modele diferite care pot face detectarea obiectelor. Un model deosebit de faimos este [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), care este incredibil de rapid și poate detecta 20 de clase diferite de obiecte, cum ar fi oameni, câini, sticle și mașini.
+Există mai multe modele diferite care pot detecta obiecte. Un model deosebit de cunoscut este [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), care este extrem de rapid și poate detecta 20 de clase diferite de obiecte, cum ar fi oameni, câini, sticle și mașini.
 
 ✅ Citește despre modelul YOLO pe [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-Modelele de detectare a obiectelor pot fi reantrenate folosind transfer learning pentru a detecta obiecte personalizate.
+Modelele de detectare a obiectelor pot fi reantrenate folosind învățarea prin transfer, pentru a detecta obiecte personalizate.
 
-## Utilizarea detectării obiectelor în retail
+## Folosirea detectării obiectelor în comerțul cu amănuntul
 
-Detectarea obiectelor are multiple utilizări în retail. Unele dintre acestea includ:
+Detectarea obiectelor are numeroase întrebuințări în comerțul cu amănuntul. Câteva exemple:
 
-* **Verificarea și numărarea stocurilor** - recunoașterea momentului în care stocul este scăzut pe rafturi. Dacă stocul este prea scăzut, pot fi trimise notificări personalului sau roboților pentru a reumple rafturile.
-* **Detectarea măștilor** - în magazinele cu politici de purtare a măștilor în timpul evenimentelor de sănătate publică, detectarea obiectelor poate recunoaște persoanele cu măști și pe cele fără.
-* **Facturare automată** - detectarea articolelor luate de pe rafturi în magazinele automatizate și facturarea corespunzătoare a clienților.
-* **Detectarea pericolelor** - recunoașterea obiectelor sparte pe podea sau a lichidelor vărsate, alertând echipele de curățenie.
+* **Verificarea și numărarea stocurilor** — recunoașterea situațiilor în care stocul de pe rafturi este redus. Dacă stocul este prea mic, personalul sau roboții pot primi notificări pentru a reaproviziona rafturile.
+* **detectarea măștilor** — în magazinele cu reguli privind purtarea măștii în timpul evenimentelor de sănătate publică, detectarea obiectelor poate recunoaște persoanele care poartă mască și pe cele care nu poartă.
+* **Facturare automată** — detectarea produselor luate de pe rafturi în magazinele automatizate și facturarea corespunzătoare a clienților.
+* **Detectarea pericolelor** — recunoașterea obiectelor sparte de pe podea sau a lichidelor vărsate și alertarea echipelor de curățenie.
 
-✅ Fă niște cercetări: Care sunt alte utilizări ale detectării obiectelor în retail?
+✅ Informează-te: Ce alte cazuri de utilizare a detectării obiectelor există în comerțul cu amănuntul?
 
 ## Antrenarea unui detector de obiecte
 
-Poți antrena un detector de obiecte folosind Custom Vision, într-un mod similar cu cel în care ai antrenat un clasificator de imagini.
+Poți antrena un detector de obiecte folosind Custom Vision, în mod similar cu felul în care ai antrenat un clasificator de imagini.
 
-### Sarcină - creează un detector de obiecte
+### Sarcină — creează un detector de obiecte
 
-1. Creează un grup de resurse pentru acest proiect numit `stock-detector`.
+1. Creează pentru acest proiect un grup de resurse numit `stock-detector`
 
-1. Creează o resursă gratuită de antrenare Custom Vision și o resursă gratuită de predicție Custom Vision în grupul de resurse `stock-detector`. Denumește-le `stock-detector-training` și `stock-detector-prediction`.
+1. Creează o resursă gratuită de antrenare Custom Vision și o resursă gratuită de predicție Custom Vision în grupul de resurse `stock-detector` Numește-le `stock-detector-training` și `stock-detector-prediction`.
 
-    > 💁 Poți avea doar o resursă gratuită de antrenare și una de predicție, așa că asigură-te că ai curățat proiectul din lecțiile anterioare.
+    > 💁 Poți avea o singură resursă gratuită de antrenare și una de predicție, așa că asigură-te că ai curățat proiectul din lecțiile anterioare.
 
-    > ⚠️ Poți consulta [instrucțiunile pentru crearea resurselor de antrenare și predicție din proiectul 4, lecția 1, dacă este necesar](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
+    > ⚠️ Dacă este necesar, poți consulta [instrucțiunile pentru crearea resurselor de antrenare și de predicție din proiectul 4, lecția 1](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
 
-1. Accesează portalul Custom Vision la [CustomVision.ai](https://customvision.ai) și autentifică-te cu contul Microsoft pe care l-ai folosit pentru contul tău Azure.
+1. Deschide portalul Custom Vision la adresa [CustomVision.ai](https://customvision.ai)și conectează-te cu contul Microsoft pe care l-ai folosit pentru contul Azure.
 
-1. Urmează secțiunea [Crearea unui proiect nou din ghidul rapid pentru construirea unui detector de obiecte pe documentația Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) pentru a crea un nou proiect Custom Vision. Interfața utilizatorului poate suferi modificări, iar această documentație este întotdeauna cea mai actualizată referință.
+1. Urmează secțiunea [Create a new Project din ghidul Build an object detector quickstart din documentația Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) pentru a crea un proiect Custom Vision nou. Interfața se poate schimba, iar această documentație este întotdeauna cea mai actualizată referință.
 
-    Denumește proiectul tău `stock-detector`.
+    Numește-ți proiectul `stock-detector`.
 
-    Când creezi proiectul, asigură-te că folosești resursa `stock-detector-training` pe care ai creat-o anterior. Utilizează tipul de proiect *Object Detection* și domeniul *Products on Shelves*.
+    Când creezi proiectul, asigură-te că folosești resursa `stock-detector-training` pe care ai creat-o mai devreme. Alege *Object Detection* ca tip de proiect și *Products on Shelves* ca domeniu.
 
-    ![Setările pentru proiectul Custom Vision cu numele setat la fruit-quality-detector, fără descriere, resursa setată la fruit-quality-detector-training, tipul proiectului setat la classification, tipurile de clasificare setate la multi class și domeniile setate la food](../../../../../translated_images/ro/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+    ![Setările proiectului Custom Vision: numele este fruit-quality-detector, nu există descriere, resursa este fruit-quality-detector-training, tipul de proiect este clasificare, tipul de clasificare este multiclasă, iar domeniul este alimente](../../../../../translated_images/ro/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ Domeniul *Products on Shelves* este special conceput pentru detectarea stocurilor pe rafturile magazinelor. Citește mai multe despre diferitele domenii în [documentația Select a domain pe Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection).
+    ✅ Domeniul Products on Shelves este destinat în mod special detectării produselor de pe rafturile magazinelor. Citește mai multe despre diferitele domenii în documentația [Select a domain din Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
-✅ Alocă-ți timp pentru a explora interfața Custom Vision pentru detectorul tău de obiecte.
+✅ Acordă-ți puțin timp pentru a explora interfața Custom Vision a detectorului de obiecte.
 
-### Sarcină - antrenează-ți detectorul de obiecte
+### Sarcină — antrenează-ți detectorul de obiecte
 
-Pentru a-ți antrena modelul, vei avea nevoie de un set de imagini care conțin obiectele pe care dorești să le detectezi.
+Pentru a-ți antrena modelul, vei avea nevoie de un set de imagini care conțin obiectele pe care vrei să le detectezi.
 
-1. Adună imagini care conțin obiectul de detectat. Vei avea nevoie de cel puțin 15 imagini care conțin fiecare obiect de detectat, dintr-o varietate de unghiuri și în condiții diferite de iluminare, dar cu cât mai multe, cu atât mai bine. Acest detector de obiecte folosește domeniul *Products on Shelves*, așa că încearcă să aranjezi obiectele ca și cum ar fi pe un raft de magazin. Vei avea nevoie și de câteva imagini pentru a testa modelul. Dacă detectezi mai multe obiecte, vei dori câteva imagini de testare care să conțină toate obiectele.
+1. Adună imagini care conțin obiectul pe care vrei să-l detectezi. Vei avea nevoie de cel puțin 15 imagini cu fiecare obiect, surprins din unghiuri diferite și în condiții de iluminare variate, dar cu cât mai multe, cu atât mai bine. Acest detector de obiecte folosește domeniul *Products on shelves* așa că încearcă să aranjezi obiectele ca și cum s-ar afla pe raftul unui magazin. Vei avea nevoie și de câteva imagini pentru a testa modelul. Dacă detectezi mai multe obiecte, vei dori să ai imagini de testare care le conțin pe toate.
 
-    > 💁 Imaginile cu mai multe obiecte diferite contează pentru minimul de 15 imagini pentru toate obiectele din imagine.
+    > 💁 Imaginile cu mai multe obiecte diferite contribuie la numărul minim de 15 imagini pentru fiecare dintre obiectele din imagine.
 
-    Imaginile tale ar trebui să fie în format png sau jpeg, mai mici de 6MB. Dacă le creezi cu un iPhone, de exemplu, acestea pot fi imagini HEIC de înaltă rezoluție, așa că va trebui să fie convertite și, posibil, micșorate. Cu cât mai multe imagini, cu atât mai bine, și ar trebui să ai un număr similar de imagini pentru fiecare obiect.
+    Imaginile trebuie să fie în format PNG sau JPEG și să aibă sub 6 MB. De exemplu, dacă le creezi cu un iPhone, s-ar putea să fie imagini HEIC de înaltă rezoluție, care vor trebui convertite și, eventual, micșorate. Cu cât ai mai multe imagini, cu atât mai bine; ar trebui să ai un număr similar de imagini cu fructe coapte și necoapte.
 
-    Modelul este conceput pentru produse pe rafturi, așa că încearcă să faci fotografiile obiectelor pe rafturi.
+    Modelul este conceput pentru produse de pe rafturi, așa că încearcă să fotografiezi obiectele pe rafturi.
 
-    Poți găsi câteva imagini exemplu pe care le poți folosi în folderul [images](../../../../../5-retail/lessons/1-train-stock-detector/images) cu nuci caju și pastă de tomate.
+    Poți găsi câteva imagini de exemplu pe care le poți folosi în folderul [images](../../../../../5-retail/lessons/1-train-stock-detector/images) cu nuci caju și pastă de tomate.
 
-1. Urmează secțiunea [Încărcarea și etichetarea imaginilor din ghidul rapid pentru construirea unui detector de obiecte pe documentația Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) pentru a încărca imaginile de antrenament. Creează etichete relevante în funcție de tipurile de obiecte pe care dorești să le detectezi.
+1. Urmează secțiunea [Upload and tag images din ghidul Build an object detector quickstart din documentația Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) pentru a încărca imaginile de antrenare. Creează etichete potrivite pentru tipurile de obiecte pe care vrei să le detectezi.
 
-    ![Dialogurile de încărcare care arată încărcarea imaginilor cu banane coapte și necoapte](../../../../../translated_images/ro/image-upload-object-detector.77c7892c3093cb59.webp)
+    ![Ferestrele de încărcare pentru imaginile cu banane coapte și necoapte](../../../../../translated_images/ro/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Când desenezi casetele de delimitare pentru obiecte, păstrează-le bine strânse în jurul obiectului. Poate dura ceva timp să conturezi toate imaginile, dar instrumentul va detecta ceea ce crede că sunt casetele de delimitare, făcând procesul mai rapid.
+    Când desenezi casete de delimitare în jurul obiectelor, trasează-le cât mai strâns în jurul acestora. Poate dura ceva timp să conturezi toate imaginile, dar instrumentul va detecta casetele de delimitare pe care le consideră potrivite, ceea ce va grăbi procesul.
 
-    ![Etichetarea pastei de tomate](../../../../../translated_images/ro/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
+    ![Etichetarea unei conserve de pastă de tomate](../../../../../translated_images/ro/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Dacă ai mai mult de 15 imagini pentru fiecare obiect, poți antrena după 15 imagini, apoi folosi funcția **Suggested tags**. Aceasta va folosi modelul antrenat pentru a detecta obiectele în imaginile netaguite. Poți apoi confirma obiectele detectate sau respinge și redesena casetele de delimitare. Acest lucru poate economisi *mult* timp.
+    > 💁 Dacă ai mai mult de 15 imagini pentru fiecare obiect, poți antrena modelul după primele 15 și apoi să folosești funcția **Suggested tags** Aceasta va folosi modelul antrenat pentru a detecta obiectele din imaginile fără etichete. Poți apoi să confirmi obiectele detectate sau să le respingi și să redesenezi casetele de delimitare. Astfel poți economisi *mult* timp.
 
-1. Urmează secțiunea [Antrenarea detectorului din ghidul rapid pentru construirea unui detector de obiecte pe documentația Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) pentru a antrena detectorul de obiecte pe imaginile etichetate.
+1. Urmează secțiunea [Train the detector din ghidul Build an object detector quickstart din documentația Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) pentru a antrena detectorul de obiecte folosind imaginile etichetate.
 
-    Ți se va oferi o alegere a tipului de antrenament. Selectează **Quick Training**.
+    Ți se va oferi posibilitatea de a alege tipul de antrenare. Selectează **Quick Training**.
 
-Detectorul de obiecte va începe să se antreneze. Va dura câteva minute pentru ca antrenamentul să fie complet.
+Detectorul de obiecte va fi apoi antrenat. Finalizarea antrenării va dura câteva minute.
 
 ## Testarea detectorului de obiecte
 
-Odată ce detectorul tău de obiecte este antrenat, îl poți testa oferindu-i imagini noi pentru a detecta obiecte.
+După ce detectorul de obiecte este antrenat, îl poți testa furnizând imagini noi în care să detecteze obiecte.
 
-### Sarcină - testează-ți detectorul de obiecte
+### Sarcină — testează-ți detectorul de obiecte
 
-1. Folosește butonul **Quick Test** pentru a încărca imagini de testare și a verifica dacă obiectele sunt detectate. Folosește imaginile de testare pe care le-ai creat anterior, nu pe cele utilizate pentru antrenament.
+1. Folosește butonul **Quick Test** pentru a încărca imagini de testare și a verifica dacă obiectele sunt detectate. Folosește imaginile de testare pe care le-ai creat mai devreme, nu imaginile folosite la antrenare.
 
-    ![3 conserve de pastă de tomate detectate cu probabilități de 38%, 35.5% și 34.6%](../../../../../translated_images/ro/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
+    ![Au fost detectate 3 conserve de pastă de tomate, cu probabilități de 38%, 35,5% și 34,6%](../../../../../translated_images/ro/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
 
-1. Încearcă toate imaginile de testare pe care le ai și observă probabilitățile.
+1. Încearcă toate imaginile de testare la care ai acces și observă probabilitățile.
 
 ## Reantrenarea detectorului de obiecte
 
-Când testezi detectorul tău de obiecte, este posibil să nu ofere rezultatele pe care le aștepți, la fel ca în cazul clasificatorilor de imagini din proiectul anterior. Poți îmbunătăți detectorul tău de obiecte reantrenându-l cu imagini pe care le interpretează greșit.
+Când îți testezi detectorul de obiecte, este posibil să nu obții rezultatele așteptate, la fel ca în cazul clasificatoarelor de imagini din proiectul anterior. Îți poți îmbunătăți detectorul de obiecte reantrenându-l cu imaginile pentru care greșește.
 
-De fiecare dată când faci o predicție folosind opțiunea de testare rapidă, imaginea și rezultatele sunt stocate. Poți folosi aceste imagini pentru a-ți reantrena modelul.
+De fiecare dată când faci o predicție folosind opțiunea de testare rapidă, imaginea și rezultatele sunt salvate. Poți folosi aceste imagini pentru a-ți reantrena modelul.
 
-1. Folosește fila **Predictions** pentru a localiza imaginile pe care le-ai folosit pentru testare.
+1. Folosește fila **Predictions** pentru a găsi imaginile folosite la testare
 
-1. Confirmă orice detecții corecte, șterge-le pe cele incorecte și adaugă orice obiecte lipsă.
+1. Confirmă detectările corecte, șterge-le pe cele incorecte și adaugă obiectele care lipsesc.
 
-1. Reantrenează și retestează modelul.
+1. Reantrenează și testează din nou modelul.
 
 ---
 
 ## 🚀 Provocare
 
-Ce s-ar întâmpla dacă ai folosi detectorul de obiecte cu articole care arată similar, cum ar fi conserve de pastă de tomate și conserve de roșii tocate de la același brand?
+Ce s-ar întâmpla dacă ai folosi detectorul de obiecte cu articole asemănătoare, cum ar fi conserve de pastă de tomate și de roșii tocate de aceeași marcă?
 
-Dacă ai articole care arată similar, testează-le adăugând imagini cu acestea în detectorul tău de obiecte.
+Dacă ai articole asemănătoare, testează detectorul de obiecte adăugând imagini cu acestea.
 
-## Chestionar după lecție
-[Quiz după prelegere](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+## Test după lecție
 
-## Recapitulare și Studiu Individual
+[Test după lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
 
-* Când ai antrenat detectorul de obiecte, ai observat valori pentru *Precizie*, *Recall* și *mAP* care evaluează modelul creat. Citește mai multe despre aceste valori folosind [secțiunea Evaluarea detectorului din ghidul rapid pentru construirea unui detector de obiecte pe Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+## Recapitulare și studiu individual
+
+* Când ți-ai antrenat detectorul de obiecte, ai văzut valori pentru *Precision*, *Recall*, și *mAP* care evaluează modelul creat. Citește despre semnificația acestor valori în secțiunea [Evaluate the detector din ghidul Build an object detector quickstart din documentația Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
 * Citește mai multe despre detectarea obiectelor pe [pagina Detectarea obiectelor de pe Wikipedia](https://wikipedia.org/wiki/Object_detection)
 
 ## Temă
@@ -193,5 +194,7 @@ Dacă ai articole care arată similar, testează-le adăugând imagini cu aceste
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

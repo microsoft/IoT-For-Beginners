@@ -1,14 +1,14 @@
-# Vytvorte nočné svetlo - Virtuálny IoT hardvér
+# Vytvorenie nočného svetla – virtuálny hardvér IoT
 
-V tejto časti lekcie pridáte LED diódu do svojho virtuálneho IoT zariadenia a použijete ju na vytvorenie nočného svetla.
+V tejto časti lekcie pridáte do svojho virtuálneho zariadenia IoT LED diódu a použijete ju na vytvorenie nočného svetla.
 
 ## Virtuálny hardvér
 
-Nočné svetlo potrebuje jeden akčný člen, ktorý sa vytvorí v aplikácii CounterFit.
+Nočné svetlo potrebuje jeden akčný člen, ktorý vytvoríte v aplikácii CounterFit.
 
-Akčný člen je **LED dióda**. V prípade fyzického IoT zariadenia by to bola [svetlo emitujúca dióda](https://wikipedia.org/wiki/Light-emitting_diode), ktorá vyžaruje svetlo, keď cez ňu preteká prúd. Toto je digitálny akčný člen, ktorý má dva stavy: zapnutý a vypnutý. Poslaním hodnoty 1 sa LED dióda zapne, a hodnotou 0 sa vypne.
+Akčným členom je **LED dióda**. Vo fyzickom zariadení IoT by to bola [svetelná dióda](https://wikipedia.org/wiki/Light-emitting_diode) ktorá vyžaruje svetlo, keď ňou preteká prúd. Ide o digitálny akčný člen, ktorý má 2 stavy: zapnutý a vypnutý. Odoslaním hodnoty 1 sa LED dióda zapne a odoslaním hodnoty 0 sa vypne.
 
-Logika nočného svetla v pseudo-kóde je:
+Logika nočného svetla v pseudokóde je:
 
 ```output
 Check the light level.
@@ -20,59 +20,59 @@ Otherwise
 
 ### Pridanie akčného člena do CounterFit
 
-Na použitie virtuálnej LED diódy ju musíte pridať do aplikácie CounterFit.
+Ak chcete použiť virtuálnu LED diódu, musíte ju pridať do aplikácie CounterFit
 
-#### Úloha - pridanie akčného člena do CounterFit
+#### Úloha – pridanie akčného člena do CounterFit
 
 Pridajte LED diódu do aplikácie CounterFit.
 
-1. Uistite sa, že webová aplikácia CounterFit beží z predchádzajúcej časti tejto úlohy. Ak nie, spustite ju a znova pridajte svetelný senzor.
+1. Uistite sa, že webová aplikácia CounterFit z predchádzajúcej časti tohto zadania stále beží. Ak nie, spustite ju a znova pridajte svetelný senzor.
 
 1. Vytvorte LED diódu:
 
-    1. V poli *Create actuator* v paneli *Actuator* rozbaľte pole *Actuator type* a vyberte *LED*.
+    1. V poli *Vytvoriť akčný člen* v *paneli Akčný člen* rozbaľte pole *Typ akčného člena* a vyberte možnosť *LED dióda*.
 
-    1. Nastavte *Pin* na *5*.
+    1. Nastavte *Pin* na hodnotu *5*
 
-    1. Kliknite na tlačidlo **Add**, aby ste vytvorili LED diódu na pine 5.
+    1. Vyberte tlačidlo **Pridať** a vytvorte LED diódu na pine 5
 
     ![Nastavenia LED diódy](../../../../../translated_images/sk/counterfit-create-led.ba9db1c9b8c622a6.webp)
 
-    LED dióda bude vytvorená a zobrazí sa v zozname akčných členov.
+    LED dióda sa vytvorí a zobrazí sa v zozname akčných členov.
 
     ![Vytvorená LED dióda](../../../../../translated_images/sk/counterfit-led.c0ab02de6d256ad8.webp)
 
-    Po vytvorení LED diódy môžete zmeniť jej farbu pomocou výberu *Color*. Kliknite na tlačidlo **Set**, aby ste zmenili farbu po jej výbere.
+    Po vytvorení LED diódy môžete zmeniť jej farbu pomocou *výberu farby. Vyberte tlačidlo* Nastaviť **Nastaviť** a po výbere farby ju zmeňte.
 
-### Naprogramovanie nočného svetla
+### Programovanie nočného svetla
 
-Nočné svetlo teraz môžete naprogramovať pomocou svetelného senzora a LED diódy v CounterFit.
+Teraz môžete naprogramovať nočné svetlo pomocou svetelného senzora a LED diódy v CounterFit.
 
-#### Úloha - naprogramovanie nočného svetla
+#### Úloha – naprogramovanie nočného svetla
 
 Naprogramujte nočné svetlo.
 
-1. Otvorte projekt nočného svetla vo VS Code, ktorý ste vytvorili v predchádzajúcej časti tejto úlohy. Ak je to potrebné, ukončite a znova vytvorte terminál, aby ste sa uistili, že beží vo virtuálnom prostredí.
+1. Vo VS Code otvorte projekt nočného svetla, ktorý ste vytvorili v predchádzajúcej časti tohto zadania. V prípade potreby ukončite a znova vytvorte terminál, aby ste sa uistili, že používa virtuálne prostredie.
 
-1. Otvorte súbor `app.py`.
+1. Otvorte `app.py` súbor
 
-1. Pridajte nasledujúci kód do súboru `app.py`, aby ste importovali požadovanú knižnicu. Tento kód by mal byť pridaný na začiatok, pod ostatné riadky `import`.
+1. Pridajte do súboru `app.py` nasledujúci kód, ktorý importuje požadovanú knižnicu. Pridajte ho navrch, pod ostatné riadky `import` .
 
     ```python
     from counterfit_shims_grove.grove_led import GroveLed
     ```
 
-    Riadok `from counterfit_shims_grove.grove_led import GroveLed` importuje `GroveLed` z Python knižníc CounterFit Grove shim. Táto knižnica obsahuje kód na interakciu s LED diódou vytvorenou v aplikácii CounterFit.
+    Príkaz `from counterfit_shims_grove.grove_led import GroveLed` importuje `GroveLed` z knižníc Pythonu CounterFit Grove shim. Táto knižnica obsahuje kód na prácu s LED diódou vytvorenou v aplikácii CounterFit.
 
-1. Pridajte nasledujúci kód za deklaráciu `light_sensor`, aby ste vytvorili inštanciu triedy, ktorá spravuje LED diódu:
+1. Pridajte nasledujúci kód za deklaráciu `light_sensor` a vytvorte inštanciu triedy, ktorá ovláda LED diódu:
 
     ```python
     led = GroveLed(5)
     ```
 
-    Riadok `led = GroveLed(5)` vytvára inštanciu triedy `GroveLed`, ktorá sa pripája k pinu **5** - CounterFit Grove pin, ku ktorému je LED dióda pripojená.
+    Riadok `led = GroveLed(5)` vytvára inštanciu triedy `GroveLed` pripojenej k pinu **5** – pinu CounterFit Grove, ku ktorému je pripojená LED dióda.
 
-1. Pridajte kontrolu do `while` cyklu, pred `time.sleep`, aby ste skontrolovali úroveň svetla a zapli alebo vypli LED diódu:
+1. Pridajte kontrolu do cyklu `while` a pred príkaz `time.sleep` a skontrolujte úroveň osvetlenia, aby ste LED diódu zapli alebo vypli:
 
     ```python
     if light < 300:
@@ -81,17 +81,17 @@ Naprogramujte nočné svetlo.
         led.off()
     ```
 
-    Tento kód kontroluje hodnotu `light`. Ak je táto hodnota menšia ako 300, volá metódu `on` triedy `GroveLed`, ktorá posiela digitálnu hodnotu 1 do LED diódy, čím ju zapne. Ak je hodnota svetla väčšia alebo rovná 300, volá metódu `off`, ktorá posiela digitálnu hodnotu 0 do LED diódy, čím ju vypne.
+    Tento kód kontroluje hodnotu `light` . Ak je menšia ako 300, zavolá metódu `on` triedy `GroveLed` , ktorá odošle LED dióde digitálnu hodnotu 1 a zapne ju. Ak je hodnota osvetlenia väčšia alebo rovná 300, zavolá metódu `off` , ktorá odošle digitálnu hodnotu 0 a LED diódu vypne.
 
-    > 💁 Tento kód by mal byť odsadený na rovnakú úroveň ako riadok `print('Light level:', light)`, aby bol vo vnútri cyklu while!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-1. Z terminálu vo VS Code spustite nasledujúci príkaz na spustenie vašej Python aplikácie:
+1. V termináli VS Code spustite svoju aplikáciu Python týmto príkazom:
 
     ```sh
     python3 app.py
     ```
 
-    Hodnoty svetla budú vypísané do konzoly.
+    Hodnoty osvetlenia sa zobrazia v konzole.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -101,15 +101,17 @@ Naprogramujte nočné svetlo.
     Light level: 253
     ```
 
-1. Zmeňte nastavenia *Value* alebo *Random*, aby ste upravili úroveň svetla nad a pod hodnotu 300. LED dióda sa bude zapínať a vypínať.
+1. Zmeňte nastavenia *Hodnota* alebo *Náhodné* a meňte úroveň osvetlenia tak, aby bola vyššia alebo nižšia ako 300. LED dióda sa bude zapínať a vypínať.
 
-![LED dióda v aplikácii CounterFit sa zapína a vypína podľa zmeny úrovne svetla](../../../../../images/virtual-device-running-assignment-1-1.gif)
+![LED dióda v aplikácii CounterFit sa zapína a vypína podľa toho, ako sa mení úroveň osvetlenia](../../../../../images/virtual-device-running-assignment-1-1.gif)
 
-> 💁 Tento kód nájdete v priečinku [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device).
+> 💁 Tento kód nájdete v priečinku [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device) .
 
-😀 Program vášho nočného svetla bol úspešný!
+😀 Program nočného svetla úspešne funguje!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

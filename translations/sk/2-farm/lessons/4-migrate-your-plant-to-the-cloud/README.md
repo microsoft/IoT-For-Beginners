@@ -1,168 +1,170 @@
 # Migrujte svoju rastlinu do cloudu
 
-![Prehľad tejto lekcie v sketchnote](../../../../../translated_images/sk/lesson-8.3f21f3c11159e6a0.webp)
+![Prehľad tejto lekcie vo forme sketchnote](../../../../../translated_images/sk/lesson-8.3f21f3c11159e6a0.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknite na obrázok pre väčšiu verziu.
+> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázok zobrazíte väčšiu verziu.
 
-Táto lekcia bola súčasťou [IoT pre začiatočníkov Projekt 2 - Digitálne poľnohospodárstvo](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) z [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Táto lekcia bola súčasťou série [Projekt 2 – Digitálne poľnohospodárstvo z kurzu IoT for Beginners](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) v rámci [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Pripojte svoje zariadenie k cloudu pomocou Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
+[![Pripojte svoje zariadenie ku cloudu pomocou Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
 
-## Kvíz pred prednáškou
+## Kvíz pred lekciou
 
-[Kvíz pred prednáškou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
+[Kvíz pred lekciou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
 
 ## Úvod
 
-V poslednej lekcii ste sa naučili, ako pripojiť svoju rastlinu k MQTT brokeru a ovládať relé pomocou serverového kódu, ktorý beží lokálne. Toto je základ internetovo pripojeného automatizovaného zavlažovacieho systému, ktorý sa používa od jednotlivých rastlín doma až po komerčné farmy.
+V minulej lekcii ste sa naučili pripojiť svoju rastlinu k sprostredkovateľovi MQTT a ovládať relé pomocou kódu servera, ktorý beží lokálne. To tvorí základ automatického zavlažovacieho systému pripojeného k internetu, ktorý sa používa od jednotlivých rastlín v domácnostiach až po komerčné farmy.
 
-IoT zariadenie komunikovalo s verejným MQTT brokerom ako spôsob demonštrácie princípov, ale toto nie je najspoľahlivejší ani najbezpečnejší spôsob. V tejto lekcii sa dozviete o cloude a IoT schopnostiach poskytovaných verejnými cloudovými službami. Naučíte sa tiež, ako migrovať svoju rastlinu na jednu z týchto cloudových služieb z verejného MQTT brokera.
+Zariadenie IoT komunikovalo s verejným sprostredkovateľom MQTT, aby demonštrovalo základné princípy, ale nejde o najspoľahlivejší ani najbezpečnejší spôsob. V tejto lekcii sa dozviete o cloude a možnostiach IoT, ktoré poskytujú verejné cloudové služby. Naučíte sa tiež migrovať svoju rastlinu z verejného sprostredkovateľa MQTT do jednej z týchto cloudových služieb.
 
-V tejto lekcii sa budeme venovať:
+V tejto lekcii sa budeme venovať týmto témam:
 
-* [Čo je cloud?](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Vytvorenie cloudového predplatného](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Cloudové IoT služby](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Vytvorenie IoT služby v cloude](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Komunikácia s IoT Hub](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Pripojenie zariadenia k IoT službe](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
+* [Čo je cloud?](#what-is-the-cloud)
+* [Vytvorenie cloudového predplatného](#create-a-cloud-subscription)
+* [Cloudové služby IoT](#cloud-iot-services)
+* [Vytvorenie služby IoT v cloude](#create-an-iot-service-in-the-cloud)
+* [Komunikácia so službou IoT Hub](#communicate-with-iot-hub)
+* [Pripojenie zariadenia k službe IoT](#connect-your-device-to-the-iot-service)
 
 ## Čo je cloud?
 
-Pred cloudom, keď spoločnosť chcela poskytovať služby svojim zamestnancom (ako databázy alebo ukladanie súborov) alebo verejnosti (ako webové stránky), musela vybudovať a prevádzkovať dátové centrum. To mohlo byť od miestnosti s malým počtom počítačov až po budovu s mnohými počítačmi. Spoločnosť musela spravovať všetko, vrátane:
+Pred nástupom cloudu, keď chcela spoločnosť poskytovať služby svojim zamestnancom (napríklad databázy alebo úložisko súborov), prípadne verejnosti (napríklad webové stránky), vytvorila a prevádzkovala dátové centrum. Mohlo ísť o miestnosť s niekoľkými počítačmi alebo o budovu s množstvom počítačov. Spoločnosť spravovala všetko vrátane:
 
 * Nákupu počítačov
 * Údržby hardvéru
 * Napájania a chladenia
-* Sieťovania
-* Bezpečnosti, vrátane zabezpečenia budovy a softvéru na počítačoch
-* Inštalácie a aktualizácie softvéru
+* Sieťovej infraštruktúry
+* Zabezpečenia vrátane ochrany budovy a softvéru v počítačoch
+* Inštalácie a aktualizácií softvéru
 
-Toto mohlo byť veľmi drahé, vyžadovať širokú škálu kvalifikovaných zamestnancov a byť veľmi pomalé pri zmene, keď to bolo potrebné. Napríklad, ak online obchod potreboval plánovať rušnú sviatočnú sezónu, musel plánovať mesiace dopredu, aby kúpil viac hardvéru, nakonfiguroval ho, nainštaloval a pripravil softvér na prevádzku predajného procesu. Po skončení sviatočnej sezóny a poklese predaja by zostali s počítačmi, za ktoré zaplatili, ale ktoré by boli nečinné až do ďalšej rušnej sezóny.
+Mohlo to byť veľmi drahé, vyžadovalo si to široké spektrum kvalifikovaných zamestnancov a v prípade potreby sa zmeny zavádzali veľmi pomaly. Ak napríklad internetový obchod potreboval počítať s rušnou sviatočnou sezónou, musel mesiace vopred naplánovať nákup ďalšieho hardvéru, jeho konfiguráciu a inštaláciu aj inštaláciu softvéru potrebného na spracovanie predaja. Keď sa sviatočná sezóna skončila a predaj opäť klesol, zostali mu počítače, za ktoré zaplatil a ktoré nečinne stáli až do ďalšej rušnej sezóny.
 
-✅ Myslíte si, že by to umožnilo spoločnostiam rýchlo reagovať? Ak by sa online predajca oblečenia náhle stal populárnym vďaka celebritám, ktoré nosia jeho oblečenie, dokázal by rýchlo zvýšiť výpočtový výkon na podporu náhleho nárastu objednávok?
+✅ Myslíte si, že by to spoločnostiam umožnilo rýchlo reagovať? Ak by sa internetový obchod s oblečením zrazu stal populárnym, pretože by nejakú celebritu videli v jeho oblečení, dokázal by dostatočne rýchlo zvýšiť výpočtový výkon, aby zvládol náhly prílev objednávok?
 
 ### Počítač niekoho iného
 
-Cloud sa často žartovne označuje ako „počítač niekoho iného“. Pôvodná myšlienka bola jednoduchá - namiesto nákupu počítačov si prenajmete počítač niekoho iného. Niekto iný, poskytovateľ cloud computingu, by spravoval obrovské dátové centrá. Bol by zodpovedný za nákup a inštaláciu hardvéru, správu napájania a chladenia, sieťovanie, zabezpečenie budovy, aktualizácie hardvéru a softvéru, všetko. Ako zákazník by ste si prenajali počítače, ktoré potrebujete, prenajímali viac, keď dopyt stúpa, a znižovali počet prenajatých počítačov, keď dopyt klesá. Tieto cloudové dátové centrá sú po celom svete.
+Cloudu sa často žartovne hovorí „počítač niekoho iného“. Pôvodná myšlienka bola jednoduchá – namiesto nákupu počítačov si prenajmete počítač niekoho iného. Niekto iný, poskytovateľ cloudových výpočtových služieb, spravuje obrovské dátové centrá. Zodpovedá za nákup a inštaláciu hardvéru, napájanie a chladenie, sieťovú infraštruktúru, zabezpečenie budov, aktualizácie hardvéru a softvéru – skrátka za všetko. Ako zákazník si prenajmete potrebné počítače, pri zvýšení dopytu si ich prenajmete viac a pri poklese dopytu ich počet znížite. Tieto cloudové dátové centrá sa nachádzajú po celom svete.
 
-![Microsoft cloudové dátové centrum](../../../../../translated_images/sk/azure-region-existing.73f704604f2aa6cb.webp)
-![Plánovaná expanzia Microsoft cloudového dátového centra](../../../../../translated_images/sk/azure-region-planned-expansion.a5074a1e8af74f15.webp)
+![Cloudové dátové centrum spoločnosti Microsoft](../../../../../translated_images/sk/azure-region-existing.73f704604f2aa6cb.webp)
+![Plánované rozšírenie cloudového dátového centra spoločnosti Microsoft](../../../../../translated_images/sk/azure-region-planned-expansion.a5074a1e8af74f15.webp)
 
-Tieto dátové centrá môžu mať rozlohu niekoľkých štvorcových kilometrov. Obrázky vyššie boli urobené pred niekoľkými rokmi v Microsoft cloudovom dátovom centre a ukazujú počiatočnú veľkosť spolu s plánovanou expanziou. Oblasť vyčistená pre expanziu má viac ako 5 štvorcových kilometrov.
+Tieto dátové centrá môžu mať rozlohu niekoľkých štvorcových kilometrov. Obrázky vyššie boli urobené pred niekoľkými rokmi v cloudovom dátovom centre spoločnosti Microsoft a zobrazujú jeho pôvodnú veľkosť a plánované rozšírenie. Plocha vyčistená na rozšírenie má rozlohu viac ako 5 štvorcových kilometrov.
 
-> 💁 Tieto dátové centrá vyžadujú také veľké množstvo energie, že niektoré majú vlastné elektrárne. Vďaka svojej veľkosti a úrovni investícií od poskytovateľov cloudu sú zvyčajne veľmi ekologické. Sú efektívnejšie ako obrovské množstvo malých dátových centier, fungujú prevažne na obnoviteľnej energii a poskytovatelia cloudu tvrdo pracujú na znižovaní odpadu, obmedzovaní spotreby vody a znovuzalesňovaní oblastí, ktoré boli vyrúbané na výstavbu dátových centier. Viac o tom, ako jeden poskytovateľ cloudu pracuje na udržateľnosti, si môžete prečítať na [stránke o udržateľnosti Azure](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
+> 💁 Tieto dátové centrá potrebujú také veľké množstvo energie, že niektoré majú vlastné elektrárne. Vďaka ich veľkosti a investíciám poskytovateľov cloudových služieb sú zvyčajne veľmi šetrné k životnému prostrediu. Sú efektívnejšie než veľké množstvo malých dátových centier, fungujú prevažne na obnoviteľnú energiu a poskytovatelia cloudových služieb usilovne pracujú na znižovaní odpadu a spotreby vody a na opätovnom zalesňovaní plôch vyrúbaných kvôli výstavbe dátových centier. Viac o tom, ako jeden z poskytovateľov cloudových služieb pracuje na udržateľnosti, sa dozviete na stránke [Azure o udržateľnosti](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
 
-✅ Urobte si výskum: Prečítajte si o hlavných cloudových službách, ako [Azure od Microsoftu](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) alebo [GCP od Google](https://cloud.google.com). Koľko dátových centier majú a kde sa nachádzajú vo svete?
+✅ Zistite viac: Prečítajte si o hlavných cloudových službách, ako sú [Azure od spoločnosti Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) alebo [GCP od spoločnosti Google](https://cloud.google.com). Koľko majú dátových centier a kde vo svete sa nachádzajú?
 
-Používanie cloudu znižuje náklady pre spoločnosti a umožňuje im sústrediť sa na to, čo robia najlepšie, pričom odborné znalosti v oblasti cloud computingu zostávajú v rukách poskytovateľa. Spoločnosti už nemusia prenajímať alebo kupovať priestor v dátovom centre, platiť rôznym poskytovateľom za konektivitu a energiu alebo zamestnávať odborníkov. Namiesto toho môžu platiť jeden mesačný účet poskytovateľovi cloudu, ktorý sa postará o všetko.
+Používanie cloudu znižuje náklady spoločností a umožňuje im sústrediť sa na to, čo robia najlepšie, zatiaľ čo odborné znalosti v oblasti cloudových výpočtových služieb prenechávajú poskytovateľovi. Spoločnosti už nemusia prenajímať ani kupovať priestory pre dátové centrá, platiť rôznym poskytovateľom za pripojenie a energiu ani zamestnávať odborníkov. Namiesto toho môžu platiť jeden mesačný účet poskytovateľovi cloudových služieb, ktorý sa postará o všetko.
 
-Poskytovateľ cloudu potom môže využiť úspory z rozsahu na zníženie nákladov, nakupovať počítače vo veľkom za nižšie ceny, investovať do nástrojov na zníženie pracovného zaťaženia pri údržbe, dokonca navrhovať a vyrábať vlastný hardvér na zlepšenie svojej cloudovej ponuky.
+Poskytovateľ cloudových služieb môže využiť úspory z rozsahu na zníženie nákladov: nakupovať počítače vo veľkom za nižšie ceny, investovať do nástrojov, ktoré znížia množstvo práce potrebnej na údržbu, a dokonca navrhovať a vyrábať vlastný hardvér s cieľom zlepšiť svoje cloudové služby.
 
 ### Microsoft Azure
 
-Azure je vývojársky cloud od Microsoftu a je to cloud, ktorý budete používať v týchto lekciách. Video nižšie poskytuje krátky prehľad o Azure:
+Azure je vývojársky cloud od spoločnosti Microsoft a práve tento cloud budete používať v týchto lekciách. Video nižšie prináša stručný prehľad služby Azure:
 
-[![Prehľad videa o Azure](../../../../../translated_images/sk/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
+[![Video s prehľadom služby Azure](../../../../../translated_images/sk/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
 
 ## Vytvorenie cloudového predplatného
 
-Na používanie služieb v cloude sa budete musieť prihlásiť na odber predplatného u poskytovateľa cloudu. Pre túto lekciu sa budete prihlasovať na predplatné Microsoft Azure. Ak už máte predplatné Azure, môžete túto úlohu preskočiť. Podrobnosti o predplatnom uvedené tu sú aktuálne v čase písania, ale môžu sa zmeniť.
+Ak chcete využívať cloudové služby, musíte si u poskytovateľa cloudových služieb zaregistrovať predplatné. V tejto lekcii si zaregistrujete predplatné Microsoft Azure. Ak už predplatné Azure máte, túto úlohu môžete preskočiť. Informácie o predplatnom uvedené tu boli správne v čase písania, ale môžu sa zmeniť.
 
-> 💁 Ak máte prístup k týmto lekciám prostredníctvom svojej školy, možno už máte k dispozícii predplatné Azure. Skontrolujte to u svojho učiteľa.
+> 💁 Ak k týmto lekciám pristupujete prostredníctvom svojej školy, možno už máte k dispozícii predplatné Azure. Overte si to u svojho učiteľa.
 
-Existujú dva rôzne typy bezplatného predplatného Azure, na ktoré sa môžete prihlásiť:
+Môžete si zaregistrovať dva rôzne typy bezplatného predplatného Azure:
 
-* **Azure pre študentov** - Toto je predplatné určené pre študentov vo veku 18+. Na registráciu nepotrebujete kreditnú kartu a na overenie, že ste študent, použijete svoju školskú e-mailovú adresu. Po registrácii získate 100 USD na výdavky na cloudové zdroje spolu s bezplatnými službami vrátane bezplatnej verzie IoT služby. Toto predplatné trvá 12 mesiacov a môžete ho obnoviť každý rok, keď zostanete študentom.
+* **Azure for Students** – Toto predplatné je určené študentom starším ako 18 rokov. Na registráciu nepotrebujete kreditnú kartu a svoj študentský status overíte pomocou školskej e-mailovej adresy. Po registrácii získate kredit v hodnote US$100 na využitie cloudových zdrojov a prístup k bezplatným službám vrátane bezplatnej verzie služby IoT. Predplatné platí 12 mesiacov a môžete si ho každý rok obnoviť, kým zostávate študentom.
 
-* **Bezplatné predplatné Azure** - Toto je predplatné pre každého, kto nie je študentom. Na registráciu budete potrebovať kreditnú kartu, ale vaša karta nebude účtovaná, slúži len na overenie, že ste skutočný človek, nie bot. Získate 200 USD kreditu na použitie počas prvých 30 dní na akúkoľvek službu spolu s bezplatnými úrovňami služieb Azure. Po vyčerpaní kreditu vám karta nebude účtovaná, pokiaľ neprejdete na predplatné s platbou podľa použitia.
+* **Bezplatné predplatné Azure** – Toto predplatné je určené všetkým, ktorí nie sú študentmi. Na jeho registráciu budete potrebovať kreditnú kartu, ale nič sa vám z nej nestrhne. Slúži len na overenie, že ste skutočný človek, nie bot. Získate kredit v hodnote $200, ktorý môžete počas prvých 30 dní využiť na ľubovoľnú službu, a tiež prístup k bezplatným úrovniam služieb Azure. Po vyčerpaní kreditu vám z karty nebudú strhnuté žiadne peniaze, pokiaľ neprejdete na predplatné s priebežnými platbami.
 
-> 💁 Microsoft ponúka predplatné Azure pre študentov Starter pre študentov mladších ako 18 rokov, ale v čase písania tento typ predplatného nepodporuje žiadne IoT služby.
+> 💁 Microsoft ponúka aj predplatné Azure for Students Starter pre študentov mladších ako 18 rokov, no v čase písania nepodporovalo žiadne služby IoT.
 
-### Úloha - registrácia na bezplatné cloudové predplatné
+### Úloha – zaregistrujte si bezplatné cloudové predplatné
 
-Ak ste študent vo veku 18+, môžete sa prihlásiť na predplatné Azure pre študentov. Budete musieť overiť svoju školskú e-mailovú adresu. Môžete to urobiť dvoma spôsobmi:
+Ak ste študentom vo veku aspoň 18 rokov, môžete si zaregistrovať predplatné Azure for Students. Svoj status musíte overiť pomocou školskej e-mailovej adresy. Môžete to urobiť jedným z týchto dvoch spôsobov:
 
-* Zaregistrujte sa na GitHub balík pre študentov na [education.github.com/pack](https://education.github.com/pack). To vám poskytne prístup k množstvu nástrojov a ponúk, vrátane GitHubu a Microsoft Azure. Po registrácii na balík pre študentov môžete aktivovať ponuku Azure pre študentov.
+* Zaregistrujte sa do študentského balíka GitHub Student Developer Pack na stránke [education.github.com/pack](https://education.github.com/pack). Získate tak prístup k rôznym nástrojom a ponukám vrátane GitHubu a Microsoft Azure. Po registrácii do balíka pre vývojárov môžete aktivovať ponuku Azure for Students.
 
-* Zaregistrujte sa priamo na účet Azure pre študentov na [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
+* Zaregistrujte si účet Azure for Students priamo na stránke [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
 
-> ⚠️ Ak vaša školská e-mailová adresa nie je rozpoznaná, otvorte [problém v tomto repozitári](https://github.com/Microsoft/IoT-For-Beginners/issues) a uvidíme, či ju môžeme pridať do zoznamu povolených pre Azure pre študentov.
+> ⚠️ Ak sa vaša školská e-mailová adresa nerozpozná, vytvorte [požiadavku v tomto repozitári](https://github.com/Microsoft/IoT-For-Beginners/issues) a pokúsime sa ju pridať do zoznamu povolených adries pre Azure for Students.
 
-Ak nie ste študentom alebo nemáte platnú školskú e-mailovú adresu, môžete sa prihlásiť na bezplatné predplatné Azure.
+Ak nie ste študentom alebo nemáte platnú školskú e-mailovú adresu, môžete si zaregistrovať bezplatné predplatné Azure.
 
-* Zaregistrujte sa na bezplatné predplatné Azure na [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
+* Zaregistrujte si bezplatné predplatné Azure na stránke [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
 
-## Cloudové IoT služby
+## Cloudové služby IoT
 
-Verejný testovací MQTT broker, ktorý ste používali, je skvelý nástroj na učenie, ale má niekoľko nevýhod ako nástroj na použitie v komerčnom prostredí:
+Verejný testovací sprostredkovateľ MQTT, ktorý ste doteraz používali, je pri učení skvelým nástrojom, no na komerčné použitie má viacero nevýhod:
 
-* Spoľahlivosť - je to bezplatná služba bez záruk, ktorá môže byť kedykoľvek vypnutá
-* Bezpečnosť - je verejná, takže ktokoľvek môže počúvať vašu telemetriu alebo posielať príkazy na ovládanie vášho hardvéru
-* Výkon - je navrhnutá len na niekoľko testovacích správ, takže by nezvládla veľké množstvo správ
-* Zisťovanie - neexistuje spôsob, ako zistiť, aké zariadenia sú pripojené
+* Spoľahlivosť – ide o bezplatnú službu bez záruk, ktorú možno kedykoľvek vypnúť
+* Zabezpečenie – služba je verejná, takže ktokoľvek môže počúvať vašu telemetriu alebo posielať príkazy na ovládanie hardvéru
+* Výkon – služba je navrhnutá len na niekoľko testovacích správ, takže by nezvládla veľké množstvo odosielaných správ
+* Zisťovanie zariadení – neexistuje spôsob, ako zistiť, ktoré zariadenia sú pripojené
 
-IoT služby v cloude riešia tieto problémy. Sú spravované veľkými poskytovateľmi cloudu, ktorí investujú veľké prostriedky do spoľahlivosti a sú pripravení riešiť akékoľvek problémy, ktoré môžu vzniknúť. Majú zabudovanú bezpečnosť, ktorá zabraňuje hackerom čítať vaše dáta alebo posielať falošné príkazy. Sú tiež vysoko výkonné, schopné zvládnuť mnoho miliónov správ denne, pričom využívajú cloud na škálovanie podľa potreby.
+Cloudové služby IoT riešia tieto problémy. Spravujú ich veľkí poskytovatelia cloudových služieb, ktorí výrazne investujú do spoľahlivosti a sú pripravení riešiť prípadné problémy. Zabezpečenie majú zabudované tak, aby zabránili hackerom čítať vaše údaje alebo odosielať neautorizované príkazy. Ponúkajú tiež vysoký výkon, dokážu denne spracovať mnoho miliónov správ a podľa potreby sa škálujú s využitím cloudu.
 
-> 💁 Hoci za tieto výhody platíte mesačným poplatkom, väčšina poskytovateľov cloudu ponúka bezplatnú verziu svojej IoT služby s obmedzeným počtom správ denne alebo zariadení, ktoré sa môžu pripojiť. Táto bezplatná verzia je zvyčajne viac než dostatočná na to, aby sa vývojár naučil o službe. V tejto lekcii budete používať bezplatnú verziu.
+> 💁 Za tieto výhody síce platíte mesačný poplatok, no väčšina poskytovateľov cloudových služieb ponúka bezplatnú verziu svojej služby IoT s obmedzeným počtom správ za deň alebo počtom zariadení, ktoré sa môžu pripojiť. Táto bezplatná verzia zvyčajne vývojárom na oboznámenie sa so službou úplne postačuje. V tejto lekcii budete používať bezplatnú verziu.
 
-IoT zariadenia sa pripájajú k cloudovej službe buď pomocou SDK zariadenia (knižnice, ktorá poskytuje kód na prácu s funkciami služby), alebo priamo cez komunikačný protokol, ako je MQTT alebo HTTP. SDK zariadenia je zvyčajne najjednoduchšia cesta, pretože sa postará o všetko za vás, napríklad o to, aké témy publikovať alebo odoberať, a ako spracovať bezpečnosť.
+Zariadenia IoT sa pripájajú ku cloudovej službe buď pomocou súpravy SDK pre zariadenie (knižnice, ktorá poskytuje kód na prácu s funkciami služby), alebo priamo prostredníctvom komunikačného protokolu, napríklad MQTT alebo HTTP. Použitie súpravy SDK pre zariadenie je zvyčajne najjednoduchšie, pretože všetko vybaví za vás, napríklad určí, do ktorých tém publikovať alebo ktoré odoberať, a ako zaistiť zabezpečenie.
 
-![Zariadenia sa pripájajú k službe pomocou SDK zariadenia. Serverový kód sa tiež pripája k službe cez SDK](../../../../../translated_images/sk/iot-service-connectivity.7e873847921a5d6f.webp)
+![Zariadenia sa pripájajú k službe pomocou súpravy SDK pre zariadenie. Kód servera sa k službe pripája tiež prostredníctvom súpravy SDK](../../../../../translated_images/sk/iot-service-connectivity.7e873847921a5d6f.webp)
 
-Vaše zariadenie potom komunikuje s ostatnými časťami vašej aplikácie cez túto službu - podobne ako ste posielali telemetriu a prijímali príkazy cez MQTT. To sa zvyčajne robí pomocou SDK služby alebo podobnej knižnice. Správy prichádzajú z vášho zariadenia do služby, kde ich ostatné komponenty vašej aplikácie môžu čítať, a správy môžu byť posielané späť na vaše zariadenie.
+Vaše zariadenie potom prostredníctvom tejto služby komunikuje s ostatnými časťami vašej aplikácie – podobne ako ste odosielali telemetriu a prijímali príkazy cez MQTT. Zvyčajne sa na to používa súprava SDK služby alebo podobná knižnica. Správy prichádzajú zo zariadenia do služby, kde ich môžu čítať ostatné súčasti aplikácie, a následne možno odosielať správy späť do zariadenia.
 
-![Zariadenia bez platného tajného kľúča sa nemôžu pripojiť k IoT službe](../../../../../translated_images/sk/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
+![Zariadenia bez platného tajného kľúča sa nemôžu pripojiť k službe IoT](../../../../../translated_images/sk/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
 
-Tieto služby implementujú bezpečnosť tým, že poznajú všetky zariadenia, ktoré sa môžu pripojiť a posielať dáta, buď tým, že majú zariadenia predregistrované v službe, alebo tým, že zariadeniam poskytujú tajné kľúče alebo certifikáty, ktoré môžu použiť na registráciu v službe pri prvom pripojení. Neznáme zariadenia sa nemôžu pripojiť, ak sa pokúsia, služba odmietne pripojenie a ignoruje správy od nich.
+Tieto služby zabezpečujú systém tak, že evidujú všetky zariadenia, ktoré sa môžu pripojiť a odosielať údaje. Zariadenia môžu byť vopred zaregistrované v službe alebo môžu dostať tajné kľúče či certifikáty, pomocou ktorých sa pri prvom pripojení zaregistrujú. Neznáme zariadenia sa nemôžu pripojiť; ak sa o to pokúsia, služba pripojenie odmietne a ich správy ignoruje.
 
-✅ Urobte si výskum: Aká je nevýhoda otvorenej IoT služby, kde sa môže pripojiť akékoľvek zariadenie alebo kód? Nájdete konkrétne príklady hackerov, ktorí využili túto situáciu?
+✅ Zistite viac: Akou nevýhodou je otvorená služba IoT, ku ktorej sa môže pripojiť ľubovoľné zariadenie alebo kód? Nájdete konkrétne príklady hackerov, ktorí to zneužili?
 
-Ostatné komponenty vašej aplikácie sa môžu pripojiť k IoT službe a dozvedieť sa o všetkých zariadeniach, ktoré sú pripojené alebo registrované, a komunikovať s nimi priamo, či už hromadne alebo individuálne.
-💁 IoT služby implementujú aj ďalšie funkcie a poskytovatelia cloudových služieb ponúkajú ďalšie služby a aplikácie, ktoré je možné pripojiť k tejto službe. Napríklad, ak chcete ukladať všetky telemetrické správy odoslané všetkými zariadeniami do databázy, zvyčajne stačí len niekoľko kliknutí v konfiguračnom nástroji poskytovateľa cloudu na pripojenie služby k databáze a streamovanie údajov.
-## Vytvorenie IoT služby v cloude
+Ostatné súčasti vašej aplikácie sa môžu pripojiť k službe IoT a zistiť, ktoré zariadenia sú pripojené alebo zaregistrované, a komunikovať s nimi priamo, hromadne alebo jednotlivo.
 
-Teraz, keď máte predplatné Azure, môžete sa prihlásiť na IoT službu. IoT služba od Microsoftu sa nazýva Azure IoT Hub.
+> 💁 Služby IoT poskytujú aj ďalšie funkcie a poskytovatelia cloudových služieb ponúkajú ďalšie služby a aplikácie, ktoré možno k danej službe pripojiť. Ak napríklad chcete ukladať všetky telemetrické správy odoslané všetkými zariadeniami do databázy, na pripojenie služby k databáze a prenos údajov do nej zvyčajne stačí niekoľko kliknutí v konfiguračnom nástroji poskytovateľa cloudových služieb.
 
-![Logo Azure IoT Hub](../../../../../translated_images/sk/azure-iot-hub-logo.28a19de76d0a1932.webp)
+## Vytvorenie služby IoT v cloude
 
-Video nižšie poskytuje krátky prehľad o Azure IoT Hub:
+Teraz, keď máte predplatné Azure, sa môžete zaregistrovať do služby IoT. Služba IoT od spoločnosti Microsoft sa volá Azure IoT Hub.
 
-[![Prehľad videa o Azure IoT Hub](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
+![Logo služby Azure IoT Hub](../../../../../translated_images/sk/azure-iot-hub-logo.28a19de76d0a1932.webp)
 
-> 🎥 Kliknite na obrázok vyššie a pozrite si video
+Video nižšie prináša stručný prehľad služby Azure IoT Hub:
 
-✅ Nájdite si chvíľu na výskum a prečítajte si prehľad IoT Hub v [dokumentácii Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
+[![Video s prehľadom služby Azure IoT Hub](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
 
-Cloudové služby dostupné v Azure je možné konfigurovať prostredníctvom webového portálu alebo cez rozhranie príkazového riadku (CLI). Pre túto úlohu budete používať CLI.
+> 🎥 Kliknutím na obrázok vyššie spustíte video
 
-### Úloha - inštalácia Azure CLI
+✅ Nájdite si chvíľu na prieskum a prečítajte si prehľad služby IoT Hub v [dokumentácii k Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
 
-Na používanie Azure CLI ho najskôr musíte nainštalovať na svoj PC alebo Mac.
+Cloudové služby dostupné v Azure možno konfigurovať prostredníctvom webového portálu alebo rozhrania príkazového riadka (CLI). V tejto úlohe použijete CLI.
 
-1. Postupujte podľa pokynov v [dokumentácii Azure CLI](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) na inštaláciu CLI.
+### Úloha – nainštalujte Azure CLI
 
-1. Azure CLI podporuje množstvo rozšírení, ktoré pridávajú schopnosti na správu širokého spektra služieb Azure. Nainštalujte rozšírenie IoT spustením nasledujúceho príkazu z príkazového riadku alebo terminálu:
+Ak chcete používať Azure CLI, najprv ho musíte nainštalovať do počítača PC alebo Mac.
+
+1. Pri inštalácii CLI postupujte podľa pokynov v [dokumentácii k Azure CLI](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) .
+
+1. Azure CLI podporuje množstvo rozšírení, ktoré pridávajú možnosti správy širokej škály služieb Azure. Nainštalujte rozšírenie IoT spustením nasledujúceho príkazu v príkazovom riadku alebo termináli:
 
     ```sh
     az extension add --name azure-iot
     ```
 
-1. Z príkazového riadku alebo terminálu spustite nasledujúci príkaz na prihlásenie do svojho predplatného Azure cez Azure CLI.
+1. Ak sa chcete prihlásiť do svojho predplatného Azure pomocou Azure CLI, spustite v príkazovom riadku alebo termináli nasledujúci príkaz.
 
     ```sh
     az login
     ```
 
-    Vo vašom predvolenom prehliadači sa otvorí webová stránka. Prihláste sa pomocou účtu, ktorý ste použili na registráciu predplatného Azure. Po prihlásení môžete kartu prehliadača zavrieť.
+    A web page will be launched in your default browser. Log in using the account you used to sign up for your Azure subscription. Once you are logged in, you can close the browser tab.
 
-1. Ak máte viacero predplatných Azure, napríklad školské predplatné a vlastné predplatné Azure for Students, budete si musieť vybrať, ktoré chcete použiť. Spustite nasledujúci príkaz na zobrazenie zoznamu všetkých predplatných, ku ktorým máte prístup:
+1. Ak máte viacero predplatných Azure, napríklad predplatné poskytnuté školou a vlastné predplatné Azure for Students, budete musieť vybrať, ktoré chcete použiť. Spustením nasledujúceho príkazu zobrazíte zoznam všetkých predplatných, ku ktorým máte prístup:
 
     ```sh
     az account list --output table
     ```
 
-    Vo výstupe uvidíte názov každého predplatného spolu s jeho `SubscriptionId`.
+    Vo výstupe sa zobrazí názov každého predplatného spolu s jeho `SubscriptionId`.
 
     ```output
     ➜  ~ az account list --output table
@@ -172,29 +174,29 @@ Na používanie Azure CLI ho najskôr musíte nainštalovať na svoj PC alebo Ma
     Azure for Students      AzureCloud   fa51c31b-162c-4599-add6-781def2e1fbf  Enabled  False
     ```
 
-    Na výber predplatného, ktoré chcete použiť, použite nasledujúci príkaz:
+    Ak chcete vybrať predplatné, ktoré chcete použiť, použite nasledujúci príkaz:
 
     ```sh
     az account set --subscription <SubscriptionId>
     ```
 
-    Nahraďte `<SubscriptionId>` identifikátorom predplatného, ktoré chcete použiť. Po spustení tohto príkazu znovu spustite príkaz na zobrazenie svojich účtov. Uvidíte, že stĺpec `IsDefault` bude označený ako `True` pre predplatné, ktoré ste práve nastavili.
+    Nahraďte `<SubscriptionId>` ID predplatného, ktoré chcete použiť. Po spustení tohto príkazu znova spustite príkaz na zobrazenie zoznamu svojich účtov. Uvidíte, že stĺpec `IsDefault` bude označený ako `True` pri práve nastavenom predplatnom.
 
-### Úloha - vytvorenie skupiny zdrojov
+### Úloha – vytvorenie skupiny prostriedkov
 
-Služby Azure, ako sú inštancie IoT Hub, virtuálne počítače, databázy alebo AI služby, sa označujú ako **zdroje**. Každý zdroj musí byť umiestnený v **skupine zdrojov**, čo je logické zoskupenie jedného alebo viacerých zdrojov.
+Služby Azure, ako sú inštancie IoT Hub, virtuálne počítače, databázy alebo služby umelej inteligencie, sa označujú ako **prostriedky**. Každý prostriedok musí byť súčasťou **skupiny prostriedkov**, čo je logické zoskupenie jedného alebo viacerých prostriedkov.
 
-> 💁 Používanie skupín zdrojov znamená, že môžete spravovať viacero služieb naraz. Napríklad, keď dokončíte všetky lekcie pre tento projekt, môžete odstrániť skupinu zdrojov a všetky zdroje v nej budú automaticky odstránené.
+> 💁 Skupiny prostriedkov umožňujú spravovať viacero služieb naraz. Keď napríklad dokončíte všetky lekcie tohto projektu, môžete odstrániť skupinu prostriedkov a automaticky sa odstránia všetky prostriedky, ktoré obsahuje.
 
-1. Po celom svete existuje viacero dátových centier Azure, rozdelených do regiónov. Keď vytvárate zdroj alebo skupinu zdrojov Azure, musíte špecifikovať, kde chcete, aby bola vytvorená. Spustite nasledujúci príkaz na získanie zoznamu lokalít:
+1. Po celom svete sa nachádza viacero dátových centier Azure, ktoré sú rozdelené do oblastí. Pri vytváraní prostriedku Azure alebo skupiny prostriedkov musíte určiť, kde sa má vytvoriť. Zoznam umiestnení získate spustením nasledujúceho príkazu:
 
     ```sh
     az account list-locations --output table
     ```
 
-    Uvidíte zoznam lokalít. Tento zoznam bude dlhý.
+    Zobrazí sa zoznam umiestnení. Bude pomerne dlhý.
 
-    > 💁 V čase písania tohto textu je k dispozícii 65 lokalít, do ktorých môžete nasadiť.
+    > 💁 At the time of writing, there are 65 locations you can deploy to.
 
     ```output
         ➜  ~ az account list-locations --output table
@@ -206,22 +208,22 @@ Služby Azure, ako sú inštancie IoT Hub, virtuálne počítače, databázy ale
     ...
     ```
 
-    Poznačte si hodnotu zo stĺpca `Name` regiónu, ktorý je vám najbližší. Regióny môžete nájsť na mape na stránke [Azure geographies](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
+    Poznačte si hodnotu zo stĺpca `Name` pre oblasť, ktorá je vám najbližšie. Oblasti nájdete na mape na stránke [Geografické oblasti Azure](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
 
-1. Spustite nasledujúci príkaz na vytvorenie skupiny zdrojov s názvom `soil-moisture-sensor`. Názvy skupín zdrojov musia byť jedinečné vo vašom predplatnom.
+1. Spustením nasledujúceho príkazu vytvorte skupinu prostriedkov s názvom `soil-moisture-sensor`. Názvy skupín prostriedkov musia byť v rámci predplatného jedinečné.
 
     ```sh
     az group create --name soil-moisture-sensor \
                     --location <location>
     ```
 
-    Nahraďte `<location>` lokalitou, ktorú ste vybrali v predchádzajúcom kroku.
+    Nahraďte `<location>` umiestnením, ktoré ste vybrali v predchádzajúcom kroku.
 
-### Úloha - vytvorenie IoT Hub
+### Úloha – vytvorenie IoT Hub
 
-Teraz môžete vytvoriť zdroj IoT Hub vo svojej skupine zdrojov.
+Teraz môžete vytvoriť prostriedok IoT Hub vo svojej skupine prostriedkov.
 
-1. Použite nasledujúci príkaz na vytvorenie zdroja IoT Hub:
+1. Pomocou nasledujúceho príkazu vytvorte prostriedok IoT Hub:
 
     ```sh
     az iot hub create --resource-group soil-moisture-sensor \
@@ -230,64 +232,64 @@ Teraz môžete vytvoriť zdroj IoT Hub vo svojej skupine zdrojov.
                       --name <hub_name>
     ```
 
-    Nahraďte `<hub_name>` názvom pre váš hub. Tento názov musí byť globálne jedinečný - to znamená, že žiadny iný IoT Hub vytvorený kýmkoľvek nemôže mať rovnaký názov. Tento názov sa používa v URL, ktorá smeruje na hub, takže musí byť jedinečný. Použite niečo ako `soil-moisture-sensor-` a pridajte jedinečný identifikátor na koniec, napríklad náhodné slová alebo vaše meno.
+    Nahraďte `<hub_name>` názvom svojho centra. Tento názov musí byť jedinečný na celom svete – žiadne iné centrum IoT Hub vytvorené kýmkoľvek nesmie mať rovnaký názov. Názov sa používa v adrese URL odkazujúcej na centrum, preto musí byť jedinečný. Použite napríklad niečo ako `soil-moisture-sensor-` a na koniec pridajte jedinečný identifikátor, napríklad náhodné slová alebo svoje meno.
 
-    Možnosť `--sku F1` určuje použitie bezplatnej úrovne. Bezplatná úroveň podporuje 8 000 správ denne spolu s väčšinou funkcií plne platených úrovní.
+    The `--sku F1` option tells it to use a free tier. The free tier supports 8,000 messages a day along with most of the features of the full-price tiers.
 
-    > 🎓 Rôzne cenové úrovne služieb Azure sa označujú ako úrovne. Každá úroveň má inú cenu a poskytuje rôzne funkcie alebo objemy dát.
+    > 🎓 Different pricing levels of Azure services are referred to as tiers. Each tier has a different cost and provides different features or data volumes.
 
-    > 💁 Ak sa chcete dozvedieť viac o cenách, môžete si pozrieť [príručku o cenách Azure IoT Hub](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
+    > 💁 If you want to learn more about pricing, you can check out the [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
 
-    Možnosť `--partition-count 2` definuje, koľko dátových tokov IoT Hub podporuje. Viacero oddielov znižuje blokovanie dát, keď viaceré zariadenia čítajú a zapisujú do IoT Hub. Oddiely sú mimo rozsahu týchto lekcií, ale táto hodnota musí byť nastavená na vytvorenie bezplatnej úrovne IoT Hub.
+    The `--partition-count 2` option defines how many streams of data the IoT Hub supports, more partitions reduce data blocking when multiple things read and write from the IoT Hub. Partitions are outside the scope of these lessons, but this value needs to be set to create a free tier IoT Hub.
 
-    > 💁 Na jedno predplatné môžete mať iba jeden IoT Hub na bezplatnej úrovni.
+    > 💁 You can only have one free tier IoT Hub per subscription.
 
-IoT Hub bude vytvorený. Môže to trvať minútu alebo dve.
+Centrum IoT Hub sa vytvorí. Dokončenie môže trvať približne minútu.
 
 ## Komunikácia s IoT Hub
 
-V predchádzajúcej lekcii ste používali MQTT a posielali správy tam a späť na rôznych témach, pričom rôzne témy mali rôzne účely. Namiesto posielania správ cez rôzne témy má IoT Hub niekoľko definovaných spôsobov, ako môže zariadenie komunikovať s Hubom alebo Hub komunikovať so zariadením.
+V predchádzajúcej lekcii ste použili MQTT a posielali správy tam a späť na rôznych témach, pričom každá téma mala iný účel. Namiesto posielania správ na rôzne témy ponúka IoT Hub niekoľko definovaných spôsobov, ako môže zariadenie komunikovať s centrom alebo centrum so zariadením.
 
-> 💁 Pod povrchom táto komunikácia medzi IoT Hub a vaším zariadením môže používať MQTT, HTTPS alebo AMQP.
+> 💁 Komunikácia medzi IoT Hub a vaším zariadením môže v zákulisí využívať MQTT, HTTPS alebo AMQP.
 
-* Správy zo zariadenia do cloudu (D2C) - ide o správy posielané zo zariadenia do IoT Hub, ako napríklad telemetria. Tieto správy potom môže čítať váš aplikačný kód.
+* Zo zariadenia do cloudu (D2C) správy – ide o správy odoslané zo zariadenia do IoT Hub, napríklad telemetrické údaje. Vaša aplikácia ich potom môže čítať z IoT Hub.
 
-    > 🎓 Pod povrchom IoT Hub používa službu Azure nazývanú [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Keď píšete kód na čítanie správ poslaných do hubu, tieto sa často nazývajú udalosti.
+    > 🎓 IoT Hub v zákulisí využíva službu Azure s názvom [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Pri písaní kódu na čítanie správ odoslaných do centra sa tieto správy často označujú ako udalosti.
 
-* Správy z cloudu do zariadenia (C2D) - ide o správy posielané z aplikačného kódu cez IoT Hub na IoT zariadenie.
+* Z cloudu do zariadenia (C2D) správy – ide o správy odoslané z kódu aplikácie cez IoT Hub do zariadenia IoT
 
-* Požiadavky na priame metódy - ide o správy posielané z aplikačného kódu cez IoT Hub na IoT zariadenie, aby zariadenie vykonalo nejakú akciu, napríklad ovládanie aktuátora. Tieto správy vyžadujú odpoveď, aby váš aplikačný kód vedel, či boli úspešne spracované.
+* Požiadavky na priame metódy – ide o správy odoslané z kódu aplikácie cez IoT Hub do zariadenia IoT so žiadosťou, aby zariadenie niečo vykonalo, napríklad ovládalo akčný člen. Tieto správy vyžadujú odpoveď, aby kód aplikácie vedel, či boli úspešne spracované.
 
-* Dvojčatá zariadení - ide o JSON dokumenty synchronizované medzi zariadením a IoT Hub, ktoré sa používajú na ukladanie nastavení alebo iných vlastností buď hlásených zariadením, alebo nastavených na zariadení (označované ako požadované) IoT Hubom.
+* Dvojníci zariadení – ide o dokumenty JSON, ktoré sa synchronizujú medzi zariadením a IoT Hub. Používajú sa na ukladanie nastavení alebo iných vlastností, ktoré zariadenie buď nahlásilo, alebo ktoré má nastaviť (označované ako požadované) službou IoT Hub.
 
-IoT Hub môže ukladať správy a požiadavky na priame metódy na konfigurovateľné obdobie (predvolene jeden deň), takže ak zariadenie alebo aplikačný kód stratí pripojenie, môže po opätovnom pripojení stále získať správy poslané počas jeho offline stavu. Dvojčatá zariadení sú trvalo uložené v IoT Hub, takže zariadenie sa môže kedykoľvek pripojiť a získať najnovšie dvojča zariadenia.
+IoT Hub môže ukladať správy a požiadavky na priame metódy počas nastaviteľného obdobia (predvolene jeden deň), takže ak sa zariadenie alebo kód aplikácie odpojí, po opätovnom pripojení môže stále získať správy odoslané počas jeho neprítomnosti. Dvojníci zariadení sa v IoT Hub uchovávajú natrvalo, takže zariadenie sa môže kedykoľvek znova pripojiť a získať najnovší dvojník zariadenia.
 
-✅ Urobte si výskum: Prečítajte si viac o týchto typoch správ v [usmernení pre komunikáciu zo zariadenia do cloudu](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn) a [usmernení pre komunikáciu z cloudu do zariadenia](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) v dokumentácii IoT Hub.
+✅ Preskúmajte tému: Viac informácií o týchto typoch správ nájdete v príručke [Pokyny ku komunikácii zo zariadenia do cloudu](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn)a v príručke [Pokyny ku komunikácii z cloudu do zariadenia](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) v dokumentácii k IoT Hub.
 
-## Pripojenie zariadenia k IoT službe
+## Pripojenie zariadenia k službe IoT
 
-Keď je hub vytvorený, vaše IoT zariadenie sa k nemu môže pripojiť. Pripojiť sa môžu iba registrované zariadenia, takže najskôr budete musieť zariadenie zaregistrovať. Po registrácii získate reťazec pripojenia, ktorý zariadenie môže použiť na pripojenie. Tento reťazec pripojenia je špecifický pre zariadenie a obsahuje informácie o IoT Hub, zariadení a tajný kľúč, ktorý umožní tomuto zariadeniu pripojiť sa.
+Po vytvorení centra sa k nemu môže pripojiť vaše zariadenie IoT. K službe sa môžu pripojiť iba zaregistrované zariadenia, preto budete musieť najskôr zaregistrovať svoje zariadenie. Pri registrácii získate pripájací reťazec, ktorý môže zariadenie použiť na pripojenie. Tento pripájací reťazec je špecifický pre dané zariadenie a obsahuje informácie o IoT Hub, zariadení a tajný kľúč, ktorý tomuto zariadeniu umožní pripojiť sa.
 
-> 🎓 Reťazec pripojenia je všeobecný termín pre text, ktorý obsahuje detaily pripojenia. Používajú sa pri pripojení k IoT Hubom, databázam a mnohým ďalším službám. Zvyčajne pozostávajú z identifikátora služby, ako je URL, a bezpečnostných informácií, ako je tajný kľúč. Tieto sa odovzdávajú SDK na pripojenie k službe.
+> 🎓 Pripájací reťazec je všeobecný názov pre text obsahujúci podrobnosti o pripojení. Používa sa pri pripájaní k službám IoT Hub, databázam a mnohým ďalším službám. Zvyčajne obsahuje identifikátor služby, napríklad adresu URL, a bezpečnostné informácie, ako je tajný kľúč. Tieto údaje sa odovzdávajú súpravám SDK na pripojenie k službe.
 
-> ⚠️ Reťazce pripojenia by mali byť uchovávané v bezpečí! Bezpečnosť bude podrobnejšie pokrytá v budúcej lekcii.
+> ⚠️ Pripájacie reťazce treba uchovávať v bezpečí! Bezpečnosti sa podrobnejšie budeme venovať v budúcej lekcii.
 
-### Úloha - registrácia IoT zariadenia
+### Úloha – registrácia zariadenia IoT
 
-IoT zariadenie môže byť zaregistrované vo vašom IoT Hub pomocou Azure CLI.
+Zariadenie IoT možno zaregistrovať v službe IoT Hub pomocou Azure CLI.
 
-1. Spustite nasledujúci príkaz na registráciu zariadenia:
+1. Zaregistrujte zariadenie spustením nasledujúceho príkazu:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor \
                                       --hub-name <hub_name>
     ```
 
-    Nahraďte `<hub_name>` názvom, ktorý ste použili pre váš IoT Hub.
+    Nahraďte `<hub_name>` názvom, ktorý ste použili pre svoj IoT Hub.
 
-    Týmto sa vytvorí zariadenie s ID `soil-moisture-sensor`.
+    This will create a device with an ID of `soil-moisture-sensor`.
 
-1. Keď sa vaše IoT zariadenie pripojí k vášmu IoT Hub pomocou SDK, musí použiť reťazec pripojenia, ktorý poskytuje URL hubu spolu s tajným kľúčom. Spustite nasledujúci príkaz na získanie reťazca pripojenia:
+1. Keď sa zariadenie IoT pripojí k službe IoT Hub pomocou súpravy SDK, musí použiť pripájací reťazec s adresou URL centra a tajným kľúčom. Pripájací reťazec získate spustením nasledujúceho príkazu:
 
     ```sh
     az iot hub device-identity connection-string show --device-id soil-moisture-sensor \
@@ -295,32 +297,32 @@ IoT zariadenie môže byť zaregistrované vo vašom IoT Hub pomocou Azure CLI.
                                                       --hub-name <hub_name>
     ```
 
-    Nahraďte `<hub_name>` názvom, ktorý ste použili pre váš IoT Hub.
+    Nahraďte `<hub_name>` názvom, ktorý ste použili pre svoj IoT Hub.
 
-1. Uložte reťazec pripojenia, ktorý sa zobrazí vo výstupe, pretože ho budete potrebovať neskôr.
+1. Uložte si pripájací reťazec zobrazený vo výstupe, pretože ho budete neskôr potrebovať.
 
-### Úloha - pripojenie IoT zariadenia k cloudu
+### Úloha – pripojenie zariadenia IoT ku cloudu
 
-Prejdite si relevantný návod na pripojenie IoT zariadenia k cloudu:
+Podľa príslušnej príručky pripojte svoje zariadenie IoT ku cloudu:
 
-* [Arduino - Wio Terminal](wio-terminal-connect-hub.md)
-* [Jednodoskový počítač - Raspberry Pi/virtuálne IoT zariadenie](single-board-computer-connect-hub.md)
+* [Arduino – Wio Terminal](wio-terminal-connect-hub.md)
+* [Jednodoskový počítač – Raspberry Pi/Virtuálne zariadenie IoT](single-board-computer-connect-hub.md)
 
-### Úloha - monitorovanie udalostí
+### Úloha – monitorovanie udalostí
 
-Zatiaľ nebudete aktualizovať svoj serverový kód. Namiesto toho môžete použiť Azure CLI na monitorovanie udalostí z vášho IoT zariadenia.
+Zatiaľ nebudete aktualizovať kód servera. Namiesto toho môžete pomocou Azure CLI monitorovať udalosti zo svojho zariadenia IoT.
 
-1. Uistite sa, že vaše IoT zariadenie beží a posiela hodnoty telemetrie vlhkosti pôdy.
+1. Skontrolujte, či je zariadenie IoT spustené a odosiela telemetrické údaje o vlhkosti pôdy
 
-1. Spustite nasledujúci príkaz vo svojom príkazovom riadku alebo termináli na monitorovanie správ poslaných do vášho IoT Hub:
+1. Spustením nasledujúceho príkazu v príkazovom riadku alebo termináli monitorujte správy odoslané do služby IoT Hub:
 
     ```sh
     az iot hub monitor-events --hub-name <hub_name>
     ```
 
-    Nahraďte `<hub_name>` názvom, ktorý ste použili pre váš IoT Hub.
+    Nahraďte `<hub_name>` názvom, ktorý ste použili pre svoj IoT Hub.
 
-    Uvidíte správy, ktoré sa zobrazia vo výstupe konzoly, keď ich vaše IoT zariadenie odošle.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -344,19 +346,19 @@ Zatiaľ nebudete aktualizovať svoj serverový kód. Namiesto toho môžete pou�
     }
     ```
 
-    Obsah `payload` bude zodpovedať správe poslanej vaším IoT zariadením.
+    Obsah položky `payload` bude zodpovedať správe odoslanej vaším zariadením IoT.
 
-    > V čase písania tohto textu rozšírenie `az iot` nefunguje úplne na Apple Silicon. Ak používate zariadenie Apple Silicon, budete musieť monitorovať správy iným spôsobom, napríklad pomocou [Azure IoT Tools pre Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
+    > At the time of writing, the `az iot` extension is not fully working on Apple Silicon. If you are using an Apple Silicon device, you will need to monitor the messages a different way, such as using the [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
 
-1. Tieto správy majú množstvo vlastností automaticky pripojených, ako je časová pečiatka, kedy boli poslané. Tieto vlastnosti sú známe ako *anotácie*. Na zobrazenie všetkých anotácií správ použite nasledujúci príkaz:
+1. K týmto správam sa automaticky pripája viacero vlastností, napríklad časová pečiatka ich odoslania. Označujú sa ako *anotácie*. Ak chcete zobraziť všetky anotácie správy, použite nasledujúci príkaz:
 
     ```sh
     az iot hub monitor-events --properties anno --hub-name <hub_name>
     ```
 
-    Nahraďte `<hub_name>` názvom, ktorý ste použili pre váš IoT Hub.
+    Nahraďte `<hub_name>` názvom, ktorý ste použili pre svoj IoT Hub.
 
-    Uvidíte správy, ktoré sa zobrazia vo výstupe konzoly, keď ich vaše IoT zariadenie odošle.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -382,15 +384,15 @@ Zatiaľ nebudete aktualizovať svoj serverový kód. Namiesto toho môžete pou�
     }
     ```
 
-    Časové hodnoty v anotáciách sú v [UNIX čase](https://wikipedia.org/wiki/Unix_time), ktorý predstavuje počet sekúnd od polnoci 1. januára 1970.
+    Časové hodnoty v anotáciách sú uvedené vo formáte [čas UNIX](https://wikipedia.org/wiki/Unix_time), ktorý vyjadruje počet sekúnd od polnoci 1.<sup>januára</sup> 1970.
 
-    Ukončite monitor udalostí, keď skončíte.
+    Exit the event monitor when you are done.
 
-### Úloha - ovládanie IoT zariadenia
+### Úloha – ovládanie zariadenia IoT
 
-Pomocou Azure CLI môžete tiež volať priame metódy na vašom IoT zariadení.
+Pomocou Azure CLI môžete na zariadení IoT vyvolávať aj priame metódy.
 
-1. Spustite nasledujúci príkaz vo svojom príkazovom riadku alebo termináli na vyvolanie metódy `relay_on` na IoT zariadení:
+1. Nasledujúci príkaz spustite v príkazovom riadku alebo termináli, aby ste na zariadení IoT vyvolali metódu `relay_on` :
 
     ```sh
     az iot hub invoke-device-method --device-id soil-moisture-sensor \
@@ -399,38 +401,36 @@ Pomocou Azure CLI môžete tiež volať priame metódy na vašom IoT zariadení.
                                     --hub-name <hub_name>
     ```
 
-    Nahraďte `
-<hub_name>
-` s názvom, ktorý ste použili pre váš IoT Hub.
+    Nahraďte `<hub_name>` názvom, ktorý ste použili pre svoj IoT Hub.
 
-    Týmto sa odošle požiadavka na priamu metódu pre metódu špecifikovanú ako `method-name`. Priame metódy môžu obsahovať payload s údajmi pre metódu, ktorý je možné špecifikovať v parametri `method-payload` vo formáte JSON.
+    This sends a direct method request for the method specified by `method-name`. Direct methods can take a payload containing data for the method, and this can be specified in the `method-payload` parameter as JSON.
 
-    Uvidíte, že relé sa zapne, a zodpovedajúci výstup z vášho IoT zariadenia:
+    You will see the relay turn on, and the corresponding output from your IoT device:
 
     ```output
     Direct method received -  relay_on
     ```
 
-1. Opakujte vyššie uvedený krok, ale nastavte `--method-name` na `relay_off`. Uvidíte, že relé sa vypne a zodpovedajúci výstup z IoT zariadenia.
+1. Zopakujte predchádzajúci krok, ale nastavte hodnotu `--method-name` na `relay_off`. Relé sa vypne a zobrazí sa príslušný výstup zo zariadenia IoT.
 
 ---
 
 ## 🚀 Výzva
 
-Bezplatná úroveň IoT Hub umožňuje 8 000 správ denne. Kód, ktorý ste napísali, odosiela telemetrické správy každých 10 sekúnd. Koľko správ denne predstavuje jedna správa každých 10 sekúnd?
+Bezplatná úroveň služby IoT Hub umožňuje 8 000 správ denne. Kód, ktorý ste napísali, odosiela telemetrické správy každých 10 sekúnd. Koľko správ denne predstavuje odosielanie jednej správy každých 10 sekúnd?
 
-Zamyslite sa, ako často by sa mali odosielať merania vlhkosti pôdy? Ako môžete zmeniť svoj kód, aby ste zostali v rámci bezplatnej úrovne, kontrolovali tak často, ako je potrebné, ale nie príliš často? Čo ak by ste chceli pridať druhé zariadenie?
+Zamyslite sa nad tým, ako často by sa mali odosielať merania vlhkosti pôdy. Ako môžete upraviť kód tak, aby ste zostali v rámci bezplatnej úrovne a kontrolovali vlhkosť podľa potreby, ale nie príliš často? Čo keby ste chceli pridať druhé zariadenie?
 
-## Kvíz po prednáške
+## Kvíz po lekcii
 
-[Kvíz po prednáške](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
+[Kvíz po lekcii](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samoštúdium
 
-SDK pre IoT Hub je open source pre Arduino aj Python. V repozitároch kódu na GitHube nájdete množstvo ukážok, ktoré ukazujú, ako pracovať s rôznymi funkciami IoT Hub.
+Súprava SDK IoT Hub je open source pre Arduino aj Python. V repozitároch kódu na GitHube nájdete viacero ukážok, ktoré znázorňujú prácu s rôznymi funkciami IoT Hub.
 
-* Ak používate Wio Terminal, pozrite si [Arduino ukážky na GitHube](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
-* Ak používate Raspberry Pi alebo virtuálne zariadenie, pozrite si [Python ukážky na GitHube](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
+* Ak používate Wio Terminal, pozrite si [ukážky pre Arduino na GitHube](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
+* Ak používate Raspberry Pi alebo virtuálne zariadenie, pozrite si [ukážky pre Python na GitHube](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
 
 ## Zadanie
 
@@ -438,5 +438,7 @@ SDK pre IoT Hub je open source pre Arduino aj Python. V repozitároch kódu na G
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

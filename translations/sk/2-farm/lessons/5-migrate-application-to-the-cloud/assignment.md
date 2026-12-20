@@ -2,31 +2,31 @@
 
 ## Pokyny
 
-Serverless kód môže byť spustený rôznymi spôsobmi, vrátane HTTP požiadaviek. Môžete použiť HTTP spúšťače na pridanie manuálneho ovládania relé, čo umožní niekomu zapnúť alebo vypnúť relé prostredníctvom webovej požiadavky.
+Bezserverový kód možno spustiť mnohými rôznymi spôsobmi vrátane požiadaviek HTTP. Pomocou spúšťačov HTTP môžete pridať manuálne ovládanie relé, ktoré umožní niekomu zapnúť alebo vypnúť relé prostredníctvom webovej požiadavky.
 
-Pre túto úlohu musíte pridať dva HTTP spúšťače do svojej aplikácie Functions App na zapnutie a vypnutie relé, pričom využijete to, čo ste sa naučili v tejto lekcii na odosielanie príkazov zariadeniu.
+V tejto úlohe musíte do aplikácie Functions pridať dva spúšťače HTTP na zapínanie a vypínanie relé. Využite pritom poznatky z tejto lekcie a odošlite príkazy zariadeniu.
 
 Niekoľko tipov:
 
-* HTTP spúšťač môžete pridať do existujúcej aplikácie Functions App pomocou nasledujúceho príkazu:
+* Spúšťač HTTP môžete pridať do existujúcej aplikácie Functions pomocou nasledujúceho príkazu:
 
     ```sh
     func new --name <trigger name> --template "HTTP trigger"
     ```
 
-    Nahraďte `<trigger name>` názvom pre váš HTTP spúšťač. Použite niečo ako `relay_on` a `relay_off`.
+    Nahraďte `<trigger name>` názvom svojho spúšťača HTTP. Použite napríklad `relay_on` a `relay_off`
 
-* HTTP spúšťače môžu mať kontrolu prístupu. Predvolene vyžadujú funkčne špecifický API kľúč, ktorý musí byť odoslaný s URL na spustenie. Pre túto úlohu môžete túto obmedzenie odstrániť, aby mohol funkciu spustiť ktokoľvek. Na to aktualizujte nastavenie `authLevel` v súbore `function.json` pre HTTP spúšťače na nasledujúce:
+* Spúšťače HTTP môžu mať riadenie prístupu. Predvolene vyžadujú, aby sa spolu s URL na spustenie odovzdal kľúč rozhrania API špecifický pre funkciu. V tejto úlohe môžete toto obmedzenie odstrániť, aby funkciu mohol spustiť ktokoľvek. Urobíte to tak, že v súbore `authLevel` nastavenie `function.json` pre spúšťače HTTP zmeníte na nasledujúcu hodnotu:
 
     ```json
     "authLevel": "anonymous"
     ```
 
-    > 💁 Viac o tejto kontrole prístupu si môžete prečítať v [dokumentácii k prístupovým kľúčom funkcií](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
+    > 💁 Viac informácií o tomto riadení prístupu nájdete v dokumentácii [Kľúče na prístup k funkciám](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
 
-* HTTP spúšťače predvolene podporujú GET a POST požiadavky. To znamená, že ich môžete spustiť pomocou vášho webového prehliadača - webové prehliadače vykonávajú GET požiadavky.
+* Spúšťače HTTP predvolene podporujú požiadavky GET a POST. Môžete ich teda volať pomocou webového prehliadača – webové prehliadače odosielajú požiadavky GET.
 
-    Keď spustíte svoju aplikáciu Functions App lokálne, uvidíte URL spúšťača:
+    Keď aplikáciu Functions spustíte lokálne, zobrazí sa URL spúšťača:
 
     ```output
     Functions:
@@ -38,24 +38,26 @@ Niekoľko tipov:
         iot-hub-trigger: eventHubTrigger
     ```
 
-    Vložte URL do svojho prehliadača a stlačte `return`, alebo `Ctrl+klik` (`Cmd+klik` na macOS) na odkaz v terminálovom okne vo VS Code, aby ste ho otvorili vo svojom predvolenom prehliadači. Týmto spustíte spúšťač.
+    Vložte URL do prehliadača a stlačte `return`, prípadne `Ctrl+click` (`Cmd+click` v systéme macOS) kliknutím na odkaz v okne terminálu vo VS Code ho otvorte v predvolenom prehliadači. Tým sa spustí spúšťač.
 
-    > 💁 Všimnite si, že URL obsahuje `/api` - HTTP spúšťače sú predvolene v subdoméne `api`.
+    > 💁 Notice that the URL has `/api` in it - HTTP triggers are by default in the `api` subdomain.
 
-* Keď nasadíte aplikáciu Functions App, URL HTTP spúšťača bude:
+* Po nasadení aplikácie Functions bude URL spúšťača HTTP vyzerať takto:
 
     `https://<functions app name>.azurewebsites.net/api/<trigger name>`
 
-    Kde `<functions app name>` je názov vašej aplikácie Functions App a `<trigger name>` je názov vášho spúšťača.
+    kde `<functions app name>` je názov vašej aplikácie Functions a `<trigger name>` je názov vášho spúšťača.
 
-## Hodnotiace kritériá
+## Hodnotiaca rubrika
 
-| Kritérium | Vynikajúce | Dostatočné | Vyžaduje zlepšenie |
-| --------- | ---------- | ---------- | ------------------ |
-| Vytvorenie HTTP spúšťačov | Vytvorené 2 spúšťače na zapnutie a vypnutie relé s vhodnými názvami | Vytvorený jeden spúšťač s vhodným názvom | Neboli vytvorené žiadne spúšťače |
-| Ovládanie relé z HTTP spúšťačov | Oba spúšťače boli pripojené k IoT Hub a správne ovládali relé | Jeden spúšťač bol pripojený k IoT Hub a správne ovládal relé | Spúšťače neboli pripojené k IoT Hub |
+| Kritériá | Výborné | Dostatočné | Vyžaduje zlepšenie |
+| -------- | --------- | -------- | ----------------- |
+| Vytvorenie spúšťačov HTTP | Vytvoril/-a 2 spúšťače na zapínanie a vypínanie relé s vhodnými názvami | Vytvoril/-a jeden spúšťač s vhodným názvom | Nepodarilo sa vytvoriť žiadny spúšťač |
+| Ovládanie relé pomocou spúšťačov HTTP | Podarilo sa pripojiť oba spúšťače k IoT Hubu a správne ovládať relé | Podarilo sa pripojiť jeden spúšťač k IoT Hubu a správne ovládať relé | Nepodarilo sa pripojiť spúšťače k IoT Hubu |
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

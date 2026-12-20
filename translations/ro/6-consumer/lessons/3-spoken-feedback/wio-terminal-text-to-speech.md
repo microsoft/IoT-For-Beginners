@@ -1,14 +1,14 @@
-# Text to speech - Wio Terminal
+# Text transformat în vorbire - Wio Terminal
 
-În această parte a lecției, vei transforma textul în vorbire pentru a oferi feedback vocal.
+În această parte a lecției, veți transforma textul în vorbire pentru a oferi feedback vocal.
 
-## Text to speech
+## Text transformat în vorbire
 
-SDK-ul serviciilor de vorbire pe care l-ai folosit în lecția anterioară pentru a transforma vorbirea în text poate fi utilizat și pentru a transforma textul în vorbire.
+SDK-ul pentru servicii de vorbire pe care l-ați folosit în lecția anterioară pentru a transforma vorbirea în text poate fi folosit și pentru a transforma textul în vorbire.
 
-## Obține o listă de voci
+## Obținerea unei liste de voci
 
-Când soliciți vorbire, trebuie să specifici vocea care va fi utilizată, deoarece vorbirea poate fi generată folosind o varietate de voci diferite. Fiecare limbă suportă o gamă de voci, iar lista vocilor disponibile pentru fiecare limbă poate fi obținută din SDK-ul serviciilor de vorbire. Limitările microcontrolerelor intervin aici - apelul pentru a obține lista vocilor suportate de serviciile text-to-speech este un document JSON de peste 77KB, mult prea mare pentru a fi procesat de Wio Terminal. La momentul redactării, lista completă conține 215 voci, fiecare definită printr-un document JSON precum următorul:
+Când solicitați generarea vorbirii, trebuie să specificați vocea care va fi folosită, deoarece vorbirea poate fi generată cu o varietate de voci. Fiecare limbă acceptă mai multe voci, iar lista vocilor acceptate pentru fiecare limbă poate fi obținută din SDK-ul pentru servicii de vorbire. Aici intervin limitările microcontrolerelor: apelul pentru obținerea listei de voci acceptate de serviciile de transformare a textului în vorbire returnează un document JSON cu o dimensiune de peste 77 KB, mult prea mare pentru a fi procesat de Wio Terminal. La momentul redactării, lista completă conține 215 voci, fiecare definită printr-un document JSON precum cel de mai jos:
 
 ```json
 {
@@ -33,32 +33,32 @@ Când soliciți vorbire, trebuie să specifici vocea care va fi utilizată, deoa
 }
 ```
 
-Acest JSON este pentru vocea **Aria**, care are mai multe stiluri vocale. Tot ce este necesar pentru a transforma textul în vorbire este numele scurt, `en-US-AriaNeural`.
+Acest JSON este pentru vocea **Aria** , care are mai multe stiluri vocale. La transformarea textului în vorbire, este necesară doar denumirea scurtă, `en-US-AriaNeural`.
 
-În loc să descarci și să decodezi întreaga listă pe microcontroler, va trebui să scrii un cod serverless suplimentar pentru a prelua lista vocilor pentru limba pe care o folosești și să apelezi acest cod de pe Wio Terminal. Codul tău poate apoi să aleagă o voce potrivită din listă, cum ar fi prima pe care o găsește.
+În loc să descărcați și să decodați întreaga listă pe microcontroler, va trebui să scrieți mai mult cod fără server pentru a prelua lista de voci pentru limba pe care o folosiți și să apelați acest cod din Wio Terminal. Codul poate apoi să aleagă o voce potrivită din listă, de exemplu prima pe care o găsește.
 
-### Sarcină - creează o funcție serverless pentru a obține o listă de voci
+### Sarcină - creați o funcție fără server pentru a obține o listă de voci
 
-1. Deschide proiectul `smart-timer-trigger` în VS Code și deschide terminalul, asigurându-te că mediul virtual este activat. Dacă nu, închide și recreează terminalul.
+1. Deschideți `smart-timer-trigger` proiectul în VS Code și deschideți terminalul, asigurându-vă că mediul virtual este activat. Dacă nu este, închideți terminalul și creați-l din nou.
 
-1. Deschide fișierul `local.settings.json` și adaugă setările pentru cheia API a serviciului de vorbire și locație:
+1. Deschideți fișierul `local.settings.json` și adăugați setările pentru cheia API și locația serviciului de vorbire:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    Înlocuiește `<key>` cu cheia API pentru resursa serviciului de vorbire. Înlocuiește `<location>` cu locația pe care ai utilizat-o când ai creat resursa serviciului de vorbire.
+    Înlocuiți `<key>` cu cheia API pentru resursa serviciului de vorbire. Înlocuiți `<location>` cu locația folosită la crearea resursei serviciului de vorbire.
 
-1. Adaugă un nou trigger HTTP în această aplicație numit `get-voices` folosind următoarea comandă din terminalul VS Code, în folderul rădăcină al proiectului aplicației de funcții:
+1. Adăugați la această aplicație un declanșator HTTP nou, numit `get-voices` folosind următoarea comandă din terminalul VS Code, în folderul rădăcină al proiectului aplicației de funcții:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    Aceasta va crea un trigger HTTP numit `get-voices`.
+    Aceasta va crea un declanșator HTTP numit `get-voices`.
 
-1. Înlocuiește conținutul fișierului `__init__.py` din folderul `get-voices` cu următorul cod:
+1. Înlocuiți conținutul fișierului `__init__.py` din folderul `get-voices` cu următorul conținut:
 
     ```python
     import json
@@ -89,13 +89,13 @@ Acest JSON este pentru vocea **Aria**, care are mai multe stiluri vocale. Tot ce
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Acest cod face o cerere HTTP către endpoint pentru a obține vocile. Lista vocilor este un bloc mare de JSON cu voci pentru toate limbile, astfel încât vocile pentru limba transmisă în corpul cererii sunt filtrate, iar numele scurt este extras și returnat ca o listă JSON. Numele scurt este valoarea necesară pentru a transforma textul în vorbire, astfel încât doar această valoare este returnată.
+    Acest cod trimite o solicitare HTTP către punctul final pentru a obține vocile. Lista vocilor este un bloc mare de JSON care conține voci pentru toate limbile, așa că sunt filtrate vocile pentru limba transmisă în corpul solicitării, apoi se extrage denumirea scurtă și se returnează ca listă JSON. Denumirea scurtă este valoarea necesară pentru a transforma textul în vorbire, deci se returnează doar această valoare.
 
-    > 💁 Poți modifica filtrul după cum este necesar pentru a selecta doar vocile dorite.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    Aceasta reduce dimensiunea datelor de la 77KB (la momentul redactării) la un document JSON mult mai mic. De exemplu, pentru vocile din SUA, acesta are 408 bytes.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Rulează aplicația de funcții local. Poți apoi să o apelezi folosind un instrument precum curl, la fel cum ai testat trigger-ul HTTP `text-to-timer`. Asigură-te că transmiți limba ca un corp JSON:
+1. Rulați local aplicația de funcții. Apoi o puteți apela cu un instrument precum curl, la fel cum ați testat declanșatorul `text-to-timer` HTTP. Asigurați-vă că transmiteți limba ca corp JSON:
 
     ```json
     {
@@ -103,25 +103,25 @@ Acest JSON este pentru vocea **Aria**, care are mai multe stiluri vocale. Tot ce
     }
     ```
 
-    Înlocuiește `<language>` cu limba ta, cum ar fi `en-GB` sau `zh-CN`.
+    Înlocuiți `<language>` cu limba dorită, de exemplu `en-GB`, sau `zh-CN`.
 
-> 💁 Poți găsi acest cod în folderul [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Puteți găsi acest cod în folderul [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Sarcină - preia vocea de pe Wio Terminal
+### Sarcină - preluați vocea de pe Wio Terminal
 
-1. Deschide proiectul `smart-timer` în VS Code, dacă nu este deja deschis.
+1. Deschideți proiectul `smart-timer` în VS Code, dacă nu este deja deschis.
 
-1. Deschide fișierul header `config.h` și adaugă URL-ul pentru aplicația ta de funcții:
+1. Deschideți fișierul `config.h` antet și adăugați URL-ul aplicației de funcții:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Înlocuiește `<URL>` cu URL-ul pentru trigger-ul HTTP `get-voices` din aplicația ta de funcții. Acesta va fi același cu valoarea pentru `TEXT_TO_TIMER_FUNCTION_URL`, cu excepția faptului că numele funcției va fi `get-voices` în loc de `text-to-timer`.
+    Înlocuiți `<URL>` cu URL-ul pentru declanșatorul HTTP `get-voices` din aplicația de funcții. Acesta va fi același cu valoarea pentru `TEXT_TO_TIMER_FUNCTION_URL`, însă numele funcției va fi `get-voices` în loc de `text-to-timer`.
 
-1. Creează un fișier nou în folderul `src` numit `text_to_speech.h`. Acesta va fi utilizat pentru a defini o clasă care transformă textul în vorbire.
+1. Creați un fișier nou în folderul `src` numit `text_to_speech.h`. Acesta va fi folosit pentru a defini o clasă care transformă textul în vorbire.
 
-1. Adaugă următoarele directive include în partea de sus a noului fișier `text_to_speech.h`:
+1. Adăugați următoarele directive include la începutul noului fișier `text_to_speech.h` :
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@ Acest JSON este pentru vocea **Aria**, care are mai multe stiluri vocale. Tot ce
     #include "speech_to_text.h"
     ```
 
-1. Adaugă următorul cod mai jos pentru a declara clasa `TextToSpeech`, împreună cu o instanță care poate fi utilizată în restul aplicației:
+1. Adăugați codul următor mai jos pentru a declara clasa `TextToSpeech` , împreună cu o instanță care poate fi folosită în restul aplicației:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ Acest JSON este pentru vocea **Aria**, care are mai multe stiluri vocale. Tot ce
     TextToSpeech textToSpeech;
     ```
 
-1. Pentru a apela aplicația de funcții, trebuie să declari un client WiFi. Adaugă următorul cod în secțiunea `private` a clasei:
+1. Pentru a apela aplicația de funcții, trebuie să declarați un client Wi-Fi. Adăugați următoarele în secțiunea `private` a clasei:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. În secțiunea `private`, adaugă un câmp pentru vocea selectată:
+1. În secțiunea `private` , adăugați un câmp pentru vocea selectată:
 
     ```cpp
     String _voice;
     ```
 
-1. În secțiunea `public`, adaugă o funcție `init` care va obține prima voce:
+1. În secțiunea `public` , adăugați o funcție `init` care va obține prima voce:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ Acest JSON este pentru vocea **Aria**, care are mai multe stiluri vocale. Tot ce
     }
     ```
 
-1. Pentru a obține vocile, un document JSON trebuie trimis către aplicația de funcții cu limba. Adaugă următorul cod în funcția `init` pentru a crea acest document JSON:
+1. Pentru a obține vocile, trebuie trimis către aplicația de funcții un document JSON care conține limba. Adăugați următorul cod în funcția `init` pentru a crea acest document JSON:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ Acest JSON este pentru vocea **Aria**, care are mai multe stiluri vocale. Tot ce
     serializeJson(doc, body);
     ```
 
-1. Creează un `HTTPClient`, apoi folosește-l pentru a apela aplicația de funcții pentru a obține vocile, postând documentul JSON:
+1. Apoi creați un `HTTPClient`, apoi folosiți-l pentru a apela aplicația de funcții și a obține vocile, trimițând documentul JSON:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ Acest JSON este pentru vocea **Aria**, care are mai multe stiluri vocale. Tot ce
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Mai jos, adaugă cod pentru a verifica codul de răspuns, iar dacă este 200 (succes), extrage lista de voci, preluând prima din listă:
+1. Mai jos, adăugați cod pentru a verifica codul răspunsului și, dacă acesta este 200 (succes), extrageți lista de voci și preluați prima voce din listă:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@ Acest JSON este pentru vocea **Aria**, care are mai multe stiluri vocale. Tot ce
     }
     ```
 
-1. După aceasta, închide conexiunea clientului HTTP:
+1. După aceasta, încheiați conexiunea clientului HTTP:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Deschide fișierul `main.cpp` și adaugă următoarea directivă include în partea de sus pentru a include acest nou fișier header:
+1. Deschideți fișierul `main.cpp` și adăugați următoarea directivă include la începutul acestuia pentru a include noul fișier antet:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. În funcția `setup`, sub apelul către `speechToText.init();`, adaugă următorul cod pentru a inițializa clasa `TextToSpeech`:
+1. În funcția `setup` , sub apelul către `speechToText.init();`, adăugați următorul cod pentru a inițializa clasa `TextToSpeech` :
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Compilează acest cod, încarcă-l pe Wio Terminal și testează-l prin monitorul serial. Asigură-te că aplicația ta de funcții rulează.
+1. Compilați acest cod, încărcați-l pe Wio Terminal și testați-l folosind monitorul serial. Asigurați-vă că aplicația de funcții rulează.
 
-    Vei vedea lista vocilor disponibile returnată de aplicația de funcții, împreună cu vocea selectată.
+    Veți vedea lista vocilor disponibile returnată de aplicația de funcții, împreună cu vocea selectată.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -248,48 +248,48 @@ Acest JSON este pentru vocea **Aria**, care are mai multe stiluri vocale. Tot ce
     Ready.
     ```
 
-## Transformă textul în vorbire
+## Transformarea textului în vorbire
 
-Odată ce ai o voce de utilizat, aceasta poate fi folosită pentru a transforma textul în vorbire. Aceleași limitări de memorie cu vocile se aplică și atunci când transformi textul în vorbire, astfel încât va trebui să scrii vorbirea pe un card SD pentru a fi redată prin ReSpeaker.
+După ce aveți o voce pe care să o folosiți, o puteți utiliza pentru a transforma textul în vorbire. Aceleași limitări de memorie care se aplică vocilor se aplică și la transformarea vorbirii în text, așa că va trebui să scrieți vorbirea pe un card SD, pregătită pentru a fi redată prin ReSpeaker.
 
-> 💁 În lecțiile anterioare ale acestui proiect, ai folosit memoria flash pentru a stoca vorbirea captată de microfon. Această lecție folosește un card SD, deoarece este mai ușor să redai audio de pe acesta folosind bibliotecile audio Seeed.
+> 💁 În lecțiile anterioare ale acestui proiect, ați folosit memoria flash pentru a stoca vorbirea captată de microfon. În această lecție se folosește un card SD, deoarece redarea sunetului de pe acesta este mai ușoară cu bibliotecile audio Seeed.
 
-Există și o altă limitare de luat în considerare: datele audio disponibile de la serviciul de vorbire și formatele pe care Wio Terminal le suportă. Spre deosebire de computerele complete, bibliotecile audio pentru microcontrolere pot fi foarte limitate în formatele audio pe care le suportă. De exemplu, biblioteca Seeed Arduino Audio care poate reda sunet prin ReSpeaker suportă doar audio la o rată de eșantionare de 44.1KHz. Serviciile de vorbire Azure pot furniza audio în mai multe formate, dar niciunul dintre ele nu folosește această rată de eșantionare; ele oferă doar 8KHz, 16KHz, 24KHz și 48KHz. Aceasta înseamnă că audio-ul trebuie re-eșantionat la 44.1KHz, ceva ce ar necesita mai multe resurse decât are Wio Terminal, în special memorie.
+Mai există o limitare de luat în considerare: datele audio disponibile de la serviciul de vorbire și formatele acceptate de Wio Terminal. Spre deosebire de calculatoarele obișnuite, bibliotecile audio pentru microcontrolere pot accepta foarte puține formate audio. De exemplu, biblioteca Seeed Arduino Audio, care poate reda sunet prin ReSpeaker, acceptă doar sunet cu o rată de eșantionare de 44,1 KHz. Serviciile Azure de vorbire pot furniza audio în mai multe formate, dar niciunul nu folosește această rată de eșantionare; sunt disponibile doar 8 KHz, 16 KHz, 24 KHz și 48 KHz. Aceasta înseamnă că sunetul trebuie reeșantionat la 44,1 KHz, operație care ar necesita mai multe resurse decât are Wio Terminal, în special memorie.
 
-Când este nevoie să manipulezi astfel de date, este adesea mai bine să folosești cod serverless, mai ales dacă datele sunt obținute printr-un apel web. Wio Terminal poate apela o funcție serverless, transmițând textul de convertit, iar funcția serverless poate atât să apeleze serviciul de vorbire pentru a transforma textul în vorbire, cât și să re-eșantioneze audio-ul la rata de eșantionare necesară. Apoi poate returna audio-ul în forma de care Wio Terminal are nevoie pentru a fi stocat pe cardul SD și redat prin ReSpeaker.
+Când este necesară manipularea unor date de acest fel, de multe ori este mai bine să folosiți cod fără server, mai ales dacă datele sunt obținute printr-un apel web. Wio Terminal poate apela o funcție fără server și îi poate transmite textul de transformat, iar funcția fără server poate atât să apeleze serviciul de vorbire pentru a transforma textul în vorbire, cât și să reeșantioneze sunetul la rata de eșantionare necesară. Apoi poate returna sunetul în formatul de care are nevoie Wio Terminal, pentru a-l stoca pe cardul SD și a-l reda prin ReSpeaker.
 
-### Sarcină - creează o funcție serverless pentru a transforma textul în vorbire
+### Sarcină - creați o funcție fără server pentru a transforma textul în vorbire
 
-1. Deschide proiectul `smart-timer-trigger` în VS Code și deschide terminalul, asigurându-te că mediul virtual este activat. Dacă nu, închide și recreează terminalul.
+1. Deschideți `smart-timer-trigger` proiectul în VS Code și deschideți terminalul, asigurându-vă că mediul virtual este activat. Dacă nu este, închideți terminalul și creați-l din nou.
 
-1. Adaugă un nou trigger HTTP în această aplicație numit `text-to-speech` folosind următoarea comandă din terminalul VS Code, în folderul rădăcină al proiectului aplicației de funcții:
+1. Adăugați la această aplicație un declanșator HTTP nou, numit `text-to-speech` folosind următoarea comandă din terminalul VS Code, în folderul rădăcină al proiectului aplicației de funcții:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    Aceasta va crea un trigger HTTP numit `text-to-speech`.
+    Aceasta va crea un declanșator HTTP numit `text-to-speech`.
 
-1. Pachetul Pip [librosa](https://librosa.org) are funcții pentru re-eșantionarea audio-ului, așa că adaugă-l în fișierul `requirements.txt`:
+1. Pachetul [librosa](https://librosa.org) Pip conține funcții pentru reeșantionarea sunetului, așa că adăugați-l în fișierul `requirements.txt` :
 
     ```sh
     librosa
     ```
 
-    După ce l-ai adăugat, instalează pachetele Pip folosind următoarea comandă din terminalul VS Code:
+    După ce ați adăugat acest pachet, instalați pachetele Pip folosind următoarea comandă din terminalul VS Code:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > ⚠️ Dacă folosești Linux, inclusiv Raspberry Pi OS, este posibil să fie nevoie să instalezi `libsndfile` cu următoarea comandă:
+    > ⚠️ Dacă folosiți Linux, inclusiv Raspberry Pi OS, poate fi necesar să instalați `libsndfile` folosind următoarea comandă:
     >
     > ```sh
     > sudo apt update
     > sudo apt install libsndfile1-dev
     > ```
 
-1. Pentru a transforma textul în vorbire, nu poți folosi direct cheia API a serviciului de vorbire; în schimb, trebuie să soliciți un token de acces, folosind cheia API pentru a autentifica cererea de token de acces. Deschide fișierul `__init__.py` din folderul `text-to-speech` și înlocuiește tot codul din el cu următorul:
+1. Pentru a transforma textul în vorbire, nu puteți folosi direct cheia API pentru serviciul de vorbire; în schimb, trebuie să solicitați un token de acces, folosind cheia API pentru autentificarea solicitării tokenului de acces. Deschideți fișierul `__init__.py` din folderul `text-to-speech` și înlocuiți tot codul din acesta cu următorul:
 
     ```python
     import io
@@ -315,7 +315,7 @@ Când este nevoie să manipulezi astfel de date, este adesea mai bine să folose
 
     Acesta definește constante pentru locație și cheia serviciului de vorbire, care vor fi citite din setări. Apoi definește funcția `get_access_token` care va prelua un token de acces pentru serviciul de vorbire.
 
-1. Mai jos de acest cod, adaugă următorul:
+1. Mai jos, adăugați următorul cod:
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
@@ -352,11 +352,11 @@ Când este nevoie să manipulezi astfel de date, este adesea mai bine să folose
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    Acesta definește trigger-ul HTTP care transformă textul în vorbire. Extrage textul de convertit, limba și vocea din corpul JSON transmis cererii, construiește un SSML pentru a solicita vorbirea, apoi apelează API-ul REST relevant, autentificându-se folosind token-ul de acces. Acest apel API REST returnează audio-ul codificat ca fișier WAV mono de 16 biți, 48KHz, definit de valoarea `playback_format`, care este transmisă apelului API REST.
+    Acesta definește declanșatorul HTTP care transformă textul în vorbire. Extrage textul de transformat, limba și vocea din corpul JSON al solicitării, construiește SSML pentru a solicita generarea vorbirii, apoi apelează API-ul REST relevant, autentificându-se cu tokenul de acces. Acest apel API REST returnează sunetul codificat ca fișier WAV mono pe 16 biți, la 48 KHz, definit de valoarea `playback_format`, care este transmisă apelului API REST.
 
-    Acesta este apoi re-eșantionat de `librosa` de la o rată de eșantionare de 48KHz la o rată de eșantionare de 44.1KHz, apoi acest audio este salvat într-un buffer binar care este apoi returnat.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Rulează aplicația de funcții local sau distribuie-o în cloud. Poți apoi să o apelezi folosind un instrument precum curl, la fel cum ai testat trigger-ul HTTP `text-to-timer`. Asigură-te că transmiți limba, vocea și textul ca un corp JSON:
+1. Rulați local aplicația de funcții sau implementați-o în cloud. Apoi o puteți apela cu un instrument precum curl, la fel cum ați testat declanșatorul `text-to-timer` HTTP. Asigurați-vă că transmiteți limba, vocea și textul în corpul JSON:
 
     ```json
     {
@@ -366,9 +366,9 @@ Când este nevoie să manipulezi astfel de date, este adesea mai bine să folose
     }
     ```
 
-    Înlocuiește `<language>` cu limba ta, cum ar fi `en-GB` sau `zh-CN`. Înlocuiește `<voice>` cu vocea pe care vrei să o folosești. Înlocuiește `<text>` cu textul pe care vrei să-l transformi în vorbire. Poți salva rezultatul într-un fișier și să-l redai cu orice player audio care poate reda fișiere WAV.
+    Înlocuiți `<language>` cu limba dorită, de exemplu `en-GB`, sau `zh-CN`. Înlocuiți `<voice>` cu vocea pe care doriți să o folosiți. Înlocuiți `<text>` cu textul pe care doriți să-l transformați în vorbire. Puteți salva rezultatul într-un fișier și îl puteți reda cu orice player audio care poate reda fișiere WAV.
 
-    De exemplu, pentru a transforma "Hello" în vorbire folosind engleza americană cu vocea Jenny Neural, cu aplicația de funcții rulând local, poți folosi următoarea comandă curl:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ Când este nevoie să manipulezi astfel de date, este adesea mai bine să folose
          }'
     ```
 
-    Aceasta va salva audio-ul în `hello.wav` în directorul curent.
+    Aceasta va salva sunetul în `hello.wav` în directorul curent.
 
-> 💁 Poți găsi acest cod în folderul [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Puteți găsi acest cod în folderul [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Sarcină - preia vorbirea de pe Wio Terminal
+### Sarcină - preluați vorbirea pe Wio Terminal
 
-1. Deschide proiectul `smart-timer` în VS Code, dacă nu este deja deschis.
+1. Deschideți proiectul `smart-timer` în VS Code, dacă nu este deja deschis.
 
-1. Deschide fișierul header `config.h` și adaugă URL-ul pentru aplicația ta de funcții:
+1. Deschideți fișierul `config.h` antet și adăugați URL-ul aplicației de funcții:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Înlocuiește `<URL>` cu URL-ul pentru trigger-ul HTTP `text-to-speech` din aplicația ta de funcții. Acesta va fi același cu valoarea pentru `TEXT_TO_TIMER_FUNCTION_URL`, cu excepția faptului că numele funcției va fi `text-to-speech` în loc de `text-to-timer`.
+    Înlocuiți `<URL>` cu URL-ul pentru declanșatorul HTTP `text-to-speech` din aplicația de funcții. Acesta va fi același cu valoarea pentru `TEXT_TO_TIMER_FUNCTION_URL`, însă numele funcției va fi `text-to-speech` în loc de `text-to-timer`.
 
-1. Deschide fișierul header `text_to_speech.h` și adaugă următoarea metodă în secțiunea `public` a clasei `TextToSpeech`:
+1. Deschideți fișierul `text_to_speech.h` antet și adăugați următoarea metodă în secțiunea `public` a clasei `TextToSpeech` :
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Când este nevoie să manipulezi astfel de date, este adesea mai bine să folose
     }
     ```
 
-1. În metoda `convertTextToSpeech`, adaugă următorul cod pentru a crea JSON-ul care va fi trimis către aplicația de funcții:
+1. În metoda `convertTextToSpeech` , adăugați următorul cod pentru a crea JSON-ul care va fi trimis aplicației de funcții:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -419,7 +419,7 @@ Când este nevoie să manipulezi astfel de date, este adesea mai bine să folose
 
     Acesta scrie limba, vocea și textul în documentul JSON, apoi îl serializează într-un șir.
 
-1. Mai jos, adaugă următorul cod pentru a apela aplicația de funcții:
+1. Mai jos, adăugați următorul cod pentru a apela aplicația de funcții:
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@ Când este nevoie să manipulezi astfel de date, este adesea mai bine să folose
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Acesta creează un `HTTPClient`, apoi face o cerere POST folosind documentul JSON către trigger-ul HTTP text-to-speech.
+    Acesta creează un HTTPClient, apoi trimite o solicitare POST folosind documentul JSON către declanșatorul HTTP pentru transformarea textului în vorbire.
 
-1. Dacă apelul funcționează, datele binare brute returnate de apelul aplicației de funcții pot fi transmise către un fișier pe cardul SD. Adaugă următorul cod pentru a face acest lucru:
+1. Dacă apelul reușește, datele binare brute returnate de apelul către aplicația de funcții pot fi transmise în flux către un fișier de pe cardul SD. Adăugați următorul cod pentru a face acest lucru:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,34 +446,35 @@ Când este nevoie să manipulezi astfel de date, este adesea mai bine să folose
     }
     ```
 
-    Acest cod verifică răspunsul, iar dacă este 200 (succes), datele binare sunt transmise către un fișier în rădăcina cardului SD numit `SPEECH.WAV`.
+    Acest cod verifică răspunsul și, dacă acesta este 200 (succes), datele binare sunt transmise în flux către un fișier din rădăcina cardului SD, numit `SPEECH.WAV`.
 
-1. La sfârșitul acestei metode, închide conexiunea HTTP:
+1. La sfârșitul acestei metode, închideți conexiunea HTTP:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Textul care trebuie rostit poate acum fi transformat în audio. În fișierul `main.cpp`, adaugă următoarea linie la sfârșitul funcției `say` pentru a transforma textul de rostit în audio:
-```cpp
+1. Textul care urmează să fie rostit poate fi acum convertit în audio. În `main.cpp` fișier, adăugați următoarea linie la sfârșitul `say` funcției pentru a converti textul de rostit în audio:
+
+    ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### Sarcină - redă audio pe Wio Terminal
+### Sarcină – redarea audio pe Wio Terminal
 
 **În curând**
 
-## Implementarea aplicației tale de funcții în cloud
+## Implementarea aplicației de funcții în cloud
 
-Motivul pentru rularea aplicației de funcții local este că pachetul Pip `librosa` pe Linux are o dependență de o bibliotecă care nu este instalată în mod implicit și va trebui instalată înainte ca aplicația de funcții să poată rula. Aplicațiile de funcții sunt serverless - nu există servere pe care să le poți gestiona singur, așa că nu există nicio modalitate de a instala această bibliotecă în prealabil.
+Motivul pentru care rulăm aplicația de funcții local este că pachetul `librosa` pentru Linux depinde de o bibliotecă care nu este instalată implicit și care trebuie instalată înainte ca aplicația de funcții să poată rula. Aplicațiile de funcții sunt fără servere — nu există servere pe care să le puteți gestiona singuri, deci nu există nicio modalitate de a instala această bibliotecă în prealabil.
 
-Modalitatea de a face acest lucru este, în schimb, să implementezi aplicația ta de funcții folosind un container Docker. Acest container este implementat de cloud ori de câte ori este necesar să se pornească o nouă instanță a aplicației tale de funcții (cum ar fi atunci când cererea depășește resursele disponibile sau dacă aplicația de funcții nu a fost utilizată de ceva timp și este închisă).
+În schimb, puteți face acest lucru implementând aplicația de funcții folosind un container Docker. Acest container este implementat de cloud ori de câte ori este necesar să pornească o instanță nouă a aplicației de funcții (de exemplu, când cererea depășește resursele disponibile sau dacă aplicația de funcții nu a fost folosită o perioadă și este oprită).
 
-Poți găsi instrucțiunile pentru configurarea unei aplicații de funcții și implementarea prin Docker în [documentația pentru crearea unei funcții pe Linux folosind un container personalizat pe Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+Puteți găsi instrucțiunile pentru configurarea unei aplicații de funcții și implementarea acesteia prin Docker în documentația [Crearea unei funcții pe Linux folosind un container personalizat, din Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Odată ce aceasta a fost implementată, poți adapta codul pentru Wio Terminal pentru a accesa această funcție:
+După ce aceasta a fost implementată, puteți modifica codul Wio Terminal pentru a accesa această funcție:
 
-1. Adaugă certificatul Azure Functions în `config.h`:
+1. Adăugați certificatul Azure Functions la `config.h`:
 
     ```cpp
     const char *FUNCTIONS_CERTIFICATE =
@@ -510,12 +511,11 @@ Odată ce aceasta a fost implementată, poți adapta codul pentru Wio Terminal p
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Schimbă toate includerile de `
-<WiFiClient.h>` în `<WiFiClientSecure.h>`.
+1. Modificați toate includerile din `<WiFiClient.h>` în `<WiFiClientSecure.h>`.
 
-1. Schimbă toate câmpurile `WiFiClient` în `WiFiClientSecure`.
+1. Modificați toate câmpurile `WiFiClient` în `WiFiClientSecure`.
 
-1. În fiecare clasă care are un câmp `WiFiClientSecure`, adaugă un constructor și setează certificatul în acel constructor:
+1. În fiecare clasă care are un câmp `WiFiClientSecure` adăugați un constructor și setați certificatul în acel constructor:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -523,5 +523,7 @@ Odată ce aceasta a fost implementată, poți adapta codul pentru Wio Terminal p
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

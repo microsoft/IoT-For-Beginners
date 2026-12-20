@@ -1,30 +1,30 @@
-# Decodifică datele GPS - Hardware IoT Virtual și Raspberry Pi
+# Decodarea datelor GPS - Hardware IoT virtual și Raspberry Pi
 
-În această parte a lecției, vei decodifica mesajele NMEA citite de senzorul GPS de către Raspberry Pi sau Dispozitivul IoT Virtual și vei extrage latitudinea și longitudinea.
+În această parte a lecției, veți decodifica mesajele NMEA citite de senzorul GPS de către Raspberry Pi sau dispozitivul IoT virtual și veți extrage latitudinea și longitudinea.
 
-## Decodifică datele GPS
+## Decodarea datelor GPS
 
-După ce datele brute NMEA au fost citite de pe portul serial, acestea pot fi decodificate folosind o bibliotecă NMEA open source.
+După ce datele NMEA brute au fost citite de la portul serial, acestea pot fi decodificate folosind o bibliotecă NMEA cu sursă deschisă.
 
-### Sarcină - decodifică datele GPS
+### Sarcină - decodarea datelor GPS
 
-Programează dispozitivul pentru a decodifica datele GPS.
+Programați dispozitivul să decodifice datele GPS.
 
-1. Deschide proiectul aplicației `gps-sensor` dacă nu este deja deschis.
+1. Deschideți proiectul `gps-sensor` aplicației, dacă nu este deja deschis
 
-1. Instalează pachetul Pip `pynmea2`. Acest pachet conține cod pentru decodificarea mesajelor NMEA.
+1. Instalați pachetul `pynmea2` Pip. Acest pachet conține cod pentru decodificarea mesajelor NMEA.
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. Adaugă următorul cod la importurile din fișierul `app.py` pentru a importa modulul `pynmea2`:
+1. Adăugați următorul cod la importurile din fișierul `app.py` pentru a importa modulul `pynmea2` :
 
     ```python
     import pynmea2
     ```
 
-1. Înlocuiește conținutul funcției `print_gps_data` cu următorul cod:
+1. Înlocuiți conținutul funcției `print_gps_data` cu următoarele:
 
     ```python
     msg = pynmea2.parse(line)
@@ -41,26 +41,28 @@ Programează dispozitivul pentru a decodifica datele GPS.
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    Acest cod va folosi biblioteca `pynmea2` pentru a analiza linia citită de pe portul serial UART.
+    Acest cod va folosi biblioteca `pynmea2` pentru a analiza linia citită de la portul serial UART.
 
-    Dacă tipul propoziției mesajului este `GGA`, atunci acesta este un mesaj de fixare a poziției și este procesat. Valorile de latitudine și longitudine sunt citite din mesaj și convertite în grade zecimale din formatul NMEA `(d)ddmm.mmmm`. Funcția `dm_to_sd` realizează această conversie.
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    Direcția latitudinii este apoi verificată, iar dacă latitudinea este sudică, valoarea este convertită într-un număr negativ. La fel și pentru longitudine, dacă este vestică, aceasta este convertită într-un număr negativ.
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    În final, coordonatele sunt afișate pe consolă, împreună cu numărul de sateliți folosiți pentru a obține locația.
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. Rulează codul. Dacă folosești un dispozitiv IoT virtual, asigură-te că aplicația CounterFit este pornită și datele GPS sunt trimise.
+1. Rulați codul. Dacă folosiți un dispozitiv IoT virtual, asigurați-vă că aplicația CounterFit rulează și că sunt trimise datele GPS.
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Poți găsi acest cod în folderul [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) sau în folderul [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi).
+> 💁 Puteți găsi acest cod în folderul [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) folder, sau folderul [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) folder.
 
-😀 Programul senzorului GPS cu decodificarea datelor a fost un succes!
+😀 Programul senzorului GPS, cu decodificarea datelor, a funcționat cu succes!
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus utilizând serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru a asigura acuratețea, vă rugăm să aveți în vedere că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

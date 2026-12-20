@@ -1,182 +1,188 @@
-# Udržujte svoju rastlinu v bezpečí
+# Zabezpečte svoju rastlinu
 
-![Prehľad tejto lekcie v sketchnote](../../../../../translated_images/sk/lesson-10.829c86b80b9403bb.webp)
+![Prehľad tejto lekcie vo forme sketchnotu](../../../../../translated_images/sk/lesson-10.829c86b80b9403bb.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknite na obrázok pre väčšiu verziu.
+> Sketchnot vytvorila [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázok zobrazíte jeho väčšiu verziu.
 
-## Kvíz pred prednáškou
+## Kvíz pred lekciou
 
-[Kvíz pred prednáškou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
+[Kvíz pred lekciou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
 
 ## Úvod
 
-V posledných lekciách ste vytvorili IoT zariadenie na monitorovanie pôdy a pripojili ho ku cloudu. Ale čo ak by hackeri pracujúci pre konkurenčného farmára získali kontrolu nad vašimi IoT zariadeniami? Čo ak by posielali vysoké hodnoty vlhkosti pôdy, aby vaše rastliny nikdy neboli zalievané, alebo zapli zavlažovací systém, ktorý by bežal neustále, čím by vaše rastliny zahynuli kvôli nadmernému zalievaniu a spôsobili by vám vysoké náklady na vodu?
+V posledných lekciách ste vytvorili zariadenie IoT na monitorovanie pôdy a pripojili ho ku cloudu. Čo ak sa však hackerom pracujúcim pre konkurenčného farmára podarí prevziať kontrolu nad vašimi zariadeniami IoT? Čo ak odošlú vysoké hodnoty vlhkosti pôdy, aby sa vaše rastliny nikdy nezavlažovali, alebo zapnú zavlažovací systém a nechajú ho bežať neustále, čím rastliny utopia a spôsobia vám nemalé náklady za vodu?
 
-V tejto lekcii sa naučíte, ako zabezpečiť IoT zariadenia. Keďže ide o poslednú lekciu tohto projektu, naučíte sa tiež, ako vyčistiť cloudové zdroje, čím znížite potenciálne náklady.
+V tejto lekcii sa dozviete, ako zabezpečiť zariadenia IoT. Keďže ide o poslednú lekciu tohto projektu, naučíte sa tiež, ako odstrániť cloudové zdroje a znížiť prípadné náklady.
 
-V tejto lekcii sa budeme venovať:
+V tejto lekcii sa budeme venovať týmto témam:
 
-* [Prečo je potrebné zabezpečiť IoT zariadenia?](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Kryptografia](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Zabezpečenie IoT zariadení](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Generovanie a použitie X.509 certifikátu](../../../../../2-farm/lessons/6-keep-your-plant-secure)
+* [Prečo je potrebné zabezpečiť zariadenia IoT?](#why-do-you-need-to-secure-iot-devices)
+* [Kryptografia](#cryptography)
+* [Zabezpečenie zariadení IoT](#secure-your-iot-devices)
+* [Vygenerovanie a použitie certifikátu X.509](#generate-and-use-an-x.509-certificates)
 
-> 🗑 Toto je posledná lekcia v tomto projekte, takže po dokončení tejto lekcie a úlohy nezabudnite vyčistiť svoje cloudové služby. Služby budete potrebovať na dokončenie úlohy, takže sa uistite, že ju najskôr dokončíte.
+> 🗑 Toto je posledná lekcia tohto projektu, preto po jej dokončení a vypracovaní zadania nezabudnite odstrániť svoje cloudové služby. Na vypracovanie zadania budete tieto služby potrebovať, preto ho najskôr dokončite.
 >
-> Ak potrebujete pokyny, pozrite si [príručku na vyčistenie projektu](../../../clean-up.md).
+> V prípade potreby si pozrite [príručku na vyčistenie projektu](../../../clean-up.md) s pokynmi, ako to urobiť.
 
-## Prečo je potrebné zabezpečiť IoT zariadenia?
+## Prečo je potrebné zabezpečiť zariadenia IoT?
 
-Zabezpečenie IoT zahŕňa zabezpečenie, že iba očakávané zariadenia sa môžu pripojiť k vašej cloudovej IoT službe a posielať jej telemetriu, a že iba vaša cloudová služba môže posielať príkazy vašim zariadeniam. IoT dáta môžu byť tiež osobné, vrátane medicínskych alebo intímnych údajov, takže celá vaša aplikácia musí brať do úvahy bezpečnosť, aby sa zabránilo úniku týchto údajov.
+Zabezpečenie IoT zahŕňa zaistenie toho, aby sa ku cloudovej službe IoT mohli pripojiť a odosielať jej telemetrické údaje iba očakávané zariadenia a aby príkazy zariadeniam mohla odosielať iba vaša cloudová služba. Údaje IoT môžu byť aj osobné vrátane zdravotných či intímnych údajov, preto musí celá vaša aplikácia zohľadňovať bezpečnosť, aby nedošlo k úniku týchto údajov.
 
-Ak vaša IoT aplikácia nie je zabezpečená, existuje množstvo rizík:
+Ak vaša aplikácia IoT nie je zabezpečená, hrozí niekoľko rizík:
 
-* Falošné zariadenie by mohlo posielať nesprávne údaje, čo by spôsobilo nesprávnu reakciu vašej aplikácie. Napríklad by mohlo posielať neustále vysoké hodnoty vlhkosti pôdy, čo by znamenalo, že váš zavlažovací systém sa nikdy nezapne a vaše rastliny zahynú kvôli nedostatku vody.
-* Neoprávnení používatelia by mohli čítať údaje z IoT zariadení vrátane osobných alebo kritických obchodných údajov.
-* Hackeri by mohli posielať príkazy na ovládanie zariadenia spôsobom, ktorý by mohol poškodiť zariadenie alebo pripojený hardvér.
-* Pripojením k IoT zariadeniu by hackeri mohli získať prístup k ďalším sieťam a získať prístup k súkromným systémom.
-* Zlomyseľní používatelia by mohli získať osobné údaje a použiť ich na vydieranie.
+* Falošné zariadenie môže odosielať nesprávne údaje, čo spôsobí, že aplikácia zareaguje nesprávne. Môže napríklad neustále odosielať vysoké hodnoty vlhkosti pôdy, takže sa zavlažovací systém nikdy nezapne a rastliny zahynú pre nedostatok vody
+* Neoprávnení používatelia môžu čítať údaje zo zariadení IoT vrátane osobných alebo kriticky dôležitých firemných údajov
+* Hackeri môžu odosielať príkazy na ovládanie zariadenia spôsobom, ktorý by mohol poškodiť zariadenie alebo pripojený hardvér
+* Po pripojení k zariadeniu IoT môžu hackeri toto pripojenie využiť na prístup k ďalším sieťam a súkromným systémom
+* Zlomyseľní používatelia môžu získať prístup k osobným údajom a použiť ich na vydieranie
 
-Toto sú scenáre z reálneho sveta, ktoré sa dejú neustále. Niektoré príklady boli uvedené v predchádzajúcich lekciách, ale tu sú ďalšie:
+Ide o skutočné situácie, ku ktorým dochádza neustále. Niekoľko príkladov sme uviedli v predchádzajúcich lekciách, tu sú ďalšie:
 
-* V roku 2018 hackeri použili otvorený WiFi prístupový bod na termostate akvária, aby získali prístup k sieti kasína a ukradli údaje. [The Hacker News - Casino Gets Hacked Through Its Internet-Connected Fish Tank Thermometer](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
-* V roku 2016 Mirai Botnet spustil útok odmietnutia služby proti Dyn, poskytovateľovi internetových služieb, čím znefunkčnil veľké časti internetu. Tento botnet použil malvér na pripojenie k IoT zariadeniam, ako sú DVR a kamery, ktoré používali predvolené používateľské mená a heslá, a odtiaľ spustil útok. [The Guardian - DDoS attack that disrupted internet was largest of its kind in history, experts say](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
-* Spiral Toys mali databázu používateľov ich pripojených hračiek CloudPets verejne dostupnú na internete. [Troy Hunt - Data from connected CloudPets teddy bears leaked and ransomed, exposing kids' voice messages](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
-* Strava označovala bežcov, ktorých ste prebehli, a ukazovala ich trasy, čo umožnilo cudzím ľuďom efektívne vidieť, kde bývate. [Kim Komndo - Fitness app could lead a stranger right to your home — change this setting](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
+* V roku 2018 hackeri využili otvorený prístupový bod Wi-Fi na termostate akvária a získali prístup do siete kasína, aby ukradli údaje. [The Hacker News – Kasíno napadnuté cez teplomer akvária pripojený k internetu](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
+* V roku 2016 spustil botnet Mirai útok typu odmietnutie služby na poskytovateľa internetových služieb Dyn, čím vyradil veľkú časť internetu. Tento botnet používal malvér na pripájanie sa k zariadeniam IoT, ako sú digitálne videorekordéry a kamery, ktoré používali predvolené používateľské mená a heslá, a následne z nich spustil útok. [The Guardian – Útok DDoS, ktorý narušil fungovanie internetu, bol podľa odborníkov najväčším svojho druhu v histórii](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
+* Spoločnosť Spiral Toys mala databázu používateľov svojich pripojených hračiek CloudPets verejne dostupnú cez internet. [Troy Hunt – Údaje z pripojených plyšových medvedíkov CloudPets unikli a útočníci za ne žiadali výkupné, pričom odhalili hlasové správy detí](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
+* Strava označovala bežcov, okolo ktorých ste prebehli, a zobrazovala ich trasy, takže neznámi ľudia mohli v podstate zistiť, kde bývate. [Kim Komndo – Fitness aplikácia môže doviesť neznámeho človeka až k vám domov — zmeňte toto nastavenie](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
 
-✅ Urobte si výskum: Vyhľadajte ďalšie príklady hackov IoT a narušení údajov IoT, najmä pri osobných predmetoch, ako sú internetom pripojené zubné kefky alebo váhy. Premýšľajte o dopade týchto hackov na obete alebo zákazníkov.
+✅ Preskúmajte túto tému: Vyhľadajte ďalšie príklady hackerských útokov na IoT a únikov údajov z IoT, najmä v prípade osobných predmetov, ako sú zubné kefky alebo váhy pripojené k internetu. Zamyslite sa nad tým, aký dosah môžu mať tieto útoky na obete alebo zákazníkov.
 
-> 💁 Bezpečnosť je obrovská téma a táto lekcia sa dotkne iba niektorých základov okolo pripojenia vášho zariadenia ku cloudu. Medzi témy, ktoré nebudú pokryté, patrí monitorovanie zmien údajov počas prenosu, hackovanie zariadení priamo alebo zmeny konfigurácií zariadení. Hackovanie IoT je takou hrozbou, že boli vyvinuté nástroje ako [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn). Tieto nástroje sú podobné antivírusovým a bezpečnostným nástrojom, ktoré môžete mať na svojom počítači, len sú navrhnuté pre malé, nízko výkonné IoT zariadenia.
+> 💁 Bezpečnosť je rozsiahla téma a táto lekcia sa dotkne iba niektorých základov pripájania zariadenia ku cloudu. Nebudeme sa venovať ďalším témam, ako je sledovanie zmien údajov počas prenosu, priame napádanie zariadení ani zmeny konfigurácie zariadení. Hackovanie IoT predstavuje takú hrozbu, že boli vyvinuté nástroje, ako je [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) Tieto nástroje sú podobné antivírusovým a bezpečnostným nástrojom, ktoré môžete mať v počítači, ale sú určené pre malé zariadenia IoT s nízkou spotrebou energie.
 
 ## Kryptografia
 
-Keď sa zariadenie pripojí k IoT službe, používa ID na identifikáciu. Problém je, že toto ID môže byť skopírované - hacker by mohol nastaviť škodlivé zariadenie, ktoré používa rovnaké ID ako skutočné zariadenie, ale posiela falošné údaje.
+Keď sa zariadenie pripája k službe IoT, používa ID, ktorým sa identifikuje. Problémom je, že toto ID možno skopírovať – hacker môže nastaviť škodlivé zariadenie, ktoré používa rovnaké ID ako skutočné zariadenie, ale odosiela falošné údaje.
 
-![Platné aj škodlivé zariadenia môžu používať rovnaké ID na posielanie telemetrie](../../../../../translated_images/sk/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
+![Platné aj škodlivé zariadenia môžu na odosielanie telemetrie používať rovnaké ID](../../../../../translated_images/sk/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
 
-Riešením je konvertovať posielané údaje do zašifrovanej podoby pomocou hodnoty, ktorá je známa iba zariadeniu a cloudu. Tento proces sa nazýva *šifrovanie* a hodnota použitá na šifrovanie údajov sa nazýva *šifrovací kľúč*.
+Riešením je previesť odosielané údaje do zakódovanej podoby pomocou nejakej hodnoty, ktorú pozná iba zariadenie a cloud. Tento proces sa nazýva *šifrovanie*, a hodnota použitá na zašifrovanie údajov sa nazýva *šifrovací kľúč*.
 
-![Ak sa použije šifrovanie, budú akceptované iba zašifrované správy, ostatné budú odmietnuté](../../../../../translated_images/sk/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
+![Ak sa používa šifrovanie, prijímajú sa iba zašifrované správy a ostatné sa odmietnu](../../../../../translated_images/sk/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
 
-Cloudová služba potom môže údaje konvertovať späť do čitateľnej podoby pomocou procesu nazývaného *dešifrovanie*, buď pomocou rovnakého šifrovacieho kľúča, alebo *dešifrovacieho kľúča*. Ak zašifrovanú správu nie je možné dešifrovať pomocou kľúča, zariadenie bolo hacknuté a správa je odmietnutá.
+Cloudová služba potom môže previesť údaje späť do čitateľnej podoby pomocou procesu nazývaného *dešifrovanie*, pomocou toho istého šifrovacieho kľúča alebo *dešifrovacieho kľúča*. Ak správu nemožno pomocou kľúča dešifrovať, zariadenie bolo napadnuté a správa sa odmietne.
 
-Technika na šifrovanie a dešifrovanie sa nazýva *kryptografia*.
+Postup používaný na šifrovanie a dešifrovanie sa nazýva *kryptografia*.
 
 ### Raná kryptografia
 
-Najstaršie typy kryptografie boli substitučné šifry, ktoré siahajú až 3 500 rokov dozadu. Substitučné šifry zahŕňajú nahradenie jedného písmena iným. Napríklad [Caesarova šifra](https://wikipedia.org/wiki/Caesar_cipher) zahŕňa posunutie abecedy o definované množstvo, pričom iba odosielateľ zašifrovanej správy a zamýšľaný príjemca vedia, o koľko písmen sa má posunúť.
+Najstaršie druhy kryptografie boli substitučné šifry, ktoré sa používajú už 3 500 rokov. Pri substitučných šifrách sa jedno písmeno nahrádza iným. Napríklad [Caesarova šifra](https://wikipedia.org/wiki/Caesar_cipher) spočíva v posunutí abecedy o stanovený počet miest; iba odosielateľ zašifrovanej správy a jej zamýšľaný príjemca vedia, o koľko písmen ju treba posunúť.
 
-[Vigenèrova šifra](https://wikipedia.org/wiki/Vigenère_cipher) to posunula ďalej použitím slov na šifrovanie textu, takže každé písmeno v pôvodnom texte bolo posunuté o iné množstvo, namiesto toho, aby sa vždy posúvalo o rovnaký počet písmen.
+Šifra [Vigenèrova šifra](https://wikipedia.org/wiki/Vigenère_cipher) zašla ešte ďalej a na šifrovanie textu používala slová, takže každé písmeno pôvodného textu sa posunulo o iný počet miest, namiesto toho, aby sa vždy posúvalo o rovnaký počet písmen.
 
-Kryptografia sa používala na širokú škálu účelov, ako je ochrana receptu na glazúru hrnčiarov v starovekej Mezopotámii, písanie tajných milostných poznámok v Indii alebo uchovávanie staroegyptských magických zaklínadiel v tajnosti.
+Kryptografia sa používala na rôzne účely, napríklad na ochranu receptu na hrnčiarsku glazúru v starovekej Mezopotámii, na písanie tajných milostných odkazov v Indii alebo na utajovanie staroegyptských magických zaklínadiel.
 
 ### Moderná kryptografia
 
-Moderná kryptografia je oveľa pokročilejšia, čo ju robí ťažšie prelomiteľnou ako skoré metódy. Moderná kryptografia používa komplikovanú matematiku na šifrovanie údajov s príliš veľkým počtom možných kľúčov, aby boli útoky hrubou silou možné.
+Moderná kryptografia je oveľa pokročilejšia, a preto sa prelomiť ťažšie než skoršie metódy. Na šifrovanie údajov využíva zložitú matematiku a taký veľký počet možných kľúčov, že útoky hrubou silou nie sú uskutočniteľné.
 
-Kryptografia sa používa na množstvo rôznych spôsobov zabezpečenej komunikácie. Ak čítate túto stránku na GitHube, môžete si všimnúť, že adresa webovej stránky začína *HTTPS*, čo znamená, že komunikácia medzi vaším prehliadačom a webovými servermi GitHubu je zašifrovaná. Ak by niekto dokázal čítať internetovú prevádzku medzi vaším prehliadačom a GitHubom, nemohol by čítať údaje, pretože sú zašifrované. Váš počítač môže dokonca zašifrovať všetky údaje na vašom pevnom disku, takže ak by ho niekto ukradol, nemohol by čítať žiadne vaše údaje bez vášho hesla.
+Kryptografia sa používa mnohými rôznymi spôsobmi na zabezpečenie komunikácie. Ak čítate túto stránku na GitHube, možno ste si všimli, že adresa webovej stránky sa začína na *HTTPS*, čo znamená, že komunikácia medzi vaším prehliadačom a webovými servermi GitHubu je šifrovaná. Ak by niekto dokázal čítať internetovú komunikáciu medzi vaším prehliadačom a GitHubom, údaje by nevedel prečítať, pretože sú šifrované. Počítač môže dokonca zašifrovať všetky údaje na pevnom disku, takže ak vám ho niekto ukradne, bez vášho hesla si ich nebude môcť prečítať.
 
-> 🎓 HTTPS znamená HyperText Transfer Protocol **Secure**
+> 🎓 HTTPS je skratka pre HyperText Transfer Protocol **Secure**
 
-Bohužiaľ, nie všetko je zabezpečené. Niektoré zariadenia nemajú žiadne zabezpečenie, iné sú zabezpečené pomocou ľahko prelomiteľných kľúčov, alebo dokonca všetky zariadenia rovnakého typu používajú rovnaký kľúč. Existujú prípady veľmi osobných IoT zariadení, ktoré majú všetky rovnaké heslo na pripojenie cez WiFi alebo Bluetooth. Ak sa môžete pripojiť k svojmu vlastnému zariadeniu, môžete sa pripojiť aj k zariadeniu niekoho iného. Po pripojení by ste mohli získať prístup k veľmi súkromným údajom alebo mať kontrolu nad ich zariadením.
+Žiaľ, nie všetko je zabezpečené. Niektoré zariadenia nemajú žiadne zabezpečenie, iné používajú ľahko prelomiteľné kľúče a niekedy dokonca všetky zariadenia rovnakého typu používajú ten istý kľúč. Objavili sa prípady veľmi osobných zariadení IoT, ktoré mali všetky rovnaké heslo na pripojenie cez Wi-Fi alebo Bluetooth. Ak sa dokážete pripojiť k vlastnému zariadeniu, môžete sa pripojiť aj k zariadeniu niekoho iného. Po pripojení by ste mohli získať prístup k veľmi súkromným údajom alebo ovládať jeho zariadenie.
 
-> 💁 Napriek zložitosti modernej kryptografie a tvrdeniam, že prelomenie šifrovania môže trvať miliardy rokov, vzostup kvantového počítania priniesol možnosť prelomenia všetkých známych šifrovaní v veľmi krátkom čase!
+> 💁 Napriek zložitosti modernej kryptografie a tvrdeniam, že prelomenie šifrovania môže trvať miliardy rokov, rozvoj kvantových počítačov priniesol možnosť prelomiť všetky známe šifry vo veľmi krátkom čase!
 
 ### Symetrické a asymetrické kľúče
 
-Šifrovanie existuje v dvoch typoch - symetrické a asymetrické.
+Existujú dva typy šifrovania – symetrické a asymetrické.
 
-**Symetrické** šifrovanie používa rovnaký kľúč na šifrovanie a dešifrovanie údajov. Odosielateľ aj príjemca musia poznať rovnaký kľúč. Toto je najmenej bezpečný typ, pretože kľúč musí byť nejako zdieľaný. Aby odosielateľ mohol poslať zašifrovanú správu príjemcovi, odosielateľ musí najskôr poslať príjemcovi kľúč.
+**Symetrické** šifrovanie používa na zašifrovanie aj dešifrovanie údajov ten istý kľúč. Odosielateľ aj príjemca musia poznať rovnaký kľúč. Ide o najmenej bezpečný typ, pretože kľúč treba nejako zdieľať. Aby odosielateľ mohol poslať príjemcovi zašifrovanú správu, možno mu bude musieť najprv poslať kľúč.
 
-![Symetrické šifrovanie používa rovnaký kľúč na šifrovanie a dešifrovanie správy](../../../../../translated_images/sk/send-message-symmetric-key.a2e8ad0d495896ff.webp)
+![Pri šifrovaní symetrickým kľúčom sa na zašifrovanie aj dešifrovanie správy používa ten istý kľúč](../../../../../translated_images/sk/send-message-symmetric-key.a2e8ad0d495896ff.webp)
 
-Ak je kľúč ukradnutý počas prenosu, alebo je odosielateľ alebo príjemca hacknutý a kľúč je nájdený, šifrovanie môže byť prelomené.
+Ak sa kľúč počas prenosu ukradne alebo sa niekto nabúra do zariadenia odosielateľa či príjemcu a kľúč nájde, šifrovanie možno prelomiť.
 
-![Symetrické šifrovanie je bezpečné iba v prípade, že hacker nezíska kľúč - ak áno, môže zachytiť a dešifrovať správu](../../../../../translated_images/sk/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
+![Šifrovanie symetrickým kľúčom je bezpečné iba vtedy, ak sa hacker nedostane ku kľúču – inak môže správu zachytiť a dešifrovať](../../../../../translated_images/sk/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
 
-**Asymetrické** šifrovanie používa 2 kľúče - šifrovací kľúč a dešifrovací kľúč, označované ako verejný/súkromný pár kľúčov. Verejný kľúč sa používa na šifrovanie správy, ale nemôže byť použitý na jej dešifrovanie, súkromný kľúč sa používa na dešifrovanie správy, ale nemôže byť použitý na jej šifrovanie.
+**Asymetrické** šifrovanie používa dva kľúče – šifrovací a dešifrovací, ktoré sa označujú ako verejný/a súkromný pár kľúčov. Verejný kľúč sa používa na zašifrovanie správy, ale nemožno ho použiť na jej dešifrovanie. Súkromný kľúč sa používa na dešifrovanie správy, ale nemožno ho použiť na jej zašifrovanie.
 
-![Asymetrické šifrovanie používa iný kľúč na šifrovanie a dešifrovanie. Šifrovací kľúč je poslaný odosielateľom správ, aby mohli zašifrovať správu pred jej odoslaním príjemcovi, ktorý vlastní kľúče](../../../../../translated_images/sk/send-message-asymmetric.7abe327c62615b8c.webp)
+![Pri asymetrickom šifrovaní sa na zašifrovanie a dešifrovanie používajú rôzne kľúče. Šifrovací kľúč sa odošle všetkým odosielateľom správ, aby správu pred odoslaním príjemcovi, ktorý vlastní príslušné kľúče, mohli zašifrovať](../../../../../translated_images/sk/send-message-asymmetric.7abe327c62615b8c.webp)
 
-Príjemca zdieľa svoj verejný kľúč a odosielateľ ho používa na šifrovanie správy. Po odoslaní správy ju príjemca dešifruje pomocou svojho súkromného kľúča. Asymetrické šifrovanie je bezpečnejšie, pretože súkromný kľúč je uchovávaný v tajnosti príjemcom a nikdy nie je zdieľaný. Verejný kľúč môže mať ktokoľvek, pretože môže byť použitý iba na šifrovanie správ.
+Príjemca zdieľa svoj verejný kľúč a odosielateľ ho použije na zašifrovanie správy. Po odoslaní správy ju príjemca dešifruje svojím súkromným kľúčom. Asymetrické šifrovanie je bezpečnejšie, pretože príjemca si súkromný kľúč ponecháva v tajnosti a nikdy ho nezdieľa. Verejný kľúč môže mať ktokoľvek, pretože sa dá použiť iba na šifrovanie správ.
 
-Symetrické šifrovanie je rýchlejšie ako asymetrické šifrovanie, asymetrické je bezpečnejšie. Niektoré systémy používajú oboje - asymetrické šifrovanie na šifrovanie a zdieľanie symetrického kľúča, potom symetrický kľúč na šifrovanie všetkých údajov. Tým sa zabezpečí bezpečnejšie zdieľanie symetrického kľúča medzi odosielateľom a príjemcom a rýchlejšie šifrovanie a dešifrovanie údajov.
+Symetrické šifrovanie je rýchlejšie než asymetrické, zatiaľ čo asymetrické je bezpečnejšie. Niektoré systémy používajú oba typy – asymetrickým šifrovaním zašifrujú a zdieľajú symetrický kľúč a potom symetrickým kľúčom šifrujú všetky údaje. Vďaka tomu je zdieľanie symetrického kľúča medzi odosielateľom a príjemcom bezpečnejšie a šifrovanie aj dešifrovanie údajov rýchlejšie.
 
-## Zabezpečenie IoT zariadení
+## Zabezpečenie zariadení IoT
 
-IoT zariadenia môžu byť zabezpečené pomocou symetrického alebo asymetrického šifrovania. Symetrické je jednoduchšie, ale menej bezpečné.
+Zariadenia IoT možno zabezpečiť symetrickým alebo asymetrickým šifrovaním. Symetrické šifrovanie je jednoduchšie, ale menej bezpečné.
 
 ### Symetrické kľúče
 
-Keď ste nastavili svoje IoT zariadenie na interakciu s IoT Hubom, použili ste reťazec pripojenia. Príklad reťazca pripojenia je:
+Pri nastavovaní zariadenia IoT na komunikáciu so službou IoT Hub ste použili pripájací reťazec. Príklad pripájacieho reťazca:
 
 ```output
 HostName=soil-moisture-sensor.azure-devices.net;DeviceId=soil-moisture-sensor;SharedAccessKey=Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=
 ```
 
-Tento reťazec pripojenia pozostáva z troch častí oddelených bodkočiarkami, pričom každá časť je kľúč a hodnota:
+Tento pripájací reťazec sa skladá z troch častí oddelených bodkočiarkami. Každá časť obsahuje kľúč a hodnotu:
 
 | Kľúč | Hodnota | Popis |
 | --- | ----- | ----------- |
-| HostName | `soil-moisture-sensor.azure-devices.net` | URL IoT Hubu |
+| HostName | `soil-moisture-sensor.azure-devices.net` | Adresa URL služby IoT Hub |
 | DeviceId | `soil-moisture-sensor` | Jedinečné ID zariadenia |
-| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Symetrický kľúč známy zariadeniu a IoT Hubu |
+| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Symetrický kľúč, ktorý pozná zariadenie aj služba IoT Hub |
 
-Posledná časť tohto reťazca pripojenia, `SharedAccessKey`, je symetrický kľúč známy zariadeniu aj IoT Hubu. Tento kľúč sa nikdy neposiela zo zariadenia do cloudu ani z cloudu do zariadenia. Namiesto toho sa používa na šifrovanie údajov, ktoré sú posielané alebo prijímané.
+Posledná časť tohto pripájacieho reťazca, `SharedAccessKey`, je symetrický kľúč, ktorý poznajú zariadenie aj služba IoT Hub. Tento kľúč sa nikdy neposiela zo zariadenia do cloudu ani z cloudu do zariadenia. Namiesto toho sa používa na šifrovanie odosielaných alebo prijímaných údajov.
 
-✅ Urobte experiment. Čo si myslíte, že sa stane, ak zmeníte časť `SharedAccessKey` v reťazci pripojenia pri pripojení vášho IoT zariadenia? Vyskúšajte to.
+✅ Vyskúšajte si to. Čo si myslíte, že sa stane, ak pri pripájaní zariadenia IoT zmeníte časť `SharedAccessKey` pripájacieho reťazca? Vyskúšajte to.
 
-Keď sa zariadenie prvýkrát pokúsi pripojiť, pošle token zdieľaného prístupu (SAS) pozostávajúci z URL IoT Hubu, časového razítka, kedy prístupový podpis vyprší (zvyčajne 1 deň od aktuálneho času), a podpisu. Tento podpis pozostáva z
-💁 Kvôli času vypršania platnosti musí vaše IoT zariadenie poznať presný čas, ktorý sa zvyčajne získava zo servera [NTP](https://wikipedia.org/wiki/Network_Time_Protocol). Ak čas nie je presný, pripojenie zlyhá.
-Po pripojení budú všetky údaje odoslané do IoT Hubu zo zariadenia alebo na zariadenie z IoT Hubu šifrované pomocou zdieľaného prístupového kľúča.
+Pri prvom pokuse o pripojenie zariadenie odošle zdieľaný prístupový podpis (SAS) token, ktorý pozostáva z adresy URL služby IoT Hub, časovej značky označujúcej, kedy platnosť prístupového podpisu vyprší (zvyčajne jeden deň od aktuálneho času)a podpisu. Tento podpis pozostáva z adresy URL a času vypršania platnosti zašifrovaných zdieľaným prístupovým kľúčom z pripájacieho reťazca.
 
-✅ Čo si myslíte, že sa stane, ak viaceré zariadenia budú zdieľať rovnaký reťazec pripojenia?
+Služba IoT Hub dešifruje tento podpis pomocou zdieľaného prístupového kľúča. Ak sa dešifrovaná hodnota zhoduje s adresou URL a časom vypršania platnosti, zariadenie sa môže pripojiť. Služba tiež overí, že aktuálny čas ešte neprekročil čas vypršania platnosti, aby zabránila škodlivému zariadeniu zachytiť token SAS skutočného zariadenia a použiť ho.
 
-> 💁 Nie je dobrým bezpečnostným postupom ukladať tento kľúč v kóde. Ak by hacker získal váš zdrojový kód, mohol by získať aj váš kľúč. Navyše, pri vydávaní kódu by ste museli pre každý nový kľúč zariadenia kód znova skompilovať. Lepšie je načítať tento kľúč z hardvérového bezpečnostného modulu – čipu na IoT zariadení, ktorý uchováva šifrované hodnoty, ktoré váš kód dokáže prečítať.
+Ide o elegantný spôsob, ako overiť, že odosielateľ je správne zariadenie. Ak sa odošlú známe údaje v dešifrovanej aj zašifrovanej podobe, server môže zariadenie overiť tak, že skontroluje, či sa výsledok dešifrovania zašifrovaných údajov zhoduje s odoslanou dešifrovanou verziou. Ak sa zhodujú, odosielateľ aj príjemca majú rovnaký symetrický šifrovací kľúč.
+
+> 💁 Vzhľadom na čas vypršania platnosti musí vaše zariadenie IoT poznať presný čas, ktorý sa zvyčajne získava zo servera [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) . Ak čas nie je presný, pripojenie zlyhá.
+
+Po pripojení sa všetky údaje odoslané zo zariadenia do služby IoT Hub alebo zo služby IoT Hub do zariadenia zašifrujú zdieľaným prístupovým kľúčom.
+
+✅ Čo si myslíte, že sa stane, ak bude rovnaký pripájací reťazec zdieľať viacero zariadení?
+
+> 💁 Ukladanie tohto kľúča v kóde je zlou bezpečnostnou praxou. Ak sa hacker dostane k vášmu zdrojovému kódu, môže získať aj váš kľúč. Pri vydávaní kódu je to tiež zložitejšie, pretože by ste museli pre každé zariadenie znova skompilovať kód s aktualizovaným kľúčom. Lepšie je načítať tento kľúč z hardvérového bezpečnostného modulu – čipu v zariadení IoT, ktorý uchováva zašifrované hodnoty, ktoré môže čítať váš kód.
 >
-> Pri učení sa o IoT je často jednoduchšie vložiť kľúč priamo do kódu, ako ste to urobili v predchádzajúcej lekcii, ale musíte zabezpečiť, aby tento kľúč nebol verejne dostupný v systémoch na správu zdrojového kódu.
+> Pri učení sa o IoT je často jednoduchšie vložiť kľúč do kódu, ako ste to urobili v predchádzajúcej lekcii, ale musíte zabezpečiť, aby sa tento kľúč nedostal do verejného systému správy zdrojového kódu.
 
-Zariadenia majú 2 kľúče a 2 zodpovedajúce reťazce pripojenia. To umožňuje rotáciu kľúčov – teda prechod z jedného kľúča na druhý, ak by bol prvý kompromitovaný, a následnú regeneráciu prvého kľúča.
+Zariadenia majú 2 kľúče a 2 zodpovedajúce pripájacie reťazce. Vďaka tomu môžete kľúče striedať – teda prejsť z jedného kľúča na druhý, ak dôjde ku kompromitácii prvého, a prvý kľúč znova vygenerovať.
 
-### X.509 certifikáty
+### Certifikáty X.509
 
-Keď používate asymetrické šifrovanie s párom verejného/súkromného kľúča, musíte poskytnúť svoj verejný kľúč každému, kto vám chce poslať údaje. Problém je, ako môže príjemca vášho kľúča vedieť, že ide skutočne o váš verejný kľúč, a nie o niekoho, kto sa za vás vydáva? Namiesto poskytovania kľúča môžete poskytnúť svoj verejný kľúč v certifikáte, ktorý overila dôveryhodná tretia strana, nazývaná X.509 certifikát.
+Keď používate asymetrické šifrovanie s verejným/a súkromným párom kľúčov, musíte svoj verejný kľúč poskytnúť každému, kto vám chce poslať údaje. Problém je v tom, ako si môže príjemca vášho kľúča overiť, že ide skutočne o váš verejný kľúč, a nie o kľúč niekoho iného, kto sa za vás vydáva? Namiesto poskytnutia samotného kľúča môžete poskytnúť svoj verejný kľúč v certifikáte, ktorý overila dôveryhodná tretia strana. Takýto certifikát sa nazýva certifikát X.509.
 
-X.509 certifikáty sú digitálne dokumenty, ktoré obsahujú verejnú časť páru verejného/súkromného kľúča. Zvyčajne ich vydávajú dôveryhodné organizácie nazývané [Certifikačné autority](https://wikipedia.org/wiki/Certificate_authority) (CAs) a digitálne ich podpisujú, aby potvrdili, že kľúč je platný a pochádza od vás. Certifikátu dôverujete a veríte, že verejný kľúč pochádza od osoby, ktorú certifikát uvádza, pretože dôverujete certifikačnej autorite, podobne ako dôverujete pasu alebo vodičskému preukazu, pretože dôverujete krajine, ktorá ich vydala. Certifikáty stoja peniaze, takže si môžete vytvoriť aj „svojpomocne podpísaný“ certifikát, teda certifikát, ktorý si sami vytvoríte a podpíšete, na testovacie účely.
+Certifikáty X.509 sú digitálne dokumenty, ktoré obsahujú časť verejného kľúča z páru verejného/a súkromného kľúča. Zvyčajne ich vydáva jedna z viacerých dôveryhodných organizácií nazývaných [certifikačné autority](https://wikipedia.org/wiki/Certificate_authority) (CA), ktoré ich digitálne podpisujú, aby potvrdili, že kľúč je platný a patrí vám. Certifikátu dôverujete a veríte, že verejný kľúč patrí tomu, komu podľa certifikátu patrí, pretože dôverujete certifikačnej autorite – podobne ako dôverujete pasu alebo vodičskému preukazu, pretože dôverujete krajine, ktorá ho vydala. Certifikáty sú spoplatnené, preto si na účely testovania môžete certifikát aj sami podpísať, teda si ho vytvoriť a podpísať.
 
-> 💁 Nikdy by ste nemali používať svojpomocne podpísaný certifikát na produkčné vydanie.
+> 💁 Na produkčné vydanie nikdy nepoužívajte certifikát podpísaný vlastným podpisom.
 
-Tieto certifikáty obsahujú množstvo polí, vrátane informácií o tom, od koho pochádza verejný kľúč, podrobností o CA, ktorá ho vydala, ako dlho je platný, a samotného verejného kľúča. Pred použitím certifikátu je dobrým zvykom overiť ho kontrolou, či bol podpísaný pôvodnou CA.
+Tieto certifikáty obsahujú viacero polí vrátane informácie o tom, komu patrí verejný kľúč, údajov o certifikačnej autorite, ktorá ho vydala, doby jeho platnosti a samotného verejného kľúča. Pred použitím certifikátu sa odporúča overiť ho kontrolou, či ho podpísala pôvodná certifikačná autorita.
 
-✅ Kompletný zoznam polí v certifikáte si môžete prečítať v [Microsoft tutoriáli o pochopení X.509 verejných kľúčových certifikátov](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields).
+✅ Úplný zoznam polí v certifikáte nájdete v návode [Microsoft Understanding X.509 Public Key Certificates](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
 
-Pri používaní X.509 certifikátov budú mať odosielateľ aj príjemca svoje vlastné verejné a súkromné kľúče, ako aj X.509 certifikáty obsahujúce verejný kľúč. Následne si vymenia X.509 certifikáty a používajú verejné kľúče na šifrovanie údajov, ktoré posielajú, a svoje súkromné kľúče na dešifrovanie údajov, ktoré prijímajú.
+Pri používaní certifikátov X.509 majú odosielateľ aj príjemca vlastné verejné a súkromné kľúče a obaja majú aj certifikáty X.509 obsahujúce verejný kľúč. Certifikáty X.509 si potom nejakým spôsobom vymenia, na šifrovanie odosielaných údajov používajú verejné kľúče druhej strany a na dešifrovanie prijatých údajov vlastný súkromný kľúč.
 
-![Namiesto zdieľania verejného kľúča môžete zdieľať certifikát. Používateľ certifikátu môže overiť, že pochádza od vás, kontrolou u certifikačnej autority, ktorá ho podpísala.](../../../../../translated_images/sk/send-message-certificate.9cc576ac1e46b76e.webp)
+![Namiesto zdieľania verejného kľúča môžete zdieľať certifikát. Používateľ certifikátu si môže overiť, že pochádza od vás, a to overením u certifikačnej autority, ktorá ho podpísala.](../../../../../translated_images/sk/send-message-certificate.9cc576ac1e46b76e.webp)
 
-Jednou z veľkých výhod používania X.509 certifikátov je, že ich možno zdieľať medzi zariadeniami. Môžete vytvoriť jeden certifikát, nahrať ho do IoT Hubu a používať ho pre všetky vaše zariadenia. Každé zariadenie potom potrebuje poznať iba súkromný kľúč na dešifrovanie správ, ktoré prijíma z IoT Hubu.
+Veľkou výhodou certifikátov X.509 je, že ich možno zdieľať medzi zariadeniami. Môžete vytvoriť jeden certifikát, nahrať ho do IoT Hubu a používať ho pre všetky svoje zariadenia. Každé zariadenie potom potrebuje poznať iba súkromný kľúč na dešifrovanie správ, ktoré prijíma z IoT Hubu.
 
-Certifikát, ktorý vaše zariadenie používa na šifrovanie správ odosielaných do IoT Hubu, je publikovaný spoločnosťou Microsoft. Ide o rovnaký certifikát, ktorý používa mnoho služieb Azure, a niekedy je zabudovaný do SDK.
+Certifikát, ktorý vaše zariadenie používa na šifrovanie správ odosielaných do IoT Hubu, vydáva spoločnosť Microsoft. Ide o ten istý certifikát, ktorý používajú mnohé služby Azure a ktorý je niekedy súčasťou súprav SDK.
 
-> 💁 Pamätajte, že verejný kľúč je práve to – verejný. Verejný kľúč Azure možno použiť iba na šifrovanie údajov odosielaných do Azure, nie na ich dešifrovanie, takže ho možno zdieľať kdekoľvek, vrátane zdrojového kódu. Napríklad ho môžete vidieť v [zdrojovom kóde Azure IoT C SDK](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
+> 💁 Nezabudnite, že verejný kľúč je jednoducho verejný. Verejný kľúč Azure možno použiť iba na šifrovanie údajov odosielaných do Azure, nie na ich dešifrovanie, takže ho možno zdieľať všade vrátane zdrojového kódu. Nájdete ho napríklad v zdrojovom kóde [Azure IoT C SDK](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
 
-✅ Existuje veľa žargónu spojeného s X.509 certifikátmi. Definície niektorých pojmov, na ktoré môžete naraziť, si môžete prečítať v [Sprievodcovi žargónom X.509 certifikátov pre laikov](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn).
+✅ V súvislosti s certifikátmi X.509 sa používa veľa odborných výrazov. Definície niektorých pojmov, s ktorými sa môžete stretnúť, nájdete v [Laickom sprievodcovi odbornými výrazmi týkajúcimi sa certifikátov X.509](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
 
-## Generovanie a používanie X.509 certifikátu
+## Vygenerovanie a používanie certifikátu X.509
 
-Kroky na generovanie X.509 certifikátu sú:
+Postup generovania certifikátu X.509:
 
-1. Vytvorte pár verejného/súkromného kľúča. Jedným z najpoužívanejších algoritmov na generovanie páru verejného/súkromného kľúča je [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem)) (RSA).
+1. Vytvorte pár verejného/a súkromného kľúča. Jeden z najpoužívanejších algoritmov na generovanie páru verejného/a súkromného kľúča sa nazýva [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
 
-2. Predložte verejný kľúč s pridruženými údajmi na podpis, buď CA, alebo svojpomocne podpísaný.
+1. Odošlite verejný kľúč so súvisiacimi údajmi na podpis, ktorý vykoná certifikačná autorita, alebo ho podpíšte sami.
 
-Azure CLI obsahuje príkazy na vytvorenie novej identity zariadenia v IoT Hub a automatické generovanie páru verejného/súkromného kľúča a vytvorenie svojpomocne podpísaného certifikátu.
+Azure CLI obsahuje príkazy na vytvorenie novej identity zariadenia v IoT Hub a automatické vygenerovanie páru verejného/a súkromného kľúča a vytvorenie certifikátu podpísaného vlastným podpisom.
 
-> 💁 Ak chcete vidieť kroky podrobne, namiesto použitia Azure CLI, môžete si ich pozrieť v [návode na používanie OpenSSL na vytvorenie svojpomocne podpísaných certifikátov v dokumentácii Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn).
+> 💁 Ak si chcete pozrieť podrobný postup namiesto použitia Azure CLI, nájdete ho v návode [Používanie OpenSSL na vytváranie certifikátov podpísaných vlastným podpisom v dokumentácii Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
 
-### Úloha – vytvorte identitu zariadenia pomocou X.509 certifikátu
+### Úloha – vytvorenie identity zariadenia pomocou certifikátu X.509
 
-1. Spustite nasledujúci príkaz na registráciu novej identity zariadenia, automaticky generujúc kľúče a certifikáty:
+1. Spustením nasledujúceho príkazu zaregistrujete novú identitu zariadenia a automaticky vygenerujete kľúče a certifikáty:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor-x509 \
@@ -185,48 +191,50 @@ Azure CLI obsahuje príkazy na vytvorenie novej identity zariadenia v IoT Hub a 
                                       --hub-name <hub_name>
     ```
 
-    Nahraďte `<hub_name>` názvom, ktorý ste použili pre váš IoT Hub.
+    Nahraďte `<hub_name>` názvom, ktorý ste použili pre svoj IoT Hub.
 
-    Tento príkaz vytvorí zariadenie s ID `soil-moisture-sensor-x509`, aby sa odlíšilo od identity zariadenia, ktorú ste vytvorili v predchádzajúcej lekcii. Tento príkaz tiež vytvorí 2 súbory v aktuálnom adresári:
+    This will create a device with an ID of `soil-moisture-sensor-x509` to distinguish from the device identity you created in the last lesson. This command will also create 2 files in the current directory:
 
-    * `soil-moisture-sensor-x509-key.pem` – tento súbor obsahuje súkromný kľúč zariadenia.
-    * `soil-moisture-sensor-x509-cert.pem` – toto je súbor X.509 certifikátu zariadenia.
+    * `soil-moisture-sensor-x509-key.pem` - this file contains the private key for the device.
+    * `soil-moisture-sensor-x509-cert.pem` - this is the X.509 certificate file for the device.
 
-    Tieto súbory uchovávajte v bezpečí! Súbor so súkromným kľúčom by nemal byť verejne dostupný v systémoch na správu zdrojového kódu.
+    Keep these files safe! The private key file should not be checked into public source code control.
 
-### Úloha – použite X.509 certifikát vo vašom zariadení
+### Úloha – použitie certifikátu X.509 v kóde zariadenia
 
-Prejdite si príslušného sprievodcu na pripojenie vášho IoT zariadenia ku cloudu pomocou X.509 certifikátu:
+Podľa príslušného návodu pripojte zariadenie IoT ku cloudu pomocou certifikátu X.509:
 
-* [Arduino - Wio Terminal](wio-terminal-x509.md)
-* [Jednodoskový počítač - Raspberry Pi/Virtual IoT device](single-board-computer-x509.md)
+* [Arduino – Wio Terminal](wio-terminal-x509.md)
+* [Jednodoskový počítač – Raspberry Pi/Virtuálne zariadenie IoT](single-board-computer-x509.md)
 
 ---
 
 ## 🚀 Výzva
 
-Existuje viacero spôsobov, ako vytvárať, spravovať a mazať služby Azure, ako sú Resource Groups a IoT Huby. Jedným zo spôsobov je [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) – webové rozhranie, ktoré vám poskytuje GUI na správu vašich Azure služieb.
+Existuje viacero spôsobov, ako vytvárať, spravovať a odstraňovať služby Azure, napríklad skupiny prostriedkov a IoT Huby. Jedným zo spôsobov je [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) – webové rozhranie s grafickým používateľským rozhraním na správu služieb Azure.
 
-Navštívte [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) a preskúmajte portál. Skúste vytvoriť IoT Hub pomocou portálu a potom ho odstrániť.
+Prejdite na stránku [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) a preskúmajte portál. Skúste pomocou neho vytvoriť IoT Hub a potom ho odstrániť.
 
-**Tip** – pri vytváraní služieb cez portál nemusíte vytvárať Resource Group vopred, môžete ju vytvoriť počas vytvárania služby. Uistite sa, že ju po dokončení odstránite!
+**Tip** – pri vytváraní služieb cez portál nemusíte vopred vytvoriť skupinu prostriedkov; môžete ju vytvoriť počas vytvárania služby. Po dokončení ju nezabudnite odstrániť.!
 
-Na portáli Azure nájdete množstvo dokumentácie, tutoriálov a sprievodcov v [dokumentácii Azure portálu](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
+Množstvo dokumentácie, návodov a príručiek k Azure Portal nájdete v [dokumentácii k Azure Portal](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
 
-## Kvíz po prednáške
+## Kvíz po lekcii
 
-[Kvíz po prednáške](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
+[Kvíz po lekcii](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
 
-## Prehľad a samoštúdium
+## Opakovanie a samostatné štúdium
 
-* Prečítajte si o histórii kryptografie na [stránke História kryptografie na Wikipédii](https://wikipedia.org/wiki/History_of_cryptography).
-* Prečítajte si o X.509 certifikátoch na [stránke X.509 na Wikipédii](https://wikipedia.org/wiki/X.509).
+* Prečítajte si o histórii kryptografie na stránke [Dejiny kryptografie na Wikipédii](https://wikipedia.org/wiki/History_of_cryptography).
+* Prečítajte si o certifikátoch X.509 na stránke [X.509 na Wikipédii](https://wikipedia.org/wiki/X.509).
 
 ## Zadanie
 
-[Postavte nové IoT zariadenie](assignment.md)
+[Vytvorte nové zariadenie IoT](assignment.md)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

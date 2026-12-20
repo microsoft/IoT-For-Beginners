@@ -1,104 +1,104 @@
-# Meranie teploty - Virtuálny IoT hardvér
+# Meranie teploty – virtuálny hardvér IoT
 
-V tejto časti lekcie pridáte teplotný senzor k vášmu virtuálnemu IoT zariadeniu.
+V tejto časti lekcie pridáte do svojho virtuálneho zariadenia IoT snímač teploty.
 
 ## Virtuálny hardvér
 
-Virtuálne IoT zariadenie bude používať simulovaný Grove Digital Humidity and Temperature senzor. To umožňuje, aby tento lab zostal rovnaký ako pri použití Raspberry Pi s fyzickým Grove DHT11 senzorom.
+Virtuálne zariadenie IoT bude používať simulovaný snímač vlhkosti a teploty Grove Digital. Vďaka tomu bude toto laboratórne cvičenie rovnaké ako pri použití Raspberry Pi s fyzickým snímačom Grove DHT11.
 
-Senzor kombinuje **teplotný senzor** s **senzorom vlhkosti**, ale v tomto labu sa zameriate iba na komponent teplotného senzora. Vo fyzickom IoT zariadení by teplotný senzor bol [termistor](https://wikipedia.org/wiki/Thermistor), ktorý meria teplotu na základe zmeny odporu pri zmene teploty. Teplotné senzory sú zvyčajne digitálne senzory, ktoré interne konvertujú nameraný odpor na teplotu v stupňoch Celzia (alebo Kelvina, alebo Fahrenheita).
+Snímač kombinuje **snímač teploty** so **snímačom vlhkosti**, ale v tomto cvičení vás zaujíma iba jeho súčasť na meranie teploty. Vo fyzickom zariadení IoT by snímač teploty tvoril [termistor](https://wikipedia.org/wiki/Thermistor) ktorý meria teplotu zaznamenávaním zmeny odporu pri zmene teploty. Snímače teploty sú zvyčajne digitálne snímače, ktoré interne prevádzajú nameraný odpor na teplotu v stupňoch Celzia (alebo Kelvina či Fahrenheita).
 
-### Pridanie senzorov do CounterFit
+### Pridanie snímačov do CounterFit
 
-Na použitie virtuálneho senzora vlhkosti a teploty je potrebné pridať tieto dva senzory do aplikácie CounterFit.
+Ak chcete používať virtuálny snímač vlhkosti a teploty, musíte do aplikácie CounterFit pridať oba snímače
 
-#### Úloha - pridanie senzorov do CounterFit
+#### Úloha – pridanie snímačov do CounterFit
 
-Pridajte senzory vlhkosti a teploty do aplikácie CounterFit.
+Pridajte snímače vlhkosti a teploty do aplikácie CounterFit.
 
-1. Vytvorte novú Python aplikáciu na vašom počítači v priečinku `temperature-sensor` s jediným súborom nazvaným `app.py` a Python virtuálnym prostredím, a pridajte CounterFit pip balíčky.
+1. Vytvorte v počítači novú aplikáciu Python v priečinku s názvom `temperature-sensor` s jediným súborom s názvom `app.py` a virtuálnym prostredím Pythonu a pridajte balíky CounterFit pip.
 
-    > ⚠️ Môžete sa odvolať na [pokyny na vytvorenie a nastavenie CounterFit Python projektu v lekcii 1, ak je to potrebné](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ V prípade potreby si môžete pozrieť [pokyny na vytvorenie a nastavenie projektu CounterFit Python v lekcii 1](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Nainštalujte ďalší Pip balíček na inštaláciu CounterFit shim pre DHT11 senzor. Uistite sa, že inštalujete z terminálu s aktivovaným virtuálnym prostredím.
+1. Nainštalujte ďalší balík Pip, ktorým pridáte shim CounterFit pre snímač DHT11. Inštaláciu spustite v termináli s aktivovaným virtuálnym prostredím.
 
     ```sh
     pip install counterfit-shims-seeed-python-dht
     ```
 
-1. Uistite sa, že webová aplikácia CounterFit je spustená.
+1. Skontrolujte, či je webová aplikácia CounterFit spustená
 
-1. Vytvorte senzor vlhkosti:
+1. Vytvorte snímač vlhkosti:
 
-    1. V poli *Create sensor* v paneli *Sensors* rozbaľte pole *Sensor type* a vyberte *Humidity*.
+    1. V poli *Create sensor* na paneli *Sensors* rozbaľte pole *Sensor type* a vyberte možnosť *Humidity*.
 
-    1. Nechajte *Units* nastavené na *Percentage*.
+    1. Ponechajte nastavenie *Units* na hodnote *Percentage*
 
-    1. Uistite sa, že *Pin* je nastavený na *5*.
+    1. Skontrolujte, či je *Pin* nastavený na hodnotu *5*
 
-    1. Kliknite na tlačidlo **Add**, aby ste vytvorili senzor vlhkosti na pine 5.
+    1. Vyberte tlačidlo **Add** a vytvorte snímač vlhkosti na pine 5
 
-    ![Nastavenia senzora vlhkosti](../../../../../translated_images/sk/counterfit-create-humidity-sensor.2750e27b6f30e09c.webp)
+    ![Nastavenia snímača vlhkosti](../../../../../translated_images/sk/counterfit-create-humidity-sensor.2750e27b6f30e09c.webp)
 
-    Senzor vlhkosti bude vytvorený a zobrazí sa v zozname senzorov.
+    Snímač vlhkosti sa vytvorí a zobrazí v zozname snímačov.
 
-    ![Vytvorený senzor vlhkosti](../../../../../translated_images/sk/counterfit-humidity-sensor.7b12f7f339e430cb.webp)
+    ![Vytvorený snímač vlhkosti](../../../../../translated_images/sk/counterfit-humidity-sensor.7b12f7f339e430cb.webp)
 
-1. Vytvorte teplotný senzor:
+1. Vytvorte snímač teploty:
 
-    1. V poli *Create sensor* v paneli *Sensors* rozbaľte pole *Sensor type* a vyberte *Temperature*.
+    1. V poli *Create sensor* na paneli *Sensors* rozbaľte pole *Sensor type* a vyberte možnosť *Temperature*.
 
-    1. Nechajte *Units* nastavené na *Celsius*.
+    1. Ponechajte nastavenie *Units* na hodnote *Celsius*
 
-    1. Uistite sa, že *Pin* je nastavený na *6*.
+    1. Skontrolujte, či je *Pin* nastavený na hodnotu *6*
 
-    1. Kliknite na tlačidlo **Add**, aby ste vytvorili teplotný senzor na pine 6.
+    1. Vyberte tlačidlo **Add** a vytvorte snímač teploty na pine 6
 
-    ![Nastavenia teplotného senzora](../../../../../translated_images/sk/counterfit-create-temperature-sensor.199350ed34f7343d.webp)
+    ![Nastavenia snímača teploty](../../../../../translated_images/sk/counterfit-create-temperature-sensor.199350ed34f7343d.webp)
 
-    Teplotný senzor bude vytvorený a zobrazí sa v zozname senzorov.
+    Snímač teploty sa vytvorí a zobrazí v zozname snímačov.
 
-    ![Vytvorený teplotný senzor](../../../../../translated_images/sk/counterfit-temperature-sensor.f0560236c96a9016.webp)
+    ![Vytvorený snímač teploty](../../../../../translated_images/sk/counterfit-temperature-sensor.f0560236c96a9016.webp)
 
-## Naprogramovanie aplikácie teplotného senzora
+## Napíšte program pre aplikáciu snímača teploty
 
-Aplikácia teplotného senzora môže byť teraz naprogramovaná pomocou senzorov CounterFit.
+Teraz môžete aplikáciu snímača teploty naprogramovať pomocou snímačov CounterFit.
 
-### Úloha - naprogramovanie aplikácie teplotného senzora
+### Úloha – naprogramovanie aplikácie snímača teploty
 
-Naprogramujte aplikáciu teplotného senzora.
+Naprogramujte aplikáciu snímača teploty.
 
-1. Uistite sa, že aplikácia `temperature-sensor` je otvorená vo VS Code.
+1. Uistite sa, že je aplikácia `temperature-sensor` otvorená vo VS Code
 
-1. Otvorte súbor `app.py`.
+1. Otvorte súbor `app.py` file
 
-1. Pridajte nasledujúci kód na začiatok súboru `app.py`, aby ste pripojili aplikáciu k CounterFit:
+1. Na začiatok súboru `app.py` pridajte nasledujúci kód, ktorý pripojí aplikáciu k CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Pridajte nasledujúci kód do súboru `app.py`, aby ste importovali potrebné knižnice:
+1. Do súboru `app.py` pridajte nasledujúci kód, ktorý importuje požadované knižnice:
 
     ```python
     import time
     from counterfit_shims_seeed_python_dht import DHT
     ```
 
-    Príkaz `from seeed_dht import DHT` importuje triedu `DHT` na interakciu s virtuálnym Grove teplotným senzorom pomocou shim z modulu `counterfit_shims_seeed_python_dht`.
+    Príkaz `from seeed_dht import DHT` importuje `DHT` triedu snímača, ktorá umožňuje pracovať s virtuálnym snímačom teploty Grove pomocou shimu z modulu `counterfit_shims_seeed_python_dht` .
 
-1. Pridajte nasledujúci kód po vyššie uvedenom kóde na vytvorenie inštancie triedy, ktorá spravuje virtuálny senzor vlhkosti a teploty:
+1. Za kód uvedený vyššie pridajte nasledujúci kód, ktorý vytvorí inštanciu triedy spravujúcej virtuálny snímač vlhkosti a teploty:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    Toto deklaruje inštanciu triedy `DHT`, ktorá spravuje virtuálny **D**igital **H**umidity a **T**emperature senzor. Prvý parameter informuje kód, že používaný senzor je virtuálny *DHT11* senzor. Druhý parameter informuje kód, že senzor je pripojený k portu `5`.
+    Týmto sa deklaruje inštancia triedy `DHT` ktorá spravuje virtuálny snímač **D**igital **H**umidity and **T**emperature. Prvý parameter určuje, že použitý snímač je virtuálny snímač *DHT11* . Druhý parameter určuje, že snímač je pripojený k portu `5`.
 
-    > 💁 CounterFit simuluje tento kombinovaný senzor vlhkosti a teploty pripojením k 2 senzorom, senzor vlhkosti na pine uvedenom pri vytvorení triedy `DHT` a teplotný senzor, ktorý beží na nasledujúcom pine. Ak je senzor vlhkosti na pine 5, shim očakáva teplotný senzor na pine 6.
+    > 💁 CounterFit simulates this combined humidity and temperature sensor by connecting to 2 sensors, a humidity sensor on the pin given when the `DHT` class is created, and a temperature sensor that runs on the next pin. If the humidity sensor is on pin 5, the shim expects the temperatures sensor to be on pin 6.
 
-1. Pridajte nekonečnú slučku po vyššie uvedenom kóde na získanie hodnoty teplotného senzora a jej výpis do konzoly:
+1. Za kód uvedený vyššie pridajte nekonečnú slučku, ktorá bude zisťovať hodnotu zo snímača teploty a vypisovať ju do konzoly:
 
     ```python
     while True:
@@ -106,27 +106,27 @@ Naprogramujte aplikáciu teplotného senzora.
         print(f'Temperature {temp}°C')
     ```
 
-    Volanie `sensor.read()` vráti dvojicu hodnôt vlhkosti a teploty. Potrebujete iba hodnotu teploty, takže vlhkosť je ignorovaná. Hodnota teploty je potom vypísaná do konzoly.
+    Volanie `sensor.read()` vracia n-ticu s hodnotami vlhkosti a teploty. Potrebujete iba hodnotu teploty, preto hodnotu vlhkosti ignorujte. Potom sa hodnota teploty vypíše do konzoly.
 
-1. Pridajte krátku pauzu desať sekúnd na koniec `loop`, pretože úrovne teploty nie je potrebné kontrolovať nepretržite. Pauza znižuje spotrebu energie zariadenia.
+1. Na koniec príkazu `loop` pridajte krátke desaťsekundové pozastavenie, pretože teplotu netreba kontrolovať nepretržite. Pozastavenie znižuje spotrebu energie zariadenia.
 
     ```python
     time.sleep(10)
     ```
 
-1. Z terminálu VS Code s aktivovaným virtuálnym prostredím spustite nasledujúci príkaz na spustenie vašej Python aplikácie:
+1. Spustením nasledujúceho príkazu v termináli VS Code s aktivovaným virtuálnym prostredím spustite aplikáciu Python:
 
     ```sh
     python app.py
     ```
 
-1. V aplikácii CounterFit zmeňte hodnotu teplotného senzora, ktorú aplikácia prečíta. Môžete to urobiť jedným z dvoch spôsobov:
+1. V aplikácii CounterFit zmeňte hodnotu snímača teploty, ktorú bude aplikácia načítavať. Môžete to urobiť jedným z dvoch spôsobov:
 
-    * Zadajte číslo do poľa *Value* pre teplotný senzor a potom kliknite na tlačidlo **Set**. Číslo, ktoré zadáte, bude hodnota vrátená senzorom.
+    * Zadajte číslo do poľa *Value* pri snímači teploty a potom vyberte tlačidlo **Set** . Zadané číslo bude hodnota vrátená snímačom.
 
-    * Zaškrtnite políčko *Random* a zadajte hodnoty *Min* a *Max*, potom kliknite na tlačidlo **Set**. Pri každom čítaní hodnoty senzorom sa vráti náhodné číslo medzi *Min* a *Max*.
+    * Začiarknite políčko *Random* a zadajte hodnoty *Min* a *Max* , potom vyberte tlačidlo **Set** . Pri každom načítaní hodnoty zo snímača sa načíta náhodné číslo z rozsahu medzi hodnotami *Min* a *Max*.
 
-    Mali by ste vidieť hodnoty, ktoré ste nastavili, zobrazujúce sa v konzole. Zmeňte *Value* alebo nastavenia *Random*, aby ste videli zmenu hodnoty.
+    V konzole by sa mali zobrazovať nastavené hodnoty. Zmeňte nastavenia *Value* alebo *Random* a sledujte, ako sa hodnota mení.
 
     ```output
     (.venv) ➜  temperature-sensor python app.py
@@ -135,11 +135,13 @@ Naprogramujte aplikáciu teplotného senzora.
     Temperature 25.17°C
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device).
+> 💁 Tento kód nájdete v priečinku [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device) .
 
-😀 Vaša aplikácia teplotného senzora bola úspešná!
+😀 Program snímača teploty úspešne funguje!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

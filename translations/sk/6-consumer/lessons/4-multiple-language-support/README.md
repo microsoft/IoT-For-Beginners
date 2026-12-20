@@ -2,99 +2,99 @@
 
 ![Prehľad tejto lekcie vo forme sketchnote](../../../../../translated_images/sk/lesson-24.4246968ed058510a.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknite na obrázok pre väčšiu verziu.
+> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázok zobrazíte väčšiu verziu.
 
-Toto video poskytuje prehľad o službách Azure pre spracovanie reči, pokrývajúc prevod reči na text a textu na reč z predchádzajúcich lekcií, ako aj preklad reči, čo je téma tejto lekcie:
+Toto video poskytuje prehľad služieb Azure Speech. Zahŕňa prevod reči na text a textu na reč z predchádzajúcich lekcií, ako aj preklad reči, ktorému sa venuje táto lekcia:
 
-[![Rozpoznávanie reči s niekoľkými riadkami Pythonu z Microsoft Build 2020](https://img.youtube.com/vi/h6xbpMPSGEA/0.jpg)](https://www.youtube.com/watch?v=h6xbpMPSGEA)
+[![Rozpoznávanie reči pomocou niekoľkých riadkov Pythonu z Microsoft Build 2020](https://img.youtube.com/vi/h6xbpMPSGEA/0.jpg)](https://www.youtube.com/watch?v=h6xbpMPSGEA)
 
-> 🎥 Kliknite na obrázok vyššie pre prehratie videa
+> 🎥 Kliknutím na obrázok vyššie si pozriete video
 
-## Kvíz pred prednáškou
+## Kvíz pred lekciou
 
-[Kvíz pred prednáškou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/47)
+[Kvíz pred lekciou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/47)
 
 ## Úvod
 
-V posledných troch lekciách ste sa naučili, ako prevádzať reč na text, porozumieť jazyku a prevádzať text na reč, všetko s využitím umelej inteligencie. Ďalšou oblasťou ľudskej komunikácie, kde môže AI pomôcť, je preklad jazykov – prevod z jedného jazyka do druhého, napríklad z angličtiny do francúzštiny.
+V posledných 3 lekciách ste sa naučili, ako pomocou umelej inteligencie prevádzať reč na text, porozumieť jazyku a prevádzať text na reč. Ďalšou oblasťou ľudskej komunikácie, v ktorej môže pomôcť umelá inteligencia, je preklad jazykov – prevod z jedného jazyka do druhého, napríklad z angličtiny do francúzštiny.
 
-V tejto lekcii sa naučíte, ako používať AI na preklad textu, čo umožní vášmu inteligentnému časovaču komunikovať s používateľmi vo viacerých jazykoch.
+V tejto lekcii sa naučíte používať umelú inteligenciu na preklad textu, vďaka čomu bude váš inteligentný časovač komunikovať s používateľmi vo viacerých jazykoch.
 
-V tejto lekcii sa budeme venovať:
+V tejto lekcii sa budeme venovať týmto témam:
 
-* [Prekladu textu](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Prekladateľským službám](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Vytvoreniu prekladateľského zdroja](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Podpore viacerých jazykov v aplikáciách pomocou prekladov](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Prekladu textu pomocou AI služby](../../../../../6-consumer/lessons/4-multiple-language-support)
+* [Preklad textu](#translate-text)
+* [Prekladateľské služby](#translation-services)
+* [Vytvorenie prostriedku Translator](#create-a-translator-resource)
+* [Podpora viacerých jazykov v aplikáciách pomocou prekladov](#support-multiple-languages-in-applications-with-translations)
+* [Preklad textu pomocou služby umelej inteligencie](#translate-text-using-an-ai-service)
 
-> 🗑 Toto je posledná lekcia v tomto projekte, takže po dokončení tejto lekcie a zadania nezabudnite vyčistiť svoje cloudové služby. Budete ich potrebovať na dokončenie zadania, takže sa uistite, že ho najprv dokončíte.
+> 🗑 Toto je posledná lekcia v tomto projekte, takže po jej dokončení a vypracovaní zadania nezabudnite odstrániť svoje cloudové služby. Tieto služby budete potrebovať na dokončenie zadania, preto ho najprv dokončite.
 >
-> Ak potrebujete pokyny, pozrite si [sprievodcu vyčistením projektu](../../../clean-up.md).
+> V prípade potreby si pozrite [príručku na vyčistenie projektu](../../../clean-up.md) s pokynmi, ako to urobiť.
 
 ## Preklad textu
 
-Preklad textu je problém informatiky, ktorý sa skúma už viac ako 70 rokov, a až vďaka pokrokom v AI a výpočtovom výkone sa blíži k riešeniu, ktoré je takmer rovnako dobré ako ľudskí prekladatelia.
+Preklad textu je problém informatiky, ktorému sa výskumníci venujú už viac ako 70 rokov. Až teraz sa ho vďaka pokroku v oblasti umelej inteligencie a výpočtového výkonu darí riešiť tak dobre, že preklady sú takmer rovnako kvalitné ako tie od ľudských prekladateľov.
 
-> 💁 Pôvod tohto problému možno vystopovať ešte ďalej, až k [Al-Kindímu](https://wikipedia.org/wiki/Al-Kindi), arabskému kryptografovi z 9. storočia, ktorý vyvinul techniky pre preklad jazykov.
+> 💁 Jeho počiatky siahajú ešte ďalej do minulosti, až k [Al-Kindimu](https://wikipedia.org/wiki/Al-Kindi), arabskému kryptografovi z 9. storočia, ktorý vyvinul techniky jazykového prekladu
 
-### Strojové preklady
+### Strojový preklad
 
-Preklad textu začal ako technológia známa ako strojový preklad (Machine Translation, MT), ktorá dokáže prekladať medzi rôznymi jazykovými pármi. MT funguje nahrádzaním slov v jednom jazyku inými slovami, pričom používa techniky na výber správnych spôsobov prekladu fráz alebo častí viet, keď jednoduchý preklad slovo za slovom nedáva zmysel.
+Preklad textu sa začal ako technológia známa pod názvom strojový preklad (MT), ktorá dokáže prekladať medzi rôznymi jazykovými dvojicami. Strojový preklad funguje tak, že slová v jednom jazyku nahrádza slovami v inom jazyku a používa techniky na výber správneho spôsobu prekladu fráz alebo častí viet v prípadoch, keď doslovný preklad nedáva zmysel.
 
-> 🎓 Keď prekladatelia podporujú preklad medzi jedným jazykom a druhým, tieto sa nazývajú *jazykové páry*. Rôzne nástroje podporujú rôzne jazykové páry, a tieto nemusia byť kompletné. Napríklad prekladateľ môže podporovať angličtinu do španielčiny ako jazykový pár a španielčinu do taliančiny ako jazykový pár, ale nie angličtinu do taliančiny.
+> 🎓 Keď prekladatelia podporujú preklad z jedného jazyka do druhého, hovoríme o *jazykových dvojiciach*. Rôzne nástroje podporujú rôzne jazykové dvojice a ich ponuka nemusí byť úplná. Prekladač môže napríklad podporovať jazykovú dvojicu angličtina – španielčina a španielčina – taliančina, ale nie angličtina – taliančina.
 
-Napríklad preklad „Hello world“ z angličtiny do francúzštiny možno vykonať nahradením – „Bonjour“ za „Hello“ a „le monde“ za „world“, čo vedie k správnemu prekladu „Bonjour le monde“.
+Napríklad vetu „Hello world“ možno preložiť z angličtiny do francúzštiny nahradením slova „Hello“ slovom „Bonjour“ a slova „world“ slovami „le monde“. Výsledkom je správny preklad „Bonjour le monde“.
 
-Nahrádzanie však nefunguje, keď rôzne jazyky používajú odlišné spôsoby vyjadrenia tej istej veci. Napríklad anglická veta „My name is Jim“ sa prekladá do francúzštiny ako „Je m'appelle Jim“ – doslova „Volám sa Jim“. „Je“ je francúzske „ja“, „moi“ je „mňa“, ale je spojené so slovesom, pretože začína samohláskou, takže sa stáva „m'“, „appelle“ znamená volať a „Jim“ sa neprekladá, pretože je to meno, a nie slovo, ktoré možno preložiť. Problémom sa stáva aj poradie slov – jednoduché nahradenie „Je m'appelle Jim“ sa stáva „I myself call Jim“, s odlišným poradím slov ako v angličtine.
+Nahrádzanie slov nefunguje, keď sa v rôznych jazykoch tá istá vec vyjadruje rôznymi spôsobmi. Napríklad anglická veta „My name is Jim“ sa do francúzštiny prekladá ako „Je m'appelle Jim“, čo doslova znamená „Volám sa Jim“. „Je“ znamená po francúzsky „ja“, „moi“ znamená „mňa“, no spája sa so slovesom, keďže sa začína samohláskou, a mení sa tak na „m'“. „Appelle“ znamená „volať“ a „Jim“ sa neprekladá, pretože ide o meno, nie o slovo, ktoré možno preložiť. Problémom je aj slovosled: jednoduchým nahradením slov vo vete „Je m'appelle Jim“ by vzniklo „Ja sa volám Jim“, čo má iný slovosled ako anglická veta.
 
-> 💁 Niektoré slová sa nikdy neprekladajú – moje meno je Jim bez ohľadu na to, aký jazyk sa použije na predstavenie. Pri preklade do jazykov, ktoré používajú odlišné abecedy alebo rôzne písmená pre rôzne zvuky, môžu byť slová *transliterované*, teda vybrané písmená alebo znaky, ktoré zodpovedajú zvuku daného slova.
+> 💁 Niektoré slová sa nikdy neprekladajú – moje meno je Jim bez ohľadu na to, v akom jazyku ma predstavíte. Pri preklade do jazykov, ktoré používajú iné abecedy alebo odlišné písmená pre jednotlivé hlásky, možno slová *transliterovať*, teda vybrať písmená alebo znaky, ktorých výslovnosť zodpovedá zvuku pôvodného slova.
 
-Idiómy sú tiež problémom pre preklad. Ide o frázy, ktoré majú chápaný význam odlišný od priamej interpretácie slov. Napríklad v angličtine idióm „I've got ants in my pants“ neznamená doslova, že máte mravce v oblečení, ale že ste nepokojní. Ak by ste to preložili do nemčiny, poslucháča by ste zmiatli, pretože nemecká verzia je „Ich habe Hummeln im Hintern“ (Mám čmeliaky v zadku).
+Problémom pri preklade sú aj idiomy. Ide o frázy, ktorých zaužívaný význam sa líši od doslovného výkladu jednotlivých slov. Anglický idiom „I've got ants in my pants“ napríklad doslova neznamená, že má niekto v oblečení mravce, ale že je nepokojný. Ak by ste ho preložili do nemčiny, poslucháča by ste zmiatli, pretože nemecká verzia znamená „Mám čmeliaky v zadku“.
 
-> 💁 Rôzne lokality pridávajú rôzne zložitosti. Pri idióme „ants in your pants“ v americkej angličtine „pants“ znamená vrchné oblečenie, v britskej angličtine „pants“ znamená spodnú bielizeň.
+> 💁 Preklad komplikujú aj rozdiely medzi regiónmi. V americkej angličtine slovo „pants“ v idiome „ants in your pants“ označuje nohavice, zatiaľ čo v britskej angličtine označuje spodnú bielizeň.
 
-✅ Ak hovoríte viacerými jazykmi, zamyslite sa nad niektorými frázami, ktoré sa nedajú priamo preložiť.
+✅ Ak hovoríte viacerými jazykmi, skúste si spomenúť na frázy, ktoré sa nedajú preložiť doslovne
 
-Systémy strojového prekladu sa spoliehajú na veľké databázy pravidiel, ktoré popisujú, ako prekladať určité frázy a idiómy, spolu so štatistickými metódami na výber vhodných prekladov z možných možností. Tieto štatistické metódy využívajú obrovské databázy diel preložených ľuďmi do viacerých jazykov na výber najpravdepodobnejšieho prekladu, techniku nazývanú *štatistický strojový preklad*. Mnohé z nich používajú medzireprezentácie jazyka, čo umožňuje preklad z jedného jazyka do medzireprezentácie a potom z medzireprezentácie do iného jazyka. Týmto spôsobom pridanie ďalších jazykov zahŕňa preklady do a z medzireprezentácie, nie do a zo všetkých ostatných jazykov.
+Systémy strojového prekladu sa opierajú o rozsiahle databázy pravidiel, ktoré opisujú, ako prekladať určité frázy a idiomy, a tiež o štatistické metódy, ktoré spomedzi možných možností vyberajú najvhodnejšie preklady. Tieto štatistické metódy využívajú rozsiahle databázy textov, ktoré ľudia preložili do viacerých jazykov, a vyberajú najpravdepodobnejší preklad. Táto technika sa nazýva *štatistický strojový preklad*. Niektoré z týchto systémov používajú medzireprezentácie jazyka, vďaka ktorým sa jeden jazyk najprv preloží do medzijazyka a následne z neho do ďalšieho jazyka. Pridanie ďalších jazykov tak vyžaduje preklady do medzijazyka a z neho, nie preklady medzi všetkými ostatnými jazykmi.
 
-### Neurónové preklady
+### Neurónový preklad
 
-Neurónové preklady využívajú silu AI na preklad, zvyčajne prekladajú celé vety pomocou jedného modelu. Tieto modely sú trénované na obrovských dátových súboroch, ktoré boli preložené ľuďmi, ako sú webové stránky, knihy a dokumentácia OSN.
+Neurónový preklad využíva možnosti umelej inteligencie a zvyčajne prekladá celé vety pomocou jedného modelu. Tieto modely sa trénujú na rozsiahlych súboroch údajov, ktoré preložili ľudia, napríklad na webových stránkach, knihách a dokumentoch Organizácie Spojených národov.
 
-Modely neurónového prekladu sú zvyčajne menšie ako modely strojového prekladu, pretože nepotrebujú obrovské databázy fráz a idiómov. Moderné AI služby, ktoré poskytujú preklady, často kombinujú viaceré techniky, miešajúc štatistický strojový preklad a neurónový preklad.
+Modely neurónového prekladu bývajú menšie ako modely strojového prekladu, pretože nepotrebujú rozsiahle databázy fráz a idiomov. Moderné služby umelej inteligencie na preklad často kombinujú viaceré techniky vrátane štatistického strojového prekladu a neurónového prekladu.
 
-Neexistuje 1:1 preklad pre žiadny jazykový pár. Rôzne prekladové modely budú produkovať mierne odlišné výsledky v závislosti od údajov použitých na trénovanie modelu. Preklady nie sú vždy symetrické – ak preložíte vetu z jedného jazyka do druhého a potom späť do prvého jazyka, môžete vidieť mierne odlišnú vetu ako výsledok.
+Neexistuje presný preklad medzi žiadnou jazykovou dvojicou. Rôzne prekladové modely vytvoria mierne odlišné výsledky v závislosti od údajov použitých na ich trénovanie. Preklady nie sú vždy symetrické – ak preložíte vetu z jedného jazyka do druhého a potom späť do prvého, výsledná veta sa môže mierne líšiť od pôvodnej.
 
-✅ Vyskúšajte rôzne online prekladače, ako napríklad [Bing Translate](https://www.bing.com/translator), [Google Translate](https://translate.google.com) alebo aplikáciu Apple Translate. Porovnajte preložené verzie niekoľkých viet. Skúste tiež preložiť v jednom a potom preložiť späť v inom.
+✅ Vyskúšajte rôzne online prekladače, napríklad [Bing Translate](https://www.bing.com/translator), [Google Translate](https://translate.google.com), alebo aplikáciu Apple Translate. Porovnajte preklady niekoľkých viet. Skúste tiež vetu preložiť jedným prekladačom a potom ju preložiť späť pomocou iného.
 
 ## Prekladateľské služby
 
-Existuje množstvo AI služieb, ktoré môžete použiť vo svojich aplikáciách na preklad reči a textu.
+Existuje niekoľko služieb umelej inteligencie, ktoré môžete vo svojich aplikáciách použiť na preklad reči a textu.
 
-### Kognitívne služby – Služba reči
+### Služba Speech v rámci Cognitive Services
 
-![Logo služby reči](../../../../../translated_images/sk/azure-speech-logo.a1f08c4befb0159f.webp)
+![Logo služby Speech](../../../../../translated_images/sk/azure-speech-logo.a1f08c4befb0159f.webp)
 
-Služba reči, ktorú ste používali v predchádzajúcich lekciách, má schopnosti prekladu pre rozpoznávanie reči. Keď rozpoznávate reč, môžete požiadať nielen o text reči v rovnakom jazyku, ale aj v iných jazykoch.
+Služba Speech, ktorú ste používali v predchádzajúcich lekciách, dokáže prekladať rozpoznanú reč. Pri rozpoznávaní reči si môžete vyžiadať nielen text reči v rovnakom jazyku, ale aj v iných jazykoch.
 
-> 💁 Toto je dostupné iba prostredníctvom SDK služby reči, REST API nemá zabudované preklady.
+> 💁 Táto funkcia je dostupná iba v súprave Speech SDK; rozhranie REST API nemá preklad zabudovaný.
 
-### Kognitívne služby – Služba Translator
+### Služba Translator v rámci Cognitive Services
 
 ![Logo služby Translator](../../../../../translated_images/sk/azure-translator-logo.c6ed3a4a433edfd2.webp)
 
-Služba Translator je špecializovaná prekladateľská služba, ktorá dokáže prekladať text z jedného jazyka do jedného alebo viacerých cieľových jazykov. Okrem prekladu podporuje širokú škálu ďalších funkcií, vrátane maskovania vulgarizmov. Umožňuje vám tiež poskytnúť konkrétny preklad pre určité slovo alebo vetu, aby ste mohli pracovať s termínmi, ktoré nechcete prekladať, alebo mať konkrétny, dobre známy preklad.
+Služba Translator je špecializovaná prekladateľská služba, ktorá dokáže preložiť text z jedného jazyka do jedného alebo viacerých cieľových jazykov. Okrem prekladu podporuje mnoho ďalších funkcií vrátane maskovania vulgarizmov. Umožňuje tiež zadať konkrétny preklad určitého slova alebo vety, pracovať s výrazmi, ktoré nechcete prekladať, alebo určiť konkrétny zaužívaný preklad.
 
-Napríklad pri preklade vety „I have a Raspberry Pi“, ktorá sa týka jednodeskového počítača, do iného jazyka, ako je francúzština, by ste chceli ponechať názov „Raspberry Pi“ nezmenený, a nie ho prekladať, čím by ste dostali „J’ai un Raspberry Pi“ namiesto „J’ai une pi aux framboises“.
+Ak napríklad prekladáte vetu „I have a Raspberry Pi“, ktorá označuje jednodeskový počítač, do iného jazyka, napríklad do francúzštiny, názov „Raspberry Pi“ by ste mali ponechať bez zmeny a neprekladať ho. Výsledkom by malo byť „J’ai un Raspberry Pi“, nie „J’ai une pi aux framboises“.
 
-## Vytvorenie prekladateľského zdroja
+## Vytvorenie prostriedku Translator
 
-Pre túto lekciu budete potrebovať zdroj Translator. Na preklad textu použijete REST API.
+V tejto lekcii budete potrebovať prostriedok Translator. Na preklad textu použijete rozhranie REST API.
 
-### Úloha – vytvorenie prekladateľského zdroja
+### Úloha – vytvorenie prostriedku Translator
 
-1. Vo svojom termináli alebo príkazovom riadku spustite nasledujúci príkaz na vytvorenie prekladateľského zdroja v skupine zdrojov `smart-timer`.
+1. V termináli alebo príkazovom riadku spustite nasledujúci príkaz a vytvorte prostriedok Translator vo svojej `smart-timer` skupine prostriedkov.
 
     ```sh
     az cognitiveservices account create --name smart-timer-translator \
@@ -105,9 +105,9 @@ Pre túto lekciu budete potrebovať zdroj Translator. Na preklad textu použijet
                                         --location <location>
     ```
 
-    Nahraďte `<location>` miestom, ktoré ste použili pri vytváraní skupiny zdrojov.
+    Nahraďte `<location>` umiestnením, ktoré ste použili pri vytváraní skupiny prostriedkov.
 
-1. Získajte kľúč pre službu Translator:
+1. Získajte kľúč služby Translator:
 
     ```sh
     az cognitiveservices account keys list --name smart-timer-translator \
@@ -119,59 +119,63 @@ Pre túto lekciu budete potrebovať zdroj Translator. Na preklad textu použijet
 
 ## Podpora viacerých jazykov v aplikáciách pomocou prekladov
 
-V ideálnom svete by celá vaša aplikácia mala rozumieť čo najväčšiemu počtu rôznych jazykov, od počúvania reči, cez porozumenie jazyku, až po odpovedanie rečou. Toto je však veľa práce, takže prekladateľské služby môžu urýchliť čas dodania vašej aplikácie.
+V ideálnom prípade by vaša aplikácia mala rozumieť čo najväčšiemu počtu jazykov – od rozpoznávania reči a porozumenia jazyku až po hlasové odpovede. Je to náročná úloha, a preto môžu prekladateľské služby urýchliť uvedenie aplikácie do prevádzky.
 
-![Architektúra inteligentného časovača prekladajúca japončinu do angličtiny, spracovanie v angličtine a preklad späť do japončiny](../../../../../translated_images/sk/translated-smart-timer.08ac20057fdc5c37.webp)
+![Architektúra inteligentného časovača, ktorý prekladá z japončiny do angličtiny, spracúva informácie v angličtine a potom ich prekladá späť do japončiny](../../../../../translated_images/sk/translated-smart-timer.08ac20057fdc5c37.webp)
 
-Predstavte si, že vytvárate inteligentný časovač, ktorý používa angličtinu od začiatku do konca, rozumie hovorenému anglickému jazyku a prevádza ho na text, vykonáva porozumenie jazyka v angličtine, vytvára odpovede v angličtine a odpovedá hovorenou angličtinou. Ak by ste chceli pridať podporu pre japončinu, mohli by ste začať prekladom hovoreného japonského jazyka na anglický text, potom ponechať jadro aplikácie rovnaké a potom preložiť odpoveď na text do japončiny predtým, ako ju vyslovíte. To by vám umožnilo rýchlo pridať podporu pre japončinu a neskôr môžete rozšíriť aplikáciu na plnú podporu japončiny od začiatku do konca.
+Predstavte si, že vytvárate inteligentný časovač, ktorý používa angličtinu v celom procese: rozumie hovorenej angličtine, prevádza ju na text, spracúva porozumenie jazyku v angličtine, vytvára odpovede v angličtine a odpovedá po anglicky. Ak by ste chceli pridať podporu japončiny, mohli by ste začať prekladom hovorenej japončiny na anglický text, ponechať jadro aplikácie nezmenené a potom pred vyslovením odpovede preložiť text odpovede do japončiny. Takto by ste mohli rýchlo pridať podporu japončiny a neskôr rozšíriť aplikáciu o plnú podporu japončiny v celom procese.
 
-> 💁 Nevýhodou spoliehania sa na strojový preklad je, že rôzne jazyky a kultúry majú rôzne spôsoby vyjadrovania tých istých vecí, takže preklad nemusí zodpovedať výrazu, ktorý očakávate.
+> 💁 Nevýhodou spoliehania sa na strojový preklad je, že v rôznych jazykoch a kultúrach sa tie isté veci vyjadrujú odlišne, takže preklad nemusí zodpovedať výrazu, ktorý očakávate.
 
-Strojové preklady tiež otvárajú možnosti pre aplikácie a zariadenia, ktoré dokážu prekladať obsah vytvorený používateľmi v reálnom čase. Vedecká fantastika často obsahuje „univerzálne prekladače“, zariadenia, ktoré dokážu prekladať z mimozemských jazykov do (zvyčajne) americkej angličtiny. Tieto zariadenia sú menej vedeckou fantastikou a viac vedeckým faktom, ak ignorujeme mimozemskú časť. Už existujú aplikácie a zariadenia, ktoré poskytujú preklad reči a písaného textu v reálnom čase, s využitím kombinácií služieb reči a prekladu.
+Strojový preklad tiež otvára nové možnosti pre aplikácie a zariadenia, ktoré dokážu prekladať obsah vytvorený používateľmi priamo počas jeho vytvárania. V sci-fi sa často objavujú „univerzálne prekladače“ – zariadenia, ktoré dokážu prekladať z mimozemských jazykov do (zvyčajne) americkej angličtiny. Ak odhliadneme od mimozemšťanov, tieto zariadenia už nie sú takou sci-fi, ale skôr vedeckým faktom. Existujú aplikácie a zariadenia, ktoré v reálnom čase prekladajú hovorenú reč aj písaný text pomocou kombinácie služieb na rozpoznávanie reči a preklad.
 
-Jedným z príkladov je mobilná aplikácia [Microsoft Translator](https://www.microsoft.com/translator/apps/?WT.mc_id=academic-17441-jabenn), demonštrovaná v tomto videu:
+Jedným z príkladov je aplikácia [Microsoft Translator](https://www.microsoft.com/translator/apps/?WT.mc_id=academic-17441-jabenn) pre mobilné telefóny, ktorú predstavuje toto video:
 
-[![Funkcia Microsoft Translator live v akcii](https://img.youtube.com/vi/16yAGeP2FuM/0.jpg)](https://www.youtube.com/watch?v=16yAGeP2FuM)
+[![Ukážka funkcie živého prekladu v aplikácii Microsoft Translator](https://img.youtube.com/vi/16yAGeP2FuM/0.jpg)](https://www.youtube.com/watch?v=16yAGeP2FuM)
 
-> 🎥 Kliknite na obrázok vyššie pre prehratie videa
+> 🎥 Kliknutím na obrázok vyššie si pozriete video
 
-Predstavte si, že máte takéto zariadenie k dispozícii, najmä pri cestovaní alebo interakcii s ľuďmi, ktorých jazyk nepoznáte. Automatické prekladateľské zariadenia na letiskách alebo v nemocniciach by poskytli veľmi potrebné zlepšenia prístupnosti.
+Predstavte si, že by ste takéto zariadenie mali k dispozícii, najmä pri cestovaní alebo pri rozhovore s ľuďmi, ktorých jazyk nepoznáte. Automatické prekladacie zariadenia na letiskách alebo v nemocniciach by výrazne zlepšili dostupnosť služieb.
 
-✅ Urobte si prieskum: Existujú nejaké komerčne dostupné IoT zariadenia na preklad? Čo tak prekladateľské schopnosti zabudované do inteligentných zariadení?
+✅ Zistite viac: Sú na trhu dostupné nejaké prekladacie zariadenia IoT? A čo možnosti prekladu zabudované v inteligentných zariadeniach?
 
-> 👽 Aj keď neexistujú skutočné univerzálne prekladače, ktoré by nám umožnili hovoriť s mimozemšťanmi, [Microsoft Translator podporuje klingončinu](https://www.microsoft.com/translator/blog/2013/05/14/announcing-klingon-for-bing-translator/?WT.mc_id=academic-17441-jabenn). Qapla’!
+> 👽 Hoci zatiaľ neexistujú skutočné univerzálne prekladače, ktoré by nám umožnili rozprávať sa s mimozemšťanmi, [Microsoft Translator podporuje aj klingončinu](https://www.microsoft.com/translator/blog/2013/05/14/announcing-klingon-for-bing-translator/?WT.mc_id=academic-17441-jabenn). Qapla’!
 
-## Preklad textu pomocou AI služby
+## Preklad textu pomocou služby umelej inteligencie
 
-Môžete použiť AI službu na pridanie tejto prekladateľskej schopnosti do vášho inteligentného časovača.
+Pomocou služby umelej inteligencie môžete do svojho inteligentného časovača pridať túto funkciu prekladu.
 
-### Úloha – preklad textu pomocou AI služby
+### Úloha – preklad textu pomocou služby umelej inteligencie
 
-Postupujte podľa príslušného sprievodcu na preklad textu na vašom IoT zariadení:
+Podľa príslušnej príručky preložte text na svojom zariadení IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-translate-speech.md)
-* [Jednodeskový počítač - Raspberry Pi](pi-translate-speech.md)
-* [Jednodeskový počítač - Virtuálne zariadenie](virtual-device-translate-speech.md)
+* [Arduino – Wio Terminal](wio-terminal-translate-speech.md)
+* [Jednodeskový počítač – Raspberry Pi](pi-translate-speech.md)
+* [Jednodeskový počítač – virtuálne zariadenie](virtual-device-translate-speech.md)
 
 ---
 
 ## 🚀 Výzva
 
-Ako môžu strojové preklady prospieť iným IoT aplikáciám okrem inteligentných zariadení? Zamyslite sa nad rôznymi spôsobmi, ako môžu preklady pomôcť, nielen pri hovorených slovách, ale aj pri texte.
+Ako môžu strojové preklady priniesť úžitok aj iným aplikáciám IoT, nielen inteligentným zariadeniam? Zamyslite sa nad rôznymi spôsobmi, ako môžu preklady pomôcť nielen pri hovorenom slove, ale aj pri texte.
 
-## Kvíz po prednáške
+## Kvíz po lekcii
 
-[Kvíz po prednáške](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/48)
+[Kvíz po lekcii](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/48)
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samostatné štúdium
 
-* Prečítajte si viac o strojovom preklade na [stránke o strojovom preklade na Wikipédii](https://wikipedia.org/wiki/Machine_translation)
-* Prečítajte si viac o neurónovom strojovom preklade na [stránke o neurónovom strojovom preklade na Wikipédii](https://wikipedia.org/wiki/Neural_machine_translation)
-* Pozrite si zoznam podporovaných jazykov pre služby Microsoft reči v [dokumentácii o podpore jazykov a hlasov pre službu reči na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn)
+* Viac o strojovom preklade sa dočítate na stránke Wikipédie o [strojovom preklade](https://wikipedia.org/wiki/Machine_translation)
+* Viac o neurónovom strojovom preklade sa dočítate na stránke Wikipédie o [neurónovom strojovom preklade](https://wikipedia.org/wiki/Neural_machine_translation)
+* Zoznam podporovaných jazykov služieb Microsoft Speech nájdete v dokumentácii [o jazykovej a hlasovej podpore služby Speech na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn)
 
+## Zadanie
 
+[Vytvorte univerzálny prekladač](assignment.md)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

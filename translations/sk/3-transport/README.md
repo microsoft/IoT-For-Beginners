@@ -1,16 +1,16 @@
-# Transport z farmy do továrne - využitie IoT na sledovanie dodávok potravín
+# Preprava z farmy do závodu – využitie IoT na sledovanie dodávok potravín
 
-Mnoho farmárov pestuje potraviny na predaj - buď sú to komerční farmári, ktorí predávajú všetko, čo vypestujú, alebo sú to farmári na vlastnú potrebu, ktorí predávajú svoj prebytok, aby si mohli kúpiť nevyhnutnosti. Potraviny sa nejako musia dostať z farmy k spotrebiteľovi, a to zvyčajne závisí od hromadnej dopravy z fariem do centier alebo spracovateľských závodov, a následne do obchodov. Napríklad farmár pestujúci paradajky ich zozbiera, zabalí do krabíc, naloží krabice na nákladné auto a doručí ich do spracovateľského závodu. Paradajky sa potom triedia a odtiaľ sa doručujú spotrebiteľom vo forme spracovaných potravín, maloobchodného predaja alebo sa konzumujú v reštauráciách.
+Mnohí farmári pestujú potraviny na predaj – niektorí sú komerční farmári, ktorí predávajú všetko, čo vypestujú, iní sú samozásobiteľskí farmári, ktorí predávajú prebytočnú úrodu, aby si mohli kúpiť potrebné veci. Potraviny sa nejako musia dostať z farmy k spotrebiteľovi, čo sa zvyčajne zabezpečuje hromadnou prepravou z fariem do zberných miest alebo spracovateľských závodov a potom do obchodov. Napríklad pestovateľ paradajok pozbiera paradajky, zabalí ich do škatúľ, naloží škatule na nákladné auto a odvezie ich do spracovateľského závodu. Paradajky sa potom vytriedia a odtiaľ sa dopravia spotrebiteľom ako spracované potraviny, predajú sa v obchodoch alebo sa skonzumujú v reštauráciách.
 
-IoT môže pomôcť s týmto dodávateľským reťazcom sledovaním potravín počas prepravy - zabezpečením, že vodiči idú tam, kam majú, monitorovaním polohy vozidiel a zasielaním upozornení, keď vozidlá dorazia, aby sa potraviny mohli vyložiť a pripraviť na spracovanie čo najskôr.
+IoT môže pomôcť v tomto dodávateľskom reťazci tým, že bude sledovať potraviny počas prepravy – zabezpečí, aby vodiči jazdili tam, kam majú, bude monitorovať polohu vozidiel a odosielať upozornenia pri ich príchode, aby sa potraviny mohli vyložiť a čo najskôr pripraviť na spracovanie.
 
-> 🎓 *Dodávateľský reťazec* je sled aktivít na výrobu a doručenie niečoho. Napríklad pri pestovaní paradajok zahŕňa dodávku semien, pôdy, hnojív a vody, pestovanie paradajok, doručenie paradajok do centrálneho hubu, ich prepravu do lokálneho hubu supermarketu, prepravu do jednotlivého supermarketu, vystavenie na predaj, predaj spotrebiteľovi a odnesenie domov na konzumáciu. Každý krok je ako článok v reťazci.
+> 🎓 Pojem *dodávateľský reťazec* je sled činností potrebných na výrobu a dodanie niečoho. Pri pestovaní paradajok napríklad zahŕňa dodávku semien, pôdy, hnojiva a vody, pestovanie paradajok, ich dodanie do centrálneho zberného miesta, prepravu do miestneho skladu supermarketu, prepravu do konkrétneho supermarketu, vystavenie na predaj, predaj spotrebiteľovi a odnesenie domov na konzumáciu. Každý krok je ako jedno ohnivko reťaze.
 
-> 🎓 Časť dodávateľského reťazca týkajúca sa prepravy sa nazýva *logistika*.
+> 🎓 Dopravná časť dodávateľského reťazca sa nazýva *logistika*.
 
-V týchto 4 lekciách sa naučíte, ako aplikovať Internet vecí na zlepšenie dodávateľského reťazca sledovaním potravín pri ich nakladaní na (virtuálny) nákladný automobil, ktorý je sledovaný počas presunu na svoje miesto určenia. Naučíte sa o GPS sledovaní, ako ukladať a vizualizovať GPS údaje a ako byť upozornený, keď nákladné auto dorazí na miesto určenia.
+V týchto 4 lekciách sa naučíte, ako využiť internet vecí na zlepšenie dodávateľského reťazca sledovaním potravín pri ich nakladaní do (virtuálneho) nákladného auta, ktoré sa sleduje počas jazdy do cieľa. Dozviete sa o sledovaní pomocou GPS, o ukladaní a vizualizácii údajov GPS a o tom, ako dostávať upozornenia pri príchode nákladného auta do cieľa.
 
-> 💁 Tieto lekcie využívajú niektoré cloudové zdroje. Ak neukončíte všetky lekcie v tomto projekte, uistite sa, že [vyčistíte svoj projekt](../clean-up.md).
+> 💁 V týchto lekciách sa využijú cloudové zdroje. Ak nedokončíte všetky lekcie tohto projektu, nezabudnite [vyčistiť svoj projekt](../clean-up.md).
 
 ## Témy
 
@@ -19,11 +19,13 @@ V týchto 4 lekciách sa naučíte, ako aplikovať Internet vecí na zlepšenie 
 1. [Vizualizácia údajov o polohe](lessons/3-visualize-location-data/README.md)
 1. [Geografické ohraničenia](lessons/4-geofences/README.md)
 
-## Kredity
+## Poďakovanie
 
-Všetky lekcie boli napísané s ♥️ od [Jen Looper](https://github.com/jlooper) a [Jim Bennett](https://GitHub.com/JimBobBennett)
+Všetky lekcie napísali s ♥️ [Jen Looper](https://github.com/jlooper) a [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

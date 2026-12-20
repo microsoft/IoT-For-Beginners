@@ -1,20 +1,22 @@
-# Vytvorte nové IoT zariadenie
+# Vytvorte nové zariadenie IoT
 
 ## Pokyny
 
-Počas posledných 6 lekcií ste sa naučili o digitálnom poľnohospodárstve a o tom, ako používať IoT zariadenia na zhromažďovanie údajov na predpovedanie rastu rastlín a automatizáciu zavlažovania na základe údajov o vlhkosti pôdy.
+Počas predchádzajúcich 6 lekcií ste sa dozvedeli o digitálnom poľnohospodárstve a o tom, ako používať zariadenia IoT na zhromažďovanie údajov, predpovedanie rastu rastlín a automatické zavlažovanie na základe meraní vlhkosti pôdy.
 
-Využite to, čo ste sa naučili, na vytvorenie nového IoT zariadenia pomocou senzora a aktuátora podľa vášho výberu. Posielajte telemetriu do IoT Hubu a použite ju na ovládanie aktuátora prostredníctvom bezserverového kódu. Môžete použiť senzor a aktuátor, ktoré ste už použili v tomto alebo predchádzajúcom projekte, alebo ak máte iný hardvér, vyskúšajte niečo nové.
+Využite získané poznatky a vytvorte nové zariadenie IoT pomocou snímača a akčného člena podľa vlastného výberu. Odosielajte telemetriu do IoT Hub a pomocou nej ovládajte akčný člen prostredníctvom bezserverového kódu. Môžete použiť snímač a akčný člen, ktoré ste už použili v tomto alebo predchádzajúcom projekte, alebo vyskúšať niečo nové, ak máte k dispozícii iný hardvér.
 
 ## Hodnotiace kritériá
 
-| Kritérium | Vynikajúce | Dostatočné | Vyžaduje zlepšenie |
-| --------- | ---------- | ---------- | ------------------ |
-| Naprogramovať IoT zariadenie na použitie senzora a aktuátora | Naprogramované IoT zariadenie, ktoré funguje so senzorom a aktuátorom | Naprogramované IoT zariadenie, ktoré funguje so senzorom alebo aktuátorom | Nebolo možné naprogramovať IoT zariadenie na použitie senzora alebo aktuátora |
-| Pripojiť IoT zariadenie k IoT Hubu | Podarilo sa nasadiť IoT Hub, posielať do neho telemetriu a prijímať príkazy | Podarilo sa nasadiť IoT Hub a buď posielať telemetriu, alebo prijímať príkazy | Nebolo možné nasadiť IoT Hub a komunikovať s ním z IoT zariadenia |
-| Ovládať aktuátor pomocou bezserverového kódu | Podarilo sa nasadiť Azure Function na ovládanie zariadenia spusteného telemetrickými udalosťami | Podarilo sa nasadiť Azure Function spustenú telemetrickými udalosťami, ale nebolo možné ovládať aktuátor | Nebolo možné nasadiť Azure Function |
+| Kritériá | Vynikajúce | Vyhovujúce | Vyžaduje zlepšenie |
+| -------- | --------- | -------- | ----------------- |
+| Napísať kód pre zariadenie IoT, ktoré používa snímač a akčný člen | Napísal/-a kód pre zariadenie IoT, ktoré funguje so snímačom aj akčným členom | Napísal/-a kód pre zariadenie IoT, ktoré funguje so snímačom alebo akčným členom | Nepodarilo sa napísať kód pre zariadenie IoT, ktoré používa snímač alebo akčný člen |
+| Pripojiť zariadenie IoT k IoT Hub | Podarilo sa nasadiť IoT Hub, odosielať doň telemetriu a prijímať z neho príkazy | Podarilo sa nasadiť IoT Hub a buď odosielať telemetriu, alebo prijímať príkazy | Nepodarilo sa nasadiť IoT Hub ani komunikovať s ním zo zariadenia IoT |
+| Ovládať akčný člen pomocou bezserverového kódu | Podarilo sa nasadiť Azure Function na ovládanie zariadenia, ktorá sa spúšťa pri udalostiach telemetrie | Podarilo sa nasadiť Azure Function, ktorá sa spúšťa pri udalostiach telemetrie, ale nepodarilo sa ovládať akčný člen | Nepodarilo sa nasadiť Azure Function |
 
 ---
 
-**Zrieknutie sa zodpovednosti**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

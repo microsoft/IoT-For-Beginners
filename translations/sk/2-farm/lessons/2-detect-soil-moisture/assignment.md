@@ -1,52 +1,54 @@
-# Kalibrujte svoj senzor
+# Kalibrácia senzora
 
 ## Pokyny
 
-V tejto lekcii ste získali údaje zo senzora vlhkosti pôdy, merané ako hodnoty od 0 do 1023. Aby ste tieto hodnoty premenili na skutočné údaje o vlhkosti pôdy, musíte senzor kalibrovať. To môžete urobiť tak, že odoberiete vzorky pôdy, potom vypočítate gravimetrický obsah vlhkosti pôdy z týchto vzoriek.
+V tejto lekcii ste získali údaje zo senzora vlhkosti pôdy, merané ako hodnoty od 0 do 1023. Ak ich chcete previesť na skutočné hodnoty vlhkosti pôdy, musíte senzor kalibrovať. Urobíte to tak, že odmeriate vzorky pôdy a potom z nich vypočítate gravimetrickú vlhkosť pôdy.
 
-Tieto kroky budete musieť zopakovať viackrát, aby ste získali potrebné údaje, pričom zakaždým použijete pôdu s rôznou vlhkosťou.
+Tieto kroky budete musieť niekoľkokrát zopakovať, aby ste získali potrebné údaje. Zakaždým použite pôdu s inou vlhkosťou.
 
-1. Zmerajte vlhkosť pôdy pomocou senzora vlhkosti pôdy. Zapíšte si túto hodnotu.
+1. Zmerajte vlhkosť pôdy pomocou senzora vlhkosti pôdy. Zaznamenajte si nameranú hodnotu.
 
-1. Odoberte vzorku pôdy a odvážte ju. Zapíšte si túto hmotnosť.
+1. Odoberte vzorku pôdy a odvážte ju. Zaznamenajte si jej hmotnosť.
 
-1. Pôdu vysušte – najlepším spôsobom je teplá rúra na 110 °C (230 °F) na niekoľko hodín. Môžete to urobiť aj na slnku alebo ju umiestniť na teplé, suché miesto, kým nebude úplne suchá. Mala by byť práškovitá a sypká.
+1. Vysušte pôdu – najlepšie v teplej rúre pri teplote 110 °C (230 °F) niekoľko hodín. Môžete to urobiť aj na slnku alebo ju nechať na teplom a suchom mieste, kým nebude pôda úplne suchá. Mala by byť sypká a drobivá.
 
-    > 💁 V laboratóriu, pre najpresnejšie výsledky, by ste ju sušili v rúre 48-72 hodín. Ak máte v škole sušiace rúry, zistite, či ich môžete použiť na dlhšie sušenie. Čím dlhšie, tým suchšia vzorka a tým presnejšie výsledky.
+    > 💁 V laboratóriu by ste na dosiahnutie čo najpresnejších výsledkov sušili vzorku v rúre 48 až 72 hodín. Ak máte v škole sušiace rúry, zistite, či ich môžete použiť na dlhšie sušenie. Čím dlhšie budete vzorku sušiť, tým bude suchšia a výsledky budú presnejšie.
 
-1. Znovu odvážte pôdu.
+1. Pôdu znova odvážte.
 
-    > 🔥 Ak ste ju sušili v rúre, uistite sa, že najprv vychladla!
+    > 🔥 Ak ste ju sušili v rúre, pred vážením ju nechajte vychladnúť!
 
-Gravimetrická vlhkosť pôdy sa vypočíta ako:
+Gravimetrická vlhkosť pôdy sa vypočíta takto:
 
-![vlhkosť pôdy % je hmotnosť mokrej pôdy mínus hmotnosť suchej pôdy, delené hmotnosťou suchej pôdy, krát 100](../../../../../translated_images/sk/gsm-calculation.6da38c6201eec14e.webp)
+![% vlhkosti pôdy = (hmotnosť mokrej pôdy − hmotnosť suchej pôdy) / hmotnosť suchej pôdy × 100](../../../../../translated_images/sk/gsm-calculation.6da38c6201eec14e.webp)
 
-* W - hmotnosť mokrej pôdy
-* W - hmotnosť suchej pôdy
+* W<sub>mokrá</sub> – hmotnosť mokrej pôdy
+* W<sub>suchá</sub> – hmotnosť suchej pôdy
 
-Napríklad, povedzme, že máte vzorku pôdy, ktorá váži 212 g mokrá a 197 g suchá.
+Napríklad, povedzme, že máte vzorku pôdy, ktorá má v mokrom stave hmotnosť 212 g a v suchom stave 197 g.
 
-![Vyplnený výpočet](../../../../../translated_images/sk/gsm-calculation-example.99f9803b4f29e976.webp)
+![Dosadený výpočet](../../../../../translated_images/sk/gsm-calculation-example.99f9803b4f29e976.webp)
 
-* W = 212 g
-* W = 197 g
+* W<sub>mokrá</sub> = 212 g
+* W<sub>suchá</sub> = 197 g
 * 212 - 197 = 15
-* 15 / 197 = 0,076
-* 0,076 * 100 = 7,6 %
+* 15 / 197 = 0.076
+* 0.076 * 100 = 7.6%
 
-V tomto príklade má pôda gravimetrickú vlhkosť 7,6 %.
+V tomto príklade je gravimetrická vlhkosť pôdy 7,6 %.
 
-Keď budete mať údaje aspoň z 3 vzoriek, vykreslite graf percentuálnej vlhkosti pôdy voči údajom zo senzora vlhkosti pôdy a pridajte čiaru, ktorá najlepšie vystihuje body. Potom môžete tento graf použiť na výpočet gravimetrického obsahu vlhkosti pôdy pre daný údaj zo senzora tak, že hodnotu odčítate z čiary.
+Keď budete mať údaje aspoň z 3 vzoriek, zostrojte graf závislosti % vlhkosti pôdy od hodnoty nameranej senzorom vlhkosti pôdy a zakreslite priamku najlepšej zhody. Pomocou nej potom môžete pre danú hodnotu senzora určiť gravimetrickú vlhkosť pôdy tak, že odčítate príslušnú hodnotu z priamky.
 
-## Hodnotiace kritériá
+## Hodnotiaca rubrika
 
-| Kritérium | Vynikajúce | Dostatočné | Potrebuje zlepšenie |
-| --------- | ---------- | ---------- | ------------------- |
-| Zber kalibračných údajov | Získajte aspoň 3 kalibračné vzorky | Získajte aspoň 2 kalibračné vzorky | Získajte aspoň 1 kalibračnú vzorku |
-| Vykonanie kalibrovaného merania | Úspešne vykreslite kalibračný graf, vykonajte meranie zo senzora a prepočítajte ho na gravimetrický obsah vlhkosti pôdy | Úspešne vykreslite kalibračný graf | Nie je možné vykresliť graf |
+| Kritériá | Vynikajúce | Dostatočné | Vyžaduje zlepšenie |
+| -------- | --------- | -------- | ----------------- |
+| Získanie kalibračných údajov | Získať údaje aspoň z 3 kalibračných vzoriek | Získať údaje aspoň z 2 kalibračných vzoriek |Získať údaje aspoň z 1 kalibračnej vzorky |
+| Vykonanie kalibrovaného merania | Úspešne zostrojiť kalibračný graf, odčítať hodnotu zo senzora a previesť ju na gravimetrickú vlhkosť pôdy | Úspešne zostrojiť kalibračný graf | Nedokáže zostrojiť graf |
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za záväzný zdroj. Pre dôležité informácie odporúčame profesionálny ľudský preklad. Nezodpovedáme za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
