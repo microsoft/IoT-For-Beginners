@@ -1,16 +1,16 @@
-# သင့် IoT စက်ကို Cloud နှင့် ချိတ်ဆက်ပါ - Virtual IoT Hardware နှင့် Raspberry Pi
+# သင်၏ IoT စက်ကို cloud နှင့် ချိတ်ဆက်ခြင်း - Virtual IoT Hardware နှင့် Raspberry Pi
 
-ဒီသင်ခန်းစာအပိုင်းမှာ သင့် Virtual IoT စက် သို့မဟုတ် Raspberry Pi ကို IoT Hub နှင့် ချိတ်ဆက်ပြီး telemetry ပေးပို့ခြင်းနှင့် အမိန့်များကို လက်ခံပါမည်။
+ဤသင်ခန်းစာ၏ အပိုင်းတွင်၊ သင်၏ virtual IoT စက် သို့မဟုတ် Raspberry Pi ကို IoT Hub နှင့် ချိတ်ဆက်ပြီး telemetry ပေးပို့ခြင်းနှင့် command များ လက်ခံခြင်းကို လုပ်ဆောင်မည်။
 
 ## သင့်စက်ကို IoT Hub နှင့် ချိတ်ဆက်ပါ
 
-နောက်တစ်ဆင့်မှာ သင့်စက်ကို IoT Hub နှင့် ချိတ်ဆက်ရမည်ဖြစ်သည်။
+နောက်တစ်ဆင့်မှာ သင့်စက်ကို IoT Hub နှင့် ချိတ်ဆက်ရန် ဖြစ်သည်။
 
-### လုပ်ဆောင်ရန် - IoT Hub နှင့် ချိတ်ဆက်ပါ
+### လုပ်ငန်းတာဝန် - IoT Hub နှင့် ချိတ်ဆက်ပါ
 
-1. VS Code တွင် `soil-moisture-sensor` ဖိုလ်ဒါကို ဖွင့်ပါ။ သင် Virtual IoT စက်ကို အသုံးပြုနေပါက terminal တွင် virtual environment ကို run လုပ်ထားကြောင်း သေချာစေပါ။
+1. သင့် `soil-moisture-sensor` ဖိုလ်ဒါကို VS Code တွင် ဖွင့်ပါ။ virtual IoT စက်ကို အသုံးပြုနေပါက terminal ထဲတွင် virtual environment လည်ပတ်နေကြောင်း သေချာစေပါ။
 
-1. အောက်ပါ Pip packages များကို ထည့်သွင်းပါ-
+1. နောက်ထပ် Pip package အချို့ကို ထည့်သွင်းပါ။
 
     ```sh
     pip3 install azure-iot-device
@@ -18,27 +18,27 @@
 
     `azure-iot-device` သည် သင့် IoT Hub နှင့် ဆက်သွယ်ရန် အသုံးပြုသော library ဖြစ်သည်။
 
-1. `app.py` ဖိုင်၏ အပေါ်ပိုင်းတွင် ရှိပြီးသား imports အောက်တွင် အောက်ပါ imports များကို ထည့်ပါ-
+1. အောက်ပါ import များကို `app.py` ဖိုင်၏ အပေါ်ဆုံးတွင်၊ ရှိပြီးသား import များအောက်၌ ထည့်ပါ။
 
     ```python
     from azure.iot.device import IoTHubDeviceClient, Message, MethodResponse
     ```
 
-    ဒီ code သည် သင့် IoT Hub နှင့် ဆက်သွယ်ရန် အသုံးပြုသော SDK ကို import လုပ်သည်။
+    ဤကုဒ်သည် သင့် IoT Hub နှင့် ဆက်သွယ်ရန် SDK ကို import လုပ်သည်။
 
-1. `import paho.mqtt.client as mqtt` ကို ဖယ်ရှားပါ၊ ဒီ library သည် မလိုအပ်တော့ပါ။ MQTT topic အမည်များအပါအဝင် MQTT code အားလုံးကို ဖယ်ရှားပါ၊ `mqtt_client` နှင့် `handle_command` ကို အသုံးပြုသော code များကိုလည်း ဖယ်ရှားပါ။ သို့သော် `while True:` loop ကို ထားရှိထားပြီး loop အတွင်းရှိ `mqtt_client.publish` ကို ဖယ်ရှားပါ။
+1. ကို ဖယ်ရှားပါ။ `import paho.mqtt.client as mqtt` လိုင်းကို ဖယ်ရှားပါ၊ အကြောင်းမှာ ဤ library ကို မလိုအပ်တော့သောကြောင့် ဖြစ်သည်။ MQTT ကုဒ်အားလုံးကို ဖယ်ရှားပါ။ ၎င်းတွင် topic အမည်များ၊ `mqtt_client` ကို အသုံးပြုသော ကုဒ်အားလုံးနှင့် `handle_command`တို့လည်း ပါဝင်သည်။ `while True:` loop ကို ဆက်ထားပြီး `mqtt_client.publish` လိုင်းကိုသာ ထို loop မှ ဖျက်ပါ။
 
-1. Import statements အောက်တွင် အောက်ပါ code ကို ထည့်ပါ-
+1. import ကြေညာချက်များအောက်တွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```python
     connection_string = "<connection string>"
     ```
 
-    `<connection string>` ကို သင်ဒီသင်ခန်းစာ၏ အရင်ပိုင်းတွင် ရယူထားသော device connection string ဖြင့် အစားထိုးပါ။
+    ကို အစားထိုးပြီး `<connection string>` ဤသင်ခန်းစာအစောပိုင်းတွင် စက်အတွက် ရယူထားသော connection string ကို ထည့်ပါ။
 
-    > 💁 ဒီနည်းလမ်းသည် အကောင်းဆုံးနည်းလမ်းမဟုတ်ပါ။ Connection strings များကို source code အတွင်း သိမ်းဆည်းထားသင့်မဟုတ်ပါ၊ အခြားသူများက source code control မှတစ်ဆင့် ရှာဖွေနိုင်ပါသည်။ ဒီနေရာမှာ ရိုးရှင်းစွာအတွက်သာ ဒီနည်းလမ်းကို အသုံးပြုထားပါသည်။ အကောင်းဆုံးနည်းလမ်းအနေဖြင့် environment variable တစ်ခုနှင့် [`python-dotenv`](https://pypi.org/project/python-dotenv/) ကဲ့သို့သော tool ကို အသုံးပြုသင့်သည်။ သင်သည် ဒီအကြောင်းကို နောက်ထပ်သင်ခန်းစာတွင် လေ့လာမည်ဖြစ်သည်။
+    > 💁 This is not best practice. Connection strings should never be stored in source code, as this can be checked into source code control and found by anyone. We are doing this here for the sake of simplicity. Ideally you should use something like an environment variable and a tool like [`python-dotenv`](https://pypi.org/project/python-dotenv/). You will learn more about this in an upcoming lesson.
 
-1. အောက်ပါ code ကို ထည့်ပါ၊ ဒါဟာ IoT Hub နှင့် ဆက်သွယ်နိုင်သော device client object တစ်ခုကို ဖန်တီးပြီး ချိတ်ဆက်ပါမည်-
+1. ဤကုဒ်အောက်တွင်၊ IoT Hub နှင့် ဆက်သွယ်နိုင်ပြီး ၎င်းသို့ ချိတ်ဆက်နိုင်မည့် device client object တစ်ခု ဖန်တီးရန် အောက်ပါအချက်များကို ထည့်ပါ။
 
     ```python
     device_client = IoTHubDeviceClient.create_from_connection_string(connection_string)
@@ -48,7 +48,7 @@
     print('Connected')
     ```
 
-1. ဒီ code ကို run လုပ်ပါ။ သင့်စက်သည် ချိတ်ဆက်ထားကြောင်း တွေ့ရမည်။
+1. ဤကုဒ်ကို လည်ပတ်ပါ။ သင့်စက် ချိတ်ဆက်နေသည်ကို မြင်ရမည်။
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -59,26 +59,26 @@
 
 ## Telemetry ပေးပို့ပါ
 
-သင့်စက်သည် IoT Hub နှင့် ချိတ်ဆက်ပြီးဖြစ်သောကြောင့် MQTT broker အစား IoT Hub သို့ telemetry ပေးပို့နိုင်ပါသည်။
+သင့်စက်ကို ချိတ်ဆက်ပြီးဖြစ်သောကြောင့် MQTT broker သို့ ပေးပို့မည့်အစား IoT Hub သို့ telemetry ပေးပို့နိုင်ပါပြီ။
 
-### လုပ်ဆောင်ရန် - Telemetry ပေးပို့ပါ
+### လုပ်ငန်းတာဝန် - telemetry ပေးပို့ပါ
 
-1. `while True` loop အတွင်း sleep မလုပ်မီ အောက်ပါ code ကို ထည့်ပါ-
+1. အောက်ပါကုဒ်ကို `while True` loop အတွင်း၊ sleep မလုပ်မီ ထည့်ပါ။
 
     ```python
     message = Message(json.dumps({ 'soil_moisture': soil_moisture }))
     device_client.send_message(message)
     ```
 
-    ဒီ code သည် IoT Hub `Message` တစ်ခုကို ဖန်တီးပြီး JSON string အဖြစ် soil moisture reading ကို ထည့်သွင်းပြီး IoT Hub သို့ device-to-cloud message အဖြစ် ပေးပို့သည်။
+    ဤကုဒ်သည် မြေဆီလွှာစိုထိုင်းဆ ဖတ်ရှုချက်ကို JSON string အဖြစ် ထည့်သွင်းထားသော IoT Hub `Message` တစ်ခုကို ဖန်တီးပြီး၊ ၎င်းကို device မှ cloud သို့ ပေးပို့သော message အဖြစ် IoT Hub သို့ ပို့ပေးသည်။
 
-## အမိန့်များကို လက်ခံပါ
+## Command များကို ကိုင်တွယ်ပါ
 
-သင့်စက်သည် relay ကို ထိန်းချုပ်ရန် server code မှ ပေးပို့သော အမိန့်ကို လက်ခံရမည်။ ဒီအမိန့်ကို direct method request အဖြစ် ပေးပို့သည်။
+relay ကို ထိန်းချုပ်ရန်၊ သင့်စက်သည် server ကုဒ်မှ ပေးပို့သော command တစ်ခုကို ကိုင်တွယ်ရန် လိုအပ်သည်။ ၎င်းကို direct method request အဖြစ် ပေးပို့သည်။
 
-### လုပ်ဆောင်ရန် - Direct Method Request ကို လက်ခံပါ
+## လုပ်ငန်းတာဝန် - direct method request ကို ကိုင်တွယ်ပါ
 
-1. `while True` loop မတိုင်မီ အောက်ပါ code ကို ထည့်ပါ-
+1. အောက်ပါကုဒ်ကို `while True` loop မတိုင်မီ ထည့်ပါ။
 
     ```python
     def handle_method_request(request):
@@ -90,32 +90,34 @@
             relay.off()    
     ```
 
-    ဒီ code သည် `handle_method_request` ဟုခေါ်သော method တစ်ခုကို သတ်မှတ်သည်။ IoT Hub မှ direct method တစ်ခုခေါ်သည့်အခါ ဒီ method ကို ခေါ်မည်ဖြစ်သည်။ Relay ကို ဖွင့်ရန် `relay_on` ဟုခေါ်သော method နှင့် relay ကို ပိတ်ရန် `relay_off` ဟုခေါ်သော method ကို ဒီ code မှာ မျှော်မှန်းထားသည်။
+    ဤသည်မှာ method တစ်ခုကို သတ်မှတ်သည်၊ `handle_method_request`ဖြစ်ပြီး IoT Hub က direct method တစ်ခုကို ခေါ်ဆိုသည့်အခါ ၎င်းကို ခေါ်ယူမည်ဖြစ်သည်။ direct method တစ်ခုစီတွင် အမည်တစ်ခုစီ ရှိသည်။ ဤကုဒ်သည် relay ကို ဖွင့်ရန် `relay_on` ဟု အမည်ပေးထားသော method တစ်ခုနှင့် relay ကို ပိတ်ရန် `relay_off` ဟု အမည်ပေးထားသော method တစ်ခုကို မျှော်လင့်ထားသည်။
 
-    > 💁 ဒီအမိန့်ကို တစ်ခုတည်းသော direct method request အဖြစ်လည်း အကောင်အထည်ဖော်နိုင်သည်၊ relay ၏ လိုအပ်သော အခြေအနေကို payload အဖြစ် ပေးပို့ပြီး `request` object မှ ရယူနိုင်သည်။
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `request` object.
 
-1. Direct methods များသည် အမိန့်ကို လက်ခံပြီးဖြစ်ကြောင်း ပြန်လည်အသိပေးရန် response တစ်ခုလိုအပ်သည်။ `handle_method_request` function ၏ အဆုံးတွင် အောက်ပါ code ကို ထည့်ပါ-
+1. Direct method များအတွက်၊ ၎င်းတို့ကို ကိုင်တွယ်ပြီးကြောင်း ခေါ်ဆိုသောကုဒ်ကို အသိပေးရန် တုံ့ပြန်ချက်တစ်ခု လိုအပ်သည်။ request အတွက် တုံ့ပြန်ချက်တစ်ခု ဖန်တီးရန် `handle_method_request` function ၏ အဆုံးတွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```python
     method_response = MethodResponse.create_from_method_request(request, 200)
     device_client.send_method_response(method_response)
     ```
 
-    ဒီ code သည် direct method request ကို HTTP status code 200 ဖြင့် response ပေးပြီး IoT Hub သို့ ပြန်ပို့သည်။
+    ဤကုဒ်သည် HTTP status code 200 ပါသော တုံ့ပြန်ချက်ကို direct method request သို့ ပေးပို့ပြီး၊ ၎င်းကို IoT Hub သို့ ပြန်ပို့သည်။
 
-1. ဒီ function သတ်မှတ်ချက်အောက်တွင် အောက်ပါ code ကို ထည့်ပါ-
+1. ဤ function သတ်မှတ်ချက်အောက်တွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```python
     device_client.on_method_request_received = handle_method_request
     ```
 
-    ဒီ code သည် IoT Hub client ကို direct method တစ်ခုခေါ်သည့်အခါ `handle_method_request` function ကို ခေါ်ရန် ပြောသည်။
+    ဤကုဒ်သည် direct method တစ်ခုကို ခေါ်ဆိုသည့်အခါ IoT Hub client က `handle_method_request` function ကို ခေါ်ယူရန် သတ်မှတ်ပေးသည်။
 
-> 💁 ဒီ code ကို [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) သို့မဟုတ် [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) ဖိုလ်ဒါတွင် ရှာနိုင်ပါသည်။
+> ဤကုဒ်ကို [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) သို့မဟုတ် [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) ဖိုလ်ဒါတွင် တွေ့နိုင်သည်။
 
-😀 သင့် soil moisture sensor program သည် IoT Hub နှင့် ချိတ်ဆက်ပြီးဖြစ်ပါပြီ!
+😀 သင့်မြေဆီလွှာစိုထိုင်းဆ အာရုံခံကိရိယာ ပရိုဂရမ်ကို IoT Hub နှင့် ချိတ်ဆက်ပြီးပါပြီ!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် ရှုယူသင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှု ဝန်ဆောင်မှုကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

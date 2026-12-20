@@ -1,12 +1,12 @@
 # Viktorinos
 
-Tai prieš paskaitą ir po jos atliekamos viktorinos, skirtos [IoT for Beginners](https://aka.ms/iot-beginners). Programėlėje naudojami Vue 3, Vue Router 4 ir Vue I18n 11, o kūrimui ir gamybinėms versijoms kurti – Vite.
+Tai viktorinos prieš paskaitą ir po jos, skirtos [IoT for Beginners](https://aka.ms/iot-beginners). Programėlėje naudojami Vue 3, Vue Router 4 ir Vue I18n 11, o kūrimui ir gamybinės versijos rinkiniams – Vite.
 
-Viktorinos klausimai įtraukiami iš `src/assets/translations`. Redaguodami klausimus išsaugokite esamą JSON formatą; klausimų tekstas rodomas kaip paprastas tekstas, o ne HTML ar vertimo pranešimų išraiškos.
+Viktorinų klausimai įtraukiami iš `src/assets/translations`. Redaguodami klausimus išlaikykite esamą JSON formatą; klausimų tekstas rodomas kaip paprastas tekstas, o ne HTML ar vertimo pranešimų išraiškos.
 
-## Projekto sąranka
+## Projekto paruošimas
 
-Įdiekite Node.js 22.12 ar naujesnę 22-osios versijos linijos laidą arba Node 24 ar naujesnę versiją. Aplanke `quiz-app` įdiekite tikslias užrakto faile įrašytas versijas:
+Įdiekite Node.js 22.12 arba naujesnę 22-osios pagrindinės versijos laidą arba Node.js 24 ar naujesnę. Iš `quiz-app` aplanko įdiekite tikslias užrakto faile nurodytas versijas:
 
 ```sh
 npm ci
@@ -18,20 +18,20 @@ Paleiskite kūrimo serverį, tada atidarykite terminale pateiktą localhost URL:
 npm run serve
 ```
 
-Kūrimo serveris susieja adresą `127.0.0.1`. Naudokite jį tik vietoje: tai nėra gamybinis serveris, todėl neturėtų būti pasiekiamas iš interneto.
+Kūrimo serveris susiejamas su `127.0.0.1`. Naudokite jį tik lokaliai: tai nėra gamybinis serveris, todėl jo negalima padaryti pasiekiamo iš interneto.
 
 ## Kūrimas ir tikrinimas
 
-Sukurkite statinius gamybinius failus aplanke `dist`, tada patikrinkite šaltinio kodą naudodami ESLint:
+Sukurkite statinius gamybinės versijos failus aplanke `dist`, tada patikrinkite šaltinio kodą naudodami ESLint:
 
 ```sh
 npm run build
 npm run lint
 ```
 
-Norėdami išbandyti gamybinę versiją vietoje, paleiskite `npm run preview`. Tiek kūrimo, tiek peržiūros komandos skirtos naudoti tik vietoje.
+Norėdami išbandyti gamybinę versiją lokaliai, paleiskite `npm run preview`. Tiek kūrimo, tiek peržiūros komandos skirtos naudoti tik lokaliai.
 
-Naršyklės regresijos testai apima visas keturias palaikomas kalbas, viktorinos atsakymus ir užbaigimą, naršymą bei nepalaikomos kalbos įvestis. Sukūrę anksčiau aprašytą viktorinos programėlę, vykdykite šias komandas iš saugyklos šakninio katalogo, kad įdiegtumėte testavimo priklausomybes ir naršyklę, o tada paleistumėte testus:
+Naršyklės regresiniai testai apima visas keturias palaikomas lokalės, viktorinų atsakymus ir užbaigimą, naršymą bei nepalaikomas lokalės reikšmes. Sukūrę viktorinų programėlę, kaip nurodyta pirmiau, paleiskite šias komandas iš saugyklos šakninio aplanko: jos įdiegs testavimo priklausomybes ir naršyklę, tada paleis testus:
 
 ```sh
 npm ci
@@ -41,18 +41,18 @@ npm run test:quiz
 
 ## Diegimas į Azure
 
-Įdiekite aplanko `quiz-app/dist`turinį, o ne šaltinio medį ar kūrimo serverį. Skiltyje [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)prijunkite savo forką ir naudokite šiuos kūrimo nustatymus:
+Įdiekite aplanko `quiz-app/dist`, o ne pradinio kodo medžio ar kūrimo serverio turinį. Skiltyje [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), prijunkite savo šakotą saugyklą ir naudokite šiuos kūrimo parametrus:
 
-| Nustatymas | Reikšmė |
+| Parametras | Reikšmė |
 | --- | --- |
 | Programėlės vieta | `quiz-app` |
 | API vieta | Palikite tuščią |
 | Išvesties vieta | `dist` |
-| Node.js versija | Palaikoma `package.json` |
+| Node.js | Palaikoma versija `package.json` |
 
-Leiskite Azure sugeneruoti diegimo darbo eigą ir išsaugokite diegimo prieigos raktą kaip GitHub Actions paslaptį. Niekada nedėkite prieigos rakto į šaltinio kodą.
+Leiskite Azure sugeneruoti diegimo darbo eigą ir išsaugokite jos diegimo prieigos raktą kaip GitHub Actions paslaptį. Niekada nedėkite prieigos rakto į pradinį kodą.
 
-Pridėtas `public/staticwebapp.config.json` perrašo kliento pusės maršrutus, pavyzdžiui, `/quiz/1` į `index.html`, todėl atnaujinus viktorinos URL jis veikia. Kitiems statiniams prieglobos serveriams taip pat reikia tokio paties istorijos atsarginio maršruto. Norėdami diegti poaplankyje, nustatykite Vite `base` parinktį faile `vite.config.mjs`; maršrutizatorius automatiškai naudoja šį bazinį kelią.
+Kartu pateikiamas `public/staticwebapp.config.json` perrašo kliento pusės maršrutus, tokius kaip `/quiz/1` į `index.html`, todėl atnaujinus viktorinos URL jis veikia. Kitoms statinių failų prieglobos paslaugoms reikia tokio paties atsarginio peradresavimo į istorijos maršrutą. Norėdami diegti pakatalogyje, nustatykite Vite `base` parinktį faile `vite.config.mjs`; maršrutizatorius automatiškai naudoja šį bazinį kelią.
 
 Padėka: paremta [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 

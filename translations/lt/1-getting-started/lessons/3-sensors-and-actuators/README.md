@@ -1,207 +1,224 @@
-# Sąveika su fiziniu pasauliu naudojant jutiklius ir pavaras
+# Sąveika su fiziniu pasauliu naudojant jutiklius ir vykdiklius
 
-![Šios pamokos apžvalga pieštuku](../../../../../translated_images/lt/lesson-3.cc3b7b4cd646de59.webp)
+![Šios pamokos apžvalga, pavaizduota sketchnote stiliumi](../../../../../translated_images/lt/lesson-3.cc3b7b4cd646de59.webp)
 
-> Piešinys sukurtas [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Sketchnote sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
 
-Ši pamoka buvo dėstoma kaip [Hello IoT serijos](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) dalis, kurią organizavo [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Pamoka buvo pateikta per 2 vaizdo įrašus – 1 valandos trukmės pamoką ir 1 valandos klausimų-atsakymų sesiją, kurioje gilintasi į pamokos temas.
+Ši pamoka buvo vedama kaip dalis [„Hello IoT“ serijos](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) iš [„Microsoft Reactor“](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Pamoka buvo pateikta kaip 2 vaizdo įrašai – 1 valandos pamoka ir 1 valandos konsultacijų sesija, kurioje išsamiau aptartos kai kurios pamokos dalys ir atsakyta į klausimus.
 
-[![Pamoka 3: Sąveika su fiziniu pasauliu naudojant jutiklius ir pavaras](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
+[![3 pamoka: sąveika su fiziniu pasauliu naudojant jutiklius ir vykdiklius](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
 
-[![Pamoka 3: Sąveika su fiziniu pasauliu naudojant jutiklius ir pavaras – Klausimų-atsakymų sesija](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
+[![3 pamoka: sąveika su fiziniu pasauliu naudojant jutiklius ir vykdiklius – konsultacijų valandos](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
 
-> 🎥 Spustelėkite aukščiau esančius paveikslėlius, kad peržiūrėtumėte vaizdo įrašus
+> 🎥 Spustelėkite paveikslėlius viršuje, kad peržiūrėtumėte vaizdo įrašus
 
-## Klausimynas prieš pamoką
+## Testas prieš pamoką
 
-[Klausimynas prieš pamoką](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/5)
+[Testas prieš pamoką](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/5)
 
 ## Įvadas
 
-Šioje pamokoje pristatomi du svarbūs jūsų IoT įrenginio komponentai – jutikliai ir pavaros. Taip pat praktiškai išbandysite abu šiuos komponentus, pridėdami šviesos jutiklį prie savo IoT projekto ir LED lemputę, kurią valdys šviesos lygiai, efektyviai sukurdami naktinę lemputę.
+Šioje pamokoje pristatomos dvi svarbios jūsų IoT įrenginio sąvokos – jutikliai ir vykdikliai. Taip pat praktiškai išbandysite juos abu: prie IoT projekto prijungsite šviesos jutiklį, o tada pridėsite šviesos lygio valdomą LED, taip sukurdami naktinę lemputę.
 
 Šioje pamokoje aptarsime:
 
-* [Kas yra jutikliai?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Kaip naudoti jutiklį](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Jutiklių tipai](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Kas yra pavaros?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Kaip naudoti pavarą](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Pavarų tipai](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
+* [Kas yra jutikliai?](#what-are-sensors)
+* [Jutiklio naudojimas](#use-a-sensor)
+* [Jutiklių tipai](#sensor-types)
+* [Kas yra vykdikliai?](#what-are-actuators)
+* [Vykdiklio naudojimas](#use-an-actuator)
+* [Vykdiklių tipai](#actuator-types)
 
 ## Kas yra jutikliai?
 
-Jutikliai yra aparatinės įrangos įrenginiai, kurie fiksuoja fizinį pasaulį – jie matuoja vieną ar daugiau aplinkos savybių ir perduoda informaciją IoT įrenginiui. Jutiklių įvairovė yra didžiulė, nes galima matuoti daugybę dalykų – nuo natūralių savybių, tokių kaip oro temperatūra, iki fizinių sąveikų, tokių kaip judėjimas.
+Jutikliai – tai aparatinės įrangos įrenginiai, kurie jaučia fizinį pasaulį, t. y. matuoja vieną ar kelias aplinkos savybes ir siunčia informaciją IoT įrenginiui. Jutikliai apima labai įvairius įrenginius, nes galima išmatuoti daugybę dalykų – nuo gamtinių savybių, pavyzdžiui, oro temperatūros, iki fizinės sąveikos, pavyzdžiui, judėjimo.
 
-Kai kurie dažni jutikliai:
+Keletas įprastų jutiklių:
 
-* Temperatūros jutikliai – jie matuoja oro temperatūrą arba temperatūrą to, į ką jie yra panardinti. Mėgėjams ir kūrėjams šie jutikliai dažnai būna sujungti su oro slėgio ir drėgmės matavimu viename įrenginyje.
-* Mygtukai – jie fiksuoja, kada yra paspausti.
-* Šviesos jutikliai – jie aptinka šviesos lygius ir gali būti skirti konkrečioms spalvoms, UV šviesai, IR šviesai ar bendrai matomai šviesai.
-* Kameros – jos fiksuoja vizualinį pasaulio vaizdą, fotografuodamos arba transliuodamos vaizdo įrašą.
-* Akcelerometrai – jie fiksuoja judėjimą keliomis kryptimis.
-* Mikrofonai – jie fiksuoja garsą, tiek bendrą garso lygį, tiek kryptinį garsą.
+* Temperatūros jutikliai – jie matuoja oro arba terpės, į kurią yra panardinti, temperatūrą. Mėgėjams ir kūrėjams skirti jutikliai dažnai sujungia temperatūros, oro slėgio ir drėgmės matavimą viename įrenginyje.
+* Mygtukai – jie nustato, kada yra paspaudžiami.
+* Šviesos jutikliai – jie nustato šviesos lygį; gali būti skirti konkrečioms spalvoms, UV šviesai, IR šviesai arba bendrai matomai šviesai.
+* Kameros – jos fiksuoja pasaulio vaizdą fotografuodamos arba transliuodamos vaizdo įrašą.
+* Akselerometrai – jie nustato judėjimą keliomis kryptimis.
+* Mikrofonai – jie fiksuoja garsą: bendrą garso lygį arba garsą iš konkrečios krypties.
 
-✅ Atlikite tyrimą. Kokius jutiklius turi jūsų telefonas?
+✅ Pasidomėkite. Kokius jutiklius turi jūsų telefonas?
 
-Visi jutikliai turi vieną bendrą bruožą – jie konvertuoja tai, ką fiksuoja, į elektrinį signalą, kurį gali interpretuoti IoT įrenginys. Kaip šis signalas interpretuojamas, priklauso nuo jutiklio ir komunikacijos protokolo, naudojamo bendrauti su IoT įrenginiu.
+Visus jutiklius sieja viena savybė – jie paverčia tai, ką aptinka, elektriniu signalu, kurį gali interpretuoti IoT įrenginys. Kaip interpretuojamas šis elektrinis signalas, priklauso nuo jutiklio ir ryšio protokolo, naudojamo informacijai perduoti į IoT įrenginį.
 
-## Kaip naudoti jutiklį
+## Jutiklio naudojimas
 
-Vadovaukitės atitinkamu vadovu, kad pridėtumėte jutiklį prie savo IoT įrenginio:
+Vadovaudamiesi toliau pateiktomis atitinkamomis instrukcijomis, prijunkite jutiklį prie IoT įrenginio:
 
-* [Arduino - Wio Terminal](wio-terminal-sensor.md)
-* [Vienos plokštės kompiuteris - Raspberry Pi](pi-sensor.md)
-* [Vienos plokštės kompiuteris - Virtualus įrenginys](virtual-device-sensor.md)
+* [Arduino – Wio Terminal](wio-terminal-sensor.md)
+* [Vienplokštis kompiuteris – Raspberry Pi](pi-sensor.md)
+* [Vienplokštis kompiuteris – virtualusis įrenginys](virtual-device-sensor.md)
 
 ## Jutiklių tipai
 
-Jutikliai gali būti analoginiai arba skaitmeniniai.
+Jutikliai būna analoginiai arba skaitmeniniai.
 
 ### Analoginiai jutikliai
 
-Kai kurie paprasčiausi jutikliai yra analoginiai. Šie jutikliai gauna įtampą iš IoT įrenginio, jutiklio komponentai koreguoja šią įtampą, o grąžinama įtampa yra matuojama, kad būtų nustatyta jutiklio reikšmė.
+Kai kurie paprasčiausi jutikliai yra analoginiai. IoT įrenginys tiekia įtampą šiems jutikliams, jų komponentai ją pakeičia, o iš jutiklio grįžusi įtampa išmatuojama ir pagal ją nustatoma jutiklio vertė.
 
-> 🎓 Įtampa yra matas, rodantis, kiek stipriai elektros srovė stumiama iš vienos vietos į kitą, pavyzdžiui, iš teigiamo baterijos poliaus į neigiamą. Pavyzdžiui, standartinė AA baterija yra 1,5V (V yra voltų simbolis) ir gali stumti elektrą su 1,5V jėga. Skirtingai elektrinei įrangai reikia skirtingų įtampų, pavyzdžiui, LED lemputė gali šviesti su 2-3V, o 100W kaitrinė lemputė reikalautų 240V. Daugiau apie įtampą galite perskaityti [Wikipedia puslapyje apie įtampą](https://wikipedia.org/wiki/Voltage).
+> 🎓 Įtampa nusako, kokia jėga stumiama elektra, kad ji tekėtų iš vienos vietos į kitą, pavyzdžiui, nuo teigiamo baterijos gnybto iki neigiamo. Pavyzdžiui, standartinės AA baterijos įtampa yra 1,5 V (V yra voltų simbolis) ir ji gali stumti elektrą 1,5 V jėga nuo teigiamo gnybto iki neigiamo. Skirtingai elektros įrangai veikti reikia skirtingos įtampos: pavyzdžiui, LED gali šviesti esant 2–3 V įtampai, o 100 W kaitrinei lemputei reikėtų 240 V. Daugiau apie įtampą galite paskaityti [Vikipedijos puslapyje apie įtampą](https://wikipedia.org/wiki/Voltage).
 
-Vienas pavyzdys yra potenciometras. Tai yra ratukas, kurį galima pasukti tarp dviejų padėčių, o jutiklis matuoja pasukimo kampą.
+Vienas iš pavyzdžių – potenciometras. Tai rankenėlė, kurią galima pasukti tarp dviejų padėčių, o jutiklis išmatuoja pasukimo kampą.
 
-![Potenciometras, nustatytas į vidurinę padėtį, gauna 5 voltus ir grąžina 3,8 voltus](../../../../../translated_images/lt/potentiometer.35a348b9ce22f6ec.webp)
+![Potenciometras nustatytas į vidurinę padėtį: į jį tiekiama 5 voltų įtampa, o išėjime gaunama 3,8 volto](../../../../../translated_images/lt/potentiometer.35a348b9ce22f6ec.webp)
 
-IoT įrenginys siunčia elektrinį signalą į potenciometrą tam tikra įtampa, pavyzdžiui, 5 voltų (5V). Kai potenciometras reguliuojamas, jis keičia išėjimo įtampą. Įsivaizduokite, kad turite potenciometrą, pažymėtą kaip ratuką, kuris eina nuo 0 iki [11](https://wikipedia.org/wiki/Up_to_eleven), pavyzdžiui, stiprintuvo garsumo reguliatorių. Kai potenciometras yra visiškai išjungtas (0), išėjimo įtampa bus 0V (0 voltų). Kai jis yra visiškai įjungtas (11), išėjimo įtampa bus 5V (5 voltai).
+IoT įrenginys į potenciometrą siųs elektrinį signalą, kurio įtampa gali būti, pavyzdžiui, 5 voltai (5 V). Reguliuojant potenciometrą, keičiasi įtampa, išvedama iš kitos jo pusės. Įsivaizduokite, kad turite potenciometrą, pažymėtą skalėje nuo 0 iki [11](https://wikipedia.org/wiki/Up_to_eleven), pavyzdžiui, stiprintuvo garsumo rankenėlę. Kai potenciometras yra visiškai išjungtoje padėtyje (0) tuomet bus 0 V (0 voltų) bus išvesta. Kai jis bus visiškai įjungtoje padėtyje (11), 5 V (5 voltai) bus išvesta.
 
-> 🎓 Tai yra supaprastintas paaiškinimas, daugiau apie potenciometrus ir kintamuosius rezistorius galite perskaityti [Wikipedia puslapyje apie potenciometrus](https://wikipedia.org/wiki/Potentiometer).
+> 🎓 Tai supaprastintas paaiškinimas. Daugiau apie potenciometrus ir kintamuosius rezistorius galite paskaityti [Vikipedijos puslapyje apie potenciometrus](https://wikipedia.org/wiki/Potentiometer).
 
-Jutiklio išėjimo įtampa yra skaitoma IoT įrenginio, kuris gali į ją reaguoti. Priklausomai nuo jutiklio, ši įtampa gali būti savavališka reikšmė arba atitikti standartinį vienetą. Pavyzdžiui, analoginis temperatūros jutiklis, pagrįstas [termistoriumi](https://wikipedia.org/wiki/Thermistor), keičia savo varžą priklausomai nuo temperatūros. Išėjimo įtampa gali būti konvertuojama į temperatūrą Kelvinais, o atitinkamai į °C arba °F, naudojant kodą.
+Tada IoT įrenginys nuskaito iš jutiklio gaunamą įtampą ir gali į ją reaguoti. Priklausomai nuo jutiklio, ši įtampa gali būti bet kokia vertė arba atitikti standartinį matavimo vienetą. Pavyzdžiui, analoginis temperatūros jutiklis, pagrįstas [termistoriumi](https://wikipedia.org/wiki/Thermistor) keičia savo varžą priklausomai nuo temperatūros. Išėjimo įtampą pagal skaičiavimus kode galima paversti temperatūra kelvinais, o atitinkamai ir °C arba °F.
 
-✅ Kaip manote, kas nutiktų, jei jutiklis grąžintų didesnę įtampą nei buvo siunčiama (pavyzdžiui, iš išorinio maitinimo šaltinio)? ⛔️ NEBANDYKITE to išbandyti.
+✅ Kaip manote, kas nutiktų, jei jutiklis pateiktų didesnę įtampą, nei buvo jam tiekiama (pavyzdžiui, iš išorinio maitinimo šaltinio)? ⛔️ NEBANDYKITE to patikrinti.
 
-#### Analoginio signalo konvertavimas į skaitmeninį
+#### Analoginio signalo keitimas į skaitmeninį
 
-IoT įrenginiai yra skaitmeniniai – jie negali dirbti su analoginėmis reikšmėmis, tik su 0 ir 1. Tai reiškia, kad analoginės jutiklio reikšmės turi būti konvertuojamos į skaitmeninį signalą prieš jas apdorojant. Daugelyje IoT įrenginių yra analoginio į skaitmeninį keitikliai (ADC), kurie konvertuoja analoginius įėjimus į skaitmenines reikšmes. Jutikliai taip pat gali dirbti su ADC per jungčių plokštę. Pavyzdžiui, Seeed Grove ekosistemoje su Raspberry Pi analoginiai jutikliai jungiasi prie specifinių prievadų ant „hat“ plokštės, kuri yra prijungta prie Pi GPIO kaiščių, o ši plokštė turi ADC, kuris konvertuoja įtampą į skaitmeninį signalą, siunčiamą per GPIO kaiščius.
+IoT įrenginiai yra skaitmeniniai – jie negali apdoroti analoginių verčių, tik 0 ir 1. Todėl analoginių jutiklių vertes prieš apdorojant reikia paversti skaitmeniniu signalu. Daugelyje IoT įrenginių yra analoginio ir skaitmeninio signalo keitikliai (ADC) analoginiams įėjimams paversti skaitmeniniu jų verčių atvaizdu. Jutikliai taip pat gali naudoti ADC per jungčių plokštę. Pavyzdžiui, „Seeed Grove“ ekosistemoje, naudojant Raspberry Pi, analoginiai jutikliai jungiami prie konkrečių prievadų plokštėje, kuri uždedama ant Pi ir prijungiama prie jo GPIO kontaktų. Šioje plokštėje yra ADC, paverčiantis įtampą skaitmeniniu signalu, kurį galima perduoti per Pi GPIO kontaktus.
 
-Įsivaizduokite, kad turite analoginį šviesos jutiklį, prijungtą prie IoT įrenginio, kuris naudoja 3,3V, ir jis grąžina 1V. Šis 1V nieko nereiškia skaitmeniniame pasaulyje, todėl reikia jį konvertuoti. Įtampa bus konvertuojama į analoginę reikšmę pagal skalę, priklausomai nuo įrenginio ir jutiklio. Pavyzdžiui, Seeed Grove šviesos jutiklis išveda reikšmes nuo 0 iki 1,023. Šiam jutikliui, veikiančiam su 3,3V, 1V išėjimas būtų reikšmė 300. IoT įrenginys negali apdoroti 300 kaip analoginės reikšmės, todėl ši reikšmė būtų konvertuojama į `0000000100101100`, tai yra dvejetainė 300 reikšmės reprezentacija, kurią pateikia Grove „hat“. Tada tai būtų apdorojama IoT įrenginyje.
+Įsivaizduokite, kad prie IoT įrenginio, veikiančio 3,3 V įtampa, prijungtas analoginis šviesos jutiklis, kurio išėjimo vertė yra 1 V. Skaitmeniniame pasaulyje ši 1 V vertė nieko nereiškia, todėl ją reikia konvertuoti. Įtampa, atsižvelgiant į įrenginį ir jutiklį, bus paversta analogine verte pagal tam tikrą skalę. Pavyzdžiui, „Seeed Grove“ šviesos jutiklis pateikia vertes nuo 0 iki 1 023. Šiam jutikliui veikiant 3,3 V įtampa, 1 V išėjimo įtampa atitiktų 300 vertę. IoT įrenginys negali apdoroti 300 kaip analoginės vertės, todėl ji būtų konvertuota į `0000000100101100`, dvejetainį 300 atvaizdą, naudojant „Grove“ plokštę. Tada IoT įrenginys jį apdorotų.
 
-✅ Jei nežinote, kas yra dvejetainė sistema, atlikite nedidelį tyrimą, kad sužinotumėte, kaip skaičiai yra reprezentuojami 0 ir 1. [BBC Bitesize įvadas į dvejetainę sistemą](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) yra puiki vieta pradėti.
+✅ Jei nežinote, kas yra dvejetainė sistema, šiek tiek pasidomėkite, kaip skaičiai vaizduojami naudojant 0 ir 1. Puiki pradžia – [BBC Bitesize įvadinė pamoka apie dvejetainę sistemą](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) .
 
-Iš programavimo perspektyvos visa tai paprastai yra tvarkoma bibliotekų, kurios pateikiamos kartu su jutikliais, todėl jums nereikia rūpintis šia konversija patiems. Pavyzdžiui, naudojant Grove šviesos jutiklį, galite naudoti Python biblioteką ir iškviesti `light` savybę arba naudoti Arduino biblioteką ir iškviesti `analogRead`, kad gautumėte reikšmę 300.
+Programavimo požiūriu visa tai paprastai atlieka su jutikliais pateikiamos bibliotekos, todėl jums nereikia patiems rūpintis šiuo konvertavimu. Naudojant „Grove“ šviesos jutiklį, reikėtų naudoti Python biblioteką ir iškviesti `light` savybę arba naudoti Arduino biblioteką ir iškviesti `analogRead` norint gauti 300 vertę.
 
 ### Skaitmeniniai jutikliai
 
-Skaitmeniniai jutikliai, kaip ir analoginiai, fiksuoja aplinką naudodami elektrinės įtampos pokyčius. Skirtumas tas, kad jie išveda skaitmeninį signalą, arba matuodami tik dvi būsenas, arba naudodami įmontuotą ADC. Skaitmeniniai jutikliai tampa vis dažnesni, kad nereikėtų naudoti ADC jungčių plokštėje ar pačiame IoT įrenginyje.
+Kaip ir analoginiai jutikliai, skaitmeniniai jutikliai aptinka aplinkinį pasaulį pagal elektros įtampos pokyčius. Jie skiriasi tuo, kad pateikia skaitmeninį signalą: arba matuoja tik dvi būsenas, arba naudoja įtaisytąjį ADC. Skaitmeniniai jutikliai vis dažniau naudojami, kad nereikėtų ADC jungčių plokštėje arba pačiame IoT įrenginyje.
 
-Paprasčiausias skaitmeninis jutiklis yra mygtukas arba jungiklis. Tai jutiklis su dviem būsenomis – įjungta arba išjungta.
+Paprasčiausias skaitmeninis jutiklis yra mygtukas arba jungiklis. Toks jutiklis turi dvi būsenas – įjungta arba išjungta.
 
-![Mygtukas gauna 5 voltus. Kai nepaspaustas, grąžina 0 voltų, kai paspaustas, grąžina 5 voltus](../../../../../translated_images/lt/button.eadb560b77ac45e5.webp)
+![Į mygtuką tiekiama 5 voltų įtampa. Kai jis nepaspaustas, grąžinama 0 voltų įtampa, o paspaudus – 5 voltai](../../../../../translated_images/lt/button.eadb560b77ac45e5.webp)
 
-IoT įrenginio kaiščiai, tokie kaip GPIO, gali tiesiogiai matuoti šį signalą kaip 0 arba 1. Jei siunčiama įtampa yra tokia pati kaip grąžinama, reikšmė yra 1, kitaip – 0. Nereikia konvertuoti signalo, jis gali būti tik 1 arba 0.
+IoT įrenginių kontaktai, pavyzdžiui, GPIO kontaktai, šį signalą gali tiesiogiai nuskaityti kaip 0 arba 1. Jei tiekiama įtampa sutampa su grįžtamąja įtampa, nuskaitoma vertė yra 1, kitu atveju – 0. Signalo konvertuoti nereikia, nes jo vertė gali būti tik 1 arba 0.
 
-> 💁 Įtampos niekada nėra visiškai tikslios, ypač todėl, kad jutiklio komponentai turi tam tikrą varžą, todėl paprastai yra tolerancija. Pavyzdžiui, Raspberry Pi GPIO kaiščiai veikia su 3,3V ir skaito grąžinamą signalą virš 1,8V kaip 1, o žemiau 1,8V kaip 0.
+> 💁 Įtampa niekada nėra visiškai tiksli, ypač dėl tam tikros jutiklio komponentų varžos, todėl paprastai taikoma leistinoji nuokrypa. Pavyzdžiui, Raspberry Pi GPIO kontaktai veikia esant 3,3 V įtampai ir grįžtamąjį signalą, kurio įtampa viršija 1,8 V, nuskaito kaip 1, o mažesnę nei 1,8 V įtampą – kaip 0.
 
-* 3,3V siunčiama į mygtuką. Mygtukas išjungtas, todėl grąžinama 0V, reikšmė yra 0.
-* 3,3V siunčiama į mygtuką. Mygtukas įjungtas, todėl grąžinama 3,3V, reikšmė yra 1.
+* Į mygtuką tiekiama 3,3 V įtampa. Mygtukas išjungtas, todėl išėjime gaunama 0 V ir nuskaitoma 0 reikšmė
+* Į mygtuką tiekiama 3,3 V įtampa. Mygtukas įjungtas, todėl išėjime gaunama 3,3 V ir nuskaitoma 1 reikšmė
 
-Sudėtingesni skaitmeniniai jutikliai skaito analogines reikšmes, tada jas konvertuoja naudodami įmontuotus ADC į skaitmeninius signalus. Pavyzdžiui, skaitmeninis temperatūros jutiklis vis tiek naudos termoporą taip pat, kaip analoginis jutiklis, ir vis tiek matuos įtampos pokytį, kurį sukelia termoporos varža esant dabartinei temperatūrai. Vietoj to, kad grąžintų analoginę reikšmę ir pasikliautų įrenginiu ar jungčių plokšte, kad konvertuotų į skaitmeninį signalą, įmontuotas ADC konvertuos reikšmę ir išsiųs ją kaip 0 ir 1 seriją į IoT įrenginį. Šie 0 ir 1 siunčiami taip pat, kaip skaitmeninis signalas mygtukui, kur 1 yra pilna įtampa, o 0 yra 0V.
+Pažangesni skaitmeniniai jutikliai nuskaito analogines vertes, o tada, naudodami įtaisytąjį ADC, paverčia jas skaitmeniniais signalais. Pavyzdžiui, skaitmeninis temperatūros jutiklis, kaip ir analoginis, vis tiek naudoja termoporą ir matuoja dėl jos varžos esant dabartinei temperatūrai pakitusios įtampos pokytį. Užuot pateikęs analoginę vertę ir palikęs įrenginiui arba jungčių plokštei ją paversti skaitmeniniu signalu, jutiklyje įtaisytas ADC paverčia vertę ir siunčia ją IoT įrenginiui kaip 0 ir 1 seką. Šie 0 ir 1 siunčiami taip pat, kaip skaitmeninis mygtuko signalas: 1 reiškia visą įtampą, o 0 – 0 V.
 
-![Skaitmeninis temperatūros jutiklis konvertuoja analoginį matavimą į dvejetainius duomenis, kur 0 yra 0 voltų, o 1 yra 5 voltai, prieš siunčiant juos į IoT įrenginį](../../../../../translated_images/lt/temperature-as-digital.85004491b977bae1.webp)
+![Skaitmeninis temperatūros jutiklis analoginį rodmenį paverčia dvejetainiais duomenimis: 0 reiškia 0 voltų, o 1 – 5 voltus; tada duomenys siunčiami į IoT įrenginį](../../../../../translated_images/lt/temperature-as-digital.85004491b977bae1.webp)
 
-Skaitmeninių duomenų siuntimas leidžia jutikliams tapti sudėtingesniems ir siųsti detalesnius duomenis, net užšifruotus duomenis saugiems jutikliams. Vienas pavyzdys yra kamera. Tai yra jutiklis, kuris fiksuoja vaizdą ir siunčia jį kaip skaitmeninius duomenis, kuriuose yra tas vaizdas, dažniausiai suspaustu formatu, pavyzdžiui, JPEG, kad būtų galima skaityti IoT įrenginyje. Ji netgi gali transliuoti vaizdo įrašą, fiksuodama vaizdus ir siųsdama arba visą vaizdo kadrą po kadro, arba suspaustą vaizdo srautą.
+Perduodant skaitmeninius duomenis jutikliai gali būti sudėtingesni ir siųsti išsamesnius duomenis, net užšifruotus, jei jutiklis turi būti saugus. Vienas iš pavyzdžių – kamera. Šis jutiklis užfiksuoja vaizdą ir siunčia jį kaip skaitmeninius duomenis, kuriuose paprastai būna suspaustas JPEG formato vaizdas, kad IoT įrenginys galėtų jį nuskaityti. Kamera gali net transliuoti vaizdo įrašą: fiksuoti vaizdus ir siųsti visus kadrus iš eilės arba suspaustą vaizdo srautą.
 
-## Kas yra pavaros?
+## Kas yra vykdikliai?
 
-Pavaros yra priešingybė jutikliams – jos konvertuoja elektrinį signalą iš jūsų IoT įrenginio į sąveiką su fiziniu pasauliu, pavyzdžiui, skleidžia šviesą ar garsą arba judina variklį.
+Vykdikliai yra jutiklių priešingybė – jie paverčia IoT įrenginio elektrinį signalą sąveika su fiziniu pasauliu, pavyzdžiui, šviesos ar garso skleidimu arba variklio judėjimu.
 
-Kai kurios dažnos pavaros:
+Keletas įprastų vykdiklių:
 
-* LED – jos skleidžia šviesą, kai įjungiamos.
-* Garsiakalbis – jis skleidžia garsą pagal siunčiamą signalą, nuo paprasto pyptelėjimo iki muzikos grojimo.
-* Žingsninis variklis – jis konvertuoja signalą į tam tikrą sukimosi kampą, pavyzdžiui, pasuka ratuką 90°.
-* Relė – tai jungikliai, kuriuos galima įjungti arba išjungti elektriniu signalu. Jie leidžia mažai IoT įrenginio įtampai įjungti didesnes įtampas.
-* Ekranai – tai sudėtingesnės pavaros, kurios rodo informaciją kelių segmentų ekrane. Ekranai gali būti nuo paprastų LED ekranų iki aukštos raiškos vaizdo monitorių.
+* LED – jie įjungti skleidžia šviesą
+* Garsiakalbis – jis pagal gaunamą signalą skleidžia garsą: nuo paprasto zirzeklio iki muziką grojančio garso kolonėlės garsiakalbio
+* Žingsninis variklis – jis paverčia signalą nustatytu pasukimo kampu, pavyzdžiui, pasuka rankenėlę 90°
+* Relė – tai jungiklis, kurį galima įjungti arba išjungti elektriniu signalu. Ji leidžia IoT įrenginio maža įtampa įjungti didesnės įtampos grandinę.
+* Ekranai – tai sudėtingesni vykdikliai, rodantys informaciją kelių segmentų ekrane. Ekranai gali būti nuo paprastų LED ekranų iki didelės raiškos vaizdo monitorių.
 
-✅ Atlikite tyrimą. Kokias pavaras turi jūsų telefonas?
+✅ Pasidomėkite. Kokius vykdiklius turi jūsų telefonas?
 
-## Kaip naudoti pavarą
+## Vykdiklio naudojimas
 
-Vadovaukitės atitinkamu vadovu, kad pridėtumėte pavarą prie savo IoT įrenginio, kurią valdys jutiklis, kad sukurtumėte IoT naktinę lemputę. Ji rinks šviesos lygius iš šviesos jutiklio ir naudos pavarą – LED lemputę, kuri skleis šviesą, kai aptiktas šviesos lygis bus per žemas.
+Vadovaudamiesi atitinkamomis toliau pateiktomis instrukcijomis, prijunkite prie IoT įrenginio jutikliu valdomą vykdiklį ir sukurkite IoT naktinę lemputę. Ji nuskaitys šviesos lygį šviesos jutikliu ir naudos LED kaip vykdiklį, kuris skleis šviesą, kai aptiktas šviesos lygis bus per žemas.
 
-![Užduoties schema, rodanti šviesos lygių nuskaitym
-![Šviesa, pritemdyta esant mažai įtampai ir ryškesnė esant didesnei įtampai](../../../../../translated_images/lt/dimmable-light.9ceffeb195dec1a8.webp)
+![Užduoties eigos schema: nuskaitomas ir tikrinamas šviesos lygis, o tada įjungiamas LED](../../../../../translated_images/lt/assignment-1-flow.7552a51acb1a5ec8.webp)
 
-Kaip ir su jutikliais, tikrasis IoT įrenginys veikia su skaitmeniniais signalais, o ne analoginiais. Tai reiškia, kad norint siųsti analoginį signalą, IoT įrenginiui reikia skaitmeninio-analoginio keitiklio (DAC), kuris gali būti tiesiogiai įrenginyje arba jungties plokštėje. Šis keitiklis paverčia 0 ir 1 iš IoT įrenginio į analoginę įtampą, kurią gali naudoti aktuatorius.
+* [Arduino – Wio Terminal](wio-terminal-actuator.md)
+* [Vienplokštis kompiuteris – Raspberry Pi](pi-actuator.md)
+* [Vienplokštis kompiuteris – virtualusis įrenginys](virtual-device-actuator.md)
 
-✅ Kas, jūsų manymu, nutiktų, jei IoT įrenginys siųstų didesnę įtampą, nei aktuatorius gali apdoroti?  
-⛔️ NEBANDYKITE to išbandyti.
+## Vykdiklių tipai
 
-#### Impulsų pločio moduliacija
+Kaip ir jutikliai, vykdikliai būna analoginiai arba skaitmeniniai.
 
-Kita galimybė konvertuoti skaitmeninius signalus iš IoT įrenginio į analoginį signalą yra impulsų pločio moduliacija (PWM). Tai apima daugybės trumpų skaitmeninių impulsų siuntimą, kurie veikia kaip analoginis signalas.
+### Analoginiai vykdikliai
 
-Pavyzdžiui, PWM galima naudoti variklio greičiui reguliuoti.
+Analoginiai vykdikliai priima analoginį signalą ir paverčia jį tam tikra sąveika, kuri keičiasi priklausomai nuo tiekiamos įtampos.
 
-Įsivaizduokite, kad kontroliuojate variklį su 5V maitinimu. Jūs siunčiate trumpą impulsą į variklį, įjungdami aukštą įtampą (5V) dviem šimtosioms sekundės (0,02s). Per tą laiką variklis gali pasisukti vieną dešimtąją apsisukimo arba 36°. Signalas tada sustoja dviem šimtosioms sekundės (0,02s), siunčiant žemą signalą (0V). Kiekvienas įjungimo ir išjungimo ciklas trunka 0,04s. Ciklas kartojasi.
+Vienas iš pavyzdžių – pritemdoma lemputė, tokia kaip galbūt turite namuose. Tiekiamos įtampos dydis lemia, kaip ryškiai ji šviečia.
 
-![Impulsų pločio moduliacija: variklio sukimas 150 RPM](../../../../../translated_images/lt/pwm-motor-150rpm.83347ac04ca38482.webp)
+![Šviesa pritemdyta esant žemai įtampai ir šviečia ryškiau esant aukštesnei įtampai](../../../../../translated_images/lt/dimmable-light.9ceffeb195dec1a8.webp)
 
-Tai reiškia, kad per vieną sekundę siunčiate 25 5V impulsus po 0,02s, kurie suka variklį, po kurių eina 0,02s pauzė su 0V, kai variklis nesisuka. Kiekvienas impulsas suka variklį vieną dešimtąją apsisukimo, o tai reiškia, kad variklis per sekundę atlieka 2,5 apsisukimo. Naudodami skaitmeninį signalą pasiekėte, kad variklis suktųsi 2,5 apsisukimo per sekundę arba 150 [apsisukimų per minutę](https://wikipedia.org/wiki/Revolutions_per_minute) (ne standartinis sukimosi greičio matas).
+Kaip ir jutikliai, pats IoT įrenginys veikia su skaitmeniniais, o ne analoginiais signalais. Tai reiškia, kad norint siųsti analoginį signalą, IoT įrenginiui reikia skaitmeninio į analoginį keitiklio (DAC), įtaisyto pačiame IoT įrenginyje arba jungties plokštėje. Jis konvertuos IoT įrenginio siunčiamus 0 ir 1 į analoginę įtampą, kurią gali naudoti vykdiklis.
+
+✅ Kaip manote, kas nutiktų, jei IoT įrenginys siųstų didesnę įtampą, nei gali atlaikyti vykdiklis?
+⛔️ NEBANDYKITE to patikrinti.
+
+#### Impulso pločio moduliacija
+
+Kitas būdas konvertuoti skaitmeninius IoT įrenginio signalus į analoginį signalą – impulso pločio moduliacija. Taikant šį būdą siunčiama daug trumpų skaitmeninių impulsų, kurie veikia taip, tarsi būtų analoginis signalas.
+
+Pavyzdžiui, PWM galite naudoti variklio greičiui valdyti.
+
+Įsivaizduokite, kad valdote variklį, maitinamą 5 V įtampa. Varikliui siunčiate trumpą impulsą ir perjungiate įtampą į aukštą lygį (5 V) dviem šimtosioms sekundės dalims (0.02s). Per tą laiką variklis gali apsisukti dešimtadalį apsisukimo arba 36°. Tada signalas daro dviejų šimtųjų sekundės dalių pauzę (0.02s), siųsdamas žemą signalą (0V). Kiekvienas įjungimo ir išjungimo ciklas trunka 0,04 s. Tada ciklas kartojasi.
+
+![Impulso pločio moduliacija valdomo variklio sukimasis esant 150 aps./min.](../../../../../translated_images/lt/pwm-motor-150rpm.83347ac04ca38482.webp)
+
+Tai reiškia, kad per vieną sekundę turite 25 5 V impulsus, trunkančius po 0,02 s, kurie suka variklį; po kiekvieno jų seka 0,02 s 0 V pauzė, kurios metu variklis nesisuka. Kiekvienas impulsas pasuka variklį dešimtadalį apsisukimo, taigi variklis atlieka 2,5 apsisukimo per sekundę arba 150 [apsisukimų per minutę](https://wikipedia.org/wiki/Revolutions_per_minute) (nestandartinis sukimosi greičio matavimo vienetas).
 
 ```output
 25 pulses per second x 0.1 rotations per pulse = 2.5 rotations per second
 2.5 rotations per second x 60 seconds in a minute = 150rpm
 ```
 
-> 🎓 Kai PWM signalas yra įjungtas pusę laiko ir išjungtas kitą pusę, tai vadinama [50% darbo ciklu](https://wikipedia.org/wiki/Duty_cycle). Darbo ciklai matuojami kaip procentas laiko, kai signalas yra įjungtas, palyginti su išjungtu.
+> 🎓 Kai PWM signalas pusę laiko būna įjungtas, o pusę – išjungtas, tai vadinama [50 % darbo ciklu](https://wikipedia.org/wiki/Duty_cycle). Darbo ciklai išreiškiami procentine laiko dalimi, kurią signalas būna įjungtas, palyginti su išjungimo būsena.
 
-![Impulsų pločio moduliacija: variklio sukimas 75 RPM](../../../../../translated_images/lt/pwm-motor-75rpm.a5e4c939934b6e14.webp)
+![Impulso pločio moduliacija valdomo variklio sukimasis esant 75 aps./min.](../../../../../translated_images/lt/pwm-motor-75rpm.a5e4c939934b6e14.webp)
 
-Variklio greitį galite keisti keisdami impulsų dydį. Pavyzdžiui, su tuo pačiu varikliu galite išlaikyti tą patį ciklo laiką 0,04s, tačiau įjungimo impulsą sumažinti perpus iki 0,01s, o išjungimo impulsą padidinti iki 0,03s. Turite tą patį impulsų skaičių per sekundę (25), tačiau kiekvienas įjungimo impulsas yra perpus trumpesnis. Pusės ilgio impulsas suka variklį vieną dvidešimtąją apsisukimo, o esant 25 impulsams per sekundę variklis atliks 1,25 apsisukimo per sekundę arba 75 RPM. Keisdami skaitmeninio signalo impulsų greitį, perpus sumažinote analoginio variklio greitį.
+Variklio greitį galite pakeisti keisdami impulsų trukmę. Pavyzdžiui, tam pačiam varikliui galite palikti tą patį 0,04 s ciklo laiką, perpus sutrumpinti įjungimo impulsą iki 0,01 s ir pailginti išjungimo impulsą iki 0,03 s. Impulsų skaičius per sekundę išlieka toks pat (25), tačiau kiekvienas įjungimo impulsas trunka perpus trumpiau. Perpus trumpesnis impulsas pasuka variklį tik dvidešimtadalį apsisukimo, o per sekundę siunčiant 25 impulsus variklis apsisuks 1,25 karto per sekundę arba 75 kartus per minutę. Pakeitę skaitmeninio signalo impulsų dažnį, perpus sumažinote analoginio variklio greitį.
 
 ```output
 25 pulses per second x 0.05 rotations per pulse = 1.25 rotations per second
 1.25 rotations per second x 60 seconds in a minute = 75rpm
 ```
 
-✅ Kaip užtikrintumėte sklandų variklio sukimosi judėjimą, ypač esant mažiems greičiams? Ar naudotumėte nedaug ilgų impulsų su ilgomis pauzėmis, ar daug labai trumpų impulsų su trumpomis pauzėmis?
+✅ Kaip užtikrintumėte tolygų variklio sukimąsi, ypač esant mažam greičiui? Ar naudotumėte nedaug ilgų impulsų su ilgomis pauzėmis, ar daug labai trumpų impulsų su labai trumpomis pauzėmis?
 
-> 💁 Kai kurie jutikliai taip pat naudoja PWM, kad konvertuotų analoginius signalus į skaitmeninius.
+> 💁 Kai kurie jutikliai taip pat naudoja PWM analoginiams signalams konvertuoti į skaitmeninius.
 
-> 🎓 Daugiau apie impulsų pločio moduliaciją galite perskaityti [Wikipedia PWM puslapyje](https://wikipedia.org/wiki/Pulse-width_modulation).
+> 🎓 Daugiau apie impulso pločio moduliaciją galite perskaityti [Vikipedijos puslapyje apie impulso pločio moduliaciją](https://wikipedia.org/wiki/Pulse-width_modulation).
 
-### Skaitmeniniai aktuatoriai
+### Skaitmeniniai vykdikliai
 
-Skaitmeniniai aktuatoriai, kaip ir skaitmeniniai jutikliai, turi dvi būsenas, kurias kontroliuoja aukšta arba žema įtampa, arba turi integruotą DAC, kuris gali konvertuoti skaitmeninį signalą į analoginį.
+Skaitmeniniai vykdikliai, kaip ir skaitmeniniai jutikliai, arba turi dvi būsenas, valdomas aukšta arba žema įtampa, arba turi įtaisytą DAC, todėl gali konvertuoti skaitmeninį signalą į analoginį.
 
-Vienas paprastas skaitmeninis aktuatorius yra LED. Kai įrenginys siunčia skaitmeninį signalą „1“, siunčiama aukšta įtampa, kuri įjungia LED. Kai siunčiamas skaitmeninis signalas „0“, įtampa sumažėja iki 0V, ir LED išsijungia.
+Vienas paprastas skaitmeninis vykdiklis yra LED. Kai įrenginys siunčia skaitmeninį signalą 1, perduodama aukšta įtampa ir LED užsidega. Kai siunčiamas skaitmeninis signalas 0, įtampa nukrinta iki 0 V ir LED užgęsta.
 
-![LED išjungtas esant 0 voltų ir įjungtas esant 5V](../../../../../translated_images/lt/led.ec6d94f66676a174.webp)
+![LED išjungtas esant 0 V ir įjungtas esant 5 V](../../../../../translated_images/lt/led.ec6d94f66676a174.webp)
 
-✅ Kokius kitus paprastus dviejų būsenų aktuatorius galite sugalvoti? Vienas pavyzdys yra solenoidas – elektromagnetas, kurį galima aktyvuoti, kad atliktų veiksmus, pavyzdžiui, perstumtų durų skląstį, užrakindamas/atrakindamas duris.
+✅ Kokius kitus paprastus dviejų būsenų vykdiklius galite sugalvoti? Vienas pavyzdys – solenoidas, t. y. elektromagnetas, kurį galima įjungti, kad jis atliktų įvairius veiksmus, pavyzdžiui, pajudintų durų skląstį ir užrakintų/atrakintų duris.
 
-Sudėtingesni skaitmeniniai aktuatoriai, tokie kaip ekranai, reikalauja, kad skaitmeniniai duomenys būtų siunčiami tam tikrais formatais. Jie dažniausiai turi bibliotekas, kurios palengvina tinkamų duomenų siuntimą jų valdymui.
+Sudėtingesniems skaitmeniniams vykdikliams, pavyzdžiui, ekranams, reikia siųsti tam tikro formato skaitmeninius duomenis. Paprastai jie pateikiami su bibliotekomis, kurios palengvina tinkamų duomenų siuntimą jiems valdyti.
 
 ---
 
 ## 🚀 Iššūkis
 
-Paskutinių dviejų pamokų iššūkis buvo išvardyti kuo daugiau IoT įrenginių, esančių jūsų namuose, mokykloje ar darbo vietoje, ir nuspręsti, ar jie sukurti aplink mikrovaldiklius, vieno plokštės kompiuterius ar net jų mišinį.
+Per dvi ankstesnes pamokas jūsų užduotis buvo išvardyti kuo daugiau IoT įrenginių, esančių namuose, mokykloje ar darbovietėje, ir nuspręsti, ar jie sukurti naudojant mikrovaldiklius, vienplokščius kompiuterius, ar abiejų tipų įrenginius.
 
-Kiekvienam išvardytam įrenginiui, kokie jutikliai ir aktuatoriai prie jų prijungti? Kokia kiekvieno jutiklio ir aktuatoriaus paskirtis, prijungta prie šių įrenginių?
+Prie kokių jutiklių ir vykdiklių prijungtas kiekvienas jūsų išvardytas įrenginys? Kokia kiekvieno prie šių įrenginių prijungto jutiklio ir vykdiklio paskirtis?
 
-## Po paskaitos testas
+## Žinių patikrinimo testas po paskaitos
 
-[Po paskaitos testas](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
+[Žinių patikrinimo testas po paskaitos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
 
-## Apžvalga ir savarankiškas mokymasis
+## Kartojimas ir savarankiškas mokymasis
 
-* Skaitykite apie elektrą ir grandines [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).  
-* Skaitykite apie skirtingus temperatūros jutiklių tipus [Seeed Studios temperatūros jutiklių vadove](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/).  
-* Skaitykite apie LED [Wikipedia LED puslapyje](https://wikipedia.org/wiki/Light-emitting_diode).  
+* Paskaitykite apie elektrą ir elektros grandines svetainėje [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).
+* Paskaitykite apie skirtingus temperatūros jutiklių tipus vadove [„Seeed Studios“ temperatūros jutiklių vadovas](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)
+* Paskaitykite apie LED svetainėje [Vikipedijos puslapis apie LED](https://wikipedia.org/wiki/Light-emitting_diode)
 
 ## Užduotis
 
-[Tyrinėkite jutiklius ir aktuatorius](assignment.md)
+[Ištirkite jutiklius ir vykdiklius](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

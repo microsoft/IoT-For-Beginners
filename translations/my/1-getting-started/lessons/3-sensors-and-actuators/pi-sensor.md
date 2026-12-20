@@ -1,63 +1,63 @@
-# Raspberry Pi - ညအလင်းပွိုင့်တည်ဆောက်ခြင်း
+# ညမီးအိမ်တစ်ခု တည်ဆောက်ခြင်း - Raspberry Pi
 
-ဒီသင်ခန်းစာအပိုင်းမှာ Raspberry Pi ကို အလင်းခံစားကိရိယာတစ်ခု ထည့်သွင်းမှာဖြစ်ပါတယ်။
+ဤသင်ခန်းစာအပိုင်းတွင် Raspberry Pi တွင် အလင်းအာရုံခံကိရိယာတစ်ခု ထည့်သွင်းမည်။
 
 ## ဟာ့ဒ်ဝဲ
 
-ဒီသင်ခန်းစာအတွက် အသုံးပြုမယ့် sensor က **အလင်းခံစားကိရိယာ** ဖြစ်ပြီး [photodiode](https://wikipedia.org/wiki/Photodiode) ကို အသုံးပြုကာ အလင်းကို လျှပ်စစ်သို့ ပြောင်းလဲပေးပါတယ်။ ဒါဟာ analog sensor ဖြစ်ပြီး အလင်းပမာဏကို 0 မှ 1,000 အတွင်း integer value အနေနဲ့ ပေးပို့ပါတယ်။ ဒီ value က [lux](https://wikipedia.org/wiki/Lux) စတဲ့ စံချိန်စနစ်တစ်ခုနဲ့ မဆက်စပ်ပါဘူး။
+ဤသင်ခန်းစာအတွက် အာရုံခံကိရိယာမှာ **အလင်းအာရုံခံကိရိယာ** ဖြစ်ပြီး၊ ၎င်းသည် [photodiode](https://wikipedia.org/wiki/Photodiode) ကို အသုံးပြု၍ အလင်းကို လျှပ်စစ်အချက်ပြမှုအဖြစ် ပြောင်းလဲပေးသည်။ ဤသည်မှာ အလင်းပမာဏကို သာမန်တိုင်းတာမှုယူနစ်ဖြစ်သော [lux](https://wikipedia.org/wiki/Lux).
 
-အလင်း sensor က Grove sensor ဖြစ်ပြီး Raspberry Pi ရဲ့ Grove Base hat နဲ့ ချိတ်ဆက်ဖို့ လိုအပ်ပါတယ်။
+အလင်းအာရုံခံကိရိယာသည် ပြင်ပ Grove အာရုံခံကိရိယာဖြစ်ပြီး Raspberry Pi ရှိ Grove Base hat နှင့် ချိတ်ဆက်ရန် လိုအပ်သည်။
 
-### အလင်း sensor ကို ချိတ်ဆက်ပါ
+### အလင်းအာရုံခံကိရိယာကို ချိတ်ဆက်ပါ
 
-အလင်းအဆင့်ကို သိရှိဖို့ အသုံးပြုမယ့် Grove အလင်း sensor ကို Raspberry Pi နဲ့ ချိတ်ဆက်ဖို့ လိုအပ်ပါတယ်။
+အလင်းပမာဏကို သိရှိရန် အသုံးပြုသော Grove အလင်းအာရုံခံကိရိယာကို Raspberry Pi နှင့် ချိတ်ဆက်ရန် လိုအပ်သည်။
 
-#### လုပ်ငန်း - အလင်း sensor ကို ချိတ်ဆက်ပါ
+#### လုပ်ဆောင်ရန် - အလင်းအာရုံခံကိရိယာကို ချိတ်ဆက်ပါ
 
-အလင်း sensor ကို ချိတ်ဆက်ပါ။
+အလင်းအာရုံခံကိရိယာကို ချိတ်ဆက်ပါ
 
-![A grove light sensor](../../../../../translated_images/my/grove-light-sensor.b8127b7c434e632d.webp)
+![Grove အလင်းအာရုံခံကိရိယာ](../../../../../translated_images/my/grove-light-sensor.b8127b7c434e632d.webp)
 
-1. Grove cable ရဲ့ တစ်ဖက်အဆုံးကို အလင်း sensor module ရဲ့ socket ထဲသို့ ထည့်ပါ။ ဒီ cable က တစ်ဖက်ဘက်သာ အဆင်ပြေစွာ ထည့်နိုင်ပါမယ်။
+1. Grove ကြိုး၏ တစ်ဖက်ကို အလင်းအာရုံခံကိရိယာ မော်ဂျူးရှိ ပေါက်ထဲသို့ ထည့်ပါ။ ၎င်းကို တစ်ဘက်တည်းသာ ထည့်နိုင်သည်။
 
-1. Raspberry Pi ကို power ပိတ်ထားပြီး Grove cable ရဲ့ တစ်ဖက်အဆုံးကို Grove Base hat ရဲ့ analog socket **A0** မှာ ချိတ်ဆက်ပါ။ ဒီ socket က GPIO pins အနီးမှာရှိတဲ့ socket row ရဲ့ ညာဘက် ဒုတိယ socket ဖြစ်ပါတယ်။
+1. Raspberry Pi ၏ ပါဝါကို ပိတ်ထားစဉ် Grove ကြိုး၏ အခြားတစ်ဖက်ကို **A0** ဟု အမှတ်အသားပြုထားသော Grove Base hat ရှိ analog ပေါက်နှင့် ချိတ်ဆက်ပါ။ ဤပေါက်သည် GPIO ပင်များဘေးရှိ ပေါက်တန်း၏ ညာဘက်မှ ဒုတိယပေါက်ဖြစ်သည်။
 
-![The grove light sensor connected to socket A0](../../../../../translated_images/my/pi-light-sensor.66cc1e31fa48cd7d.webp)
+![Grove အလင်းအာရုံခံကိရိယာကို A0 ပေါက်နှင့် ချိတ်ဆက်ထားပုံ](../../../../../translated_images/my/pi-light-sensor.66cc1e31fa48cd7d.webp)
 
-## အလင်း sensor ကို အစီအစဉ်ရေးဆွဲပါ
+## အလင်းအာရုံခံကိရိယာကို ပရိုဂရမ်ရေးပါ
 
-အခုတော့ Grove အလင်း sensor ကို အသုံးပြုပြီး programming လုပ်နိုင်ပါပြီ။
+ယခု Grove အလင်းအာရုံခံကိရိယာကို အသုံးပြု၍ စက်ကို ပရိုဂရမ်ရေးနိုင်ပါပြီ။
 
-### လုပ်ငန်း - အလင်း sensor ကို အစီအစဉ်ရေးဆွဲပါ
+### လုပ်ဆောင်ရန် - အလင်းအာရုံခံကိရိယာကို ပရိုဂရမ်ရေးပါ
 
-ဒီ device ကို programming လုပ်ပါ။
+စက်ကို ပရိုဂရမ်ရေးပါ။
 
-1. Pi ကို power on လုပ်ပြီး boot ဖြစ်အောင် စောင့်ပါ။
+1. Pi ကို ဖွင့်ပြီး စတင်တက်လာသည်အထိ စောင့်ပါ
 
-1. VS Code မှာ nightlight project ကို ဖွင့်ပါ။ ဒီ project ကို အရင်အပိုင်းမှာ ဖန်တီးထားပြီး Pi မှာ တိုက်ရိုက် run လုပ်တာဖြစ်စေ၊ Remote SSH extension ကို အသုံးပြုပြီး ချိတ်ဆက်ထားတာဖြစ်စေ။
+1. ဤတာဝန်၏ ယခင်အပိုင်းတွင် ဖန်တီးခဲ့သော ညမီးအိမ်ပရောဂျက်ကို VS Code တွင် ဖွင့်ပါ။ Pi ပေါ်တွင် တိုက်ရိုက်အသုံးပြုနိုင်သလို Remote SSH extension ကို အသုံးပြု၍လည်း ချိတ်ဆက်နိုင်သည်။
 
-1. `app.py` ဖိုင်ကို ဖွင့်ပြီး အဲ့ဒီမှာရှိတဲ့ code အားလုံးကို ဖျက်ပါ။
+1. ကို `app.py` ဖိုင်ကိုဖွင့်ပြီး ၎င်းထဲရှိ ကုဒ်အားလုံးကို ဖယ်ရှားပါ
 
-1. `app.py` ဖိုင်ထဲမှာ အောက်ပါ code ကို ထည့်ပါ။ ဒီ code က လိုအပ်တဲ့ libraries တွေကို import လုပ်ပေးပါတယ်။
+1. လိုအပ်သော library အချို့ကို import လုပ်ရန် အောက်ပါကုဒ်ကို `app.py` ဖိုင်ထဲသို့ ထည့်ပါ:
 
     ```python
     import time
     from grove.grove_light_sensor_v1_2 import GroveLightSensor
     ```
 
-    `import time` statement က `time` module ကို import လုပ်ပြီး ဒီ module ကို အခု assignment ရဲ့ နောက်ပိုင်းမှာ အသုံးပြုပါမယ်။
+    ဤ `import time` ဆိုသော statement သည် `time` ဤတာဝန်၏ နောက်ပိုင်းတွင် အသုံးပြုမည့် မော်ဂျူးကို import လုပ်သည်။
 
-    `from grove.grove_light_sensor_v1_2 import GroveLightSensor` statement က Grove Python libraries ထဲက `GroveLightSensor` ကို import လုပ်ပါတယ်။ ဒီ library မှာ Grove အလင်း sensor နဲ့ ဆက်သွယ်ဖို့ code တွေ ပါဝင်ပြီး Pi setup လုပ်စဉ်မှာ global installation လုပ်ထားပါတယ်။
+    The `from grove.grove_light_sensor_v1_2 import GroveLightSensor` statement imports the `GroveLightSensor` from the Grove Python libraries. This library has code to interact with a Grove light sensor, and was installed globally during the Pi setup.
 
-1. အပေါ်က code အပြီးမှာ အလင်း sensor ကို စီမံခန့်ခွဲမယ့် class ရဲ့ instance တစ်ခုကို ဖန်တီးဖို့ အောက်ပါ code ကို ထည့်ပါ။
+1. အလင်းအာရုံခံကိရိယာကို စီမံခန့်ခွဲသော class ၏ instance တစ်ခုကို ဖန်တီးရန် အထက်ပါကုဒ်၏ နောက်တွင် အောက်ပါကုဒ်ကို ထည့်ပါ:
 
     ```python
     light_sensor = GroveLightSensor(0)
     ```
 
-    `light_sensor = GroveLightSensor(0)` line က GroveLightSensor class ရဲ့ instance တစ်ခုကို ဖန်တီးပြီး **A0** pin (အလင်း sensor ချိတ်ဆက်ထားတဲ့ analog Grove pin) ကို ချိတ်ဆက်ပါတယ်။
+    ဤလိုင်းသည် `light_sensor = GroveLightSensor(0)` class ၏ instance တစ်ခုကို ဖန်တီးပြီး `GroveLightSensor` ပင်နံပါတ် **A0** နှင့် ချိတ်ဆက်ပေးသည်။ အလင်းအာရုံခံကိရိယာကို ဤ Grove analog ပင်နှင့် ချိတ်ဆက်ထားသည်။
 
-1. အပေါ်က code အပြီးမှာ အဆုံးမရှိတဲ့ loop တစ်ခုကို ထည့်ပါ။ ဒီ loop က အလင်း sensor value ကို poll လုပ်ပြီး console မှာ print လုပ်ပေးပါမယ်။
+1. အလင်းအာရုံခံကိရိယာ၏ တန်ဖိုးကို ထပ်ခါတလဲလဲ ဖတ်ရှုပြီး console တွင် ပြသရန် အထက်ပါကုဒ်၏နောက်တွင် အဆုံးမရှိ loop တစ်ခု ထည့်ပါ:
 
     ```python
     while True:
@@ -65,21 +65,21 @@
         print('Light level:', light)
     ```
 
-    ဒီ code က GroveLightSensor class ရဲ့ `light` property ကို အသုံးပြုပြီး 0-1,023 scale အတွင်းရှိ လက်ရှိအလင်းအဆင့်ကို ဖတ်ပါတယ်။ ဒီ property က pin မှာရှိတဲ့ analog value ကို ဖတ်ပါတယ်။ ဒီ value ကို console မှာ print လုပ်ပေးပါမယ်။
+    ၎င်းသည် `light` class ၏ `GroveLightSensor` property ကို အသုံးပြု၍ 0–1,023 အတိုင်းအတာဖြင့် လက်ရှိအလင်းပမာဏကို ဖတ်ရှုမည်ဖြစ်သည်။ ဤ property သည် ပင်နံပါတ်မှ analog တန်ဖိုးကို ဖတ်ယူသည်။ ထို့နောက် ဤတန်ဖိုးကို console တွင် ပြသသည်။
 
-1. Loop ရဲ့ အဆုံးမှာ တစ်စက္ကန့်အနည်းငယ် sleep လုပ်ပါ။ အလင်းအဆင့်ကို အမြဲတမ်းစစ်ဆေးဖို့ မလိုအပ်ပါဘူး။ Sleep လုပ်ခြင်းက device ရဲ့ power consumption ကို လျှော့ချပေးပါတယ်။
+1. အလင်းပမာဏကို အဆက်မပြတ်စစ်ဆေးရန် မလိုအပ်သောကြောင့်၊ ၎င်း၏အဆုံးတွင် တစ်စက္ကန့်ခန့် အနားပေးချိန်ငယ်တစ်ခု ထည့်ပါ: `loop` ပရိုဂရမ်
 
     ```python
     time.sleep(1)
     ```
 
-1. VS Code Terminal မှာ အောက်ပါ command ကို run လုပ်ပြီး Python app ကို run လုပ်ပါ။
+1. VS Code Terminal မှ အောက်ပါအတိုင်း လုပ်ဆောင်၍ သင်၏ Python အက်ပ်ကို စတင်ပါ:
 
     ```sh
     python3 app.py
     ```
 
-    အလင်း value တွေကို console မှာ output လုပ်ပါမယ်။ အလင်း sensor ကို ဖုံးထားပြီး ပြန်ဖွင့်ပါ၊ value တွေက ပြောင်းလဲပါမယ်။
+    အလင်းတန်ဖိုးများကို console တွင် ပြသမည်။ အလင်းအာရုံခံကိရိယာကို ဖုံးလိုက်၊ ပြန်ဖွင့်လိုက်လုပ်ကြည့်ပါ။ တန်ဖိုးများ ပြောင်းလဲသွားမည်:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -91,11 +91,13 @@
     Light level: 290
     ```
 
-> 💁 ဒီ code ကို [code-sensor/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/pi) folder မှာ ရှာနိုင်ပါတယ်။
+> 💁 ဤကုဒ်ကို [code-sensor/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/pi) ဖိုင်တွဲတွင် တွေ့နိုင်သည်။
 
-😀 သင့် nightlight program မှာ sensor တစ်ခု ထည့်သွင်းတာ အောင်မြင်ခဲ့ပါပြီ!
+😀 ညမီးအိမ်ပရိုဂရမ်တွင် အာရုံခံကိရိယာတစ်ခု ထည့်သွင်းခြင်း အောင်မြင်ပါပြီ!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေပါသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းစာရွက်စာတမ်းကို ၎င်း၏ မူလဘာသာစကားဖြင့် အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် ရှုလို့ရပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

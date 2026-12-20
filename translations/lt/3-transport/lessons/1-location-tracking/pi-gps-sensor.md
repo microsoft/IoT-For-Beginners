@@ -1,60 +1,60 @@
-# Skaitykite GPS duomenis - Raspberry Pi
+# GPS duomenų nuskaitymas – Raspberry Pi
 
-Šioje pamokos dalyje pridėsite GPS jutiklį prie savo Raspberry Pi ir skaitysite jo pateikiamas reikšmes.
+Šioje pamokos dalyje prie Raspberry Pi prijungsite GPS jutiklį ir nuskaitysite iš jo duomenis.
 
 ## Aparatinė įranga
 
-Raspberry Pi reikalingas GPS jutiklis.
+Raspberry Pi reikia GPS jutiklio.
 
-Jutiklis, kurį naudosite, yra [Grove GPS Air530 jutiklis](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Šis jutiklis gali prisijungti prie kelių GPS sistemų, kad greitai ir tiksliai nustatytų vietą. Jutiklis susideda iš dviejų dalių – pagrindinės elektronikos ir išorinės antenos, prijungtos plonu laidu, kad galėtų priimti radijo bangas iš palydovų.
+Naudosite [Grove GPS Air530 jutiklį](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Šis jutiklis gali prisijungti prie kelių GPS sistemų, kad padėtis būtų nustatoma greitai ir tiksliai. Jutiklį sudaro 2 dalys – pagrindinė elektronika ir išorinė antena, plonu laidu prijungta radijo bangoms iš palydovų priimti.
 
-Tai yra UART jutiklis, todėl GPS duomenis perduoda per UART.
+Tai UART jutiklis, todėl GPS duomenis siunčia per UART.
 
 ## Prijunkite GPS jutiklį
 
 Grove GPS jutiklį galima prijungti prie Raspberry Pi.
 
-### Užduotis - prijunkite GPS jutiklį
+### Užduotis – prijunkite GPS jutiklį
 
 Prijunkite GPS jutiklį.
 
 ![Grove GPS jutiklis](../../../../../translated_images/lt/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Įstatykite vieną Grove kabelio galą į GPS jutiklio lizdą. Kabelis įsistatys tik viena kryptimi.
+1. Vieną Grove kabelio galą įkiškite į GPS jutiklio lizdą. Jį galima įkišti tik viena kryptimi.
 
-1. Išjungę Raspberry Pi, prijunkite kitą Grove kabelio galą prie UART lizdo, pažymėto **UART**, esančio Grove Base hat, prijungto prie Pi. Šis lizdas yra vidurinėje eilėje, šalia SD kortelės lizdo, priešingoje pusėje nei USB prievadai ir eterneto lizdas.
+1. Išjungę Raspberry Pi, kitą Grove kabelio galą prijunkite prie UART lizdo, pažymėto **UART** , prie Pi pritvirtintoje Grove Base HAT plokštėje. Šis lizdas yra vidurinėje eilėje, SD kortelės lizdui artimesniame šone, priešingame USB prievadams ir eterneto lizdui.
 
-    ![Grove GPS jutiklis prijungtas prie UART lizdo](../../../../../translated_images/lt/pi-gps-sensor.1f99ee2b2f652891.webp)
+    ![Grove GPS jutiklis, prijungtas prie UART lizdo](../../../../../translated_images/lt/pi-gps-sensor.1f99ee2b2f652891.webp)
 
-1. Padėkite GPS jutiklį taip, kad prijungta antena turėtų matomumą į dangų – idealiai šalia atviro lango arba lauke. Antenai lengviau gauti aiškų signalą, kai niekas netrukdo.
+1. Padėkite GPS jutiklį taip, kad pritvirtinta antena būtų atviroje vietoje, geriausia prie atviro lango arba lauke. Aiškesnį signalą lengviau gauti, kai antenos niekas neužstoja.
 
-## Užprogramuokite GPS jutiklį
+## Programuokite GPS jutiklį
 
 Dabar Raspberry Pi galima užprogramuoti naudoti prijungtą GPS jutiklį.
 
-### Užduotis - užprogramuokite GPS jutiklį
+### Užduotis – užprogramuokite GPS jutiklį
 
 Užprogramuokite įrenginį.
 
-1. Įjunkite Pi ir palaukite, kol jis įsijungs.
+1. Įjunkite Pi ir palaukite, kol jis bus paleistas.
 
-1. GPS jutiklis turi 2 LED lemputes – mėlyną LED, kuris mirksi, kai perduodami duomenys, ir žalią LED, kuris mirksi kas sekundę, kai gauna duomenis iš palydovų. Įsitikinkite, kad įjungus Pi mėlyna LED lemputė mirksi. Po kelių minučių turėtų pradėti mirksėti žalia LED lemputė – jei ne, gali reikėti perstatyti anteną.
+1. GPS jutiklyje yra 2 šviesos diodai: mėlynas mirksi, kai siunčiami duomenys, o žalias mirksi kas sekundę, kai gaunami duomenys iš palydovų. Įjungę Pi įsitikinkite, kad mėlynas šviesos diodas mirksi. Po kelių minučių pradės mirksėti žalias šviesos diodas; jei taip nenutiks, gali tekti pakeisti antenos vietą.
 
-1. Paleiskite VS Code tiesiogiai Pi arba prisijunkite per Remote SSH plėtinį.
+1. Paleiskite VS Code tiesiogiai Pi įrenginyje arba prisijunkite naudodami Remote SSH plėtinį.
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip nustatyti ir paleisti VS Code 1 pamokoje](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Jei reikia, žr. [1-ojoje pamokoje pateiktas VS Code sąrankos ir paleidimo instrukcijas](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Naujesnėse Raspberry Pi versijose, kurios palaiko „Bluetooth“, yra konfliktas tarp serijinio prievado, naudojamo „Bluetooth“, ir to, kuris naudojamas Grove UART prievadui. Norėdami tai išspręsti, atlikite šiuos veiksmus:
+1. Naujesniuose Raspberry Pi modeliuose, palaikančiuose Bluetooth, kyla konfliktas tarp Bluetooth naudojamo nuosekliojo prievado ir Grove UART lizdo naudojamo prievado. Norėdami tai išspręsti, atlikite šiuos veiksmus:
 
-    1. Iš VS Code terminalo redaguokite `/boot/config.txt` failą naudodami `nano`, įmontuotą terminalo teksto redaktorių, su šia komanda:
+    1. VS Code terminale redaguokite failą `/boot/config.txt` naudodami `nano`, integruotą terminalo teksto rengyklę. Įveskite šią komandą:
 
         ```sh
         sudo nano /boot/config.txt
         ```
 
-        > Šio failo negalima redaguoti per VS Code, nes reikia `sudo` leidimų, t. y. padidintų teisių. VS Code neveikia su šiais leidimais.
+        > Šio failo negalima redaguoti naudojant VS Code, nes jį reikia redaguoti su `sudo` teisėmis, suteikiančiomis didesnes prieigos teises. VS Code šių teisių neturi.
 
-    1. Naudokite rodyklių klavišus, kad pereitumėte į failo pabaigą, tada nukopijuokite žemiau pateiktą kodą ir įklijuokite jį į failo pabaigą:
+    1. Use your cursor keys to navigate to the end of the file. then copy the code below and paste it on the end of the file:
 
         ```ini
         dtoverlay=pi3-miniuart-bt
@@ -62,53 +62,53 @@ Užprogramuokite įrenginį.
         enable_uart=1
         ```
 
-        Galite įklijuoti naudodami įprastus klaviatūros sparčiuosius klavišus (`Ctrl+v` Windows, Linux ar Raspberry Pi OS, `Cmd+v` macOS).
+        Galite įklijuoti naudodami įprastus savo įrenginio sparčiuosius klavišus (`Ctrl+v` „Windows“, „Linux“ arba Raspberry Pi OS sistemoje, `Cmd+v` „macOS“ sistemoje).
 
-    1. Išsaugokite šį failą ir išeikite iš nano paspausdami `Ctrl+x`. Paspauskite `y`, kai paklausiama, ar norite išsaugoti pakeistą buferį, tada paspauskite `enter`, kad patvirtintumėte, jog norite perrašyti `/boot/config.txt`.
+    1. Save this file and exit nano by pressing `Ctrl+x`. Press `y` when asked if you want to save the modified buffer, then press `enter` to confirm you want to overwrite `/boot/config.txt`.
 
-        > Jei padarėte klaidą, galite išeiti neišsaugoję, tada pakartoti šiuos veiksmus.
+        > If you make a mistake, you can exit without saving, then repeat these steps.
 
-    1. Redaguokite `/boot/cmdline.txt` failą nano redaktoriumi su šia komanda:
+    1. Edit the `/boot/cmdline.txt` file in nano with the following command:
 
         ```sh
         sudo nano /boot/cmdline.txt
         ```
 
-    1. Šiame faile yra keletas raktų/vertės porų, atskirtų tarpais. Pašalinkite visas raktų/vertės poras, kurių raktas yra `console`. Jos greičiausiai atrodys taip:
+    1. Šiame faile yra keletas raktų/reikšmių porų, atskirtų tarpais. Pašalinkite visas rakto/reikšmių poras, skirtas raktui `console`. Jos tikriausiai atrodys maždaug taip:
 
         ```output
         console=serial0,115200 console=tty1 
         ```
 
-        Galite pereiti prie šių įrašų naudodami rodyklių klavišus, tada ištrinti naudodami įprastus `del` arba `backspace` klavišus.
+        Prie šių įrašų galite pereiti rodyklių klavišais, o tada ištrinti naudodami įprastus `del` arba `backspace` klavišus.
 
-        Pavyzdžiui, jei jūsų originalus failas atrodo taip:
+        For example, if your original file looks like this:
 
         ```output
         console=serial0,115200 console=tty1 root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-        Nauja versija atrodys taip:
+        Naujoji versija atrodys taip:
 
         ```output
         root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-    1. Atlikite aukščiau nurodytus veiksmus, kad išsaugotumėte šį failą ir išeitumėte iš nano.
+    1. Atlikite anksčiau aprašytus veiksmus, kad išsaugotumėte šį failą ir uždarytumėte nano
 
-    1. Perkraukite savo Pi, tada vėl prisijunkite prie VS Code, kai Pi bus perkrautas.
+    1. Reboot your Pi, then reconnect in VS Code once the Pi has rebooted.
 
-1. Iš terminalo sukurkite naują aplanką `pi` naudotojo pagrindiniame kataloge, pavadintą `gps-sensor`. Sukurkite failą šiame aplanke, pavadintą `app.py`.
+1. Terminale sukurkite naują aplanką naudotojo `pi` namų kataloge pavadinimu `gps-sensor`. Šiame aplanke sukurkite failą pavadinimu `app.py`.
 
-1. Atidarykite šį aplanką VS Code.
+1. Atidarykite šį aplanką VS Code
 
-1. GPS modulis siunčia UART duomenis per serijinį prievadą. Įdiekite `pyserial` Pip paketą, kad galėtumėte bendrauti su serijiniu prievadu iš savo Python kodo:
+1. GPS modulis siunčia UART duomenis per nuoseklųjį prievadą. Įdiekite `pyserial` Pip paketą, kad Python kodas galėtų palaikyti ryšį su nuosekliuoju prievadu:
 
     ```sh
     pip3 install pyserial
     ```
 
-1. Pridėkite šį kodą į savo `app.py` failą:
+1. Įtraukite šį kodą į failą `app.py` :
 
     ```python
     import time
@@ -131,13 +131,13 @@ Užprogramuokite įrenginį.
         time.sleep(1)
     ```
 
-    Šis kodas importuoja `serial` modulį iš `pyserial` Pip paketo. Tada jis prisijungia prie `/dev/ttyAMA0` serijinio prievado – tai yra serijinio prievado adresas, kurį Grove Pi Base Hat naudoja savo UART prievadui. Tada jis išvalo bet kokius esamus duomenis iš šio serijinio ryšio.
+    Šis kodas importuoja modulį `serial` iš `pyserial` Pip paketo. Tada jis prisijungia prie nuosekliojo prievado `/dev/ttyAMA0` – tai nuosekliojo prievado adresas, kurį Grove Pi Base HAT naudoja UART lizdui. Tada išvalomi visi esami šio nuosekliojo ryšio duomenys.
 
-    Toliau apibrėžiama funkcija `print_gps_data`, kuri išveda perduotą eilutę į konsolę.
+    Next a function called `print_gps_data` is defined that prints out the line passed to it to the console.
 
-    Tada kodas vykdo begalinį ciklą, skaitydamas tiek eilučių teksto, kiek gali, iš serijinio prievado kiekviename cikle. Jis kviečia `print_gps_data` funkciją kiekvienai eilutei.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Kai visi duomenys perskaityti, ciklas laukia 1 sekundę, tada bando dar kartą.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
 1. Paleiskite šį kodą. Pamatysite neapdorotą GPS jutiklio išvestį, panašią į šią:
 
@@ -149,7 +149,7 @@ Užprogramuokite įrenginį.
     $BDGSV,1,1,00*68
     ```
 
-    > Jei gaunate vieną iš šių klaidų, kai sustabdote ir paleidžiate kodą iš naujo, pridėkite `try - except` bloką prie savo while ciklo.
+    > Jei sustabdant ir iš naujo paleidžiant kodą pasirodo viena iš šių klaidų, įtraukite `try - except` bloką į while ciklą.
 
       ```output
       UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 0: invalid start byte
@@ -174,11 +174,13 @@ Užprogramuokite įrenginį.
     time.sleep(1)
     ```
 
-> 💁 Šį kodą galite rasti [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) aplanke.
+> 💁 Šį kodą rasite aplanke [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) .
 
-😀 Jūsų GPS jutiklio programa buvo sėkminga!
+😀 GPS jutiklio programa veikia sėkmingai!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

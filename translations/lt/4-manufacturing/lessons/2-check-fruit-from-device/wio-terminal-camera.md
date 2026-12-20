@@ -1,68 +1,68 @@
-# Užfiksuokite vaizdą - Wio Terminal
+# Užfiksuokite vaizdą – Wio Terminal
 
-Šioje pamokos dalyje pridėsite kamerą prie savo Wio Terminal ir užfiksuosite vaizdus.
+Šioje pamokos dalyje prie Wio Terminal prijungsite kamerą ir ja užfiksuosite vaizdus.
 
 ## Aparatinė įranga
 
 Wio Terminal reikia kameros.
 
-Naudojama kamera yra [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Tai 2 megapikselių kamera, pagrįsta OV2640 vaizdo jutikliu. Ji perduoda duomenis per SPI sąsają, kad užfiksuotų vaizdus, ir naudoja I2C, kad sukonfigūruotų jutiklį.
+Naudosite kamerą [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Tai 2 megapikselių kamera, pagrįsta OV2640 vaizdo jutikliu. Vaizdams užfiksuoti ji naudoja SPI sąsają, o jutikliui konfigūruoti – I<sup>2</sup>C magistralę.
 
 ## Prijunkite kamerą
 
-ArduCam neturi Grove jungties, vietoj to ji jungiasi prie SPI ir I2C magistralių per GPIO kaiščius ant Wio Terminal.
+ArduCam neturi Grove lizdo; vietoj to ji jungiama prie SPI ir I<sup>2</sup>C magistralių per Wio Terminal GPIO kontaktus.
 
-### Užduotis - prijunkite kamerą
+### Užduotis – prijunkite kamerą
 
 Prijunkite kamerą.
 
 ![ArduCam jutiklis](../../../../../translated_images/lt/arducam.20e4e4cbb2682965.webp)
 
-1. ArduCam apačioje esantys kaiščiai turi būti prijungti prie GPIO kaiščių ant Wio Terminal. Kad būtų lengviau rasti tinkamus kaiščius, uždėkite GPIO kaiščių lipduką, kuris yra komplekte su Wio Terminal:
+1. ArduCam pagrindo kontaktus reikia prijungti prie Wio Terminal GPIO kontaktų. Kad būtų lengviau rasti reikiamus kontaktus, ant jų užklijuokite kartu su Wio Terminal pateiktą GPIO kontaktų lipduką:
 
-    ![Wio Terminal su GPIO kaiščių lipduku](../../../../../translated_images/lt/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
+    ![Wio Terminal su užklijuotu GPIO kontaktų lipduku](../../../../../translated_images/lt/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
 
-1. Naudodami jungiamuosius laidus, atlikite šiuos sujungimus:
+1. Sujunkite kontaktus trumpikliais taip:
 
-    | ArduCAM kaištis | Wio Terminal kaištis | Aprašymas                              |
-    | --------------- | -------------------- | -------------------------------------- |
-    | CS              | 24 (SPI_CS)          | SPI Chip Select                        |
-    | MOSI            | 19 (SPI_MOSI)        | SPI Valdiklio išvestis, periferijos įvestis |
-    | MISO            | 21 (SPI_MISO)        | SPI Valdiklio įvestis, periferijos išvestis |
-    | SCK             | 23 (SPI_SCLK)        | SPI Serijinis laikrodis                |
-    | GND             | 6 (GND)              | Žemė - 0V                              |
-    | VCC             | 4 (5V)               | 5V maitinimo šaltinis                  |
-    | SDA             | 3 (I2C1_SDA)         | I2C Serijiniai duomenys                |
-    | SCL             | 5 (I2C1_SCL)         | I2C Serijinis laikrodis                |
+    | ArduCAM kontaktas | Wio Terminal kontaktas | Aprašas                             |
+    | ----------- | ---------------- | --------------------------------------- |
+    | CS          | 24 (SPI_CS)      | SPI lusto parinkimas                         |
+    | MOSI        | 19 (SPI_MOSI)    | SPI valdiklio išvestis, periferinio įrenginio įvestis |
+    | MISO        | 21 (SPI_MISO)    | SPI valdiklio įvestis, periferinio įrenginio išvestis |
+    | SCK         | 23 (SPI_SCLK)    | SPI nuoseklusis laikrodis                        |
+    | GND         | 6 (GND)          | Įžeminimas – 0 V                             |
+    | VCC         | 4 (5V)           | 5 V maitinimo šaltinis                         |
+    | SDA         | 3 (I2C1_SDA)     | I<sup>2</sup>C nuoseklieji duomenys              |
+    | SCL         | 5 (I2C1_SCL)     | I<sup>2</sup>C nuoseklusis laikrodis             |
 
-    ![Wio Terminal prijungtas prie ArduCam su jungiamaisiais laidais](../../../../../translated_images/lt/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
+    ![Wio Terminal, trumpikliais sujungtas su ArduCam](../../../../../translated_images/lt/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
 
-    GND ir VCC jungtys suteikia 5V maitinimą ArduCam. Ji veikia 5V, skirtingai nei Grove jutikliai, kurie veikia 3V. Šis maitinimas gaunamas tiesiai iš USB-C jungties, kuri maitina įrenginį.
+    GND ir VCC jungtys tiekia ArduCam 5 V maitinimą. Ji veikia naudodama 5 V, kitaip nei Grove jutikliai, kuriems reikia 3 V. Maitinimas tiekiamas tiesiai iš USB-C jungties, per kurią maitinamas įrenginys.
 
-    > 💁 SPI jungčiai ArduCam ir Wio Terminal kaiščių pavadinimai, naudojami kode, vis dar naudoja seną pavadinimų konvenciją. Šios pamokos instrukcijos naudos naują pavadinimų konvenciją, išskyrus atvejus, kai kaiščių pavadinimai naudojami kode.
+    > 💁 SPI jungties atveju ant ArduCam esančiose kontaktų etiketėse ir Wio Terminal kontaktų pavadinimuose, naudojamuose kode, vis dar taikoma senoji žymėjimo sistema. Šioje pamokoje bus naudojama naujoji žymėjimo sistema, išskyrus atvejus, kai kontaktų pavadinimai nurodomi kode.
 
-1. Dabar galite prijungti Wio Terminal prie savo kompiuterio.
+1. Dabar galite prijungti Wio Terminal prie kompiuterio.
 
-## Užprogramuokite įrenginį, kad jis prisijungtų prie kameros
+## Suprogramuokite įrenginį, kad jis prisijungtų prie kameros
 
-Dabar Wio Terminal galima užprogramuoti naudoti prijungtą ArduCAM kamerą.
+Dabar Wio Terminal galima suprogramuoti taip, kad jis naudotų prijungtą ArduCAM kamerą.
 
-### Užduotis - užprogramuokite įrenginį, kad jis prisijungtų prie kameros
+### Užduotis – suprogramuokite įrenginį, kad jis prisijungtų prie kameros
 
-1. Sukurkite naują Wio Terminal projektą naudodami PlatformIO. Pavadinkite šį projektą `fruit-quality-detector`. Pridėkite kodą `setup` funkcijoje, kad sukonfigūruotumėte serijinį prievadą.
+1. Sukurkite visiškai naują Wio Terminal projektą naudodami PlatformIO. Pavadinkite šį projektą `fruit-quality-detector`. Įtraukite kodą į `setup` funkciją, kad sukonfigūruotumėte nuoseklųjį prievadą.
 
-1. Pridėkite kodą, kad prisijungtumėte prie WiFi, su savo WiFi prisijungimo duomenimis faile, pavadintame `config.h`. Nepamirškite pridėti reikalingų bibliotekų į `platformio.ini` failą.
+1. Įtraukite kodą, kad prisijungtumėte prie WiFi, o savo WiFi prisijungimo duomenis įrašykite faile, pavadintame `config.h`. Nepamirškite įtraukti reikiamų bibliotekų į `platformio.ini` failą.
 
-1. ArduCam biblioteka nėra prieinama kaip Arduino biblioteka, kurią galima įdiegti iš `platformio.ini` failo. Vietoj to ją reikės įdiegti iš šaltinio jų GitHub puslapyje. Ją galite gauti:
+1. ArduCam biblioteka nėra Arduino biblioteka, kurią būtų galima įdiegti iš `platformio.ini` failo. Vietoj to ją reikia įdiegti iš pradinio kodo, esančio jų GitHub puslapyje. Jį galite gauti vienu iš šių būdų:
 
-    * Klonuodami repozitoriją iš [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
-    * Apsilankę repozitorijoje GitHub adresu [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) ir atsisiųsdami kodą kaip zip failą iš **Code** mygtuko
+    * Klonuodami saugyklą iš [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
+    * Apsilankydami GitHub saugykloje adresu [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) ir atsisiųsdami kodą kaip ZIP failą naudodami **Code** mygtuką
 
-1. Jums reikės tik `ArduCAM` aplanko iš šio kodo. Nukopijuokite visą aplanką į `lib` aplanką savo projekte.
+1. Jums reikia tik `ArduCAM` aplanko iš šio kodo. Nukopijuokite visą aplanką į savo projekto `lib` aplanką.
 
-    > ⚠️ Visas aplankas turi būti nukopijuotas, kad kodas būtų `lib/ArduCam`. Nekopijuokite tik `ArduCam` aplanko turinio į `lib` aplanką, nukopijuokite visą aplanką.
+    > ⚠️ Reikia nukopijuoti visą aplanką, kad kodas būtų `lib/ArduCam`. Nekopijuokite vien aplanko `ArduCam` turinio į `lib` aplanką – nukopijuokite visą aplanką.
 
-1. ArduCam bibliotekos kodas veikia su kelių tipų kameromis. Kameros tipas, kurį norite naudoti, yra konfigūruojamas naudojant kompiliatoriaus vėliavėles - tai sumažina sukurtos bibliotekos dydį, pašalinant kodą kameroms, kurių nenaudojate. Norėdami sukonfigūruoti biblioteką OV2640 kamerai, pridėkite šiuos nustatymus į `platformio.ini` failo pabaigą:
+1. ArduCam bibliotekos kodas veikia su kelių tipų kameromis. Norimos naudoti kameros tipas konfigūruojamas kompiliatoriaus vėliavomis – taip sukompiliuota biblioteka išlieka kuo mažesnė, pašalinant nenaudojamų kamerų kodą. Norėdami sukonfigūruoti biblioteką OV2640 kamerai, failo pabaigoje pridėkite šį kodą: `platformio.ini` failo:
 
     ```ini
     build_flags =
@@ -70,12 +70,12 @@ Dabar Wio Terminal galima užprogramuoti naudoti prijungtą ArduCAM kamerą.
         -DOV2640_CAM
     ```
 
-    Tai nustato 2 kompiliatoriaus vėliavėles:
+    Taip nustatomos 2 kompiliatoriaus vėliavos:
 
-      * `ARDUCAM_SHIELD_V2`, kad biblioteka žinotų, jog kamera yra ant Arduino plokštės, vadinamos "shield".
-      * `OV2640_CAM`, kad biblioteka įtrauktų tik kodą OV2640 kamerai.
+      * `ARDUCAM_SHIELD_V2` to tell the library the camera is on an Arduino board, known as a shield.
+      * `OV2640_CAM` to tell the library to only include code for the OV2640 camera
 
-1. Pridėkite antraštės failą į `src` aplanką, pavadintą `camera.h`. Jame bus kodas, skirtas bendrauti su kamera. Pridėkite šį kodą į šį failą:
+1. Įtraukite antraštės failą į `src` aplanką ir pavadinkite jį `camera.h`. Jame bus kameros valdymo kodas. Į šį failą įtraukite šį kodą:
 
     ```cpp
     #pragma once
@@ -240,9 +240,9 @@ Dabar Wio Terminal galima užprogramuoti naudoti prijungtą ArduCAM kamerą.
     };
     ```
 
-    Tai yra žemo lygio kodas, kuris konfigūruoja kamerą naudojant ArduCam bibliotekas ir ištraukia vaizdus, kai to reikia, naudojant SPI magistralę. Šis kodas yra labai specifinis ArduCam, todėl šiuo metu nereikia jaudintis, kaip jis veikia.
+    Tai žemo lygmens kodas, kuriuo ArduCam bibliotekos pagalba konfigūruojama kamera ir, kai reikia, per SPI magistralę nuskaitomi vaizdai. Šis kodas skirtas būtent ArduCam kamerai, todėl kol kas nereikia gilintis į tai, kaip jis veikia.
 
-1. `main.cpp` faile pridėkite šį kodą po kitais `include` teiginiais, kad įtrauktumėte naują failą ir sukurtumėte kameros klasės egzempliorių:
+1. Faile `main.cpp`po kitais `include` teiginiais pridėkite šį kodą, kad įtrauktumėte naują failą ir sukurtumėte kameros klasės egzempliorių:
 
     ```cpp
     #include "camera.h"
@@ -250,9 +250,9 @@ Dabar Wio Terminal galima užprogramuoti naudoti prijungtą ArduCAM kamerą.
     Camera camera = Camera(JPEG, OV2640_640x480);
     ```
 
-    Tai sukuria `Camera`, išsaugančią vaizdus kaip JPEG failus 640x480 raiška. Nors palaikomos didesnės raiškos (iki 3280x2464), vaizdų klasifikatorius veikia su daug mažesniais vaizdais (227x227), todėl nėra reikalo fiksuoti ir siųsti didesnių vaizdų.
+    Taip sukuriama `Camera` objektas, kuris išsaugo vaizdus JPEG formatu, 640 × 480 raiška. Nors palaikoma ir didesnė raiška (iki 3280x2464), vaizdų klasifikatorius veikia su daug mažesniais vaizdais (227x227) todėl nėra reikalo fiksuoti ir siųsti didesnių vaizdų.
 
-1. Pridėkite šį kodą žemiau, kad apibrėžtumėte funkciją, skirtą kameros nustatymui:
+1. Po šiuo kodu pridėkite šį kodą, kad apibrėžtumėte kameros parengimo funkciją:
 
     ```cpp
     void setupCamera()
@@ -270,23 +270,23 @@ Dabar Wio Terminal galima užprogramuoti naudoti prijungtą ArduCAM kamerą.
     }
     ```
 
-    Ši `setupCamera` funkcija pradeda konfigūruoti SPI chip select kaištį (`PIN_SPI_SS`) kaip aukštą, padarydama Wio Terminal SPI valdikliu. Tada ji pradeda I2C ir SPI magistrales. Galiausiai ji inicializuoja kameros klasę, kuri konfigūruoja kameros jutiklio nustatymus ir užtikrina, kad viskas būtų tinkamai prijungta.
+    Ši `setupCamera` funkcija pirmiausia sukonfigūruoja SPI lusto parinkimo kontaktą (`PIN_SPI_SS`) kaip aukšto lygio signalą, taip paversdama Wio Terminal SPI valdikliu. Tada paleidžia I<sup>2</sup>C ir SPI magistrales. Galiausiai ji inicijuoja kameros klasę, kuri sukonfigūruoja kameros jutiklio nuostatas ir patikrina, ar viskas tinkamai sujungta.
 
-1. Iškvieskite šią funkciją `setup` funkcijos pabaigoje:
+1. Iškvieskite šią funkciją funkcijos `setup` pabaigoje:
 
     ```cpp
     setupCamera();
     ```
 
-1. Sukurkite ir įkelkite šį kodą, ir patikrinkite išvestį serijiniame monitoriuje. Jei matote `Error setting up the camera!`, patikrinkite laidus, kad įsitikintumėte, jog visi kabeliai jungia tinkamus ArduCam kaiščius su tinkamais GPIO kaiščiais ant Wio Terminal, ir visi jungiamieji laidai yra tinkamai prijungti.
+1. Sukompiliuokite ir įkelkite šį kodą, tada patikrinkite nuosekliojo prievado monitoriaus išvestį. Jei matote `Error setting up the camera!` patikrinkite laidus ir įsitikinkite, kad visi laidai jungia tinkamus ArduCam kontaktus su tinkamais Wio Terminal GPIO kontaktais, o visi trumpikliai tvirtai įstatyti.
 
 ## Užfiksuokite vaizdą
 
-Dabar Wio Terminal galima užprogramuoti, kad užfiksuotų vaizdą, kai paspaudžiamas mygtukas.
+Dabar Wio Terminal galima suprogramuoti taip, kad paspaudus mygtuką būtų užfiksuojamas vaizdas.
 
-### Užduotis - užfiksuokite vaizdą
+### Užduotis – užfiksuokite vaizdą
 
-1. Mikrovaldikliai vykdo jūsų kodą nuolat, todėl nėra lengva inicijuoti veiksmą, pvz., fotografavimą, nereaguojant į jutiklį. Wio Terminal turi mygtukus, todėl kamerą galima nustatyti taip, kad ją inicijuotų vienas iš mygtukų. Pridėkite šį kodą `setup` funkcijos pabaigoje, kad sukonfigūruotumėte C mygtuką (vieną iš trijų mygtukų viršuje, esantį arčiausiai maitinimo jungiklio).
+1. Mikrovaldikliai nuolat vykdo jūsų kodą, todėl nėra paprasta sužadinti tokį veiksmą kaip fotografavimas, neatsižvelgiant į jutiklio signalą. Wio Terminal turi mygtukus, todėl kamerą galima nustatyti taip, kad ją sužadintų vienas iš jų. Įtraukite šį kodą į funkcijos `setup` pabaigą, kad sukonfigūruotumėte C mygtuką (vieną iš trijų viršuje esančių mygtukų – arčiausiai maitinimo jungiklio esantį).
 
     ![C mygtukas viršuje, arčiausiai maitinimo jungiklio](../../../../../translated_images/lt/wio-terminal-c-button.73df3cb1c1445ea0.webp)
 
@@ -294,9 +294,9 @@ Dabar Wio Terminal galima užprogramuoti, kad užfiksuotų vaizdą, kai paspaud�
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-    `INPUT_PULLUP` režimas iš esmės apverčia įvestį. Pavyzdžiui, paprastai mygtukas siųstų žemą signalą, kai nėra paspaustas, ir aukštą signalą, kai paspaustas. Kai nustatytas `INPUT_PULLUP`, jis siunčia aukštą signalą, kai nėra paspaustas, ir žemą signalą, kai paspaustas.
+    Režimas `INPUT_PULLUP` iš esmės apverčia įvesties signalą. Pavyzdžiui, paprastai nepaspaustas mygtukas siunčia žemo lygio signalą, o paspaustas – aukšto lygio signalą. Nustačius `INPUT_PULLUP`, nepaspaustas mygtukas siunčia aukšto lygio signalą, o paspaustas – žemo lygio signalą.
 
-1. Pridėkite tuščią funkciją, kad reaguotų į mygtuko paspaudimą prieš `loop` funkciją:
+1. Prieš funkciją `loop` įtraukite tuščią funkciją, kuri bus iškviečiama paspaudus mygtuką:
 
     ```cpp
     void buttonPressed()
@@ -305,7 +305,7 @@ Dabar Wio Terminal galima užprogramuoti, kad užfiksuotų vaizdą, kai paspaud�
     }
     ```
 
-1. Iškvieskite šią funkciją `loop` metode, kai mygtukas paspaustas:
+1. Iškvieskite šią funkciją `loop` metode, kai mygtukas paspaudžiamas:
 
     ```cpp
     void loop()
@@ -320,11 +320,11 @@ Dabar Wio Terminal galima užprogramuoti, kad užfiksuotų vaizdą, kai paspaud�
     }
     ```
 
-    Šis kodas patikrina, ar mygtukas paspaustas. Jei jis paspaustas, iškviečiama `buttonPressed` funkcija, o ciklas užlaikomas 2 sekundėms. Tai leidžia mygtukui būti atleistas, kad ilgas paspaudimas nebūtų užregistruotas du kartus.
+    Šis kodas patikrina, ar mygtukas paspaustas. Jei taip, iškviečiama funkcija `buttonPressed` , o ciklas pristabdomas 2 sekundėms. Taip suteikiama laiko atleisti mygtuką, kad ilgas paspaudimas nebūtų užregistruotas du kartus.
 
-    > 💁 Wio Terminal mygtukas nustatytas kaip `INPUT_PULLUP`, todėl siunčia aukštą signalą, kai nėra paspaustas, ir žemą signalą, kai paspaustas.
+    > 💁 The button on the Wio Terminal is set to `INPUT_PULLUP`, so send a high signal when not pressed, and a low signal when pressed.
 
-1. Pridėkite šį kodą į `buttonPressed` funkciją:
+1. Įtraukite šį kodą į `buttonPressed` funkciją:
 
     ```cpp
     camera.startCapture();
@@ -346,11 +346,11 @@ Dabar Wio Terminal galima užprogramuoti, kad užfiksuotų vaizdą, kai paspaud�
     }
     ```
 
-    Šis kodas pradeda kameros fiksavimą, iškviesdamas `startCapture`. Kameros aparatinė įranga neveikia grąžindama duomenis, kai jų prašoma, vietoj to siunčiate instrukciją pradėti fiksavimą, ir kamera fone dirba, kad užfiksuotų vaizdą, konvertuotų jį į JPEG ir išsaugotų vietiniame buferyje pačioje kameroje. `captureReady` skambutis tada patikrina, ar vaizdo fiksavimas baigtas.
+    Šis kodas pradeda vaizdo fiksavimą iškviesdamas funkciją `startCapture`. Kameros aparatinė įranga neveikia taip, kad paprašius iškart grąžintų duomenis. Vietoj to nurodoma pradėti fiksavimą, o kamera fone užfiksuoja vaizdą, konvertuoja jį į JPEG formatą ir išsaugo vietiniame kameros buferyje. Tada iškvietimas `captureReady` patikrina, ar vaizdo fiksavimas baigtas.
 
-    Kai fiksavimas baigtas, vaizdo duomenys kopijuojami iš buferio kameroje į vietinį buferį (baitų masyvą) naudojant `readImageToBuffer` skambutį. Buferio ilgis tada siunčiamas į serijinį monitorių.
+    Once the capture has finished, the image data is copied from the buffer on the camera into a local buffer (array of bytes) with the `readImageToBuffer` call. The length of the buffer is then sent to the serial monitor.
 
-1. Sukurkite ir įkelkite šį kodą, ir patikrinkite išvestį serijiniame monitoriuje. Kiekvieną kartą paspaudus C mygtuką, bus užfiksuotas vaizdas, ir serijiniame monitoriuje bus matomas vaizdo dydis.
+1. Sukompiliuokite ir įkelkite šį kodą, tada patikrinkite nuosekliojo prievado monitoriaus išvestį. Kaskart paspaudus C mygtuką bus užfiksuotas vaizdas, o vaizdo dydis bus išsiųstas į nuosekliojo prievado monitorių.
 
     ```output
     Connecting to WiFi..
@@ -361,32 +361,32 @@ Dabar Wio Terminal galima užprogramuoti, kad užfiksuotų vaizdą, kai paspaud�
     Image read to buffer with length 11272
     ```
 
-    Skirtingi vaizdai turės skirtingus dydžius. Jie suspausti kaip JPEG failai, o JPEG failo dydis tam tikrai raiškai priklauso nuo to, kas yra vaizde.
+    Skirtingų vaizdų dydžiai skiriasi. Jie suglaudinami JPEG formatu, o konkrečios raiškos JPEG failo dydis priklauso nuo vaizdo turinio.
 
-> 💁 Šį kodą galite rasti [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) aplanke.
+> 💁 Šį kodą rasite aplanke [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) .
 
-😀 Jūs sėkmingai užfiksavote vaizdus su savo Wio Terminal.
+😀 Sėkmingai užfiksavote vaizdus naudodami Wio Terminal.
 
-## Pasirinktinai - patikrinkite kameros vaizdus naudodami SD kortelę
+## Pasirinktinai – patikrinkite kameros vaizdus naudodami SD kortelę
 
-Lengviausias būdas pamatyti vaizdus, kuriuos užfiksavo kamera, yra įrašyti juos į SD kortelę Wio Terminal ir tada peržiūrėti juos savo kompiuteryje. Atlikite šį žingsnį, jei turite atsarginę microSD kortelę ir microSD kortelės lizdą savo kompiuteryje arba adapterį.
+Lengviausia peržiūrėti kameros užfiksuotus vaizdus – įrašyti juos į Wio Terminal SD kortelę ir tada peržiūrėti kompiuteryje. Atlikite šį veiksmą, jei turite laisvą „microSD“ kortelę ir kompiuteryje yra „microSD“ kortelės lizdas arba turite adapterį.
 
-Wio Terminal palaiko tik microSD korteles iki 16GB dydžio. Jei turite didesnę SD kortelę, ji neveiks.
+Wio Terminal palaiko tik iki 16 GB talpos „microSD“ korteles. Didesnė SD kortelė neveiks.
 
-### Užduotis - patikrinkite kameros vaizdus naudodami SD kortelę
+### Užduotis – patikrinkite kameros vaizdus naudodami SD kortelę
 
-1. Formatuokite microSD kortelę kaip FAT32 arba exFAT naudodami atitinkamas programas savo kompiuteryje (Disk Utility macOS, File Explorer Windows arba komandinės eilutės įrankius Linux).
+1. Kompiuteryje esančiomis atitinkamomis programomis suformatuokite „microSD“ kortelę kaip FAT32 arba exFAT („Disk Utility“ sistemoje „macOS“, „File Explorer“ sistemoje „Windows“ arba komandų eilutės įrankiais sistemoje „Linux“)
 
-1. Įdėkite microSD kortelę į lizdą tiesiai po maitinimo jungikliu. Įsitikinkite, kad ji visiškai įdėta, kol spragtelės ir liks vietoje, gali tekti ją stumti nagais arba plonu įrankiu.
+1. Įdėkite „microSD“ kortelę į lizdą, esantį tiesiai po maitinimo jungikliu. Įstumkite ją iki galo, kol spragtelės ir užsifiksuos. Gali tekti įstumti nagu arba plonu įrankiu.
 
-1. Pridėkite šiuos `include` teiginius `main.cpp` failo viršuje:
+1. Failo viršuje pridėkite šias įtraukimo direktyvas `main.cpp` failą:
 
     ```cpp
     #include "SD/Seeed_SD.h"
     #include <Seeed_FS.h>
     ```
 
-1. Pridėkite šią funkciją prieš `setup` funkciją:
+1. Prieš funkciją `setup` įtraukite šią funkciją:
 
     ```cpp
     void setupSDCard()
@@ -398,15 +398,15 @@ Wio Terminal palaiko tik microSD korteles iki 16GB dydžio. Jei turite didesnę 
     }
     ```
 
-    Tai konfigūruoja SD kortelę naudojant SPI magistralę.
+    Taip SD kortelė sukonfigūruojama naudojant SPI magistralę.
 
-1. Iškvieskite tai iš `setup` funkcijos:
+1. Iškvieskite ją iš funkcijos `setup` :
 
     ```cpp
     setupSDCard();
     ```
 
-1. Pridėkite šį kodą virš `buttonPressed` funkcijos:
+1. Virš funkcijos `buttonPressed` įtraukite šį kodą:
 
     ```cpp
     int fileNum = 1;
@@ -426,11 +426,11 @@ Wio Terminal palaiko tik microSD korteles iki 16GB dydžio. Jei turite didesnę 
     }
     ```
 
-    Tai apibrėžia globalų kintamąjį failų skaičiui. Jis naudojamas vaizdo failų pavadinimams, kad būtų galima užfiksuoti kelis vaizdus su didėjančiais failų pavadinimais - `1.jpg`, `2.jpg` ir t. t.
+    Taip apibrėžiamas visuotinis failų skaitiklio kintamasis. Jis naudojamas vaizdų failų pavadinimams, kad būtų galima užfiksuoti kelis vaizdus ir failų pavadinimuose didinti skaičių – `1.jpg`, `2.jpg` ir taip toliau.
 
-    Tada apibrėžiama `saveToSDCard` funkcija, kuri priima baitų duomenų buferį ir buferio ilgį. Failo pavadinimas sukuriamas naudojant failų skaičių, o failų skaičius padidinamas, pasiruošiant kitam failui. Tada binariniai duomenys iš buferio įrašomi į failą.
+    It then defines the `saveToSDCard` that takes a buffer of byte data, and the length of the buffer. A file name is created using the file count, and the file count is incremented ready for the next file. The binary data from the buffer is then written to the file.
 
-1. Iškvieskite `saveToSDCard` funkciją iš `buttonPressed` funkcijos. Skambutis turėtų būti **prieš** buferio ištrynimą:
+1. Iškvieskite funkciją `saveToSDCard` iš funkcijos `buttonPressed` . Iškvietimas turi būti **prieš** ištrinant buferį:
 
     ```cpp
     Serial.print("Image read to buffer with length ");
@@ -441,7 +441,7 @@ Wio Terminal palaiko tik microSD korteles iki 16GB dydžio. Jei turite didesnę 
     delete(buffer);
     ```
 
-1. Sukurkite ir įkelkite šį kodą, ir patikrinkite išvestį serijiniame monitoriuje. Kiekvieną kartą paspaudus C mygtuką, bus užfiksuotas vaizdas ir išsaugotas SD kortelėje.
+1. Sukompiliuokite ir įkelkite šį kodą, tada patikrinkite nuosekliojo prievado monitoriaus išvestį. Kaskart paspaudus C mygtuką bus užfiksuotas vaizdas ir įrašytas į SD kortelę.
 
     ```output
     Connecting to WiFi..
@@ -454,13 +454,15 @@ Wio Terminal palaiko tik microSD korteles iki 16GB dydžio. Jei turite didesnę 
     Image written to file 2.jpg
     ```
 
-1. Išjunkite microSD kortelę ir išimkite ją, šiek tiek paspausdami ir atleisdami, ir ji iššoks. Gali tekti naudoti ploną įrankį, kad tai padarytumėte. Įdėkite microSD kortelę į savo kompiuterį, kad peržiūrėtumėte vaizdus.
+1. Išjunkite maitinimą, kad „microSD“ kortelę būtų galima išimti, šiek tiek ją įstumkite ir atleiskite – ji iššoks. Tam gali prireikti plono įrankio. Įdėkite „microSD“ kortelę į kompiuterį, kad peržiūrėtumėte vaizdus.
 
-    ![Banano nuotrauka, užfiksuota naudojant ArduCam](../../../../../translated_images/lt/banana-arducam.be1b32d4267a8194.webp)
-💁 Gali prireikti kelių vaizdų, kol fotoaparato baltos spalvos balansas prisitaikys. Tai pastebėsite pagal užfiksuotų vaizdų spalvą, pirmieji keli gali atrodyti netinkamos spalvos. Visada galite tai apeiti pakeisdami kodą, kad užfiksuotumėte kelis vaizdus, kurie ignoruojami funkcijoje `setup`.
+    ![ArduCam užfiksuotas banano vaizdas](../../../../../translated_images/lt/banana-arducam.be1b32d4267a8194.webp)
 
+    > 💁 Gali prireikti užfiksuoti kelis vaizdus, kol kameros baltos spalvos balansas prisitaikys. Tai pastebėsite iš užfiksuotų vaizdų spalvų – pirmieji vaizdai gali atrodyti netinkamų spalvų. Visada galite tai apeiti pakeitę kodą taip, kad būtų užfiksuoti keli vaizdai, kurie funkcijoje `setup` bus ignoruojami.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

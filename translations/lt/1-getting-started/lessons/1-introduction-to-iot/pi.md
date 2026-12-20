@@ -1,49 +1,49 @@
 # Raspberry Pi
 
-[Raspberry Pi](https://raspberrypi.org) yra vienos plokštės kompiuteris. Naudodami įvairius įrenginius ir ekosistemas galite pridėti jutiklius ir pavaras, o šiose pamokose naudosime aparatinės įrangos ekosistemą, vadinamą [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). Jūs programuosite savo Pi ir pasieksite Grove jutiklius naudodami Python.
+Šis [Raspberry Pi](https://raspberrypi.org) yra vienos plokštės kompiuteris. Galite pridėti jutiklių ir vykdiklių naudodami įvairius įrenginius ir ekosistemas, o šiose pamokose naudosite aparatinės įrangos ekosistemą, vadinamą [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). Programuosite savo Pi ir naudositės Grove jutikliais naudodami Python.
 
 ![Raspberry Pi 4](../../../../../translated_images/lt/raspberry-pi-4.fd4590d308c3d456.webp)
 
 ## Paruošimas
 
-Jei naudojate Raspberry Pi kaip savo IoT aparatinę įrangą, turite dvi galimybes – galite atlikti visas šias pamokas ir programuoti tiesiogiai Pi arba prisijungti nuotoliniu būdu prie „be galvos“ Pi ir programuoti iš savo kompiuterio.
+Jei kaip IoT aparatinę įrangą naudojate Raspberry Pi, turite dvi galimybes – galite atlikti visas šias pamokas ir rašyti kodą tiesiogiai Pi arba nuotoliniu būdu prisijungti prie „galvą“ turinčio Pi ir programuoti kompiuteriu.
 
-Prieš pradėdami, taip pat turite prijungti Grove bazinę plokštę prie savo Pi.
+Prieš pradėdami taip pat turite prijungti Grove Base Hat prie savo Pi.
 
 ### Užduotis – paruošimas
 
-Įdiekite Grove bazinę plokštę ant savo Pi ir sukonfigūruokite Pi.
+Įdiekite Grove Base Hat į Pi ir sukonfigūruokite Pi
 
-1. Prijunkite Grove bazinę plokštę prie savo Pi. Plokštės lizdas uždengia visas GPIO jungtis ant Pi, slysta žemyn per jungtis ir tvirtai priglunda prie pagrindo. Ji uždengia Pi, visiškai jį apgaubdama.
+1. Prijunkite Grove Base Hat prie Pi. HAT lizdas užsimauna ant visų Pi GPIO kontaktų; slinkite jį žemyn kontaktais, kol tvirtai atsirems į pagrindą. Jis uždedamas ant Pi ir jį uždengia.
 
-    ![Grove plokštės montavimas](../../../../../images/pi-grove-hat-fitting.gif)
+    ![Grove HAT montavimas](../../../../../images/pi-grove-hat-fitting.gif)
 
-1. Nuspręskite, kaip norite programuoti savo Pi, ir pereikite prie atitinkamo skyriaus žemiau:
+1. Nuspręskite, kaip norite programuoti Pi, ir toliau pasirinkite atitinkamą skyrių:
 
-    * [Dirbti tiesiogiai su savo Pi](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-    * [Nuotolinis prisijungimas prie Pi programavimo](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+    * [Dirbkite tiesiogiai su savo Pi](#work-directly-on-your-pi)
+    * [Nuotolinė prieiga prie Pi programavimui](#remote-access-to-code-the-pi)
 
-### Dirbti tiesiogiai su savo Pi
+### Dirbkite tiesiogiai su savo Pi
 
-Jei norite dirbti tiesiogiai su savo Pi, galite naudoti Raspberry Pi OS darbalaukio versiją ir įdiegti visas reikalingas priemones.
+Jei norite dirbti tiesiogiai su Pi, galite naudoti Raspberry Pi OS darbalaukio versiją ir įdiegti visus reikalingus įrankius.
 
-#### Užduotis – dirbti tiesiogiai su savo Pi
+#### Užduotis – dirbkite tiesiogiai su savo Pi
 
-Paruoškite savo Pi programavimui.
+Paruoškite Pi programavimui.
 
-1. Vadovaukitės instrukcijomis [Raspberry Pi paruošimo vadove](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up), kad nustatytumėte savo Pi, prijungtumėte jį prie klaviatūros/pelės/monitoriaus, prijungtumėte prie WiFi arba Ethernet tinklo ir atnaujintumėte programinę įrangą.
+1. Vadovaukitės [Raspberry Pi paruošimo vadovu](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) ir paruoškite Pi, prijunkite jį prie klaviatūros,/pelės/ir monitoriaus, prijunkite prie Wi-Fi arba Ethernet tinklo ir atnaujinkite programinę įrangą.
 
-Norėdami programuoti Pi naudodami Grove jutiklius ir pavaras, turėsite įdiegti redaktorių, kuris leis rašyti įrenginio kodą, ir įvairias bibliotekas bei įrankius, kurie sąveikauja su Grove aparatine įranga.
+Norėdami programuoti Pi naudodami Grove jutiklius ir vykdiklius, turėsite įdiegti redaktorių, kuriuo galėsite rašyti įrenginio kodą, taip pat įvairias bibliotekas ir įrankius, skirtus darbui su Grove aparatine įranga.
 
-1. Kai jūsų Pi bus paleistas iš naujo, paleiskite Terminalą spustelėdami **Terminal** piktogramą viršutiniame meniu juostoje arba pasirinkite *Menu -> Accessories -> Terminal*.
+1. Kai Pi bus paleistas iš naujo, atidarykite terminalą spustelėdami **Terminalo** piktogramą viršutinėje meniu juostoje arba pasirinkdami *Meniu –> Priedai –> Terminalas*
 
-1. Paleiskite šią komandą, kad užtikrintumėte, jog OS ir įdiegta programinė įranga yra atnaujinta:
+1. Vykdykite šią komandą, kad įsitikintumėte, jog OS ir įdiegta programinė įranga yra atnaujintos:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes
     ```
 
-1. Paleiskite šias komandas, kad įdiegtumėte visas reikalingas bibliotekas Grove aparatinės įrangos naudojimui:
+1. Vykdykite šias komandas, kad įdiegtumėte visas Grove aparatinei įrangai reikalingas bibliotekas:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -55,123 +55,123 @@ Norėdami programuoti Pi naudodami Grove jutiklius ir pavaras, turėsite įdiegt
     sudo raspi-config nonint do_i2c 0
     ```
 
-    Tai prasideda Git ir Pip diegimu Python paketams įdiegti.
+    Pirmiausia įdiegiami Git ir Pip, skirtas Python paketams diegti.
 
-    Viena iš galingų Python savybių yra galimybė įdiegti [Pip paketus](https://pypi.org) – tai kitų žmonių parašyti ir internete paskelbti kodų paketai. Galite įdiegti Pip paketą į savo kompiuterį viena komanda ir naudoti tą paketą savo kode.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Seeed Grove Python paketai turi būti įdiegti iš šaltinio. Šios komandos klonuoja saugyklą, kurioje yra šio paketo šaltinio kodas, ir tada įdiegia jį lokaliai.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 Pagal numatymą, kai įdiegiate paketą, jis tampa prieinamas visame jūsų kompiuteryje, o tai gali sukelti problemų su paketų versijomis – pavyzdžiui, viena programa priklauso nuo vienos paketo versijos, kuri sugenda, kai įdiegiate naują versiją kitai programai. Norėdami išspręsti šią problemą, galite naudoti [Python virtualią aplinką](https://docs.python.org/3/library/venv.html), kuri iš esmės yra Python kopija specialiame aplanke, ir kai įdiegiate Pip paketus, jie įdiegiami tik tame aplanke. Naudodami Pi nenaudosite virtualių aplinkų. Grove diegimo scenarijus įdiegia Grove Python paketus globaliai, todėl norėdami naudoti virtualią aplinką turėtumėte ją nustatyti ir tada rankiniu būdu iš naujo įdiegti Grove paketus toje aplinkoje. Paprasčiau naudoti globalius paketus, ypač todėl, kad daugelis Pi kūrėjų kiekvienam projektui iš naujo įrašo švarų SD kortelės vaizdą.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    Galiausiai, tai įgalina I<sup>2</sup>C sąsają.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. Paleiskite Pi iš naujo naudodami meniu arba paleisdami šią komandą Terminale:
+1. Paleiskite Pi iš naujo naudodami meniu arba terminale vykdydami šią komandą:
 
     ```sh
     sudo reboot
     ```
 
-1. Kai Pi bus paleistas iš naujo, vėl paleiskite Terminalą ir paleiskite šią komandą, kad įdiegtumėte [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) – tai redaktorius, kurį naudosite rašydami savo įrenginio kodą Python kalba.
+1. Kai Pi bus paleistas iš naujo, vėl atidarykite terminalą ir vykdykite šią komandą, kad įdiegtumėte [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) – šiuo redaktoriumi rašysite įrenginio kodą Python kalba.
 
     ```sh
     sudo apt install code
     ```
 
-    Kai tai bus įdiegta, VS Code bus pasiekiamas iš viršutinio meniu.
+    Įdiegus VS Code, jį rasite viršutiniame meniu.
 
-    > 💁 Galite naudoti bet kurį Python IDE ar redaktorių šioms pamokoms, jei turite mėgstamą įrankį, tačiau pamokose bus pateiktos instrukcijos, pagrįstos VS Code naudojimu.
+    > 💁 You are free to use any Python IDE or editor for these lessons if you have a preferred tool, but the lessons will give instructions based off using VS Code.
 
-1. Įdiekite Pylance. Tai yra VS Code plėtinys, kuris suteikia Python kalbos palaikymą. Peržiūrėkite [Pylance plėtinio dokumentaciją](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance), kad sužinotumėte, kaip įdiegti šį plėtinį VS Code.
+1. Įdiekite Pylance. Tai VS Code plėtinys, suteikiantis Python kalbos palaikymą. Kaip įdiegti šį plėtinį VS Code, rasite [Pylance plėtinio dokumentacijoje](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) .
 
-### Nuotolinis prisijungimas prie Pi programavimo
+### Nuotolinė prieiga prie Pi programavimui
 
-Vietoj programavimo tiesiogiai Pi, jis gali veikti „be galvos“, tai yra, neprijungtas prie klaviatūros/pelės/monitoriaus, ir jį galima konfigūruoti bei programuoti iš jūsų kompiuterio, naudojant Visual Studio Code.
+Užuot programavę tiesiogiai Pi, galite jį naudoti „be galvos“, t. y. neprijungę klaviatūros,/pelės/ir monitoriaus, o konfigūruoti ir programuoti jį iš kompiuterio naudodami Visual Studio Code.
 
-#### Nustatyti Pi OS
+#### Pi OS paruošimas
 
-Norint programuoti nuotoliniu būdu, Pi OS turi būti įdiegta į SD kortelę.
+Norint programuoti nuotoliniu būdu, Pi OS turi būti įdiegta SD kortelėje.
 
-##### Užduotis – nustatyti Pi OS
+##### Užduotis – paruošti Pi OS
 
-Nustatykite „be galvos“ Pi OS.
+Paruoškite Pi OS darbui be monitoriaus.
 
-1. Atsisiųskite **Raspberry Pi Imager** iš [Raspberry Pi OS programinės įrangos puslapio](https://www.raspberrypi.org/software/) ir įdiekite jį.
+1. Atsisiųskite **Raspberry Pi Imager** iš [Raspberry Pi OS programinės įrangos puslapio](https://www.raspberrypi.org/software/) ir įdiekite ją
 
-1. Įdėkite SD kortelę į savo kompiuterį, jei reikia, naudodami adapterį.
+1. Įdėkite SD kortelę į kompiuterį, jei reikia, naudodami adapterį
 
-1. Paleiskite Raspberry Pi Imager.
+1. Paleiskite Raspberry Pi Imager
 
-1. Raspberry Pi Imager pasirinkite mygtuką **CHOOSE OS**, tada pasirinkite *Raspberry Pi OS (Other)*, po to *Raspberry Pi OS Lite (32-bit)*.
+1. Raspberry Pi Imager lange pasirinkite **CHOOSE OS** mygtuką, tada pasirinkite *Raspberry Pi OS (Other)*, ir tada *Raspberry Pi OS Lite (32-bit)*
 
-    ![Raspberry Pi Imager su pasirinktu Raspberry Pi OS Lite](../../../../../translated_images/lt/raspberry-pi-imager.24aedeab9e233d84.webp)
+    ![Raspberry Pi Imager su pasirinkta Raspberry Pi OS Lite](../../../../../translated_images/lt/raspberry-pi-imager.24aedeab9e233d84.webp)
 
-    > 💁 Raspberry Pi OS Lite yra Raspberry Pi OS versija, kuri neturi darbalaukio vartotojo sąsajos ar vartotojo sąsajos pagrįstų įrankių. Jie nėra reikalingi „be galvos“ Pi ir sumažina diegimo dydį bei pagreitina paleidimo laiką.
+    > 💁 Raspberry Pi OS Lite yra Raspberry Pi OS versija be darbalaukio sąsajos ir ja pagrįstų įrankių. Jų nereikia Pi, naudojamam be monitoriaus, todėl diegimas užima mažiau vietos, o sistema paleidžiama greičiau.
 
-1. Pasirinkite mygtuką **CHOOSE STORAGE**, tada pasirinkite savo SD kortelę.
+1. Pasirinkite **CHOOSE STORAGE** mygtuką, tada pasirinkite SD kortelę
 
-1. Paleiskite **Advanced Options** paspausdami `Ctrl+Shift+X`. Šios parinktys leidžia iš anksto sukonfigūruoti Raspberry Pi OS prieš ją įrašant į SD kortelę.
+1. Atidarykite **Advanced Options** paspausdami `Ctrl+Shift+X`. Šios parinktys leidžia iš anksto sukonfigūruoti Raspberry Pi OS prieš įrašant ją į SD kortelę.
 
-    1. Pažymėkite **Enable SSH** žymės langelį ir nustatykite slaptažodį `pi` naudotojui. Tai bus slaptažodis, kurį naudosite prisijungdami prie Pi vėliau.
+    1. Pažymėkite **Enable SSH** žymimąjį langelį ir nustatykite naudotojo `pi` slaptažodį. Šį slaptažodį vėliau naudosite prisijungdami prie Pi.
 
-    1. Jei planuojate prisijungti prie Pi per WiFi, pažymėkite **Configure WiFi** žymės langelį ir įveskite savo WiFi SSID ir slaptažodį, taip pat pasirinkite savo WiFi šalį. Jei naudosite Ethernet kabelį, to daryti nereikia. Įsitikinkite, kad tinklas, prie kurio jungiatės, yra tas pats, kuriame yra jūsų kompiuteris.
+    1. Jei prie Pi ketinate jungtis per Wi-Fi, pažymėkite **Configure WiFi** žymimąjį langelį, įveskite Wi-Fi SSID ir slaptažodį bei pasirinkite savo Wi-Fi šalį. To daryti nereikia, jei naudosite Ethernet kabelį. Įsitikinkite, kad Pi jungiate prie to paties tinklo kaip ir kompiuterį.
 
-    1. Pažymėkite **Set locale settings** žymės langelį ir nustatykite savo šalį bei laiko juostą.
+    1. Pažymėkite **Set locale settings** žymimąjį langelį ir nustatykite šalį bei laiko juostą
 
-    1. Pasirinkite mygtuką **SAVE**.
+    1. Pasirinkite **SAVE** mygtuką
 
-1. Pasirinkite mygtuką **WRITE**, kad įrašytumėte OS į SD kortelę. Jei naudojate macOS, būsite paprašyti įvesti savo slaptažodį, nes pagrindinis įrankis, kuris rašo disko vaizdus, reikalauja privilegijuotos prieigos.
+1. Pasirinkite **WRITE** mygtuką, kad įrašytumėte OS į SD kortelę. Jei naudojate macOS, jūsų bus paprašyta įvesti slaptažodį, nes diskų atvaizdus įrašantis įrankis reikalauja administratoriaus teisių.
 
-OS bus įrašyta į SD kortelę, o kai procesas bus baigtas, kortelė bus išimta iš OS, ir jūs būsite informuoti. Išimkite SD kortelę iš savo kompiuterio, įdėkite ją į Pi, įjunkite Pi ir palaukite apie 2 minutes, kol jis tinkamai paleis.
+OS bus įrašyta į SD kortelę, o baigus įrašymą kortelė bus saugiai pašalinta iš OS ir jums bus pranešta. Išimkite SD kortelę iš kompiuterio, įdėkite ją į Pi, įjunkite Pi ir palaukite apie 2 minutes, kol jis tinkamai pasileis.
 
-#### Prisijungimas prie Pi
+#### Prisijunkite prie Pi
 
-Kitas žingsnis yra nuotolinis prisijungimas prie Pi. Tai galite padaryti naudodami `ssh`, kuris yra prieinamas macOS, Linux ir naujesnėse Windows versijose.
+Kitas žingsnis – nuotoliniu būdu pasiekti Pi. Tai galite padaryti naudodami `ssh`, kurią turi macOS, Linux ir naujesnės Windows versijos.
 
 ##### Užduotis – prisijungti prie Pi
 
-Nuotoliniu būdu prisijunkite prie Pi.
+Nuotoliniu būdu pasiekite Pi.
 
-1. Paleiskite Terminalą arba Komandinę eilutę ir įveskite šią komandą, kad prisijungtumėte prie Pi:
+1. Atidarykite terminalą arba komandų eilutę ir vykdykite šią komandą, kad prisijungtumėte prie Pi:
 
     ```sh
     ssh pi@raspberrypi.local
     ```
 
-    Jei naudojate senesnę Windows versiją, kurioje nėra įdiegto `ssh`, galite naudoti OpenSSH. Diegimo instrukcijas rasite [OpenSSH diegimo dokumentacijoje](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
+    Jei naudojate senesnę Windows versiją, kurioje nėra įdiegta `ssh` , galite naudoti OpenSSH. Diegimo instrukcijas rasite [OpenSSH diegimo dokumentacijoje](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
 
-1. Tai turėtų prisijungti prie jūsų Pi ir paprašyti slaptažodžio.
+1. Turėtumėte prisijungti prie Pi ir gauti raginimą įvesti slaptažodį.
 
-    Galimybė rasti kompiuterius jūsų tinkle naudojant `<hostname>.local` yra gana nauja funkcija Linux ir Windows. Jei naudojate Linux arba Windows ir gaunate klaidų apie nerastą pagrindinį kompiuterį, turėsite įdiegti papildomą programinę įrangą, kad įgalintumėte ZeroConf tinklą (taip pat vadinamą Apple Bonjour):
+    Galimybė rasti kompiuterius tinkle naudojant `<hostname>.local` Linux ir Windows sistemose atsirado palyginti neseniai. Jei naudojate Linux arba Windows ir matote klaidų, kad nepavyksta rasti pagrindinio kompiuterio pavadinimo, turėsite įdiegti papildomą programinę įrangą, kad įjungtumėte ZeroConf tinklą (kurį Apple dar vadina Bonjour):
 
-    1. Jei naudojate Linux, įdiekite Avahi naudodami šią komandą:
+    1. Jei naudojate Linux, įdiekite Avahi vykdydami šią komandą:
 
         ```sh
         sudo apt-get install avahi-daemon
         ```
 
-    1. Jei naudojate Windows, paprasčiausias būdas įgalinti ZeroConf yra įdiegti [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). Taip pat galite įdiegti [iTunes for Windows](https://www.apple.com/itunes/download/), kad gautumėte naujesnę šio įrankio versiją (kuri nėra prieinama atskirai).
+    1. Jei naudojate Windows, paprasčiausias būdas įjungti ZeroConf – įdiegti [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). Taip pat galite įdiegti [iTunes for Windows](https://www.apple.com/itunes/download/) ir gauti naujesnę paslaugų programos versiją (kuri nėra siūloma atskirai).
 
-    > 💁 Jei negalite prisijungti naudodami `raspberrypi.local`, galite naudoti savo Pi IP adresą. Peržiūrėkite [Raspberry Pi IP adreso dokumentaciją](https://www.raspberrypi.org/documentation/remote-access/ip-address.md), kur rasite instrukcijas apie įvairius būdus, kaip gauti IP adresą.
+    > 💁 If you cannot connect using `raspberrypi.local`, then you can use the IP address of your Pi. Refer to the [Raspberry Pi IP address documentation](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) for instructions on a number of ways to get the IP address.
 
-1. Įveskite slaptažodį, kurį nustatėte Raspberry Pi Imager Advanced Options.
+1. Įveskite slaptažodį, kurį nustatėte Raspberry Pi Imager Advanced Options
 
-#### Programinės įrangos konfigūravimas Pi
+#### Sukonfigūruokite programinę įrangą Pi
 
-Kai prisijungsite prie Pi, turite užtikrinti, kad OS būtų atnaujinta, ir įdiegti įvairias bibliotekas bei įrankius, kurie sąveikauja su Grove aparatine įranga.
+Prisijungę prie Pi turite įsitikinti, kad OS yra atnaujinta, ir įdiegti įvairias bibliotekas bei įrankius darbui su Grove aparatine įranga.
 
-##### Užduotis – konfigūruoti programinę įrangą Pi
+##### Užduotis – sukonfigūruoti programinę įrangą Pi
 
-Konfigūruokite įdiegtą Pi programinę įrangą ir įdiekite Grove bibliotekas.
+Sukonfigūruokite Pi įdiegtą programinę įrangą ir įdiekite Grove bibliotekas.
 
-1. Iš savo `ssh` sesijos paleiskite šią komandą, kad atnaujintumėte ir paleistumėte Pi iš naujo:
+1. Savo `ssh` seanse vykdykite šią komandą, kad atnaujintumėte ir iš naujo paleistumėte Pi:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes && sudo reboot
     ```
 
-    Pi bus atnaujintas ir paleistas iš naujo. `ssh` sesija baigsis, kai Pi bus paleistas iš naujo, todėl palaukite apie 30 sekundžių ir vėl prisijunkite.
+    Pi bus atnaujintas ir paleistas iš naujo. Kai Pi bus paleistas iš naujo, `ssh` seansas bus nutrauktas, todėl palaukite apie 30 sekundžių ir vėl prisijunkite.
 
-1. Iš naujai prisijungtos `ssh` sesijos paleiskite šias komandas, kad įdiegtumėte visas reikalingas bibliotekas Grove aparatinės įrangos naudojimui:
+1. Iš naujo prisijungę prie `ssh` seanso, vykdykite šias komandas, kad įdiegtumėte visas Grove aparatinei įrangai reikalingas bibliotekas:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -183,54 +183,57 @@ Konfigūruokite įdiegtą Pi programinę įrangą ir įdiekite Grove bibliotekas
     sudo raspi-config nonint do_i2c 0
     ```
 
-    Tai prasideda Git ir Pip diegimu Python paketams įdiegti.
+    Pirmiausia įdiegiami Git ir Pip, skirtas Python paketams diegti.
 
-    Viena iš galingų Python savybių yra galimybė įdiegti [Pip paketus](https://pypi.org) – tai kitų žmonių parašyti ir internete paskelbti kodų paketai. Galite įdiegti Pip paketą į savo kompiuterį viena komanda ir naudoti tą paketą savo kode.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Seeed Grove Python paketai turi būti įdiegti iš šaltinio. Šios komandos klonuoja saugyklą, kurioje yra šio paketo šaltinio kodas, ir tada įdiegia jį lokaliai.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 Pagal numatymą, kai įdiegiate paketą, jis tampa prieinamas visame jūsų kompiuteryje, o tai gali sukelti problemų su paketų versijomis – pavyzdžiui, viena programa priklauso nuo vienos paketo versijos, kuri sugenda, kai įdiegiate naują versiją kitai programai. Norėdami išspręsti šią problemą, galite naudoti [Python virtualią aplinką](https://docs.python.org/3/library/venv.html), kuri iš esmės yra Python kopija specialiame aplanke, ir kai įdiegiate Pip paketus, jie įdiegiami tik tame aplanke. Naudodami Pi nenaudosite virtualių aplinkų. Grove diegimo scenarijus įdiegia Grove Python paketus globaliai, todėl norėdami naudoti virtualią aplinką turėtumėte ją nustatyti ir tada rankiniu būdu iš naujo įdiegti Grove paketus toje aplinkoje. Paprasčiau naudoti globalius paketus, ypač todėl, kad daugelis Pi kūrėjų kiekvienam projektui iš naujo įrašo švarų SD kortelės vaizdą.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    Galiausiai, tai įgalina I<sup>2</sup>C sąsają.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. Paleiskite Pi iš naujo paleisdami šią komandą:
+1. Paleiskite Pi iš naujo vykdydami šią komandą:
 
     ```sh
     sudo reboot
     ```
 
-    `ssh` sesija baigsis, kai Pi bus paleistas iš naujo. Nereikia vėl prisijungti.
+    Pi `ssh` seansas bus nutrauktas, kai Pi bus paleistas iš naujo. Iš naujo jungtis nereikia.
 
-#### VS Code konfigūravimas nuotoliniam prisijungimui
+#### Sukonfigūruokite VS Code nuotolinei prieigai
 
-Kai Pi bus sukonfigūruotas, galėsite prisijungti prie jo naudodami Visual Studio Code (VS Code) iš savo kompiuterio – tai nemokamas kūrėjų teksto redaktorius, kurį naudosite rašydami savo įrenginio kodą Python kalba.
+Sukonfigūravę Pi, galite prie jo prisijungti naudodami Visual Studio Code (VS Code) kompiuteryje – tai nemokamas tekstų rengyklės tipo įrankis kūrėjams, kuriuo rašysite įrenginio kodą Python kalba.
 
-##### Užduotis – konfigūruoti VS Code nuotoliniam prisijungimui
+##### Užduotis – sukonfigūruoti VS Code nuotolinei prieigai
 
-Įdiekite reikiamą programinę įrangą ir prisijunkite nuotoliniu būdu prie savo Pi.
+Įdiekite reikiamą programinę įrangą ir nuotoliniu būdu prisijunkite prie Pi.
 
-1. Įdiekite VS Code savo kompiuteryje, vadovaudamiesi [VS Code dokumentacija](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+1. Įdiekite VS Code kompiuteryje vadovaudamiesi [VS Code dokumentacija](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-1. Vadovaukitės instrukcijomis [VS Code nuotolinio programavimo naudojant SSH dokumentacijoje](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn), kad įdiegtumėte reikalingus komponentus.
+1. Vadovaukitės [VS Code nuotolinio kūrimo naudojant SSH dokumentacijoje](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) pateiktomis instrukcijomis, kad įdiegtumėte reikalingus komponentus
 
-1. Vadovaujantis tomis pačiomis instrukcijomis, prisijunkite prie Pi naudodami VS Code.
+1. Vadovaudamiesi tomis pačiomis instrukcijomis, prijunkite VS Code prie Pi
 
-1. Kai prisijungsite, vadovaukitės [plėtinių valdymo instrukcijomis](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn), kad nuotoliniu būdu įdiegtumėte [Pylance plėtinį](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=
-Pradėjus mokytis naujos programavimo kalbos ar technologijos, įprasta sukurti „Hello World“ programėlę – mažą programą, kuri išveda tekstą, pvz., `"Hello World"`, kad įsitikintumėte, jog visi įrankiai yra tinkamai sukonfigūruoti.
+1. Prisijungę vadovaukitės [plėtinių tvarkymo](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) instrukcijomis, kad įdiegtumėte [Pylance plėtinį](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) nuotoliniu būdu Pi
 
-„Hello World“ programėlė, skirta Pi, užtikrins, kad Python ir Visual Studio Code būtų tinkamai įdiegti.
+## Sveikas, pasauli
 
-Ši programėlė bus aplanke, pavadintame `nightlight`, ir vėlesnėse šios užduoties dalyse ji bus naudojama su skirtingu kodu kuriant naktinę lemputę.
+Pradedant mokytis naujos programavimo kalbos ar naudoti naują technologiją, įprasta sukurti programą „Sveikas, pasauli“ – nedidelę programą, kuri išveda, pavyzdžiui, tekstą `"Hello World"` ir parodo, kad visi įrankiai sukonfigūruoti tinkamai.
 
-### Užduotis – hello world
+Pi skirta programa „Sveikas, pasauli“ padės įsitikinti, kad Python ir Visual Studio Code įdiegti tinkamai.
 
-Sukurkite „Hello World“ programėlę.
+Ši programa bus aplanke, pavadintame `nightlight`, o vėlesniuose šio projekto etapuose ją vėl naudosite su kitu kodu, kad sukurtumėte naktinę lemputę.
 
-1. Paleiskite VS Code tiesiogiai Pi įrenginyje arba savo kompiuteryje, prisijungę prie Pi naudodami Remote SSH plėtinį.
+### Užduotis – „Sveikas, pasauli“
 
-1. Atidarykite VS Code terminalą pasirinkdami *Terminal -> New Terminal* arba paspausdami `` CTRL+` ``. Terminalas atsidarys `pi` naudotojo pagrindiniame kataloge.
+Sukurkite programą „Sveikas, pasauli“.
 
-1. Paleiskite šias komandas, kad sukurtumėte katalogą savo kodui ir sukurtumėte Python failą, pavadintą `app.py`, tame kataloge:
+1. Paleiskite VS Code tiesiogiai Pi arba kompiuteryje ir prisijunkite prie Pi naudodami Remote SSH plėtinį
+
+1. Paleiskite VS Code terminalą pasirinkę *Terminalas –> Naujas terminalas arba paspaudę `` CTRL+` ``. `pi` naudotojo namų kataloge.
+
+1. Paleiskite šias komandas, kad sukurtumėte kodui skirtą katalogą ir Python failą, pavadintą `app.py` tame kataloge:
 
     ```sh
     mkdir nightlight
@@ -238,38 +241,40 @@ Sukurkite „Hello World“ programėlę.
     touch app.py
     ```
 
-1. Atidarykite šį aplanką VS Code programoje pasirinkdami *File -> Open...* ir pasirinkdami *nightlight* aplanką, tada spustelėkite **OK**.
+1. Atidarykite šį aplanką VS Code pasirinkę *Failas –> Atidaryti...* ir pasirinkę *nightlight* aplanką, tada pasirinkite **Gerai**
 
-    ![VS Code atidarymo dialogas, rodantis nightlight aplanką](../../../../../translated_images/lt/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
+    ![VS Code atidarymo dialogo langas, kuriame rodomas aplankas „nightlight“](../../../../../translated_images/lt/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
 
-1. Atidarykite `app.py` failą iš VS Code naršyklės ir pridėkite šį kodą:
+1. Atidarykite `app.py` failą VS Code naršyklėje ir pridėkite šį kodą:
 
     ```python
     print('Hello World!')
     ```
 
-    Funkcija `print` išveda į konsolę viską, kas jai perduodama.
+    Funkcija `print` į konsolę išveda viską, kas jai perduodama.
 
-1. Iš VS Code terminalo paleiskite šią komandą, kad paleistumėte savo Python programą:
+1. VS Code terminale paleiskite šią komandą, kad paleistumėte Python programą:
 
     ```sh
     python app.py
     ```
 
-    > 💁 Jei turite įdiegtą Python 2 kartu su Python 3 (naujausia versija), gali reikėti aiškiai nurodyti `python3`, kad paleistumėte šį kodą. Jei turite Python 2, komanda `python` naudos Python 2 vietoj Python 3. Pagal numatytuosius nustatymus naujausios Raspberry Pi OS versijos turi tik Python 3.
+    > 💁 Gali tekti aiškiai iškviesti `python3` kad paleistumėte šį kodą, jei be Python 3 esate įdiegę ir Python 2 (naujausią versiją). Jei turite įdiegtą Python 2, iškvietus `python` bus naudojama Python 2, o ne Python 3. Pagal numatytuosius nustatymus naujausiose Raspberry Pi OS versijose įdiegtas tik Python 3.
 
-    Terminale pasirodys toks išvesties tekstas:
+    The following output will appear in the terminal:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py
     Hello World!
     ```
 
-> 💁 Šį kodą galite rasti [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) aplanke.
+> 💁 Šį kodą rasite [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) aplanke.
 
-😀 Jūsų „Hello World“ programa pavyko!
+😀 Jūsų programa „Hello World“ sėkmingai veikė!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

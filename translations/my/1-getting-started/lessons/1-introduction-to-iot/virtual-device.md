@@ -1,109 +1,109 @@
-# အတူတူတည်ဆောက်ထားသော single-board computer
+# အတုတုပြုထားသော single-board ကွန်ပျူတာ
 
-IoT စက်ပစ္စည်းများ၊ sensor များနှင့် actuator များကို ဝယ်ယူရန်မလိုအပ်ဘဲ၊ သင်၏ကွန်ပျူတာကို အသုံးပြု၍ IoT hardware ကို simulation လုပ်နိုင်ပါသည်။ [CounterFit project](https://github.com/CounterFit-IoT/CounterFit) သည် sensor များနှင့် actuator များကဲ့သို့သော IoT hardware ကို simulation လုပ်နိုင်သော app ကို locally အလုပ်လုပ်စေပြီး၊ sensor များနှင့် actuator များကို local Python code မှတဆင့် access လုပ်နိုင်စေသည်။ ဒီ code သည် physical hardware အသုံးပြုသော Raspberry Pi ပေါ်တွင်ရေးသားသည့် code ကဲ့သို့ပင်ဖြစ်သည်။
+အာရုံခံကိရိယာများနှင့် လှုံ့ဆော်ကိရိယာများပါဝင်သည့် IoT စက်ကို ဝယ်ယူမည့်အစား၊ သင့်ကွန်ပျူတာကို IoT ဟာ့ဒ်ဝဲကို အတုယူစေရန် အသုံးပြုနိုင်သည်။ [CounterFit ပရောဂျက်](https://github.com/CounterFit-IoT/CounterFit) သည် အာရုံခံကိရိယာများနှင့် လှုံ့ဆော်ကိရိယာများကဲ့သို့သော IoT ဟာ့ဒ်ဝဲကို အတုယူသည့် အက်ပ်တစ်ခုကို စက်တွင်းတွင် လုပ်ဆောင်နိုင်စေပြီး၊ Raspberry Pi တွင် ရုပ်ပိုင်းဆိုင်ရာဟာ့ဒ်ဝဲကို အသုံးပြု၍ ရေးသားမည့်ကုဒ်နှင့် တူညီသောပုံစံဖြင့် ရေးသားထားသည့် စက်တွင်း Python ကုဒ်မှ အာရုံခံကိရိယာများနှင့် လှုံ့ဆော်ကိရိယာများကို အသုံးပြုနိုင်စေသည်။
 
-## Setup
+## တပ်ဆင်ပြင်ဆင်ခြင်း
 
-CounterFit ကို အသုံးပြုရန် သင်၏ကွန်ပျူတာတွင် အခမဲ့ software များကို install လုပ်ရန်လိုအပ်ပါသည်။
+CounterFit ကို အသုံးပြုရန် သင့်ကွန်ပျူတာတွင် အခမဲ့ဆော့ဖ်ဝဲအချို့ကို ထည့်သွင်းထားရန် လိုအပ်သည်။
 
-### Task
+### လုပ်ဆောင်ရန်
 
-လိုအပ်သော software များကို install လုပ်ပါ။
+လိုအပ်သောဆော့ဖ်ဝဲကို ထည့်သွင်းပါ။
 
-1. Python ကို install လုပ်ပါ။ Python ၏နောက်ဆုံး version ကို install လုပ်ရန် [Python downloads page](https://www.python.org/downloads/) ကို ရှာဖွေပါ။
+1. Python ကို ထည့်သွင်းပါ။ လမ်းညွှန်ချက်များအတွက် [Python ဒေါင်းလုဒ်စာမျက်နှာ](https://www.python.org/downloads/) တွင် Python ၏ နောက်ဆုံးဗားရှင်းကို ထည့်သွင်းပုံကို ကြည့်ပါ။
 
-1. Visual Studio Code (VS Code) ကို install လုပ်ပါ။ Python ဖြင့် virtual device code ရေးရန် သင်အသုံးပြုမည့် editor ဖြစ်သည်။ VS Code ကို install လုပ်ရန် [VS Code documentation](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) ကို ရှာဖွေပါ။
+1. Visual Studio Code ကို ထည့်သွင်းပါ (VS Code)။ ဤသည်မှာ Python ဖြင့် သင့်အတုစက်ပစ္စည်းကုဒ်ကို ရေးသားရန် အသုံးပြုမည့် တည်းဖြတ်ကိရိယာဖြစ်သည်။ VS Code ကို ထည့်သွင်းရန် လမ်းညွှန်ချက်များကို [VS Code စာရွက်စာတမ်းများ](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) တွင် ကြည့်ပါ။
 
-    > 💁 သင်နှစ်သက်သော Python IDE သို့မဟုတ် editor ကို lessons များတွင် အသုံးပြုနိုင်ပါသည်။ သို့သော် lessons များတွင် VS Code ကို အသုံးပြုခြင်းအပေါ် အညွှန်းများပေးထားပါသည်။
+    > 💁 ဤသင်ခန်းစာများအတွက် သင်နှစ်သက်ရာ Python IDE သို့မဟုတ် တည်းဖြတ်ကိရိယာကို လွတ်လပ်စွာ အသုံးပြုနိုင်ပါသည်။ သို့သော် သင်ခန်းစာများတွင် VS Code ကို အသုံးပြုသည့် လမ်းညွှန်ချက်များကို ပေးထားပါမည်။
 
-1. VS Code Pylance extension ကို install လုပ်ပါ။ Python language support ပေးသော VS Code extension ဖြစ်သည်။ VS Code တွင် extension ကို install လုပ်ရန် [Pylance extension documentation](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) ကို ရှာဖွေပါ။
+1. VS Code Pylance extension ကို ထည့်သွင်းပါ။ ၎င်းသည် Python ဘာသာစကားအတွက် ပံ့ပိုးမှုကို ပေးသော VS Code extension တစ်ခုဖြစ်သည်။ ဤ extension ကို VS Code တွင် ထည့်သွင်းရန် လမ်းညွှန်ချက်များကို [Pylance extension စာရွက်စာတမ်းများ](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) တွင် ကြည့်ပါ။
 
-CounterFit app ကို install လုပ်ရန်နှင့် configure လုပ်ရန်အညွှန်းများကို assignment instructions တွင် သတ်မှတ်ထားသောအချိန်တွင်ပေးပါမည်။ ဒါဟာ project တစ်ခုချင်းစီအပေါ်မှာ install လုပ်ရမည့်အရာဖြစ်သည်။
+CounterFit အက်ပ်ကို တပ်ဆင်ခြင်းနှင့် ပြင်ဆင်သတ်မှတ်ခြင်းဆိုင်ရာ လမ်းညွှန်ချက်များကို တာဝန်ပေးချက်ညွှန်ကြားချက်များတွင် သက်ဆိုင်ရာအချိန်တွင် ပေးပါမည်။ အဘယ်ကြောင့်ဆိုသော် ၎င်းကို ပရောဂျက်တစ်ခုချင်းအလိုက် ထည့်သွင်းရသောကြောင့် ဖြစ်သည်။
 
 ## Hello world
 
-Programming language သို့မဟုတ် technology အသစ်တစ်ခုကို စတင်အသုံးပြုသောအခါ "Hello World" application တစ်ခုကို ဖန်တီးခြင်းသည် ရိုးရာဖြစ်သည်။ ဒီ application သည် `"Hello World"` ကဲ့သို့သောစာသားကို output ပြုလုပ်ပြီး tools များအားလုံးကို မှန်ကန်စွာ configure လုပ်ထားကြောင်းပြသသည်။
+ပရိုဂရမ်းမင်းဘာသာစကား သို့မဟုတ် နည်းပညာအသစ်တစ်ခုကို စတင်လေ့လာသည့်အခါ စာသားကဲ့သို့သော အရာတစ်ခုကို ထုတ်ပြသည့် အက်ပ်ငယ်တစ်ခုဖြစ်သော 'Hello World' အက်ပ်တစ်ခုကို ဖန်တီးလေ့ရှိသည်။ ဤသည်မှာ `"Hello World"` ကိရိယာအားလုံးကို မှန်ကန်စွာ ပြင်ဆင်ထားကြောင်း ပြသရန် ဖြစ်သည်။
 
-Virtual IoT hardware အတွက် Hello World app သည် Python နှင့် Visual Studio Code ကို မှန်ကန်စွာ install လုပ်ထားကြောင်းသေချာစေပါမည်။ ဒါဟာ CounterFit ကို virtual IoT sensor များနှင့် actuator များအတွက် connect လုပ်ပါမည်။ Hardware များကို အသုံးမပြုပါဘဲ connect လုပ်ပြီး အားလုံးအလုပ်လုပ်နေကြောင်း သက်သေပြပါမည်။
+အတု IoT ဟာ့ဒ်ဝဲအတွက် Hello World အက်ပ်သည် Python နှင့် Visual Studio Code ကို မှန်ကန်စွာ ထည့်သွင်းထားကြောင်း သေချာစေမည်ဖြစ်သည်။ ထို့အပြင် အတု IoT အာရုံခံကိရိယာများနှင့် လှုံ့ဆော်ကိရိယာများအတွက် CounterFit နှင့်လည်း ချိတ်ဆက်မည်ဖြစ်သည်။ ၎င်းသည် မည်သည့်ဟာ့ဒ်ဝဲကိုမျှ အသုံးမပြုဘဲ အရာအားလုံး အလုပ်လုပ်ကြောင်း စမ်းသပ်ရန်သာ ချိတ်ဆက်မည်ဖြစ်သည်။
 
-ဒီ app ကို `nightlight` ဟုခေါ်သော folder တစ်ခုတွင်ရှိမည်ဖြစ်ပြီး၊ assignment ၏ နောက်ပိုင်းအပိုင်းများတွင် nightlight application ကို တည်ဆောက်ရန်အတွက် ကွဲပြားသော code များနှင့်အတူ ပြန်လည်အသုံးပြုမည်ဖြစ်သည်။
+ဤအက်ပ်သည် အမည်ပေးထားသော ဖိုလ်ဒါတစ်ခုအတွင်း ရှိမည်ဖြစ်သည် `nightlight`၊ ထို့နောက် ဤတာဝန်၏ နောက်ပိုင်းအပိုင်းများတွင် ညမီးအက်ပ်ကို တည်ဆောက်ရန် ကုဒ်အမျိုးမျိုးဖြင့် ပြန်လည်အသုံးပြုမည်ဖြစ်သည်။
 
-### Python virtual environment ကို configure လုပ်ပါ
+### Python virtual environment ကို ပြင်ဆင်သတ်မှတ်ခြင်း
 
-Python ၏ အားသာချက်တစ်ခုမှာ [Pip packages](https://pypi.org) ကို install လုပ်နိုင်ခြင်းဖြစ်သည်။ Pip packages သည် အခြားသူများရေးသားပြီး အင်တာနက်ပေါ်တွင် publish လုပ်ထားသော code packages ဖြစ်သည်။ Command တစ်ခုဖြင့် Pip package ကို install လုပ်ပြီး သင်၏ code တွင် package ကို အသုံးပြုနိုင်ပါသည်။ CounterFit နှင့် ဆက်သွယ်ရန် package တစ်ခုကို install လုပ်ရန် သင် Pip ကို အသုံးပြုမည်ဖြစ်သည်။
+Python ၏ အစွမ်းထက်သော လုပ်ဆောင်ချက်များထဲမှ တစ်ခုမှာ [Pip ပက်ကေ့ဂျ်များ](https://pypi.org) ကို ထည့်သွင်းနိုင်ခြင်းဖြစ်သည်။ ၎င်းတို့သည် အခြားသူများရေးသားပြီး အင်တာနက်ပေါ်တွင် ထုတ်ဝေထားသော ကုဒ်ပက်ကေ့ဂျ်များဖြစ်သည်။ Pip ပက်ကေ့ဂျ်တစ်ခုကို ကွန်ပျူတာတွင် အမိန့်တစ်ခုတည်းဖြင့် ထည့်သွင်းပြီးနောက် သင့်ကုဒ်တွင် အသုံးပြုနိုင်သည်။ CounterFit နှင့် ဆက်သွယ်ရန် ပက်ကေ့ဂျ်တစ်ခုကို ထည့်သွင်းရာတွင် Pip ကို အသုံးပြုမည်ဖြစ်သည်။
 
-ပုံမှန်အားဖြင့် package ကို install လုပ်သောအခါ package သည် သင်၏ကွန်ပျူတာတွင် အားလုံးအတွက်ရရှိနိုင်ပါသည်။ ဒါဟာ package version များနှင့်ပတ်သက်သောပြဿနာများကို ဖြစ်စေနိုင်သည်။ ဥပမာ - application တစ်ခုသည် package version တစ်ခုကို မူတည်ပြီး၊ application တစ်ခုအတွက် version အသစ်ကို install လုပ်သောအခါ ပြဿနာဖြစ်စေနိုင်သည်။ ဒီပြဿနာကို ဖြေရှင်းရန် [Python virtual environment](https://docs.python.org/3/library/venv.html) ကို အသုံးပြုနိုင်သည်။ ဒါဟာ Python ၏ copy တစ်ခုကို dedicated folder တစ်ခုတွင်ထားပြီး၊ Pip packages များကို install လုပ်သောအခါ folder ထဲတွင်သာ install လုပ်ပါမည်။
+မူလအားဖြင့် ပက်ကေ့ဂျ်တစ်ခုကို ထည့်သွင်းသောအခါ ၎င်းကို ကွန်ပျူတာတစ်ခုလုံးတွင် ရရှိနိုင်သည်။ ၎င်းကြောင့် ပက်ကေ့ဂျ်ဗားရှင်းများနှင့် ပတ်သက်၍ ပြဿနာများ ဖြစ်လာနိုင်သည်။ ဥပမာအားဖြင့် အက်ပ်တစ်ခုက ပက်ကေ့ဂျ်ဗားရှင်းတစ်ခုအပေါ် မူတည်နေသော်လည်း အခြားအက်ပ်တစ်ခုအတွက် ဗားရှင်းအသစ်ကို ထည့်သွင်းလိုက်သောအခါ ထိုဗားရှင်းဟောင်း အလုပ်မလုပ်တော့ခြင်းမျိုး ဖြစ်နိုင်သည်။ ဤပြဿနာကို ဖြေရှင်းရန် [Python virtual environment](https://docs.python.org/3/library/venv.html)ကို အသုံးပြုနိုင်သည်။ ၎င်းသည် သီးသန့်ဖိုလ်ဒါတစ်ခုအတွင်းရှိ Python မိတ္တူတစ်ခုနှင့် အလားတူပြီး၊ Pip ပက်ကေ့ဂျ်များကို ထည့်သွင်းသောအခါ ထိုဖိုလ်ဒါထဲသို့သာ ထည့်သွင်းမည်ဖြစ်သည်။
 
-> 💁 သင် Raspberry Pi ကို အသုံးပြုနေပါက virtual environment ကို setup မလုပ်ပါဘဲ global packages ကို အသုံးပြုနေပါသည်။ Grove packages များကို installer script မှတဆင့် global အနေဖြင့် install လုပ်ထားသည်။
+> 💁 Raspberry Pi ကို အသုံးပြုနေပါက Pip ပက်ကေ့ဂျ်များကို စီမံခန့်ခွဲရန် ထိုစက်ပေါ်တွင် virtual environment ကို မပြင်ဆင်ထားခဲ့ပါ။ ထည့်သွင်းမှု script က Grove ပက်ကေ့ဂျ်များကို ကမ္ဘာလုံးဆိုင်ရာအဖြစ် ထည့်သွင်းပေးထားသောကြောင့်၊ သင်သည် ကမ္ဘာလုံးဆိုင်ရာပက်ကေ့ဂျ်များကို အသုံးပြုနေခြင်းဖြစ်သည်။
 
-#### Task - Python virtual environment ကို configure လုပ်ပါ
+#### လုပ်ဆောင်ရန် - Python virtual environment ကို ပြင်ဆင်သတ်မှတ်ခြင်း
 
-Python virtual environment ကို configure လုပ်ပြီး CounterFit အတွက် Pip packages များကို install လုပ်ပါ။
+Python virtual environment တစ်ခုကို ပြင်ဆင်သတ်မှတ်ပြီး CounterFit အတွက် Pip ပက်ကေ့ဂျ်များကို ထည့်သွင်းပါ။
 
-1. Terminal သို့မဟုတ် command line မှာ အောက်ပါ command များကို run လုပ်ပြီး directory အသစ်တစ်ခုကို ဖန်တီးပြီး navigate လုပ်ပါ:
+1. Terminal သို့မဟုတ် command line မှ သင်ရွေးချယ်ထားသော နေရာတွင် အောက်ပါအမိန့်ကို လုပ်ဆောင်ပြီး ဖိုလ်ဒါအသစ်တစ်ခု ဖန်တီးကာ ထိုဖိုလ်ဒါသို့ သွားပါ-
 
     ```sh
     mkdir nightlight
     cd nightlight
     ```
 
-1. `.venv` folder တွင် virtual environment ကို ဖန်တီးရန် အောက်ပါ command ကို run လုပ်ပါ:
+1. ယခု အောက်ပါအမိန့်ကို လုပ်ဆောင်၍ `.venv` ဖိုလ်ဒါ
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Python 2 ကို install လုပ်ထားပြီး Python 3 (နောက်ဆုံး version) ကို install လုပ်ထားပါက `python3` ကို explicitly call လုပ်ရန်လိုအပ်ပါသည်။ Python 2 ကို install လုပ်ထားပါက `python` ကို call လုပ်သောအခါ Python 2 ကို အသုံးပြုမည်ဖြစ်သည်။
+    > ထဲတွင် virtual environment ကို ဖန်တီးရန် `python3` ကို တိတိကျကျ ခေါ်သုံးရန် လိုအပ်သည်။ Python 3 အပြင် Python 2 ကိုလည်း ထည့်သွင်းထားနိုင်သောကြောင့် ဖြစ်သည်။ (နောက်ဆုံးဗားရှင်း)ဖြစ်သည်။ Python2 ကို ထည့်သွင်းထားပါက `python` ကို ခေါ်သုံးလျှင် Python 3 အစား Python 2 ကို အသုံးပြုမည်ဖြစ်သည်။
 
-1. Virtual environment ကို activate လုပ်ပါ:
+1. Virtual environment ကို အသက်သွင်းပါ-
 
-    * Windows တွင်:
-        * Command Prompt သို့မဟုတ် Windows Terminal မှ Command Prompt ကို အသုံးပြုပါက အောက်ပါ command ကို run လုပ်ပါ:
+    * Windows တွင်-
+        * Command Prompt သို့မဟုတ် Windows Terminal မှတစ်ဆင့် Command Prompt ကို အသုံးပြုနေပါက အောက်ပါအမိန့်ကို လုပ်ဆောင်ပါ-
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * PowerShell ကို အသုံးပြုပါက အောက်ပါ command ကို run လုပ်ပါ:
+        * PowerShell ကို အသုံးပြုနေပါက အောက်ပါအမိန့်ကို လုပ်ဆောင်ပါ-
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-            > Scripts များကို run လုပ်ခြင်းကို system တွင် disable လုပ်ထားသည်ဟု error message ရရှိပါက script များကို run လုပ်နိုင်ရန် execution policy ကို set လုပ်ရန်လိုအပ်ပါသည်။ PowerShell ကို administrator အနေဖြင့် launch လုပ်ပြီး အောက်ပါ command ကို run လုပ်ပါ:
+            > ဤစနစ်တွင် script များကို လုပ်ဆောင်ခြင်း ပိတ်ထားသည်ဟု အမှားတစ်ခု ရရှိပါက သင့်လျော်သော execution policy တစ်ခုကို သတ်မှတ်၍ script များကို လုပ်ဆောင်ခွင့်ပြုရန် လိုအပ်မည်ဖြစ်သည်။ PowerShell ကို စီမံခန့်ခွဲသူအဖြစ် ဖွင့်ပြီး အောက်ပါအမိန့်ကို လုပ်ဆောင်ခြင်းဖြင့် ဤသို့ ပြုလုပ်နိုင်သည်-
 
             ```powershell
             Set-ExecutionPolicy -ExecutionPolicy Unrestricted
             ```
 
-            Confirm ပြုလုပ်ရန် `Y` ကို ရိုက်ထည့်ပါ။ PowerShell ကို ပြန်လည် launch လုပ်ပြီး ထပ်မံကြိုးစားပါ။
+            အတည်ပြုရန် မေးလာသောအခါ `Y` ကို ရိုက်ထည့်ပါ။ ထို့နောက် PowerShell ကို ပြန်ဖွင့်ပြီး ထပ်မံကြိုးစားပါ။
 
-            အနာဂတ်တွင်လိုအပ်ပါက execution policy ကို ပြန်လည် reset လုပ်နိုင်ပါသည်။ [Execution Policies page on Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn) တွင်ပိုမိုသိရှိနိုင်ပါသည်။
+            You can reset this execution policy at a later date if needed. You can read more on this in the [Execution Policies page on Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
 
-    * macOS သို့မဟုတ် Linux တွင် အောက်ပါ command ကို run လုပ်ပါ:
+    * On macOS or Linux, run:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 ဒီ command များကို virtual environment ကို ဖန်တီးသောနေရာတွင် run လုပ်ပါ။ `.venv` folder ထဲသို့ navigate လုပ်ရန်မလိုအပ်ပါ။ Activate command နှင့် package များကို install လုပ်ရန် command များကို virtual environment ကို ဖန်တီးသော folder မှ run လုပ်ပါ။
+    > 💁 ဤအမိန့်များကို virtual environment ဖန်တီးရန် အမိန့်ကို လုပ်ဆောင်ခဲ့သည့် နေရာတစ်ခုတည်းမှ လုပ်ဆောင်ရမည်။ `.venv` ဖိုလ်ဒါအတွင်းသို့ သွားရန် မလိုအပ်ပါ။ activate အမိန့်နှင့် ပက်ကေ့ဂျ်ထည့်သွင်းရန် သို့မဟုတ် ကုဒ်ကို လုပ်ဆောင်ရန် အမိန့်အားလုံးကို virtual environment ဖန်တီးခဲ့သည့်အချိန်က ရှိနေသော ဖိုလ်ဒါမှ အမြဲလုပ်ဆောင်ပါ။
 
-1. Virtual environment ကို activate လုပ်ပြီးနောက် default `python` command သည် virtual environment ကို ဖန်တီးရန် အသုံးပြုသော Python version ကို run လုပ်ပါမည်။ Version ကို ရှာဖွေရန် အောက်ပါ command ကို run လုပ်ပါ:
+1. Virtual environment ကို အသက်သွင်းပြီးသည်နှင့် မူလ `python` အမိန့်သည် virtual environment ဖန်တီးရာတွင် အသုံးပြုခဲ့သော Python ဗားရှင်းကို လုပ်ဆောင်မည်ဖြစ်သည်။ ဗားရှင်းကို ကြည့်ရန် အောက်ပါအမိန့်ကို လုပ်ဆောင်ပါ-
 
     ```sh
     python --version
     ```
 
-    Output တွင် အောက်ပါအရာများပါဝင်ရမည်:
+    ရလဒ်တွင် အောက်ပါတို့ ပါဝင်သင့်သည်-
 
     ```output
     (.venv) ➜  nightlight python --version
     Python 3.9.1
     ```
 
-    > 💁 သင်၏ Python version သည် ကွဲပြားနိုင်ပါသည် - version 3.6 သို့မဟုတ် အထက်ရှိပါက အဆင်ပြေပါသည်။ မဟုတ်ပါက folder ကို delete လုပ်ပြီး Python ၏ version အသစ်ကို install လုပ်ပြီး ထပ်မံကြိုးစားပါ။
+    > 💁 သင့် Python ဗားရှင်းသည် ကွဲပြားနိုင်သည်။ ဗားရှင်း 3.6 သို့မဟုတ် ထို့ထက်မြင့်ပါက အဆင်ပြေသည်။ ထိုသို့မဟုတ်ပါက ဤဖိုလ်ဒါကို ဖျက်ပြီး Python ဗားရှင်းအသစ်တစ်ခုကို ထည့်သွင်းကာ ထပ်မံကြိုးစားပါ။
 
-1. CounterFit အတွက် Pip packages များကို install လုပ်ရန် အောက်ပါ command များကို run လုပ်ပါ။ ဒီ packages များတွင် Grove hardware အတွက် shims များပါဝင်သည်။ ဒီ shims များသည် Grove ecosystem မှ physical sensor များနှင့် actuator များကို အသုံးပြုသကဲ့သို့ virtual IoT devices များကို programming လုပ်ရန် code ရေးသားနိုင်စေသည်။
+1. CounterFit အတွက် Pip ပက်ကေ့ဂျ်များကို ထည့်သွင်းရန် အောက်ပါအမိန့်များကို လုပ်ဆောင်ပါ။ ဤပက်ကေ့ဂျ်များတွင် အဓိက CounterFit အက်ပ်နှင့် Grove ဟာ့ဒ်ဝဲအတွက် shim များ ပါဝင်သည်။ ဤ shim များကြောင့် Grove စနစ်မှ ရုပ်ပိုင်းဆိုင်ရာအာရုံခံကိရိယာများနှင့် လှုံ့ဆော်ကိရိယာများကို ပရိုဂရမ်ရေးသားသကဲ့သို့ ကုဒ်ရေးသားနိုင်သော်လည်း၊ ၎င်းတို့ကို အတု IoT စက်များနှင့် ချိတ်ဆက်အသုံးပြုနိုင်သည်။
 
     ```sh
     pip install CounterFit
@@ -111,126 +111,128 @@ Python virtual environment ကို configure လုပ်ပြီး CounterF
     pip install counterfit-shims-grove
     ```
 
-    ဒီ Pip packages များသည် virtual environment တွင်သာ install လုပ်ထားပြီး အပြင်မှာရရှိနိုင်မည်မဟုတ်ပါ။
+    ဤ pip ပက်ကေ့ဂျ်များကို virtual environment ထဲတွင်သာ ထည့်သွင်းမည်ဖြစ်ပြီး၊ ၎င်းပြင်ပတွင် ရရှိနိုင်မည်မဟုတ်ပါ။
 
-### Code ကိုရေးပါ
+### ကုဒ်ရေးသားခြင်း
 
-Python virtual environment ကို ပြင်ဆင်ပြီးနောက် 'Hello World' application အတွက် code ကိုရေးနိုင်ပါသည်။
+Python virtual environment အဆင်သင့်ဖြစ်သည်နှင့် 'Hello World' အက်ပ်အတွက် ကုဒ်ကို ရေးသားနိုင်သည်။
 
-#### Task - Code ကိုရေးပါ
+#### လုပ်ဆောင်ရန် - ကုဒ်ရေးသားခြင်း
 
-Console တွင် `"Hello World"` ကို print လုပ်သော Python application တစ်ခုကို ဖန်တီးပါ။
+ပရင့်ထုတ်ရန် Python အက်ပ်တစ်ခု ဖန်တီးပါ `"Hello World"` ကို console သို့။
 
-1. Virtual environment အတွင်း terminal သို့မဟုတ် command line မှာ အောက်ပါ command ကို run လုပ်ပြီး `app.py` ဟုခေါ်သော Python file ကို ဖန်တီးပါ:
+1. Python ဖိုင်တစ်ခု ဖန်တီးရန် Terminal သို့မဟုတ် command line မှ virtual environment အတွင်း အောက်ပါအမိန့်ကို လုပ်ဆောင်ပါ။ ဖိုင်အမည်မှာ `app.py`:
 
-    * Windows မှ run လုပ်ပါ:
+    * Windows တွင် အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
         ```cmd
         type nul > app.py
         ```
 
-    * macOS သို့မဟုတ် Linux မှ run လုပ်ပါ:
+    * macOS သို့မဟုတ် Linux တွင် အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
         ```cmd
         touch app.py
         ```
 
-1. လက်ရှိ folder ကို VS Code တွင် open လုပ်ပါ:
+1. VS Code တွင် လက်ရှိဖိုလ်ဒါကို ဖွင့်ပါ-
 
     ```sh
     code .
     ```
 
-    > 💁 macOS တွင် terminal မှာ `command not found` message ရရှိပါက VS Code ကို PATH တွင် ထည့်သွင်းထားခြင်းမရှိပါ။ PATH တွင် VS Code ကို ထည့်သွင်းရန် [Launching from the command line section of the VS Code documentation](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) ကို လိုက်နာပြီး command ကို ထပ်မံ run လုပ်ပါ။ Windows နှင့် Linux တွင် VS Code သည် PATH တွင် default အနေဖြင့် install လုပ်ထားသည်။
+    > 💁 သင့် terminal က `command not found` ကို macOS တွင် ပြန်ပေးပါက VS Code ကို သင့် PATH ထဲသို့ မထည့်ရသေးခြင်းကို ဆိုလိုသည်။ VS Code စာရွက်စာတမ်းများရှိ [command line မှ စတင်ဖွင့်ခြင်း အပိုင်း](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) တွင် ဖော်ပြထားသည့် ညွှန်ကြားချက်များကို လိုက်နာ၍ VS Code ကို PATH ထဲသို့ ထည့်နိုင်ပြီး၊ ထို့နောက် အမိန့်ကို လုပ်ဆောင်ပါ။ Windows နှင့် Linux တွင် VS Code ကို မူလအားဖြင့် PATH ထဲသို့ ထည့်သွင်းထားသည်။
 
-1. VS Code ကို launch လုပ်သောအခါ Python virtual environment ကို activate လုပ်ပါမည်။ Virtual environment ကို select လုပ်ထားသည်ကို အောက်ခြေ status bar တွင် တွေ့နိုင်ပါမည်:
+1. VS Code စတင်ဖွင့်သောအခါ Python virtual environment ကို အသက်သွင်းမည်ဖြစ်သည်။ ရွေးချယ်ထားသော virtual environment ကို အောက်ခြေ status bar တွင် တွေ့ရမည်-
 
-    ![VS Code showing the selected virtual environment](../../../../../translated_images/my/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![ရွေးချယ်ထားသော virtual environment ကို ပြသနေသည့် VS Code](../../../../../translated_images/my/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. VS Code Terminal သည် VS Code စတင်လုပ်ဆောင်သောအခါ run လုပ်နေပါက virtual environment ကို activate လုပ်ထားမည်မဟုတ်ပါ။ Terminal ကို **Kill the active terminal instance** button ဖြင့် ပိတ်လိုက်ပါ:
+1. VS Code စတင်ချိန်တွင် VS Code Terminal ကို ဖွင့်ထားပြီးသားဖြစ်ပါက ၎င်းထဲတွင် virtual environment ကို အသက်သွင်းထားမည်မဟုတ်ပါ။ အလွယ်ဆုံးနည်းမှာ **လက်ရှိ terminal အခြေအနေကို ပိတ်ရန်** ခလုတ်ကို အသုံးပြုခြင်းဖြစ်သည်-
 
-    ![VS Code Kill the active terminal instance button](../../../../../translated_images/my/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![လက်ရှိ terminal အခြေအနေကို ပိတ်ရန် VS Code ခလုတ်](../../../../../translated_images/my/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-    Terminal prompt တွင် virtual environment ၏နာမည် `.venv` ဟု prefix အနေဖြင့်ပါဝင်ပါမည်။ ဥပမာ - prompt သည် အောက်ပါအတိုင်းဖြစ်နိုင်သည်:
+    Terminal prompt တွင် virtual environment အမည်က ရှေ့ဆက်အဖြစ် ပါလာပါက terminal တွင် virtual environment အသက်သွင်းထားကြောင်း သိနိုင်သည်။ ဥပမာ-
 
     ```sh
     (.venv) ➜  nightlight
     ```
 
-    Prompt တွင် `.venv` prefix မပါရှိပါက terminal တွင် virtual environment ကို activate လုပ်ထားခြင်းမရှိပါ။
+    သင့် prompt တွင် ရှေ့ဆက်အဖြစ် `.venv` မပါပါက terminal ထဲတွင် virtual environment ကို အသက်သွင်းထားခြင်း မရှိပါ။
 
-1. VS Code Terminal အသစ်ကို *Terminal -> New Terminal* ကို select လုပ်ခြင်းဖြင့် သို့မဟုတ် `` CTRL+` `` ကို နှိပ်ခြင်းဖြင့် launch လုပ်ပါ။ Terminal အသစ်သည် virtual environment ကို load လုပ်ပြီး terminal တွင် activate command ကို ပြပါမည်။ Prompt တွင် virtual environment (`.venv`) ၏နာမည်ပါဝင်ပါမည်:
+1. အသစ်တစ်ခုသော VS Code Terminal ကို ဖွင့်ရန် *Terminal -> New Terminal ကို ရွေးပါ၊ သို့မဟုတ် `` CTRL+` ``ကို နှိပ်ပါ။ Terminal အသစ်သည် virtual environment ကို ဖွင့်ပေးမည်ဖြစ်ပြီး၊ ၎င်းကို အသက်သွင်းသည့် အမိန့်ကို terminal တွင် တွေ့ရမည်ဖြစ်သည်။ Prompt တွင်လည်း virtual environment ၏ အမည် ပါဝင်မည်ဖြစ်သည်။ (`.venv`):
 
     ```output
     ➜  nightlight source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. VS Code explorer မှ `app.py` file ကို open လုပ်ပြီး အောက်ပါ code ကို ထည့်သွင်းပါ:
+1. VS Code explorer မှ `app.py` ဖိုင်ကို ဖွင့်ပြီး အောက်ပါကုဒ်ကို ထည့်ပါ-
 
     ```python
     print('Hello World!')
     ```
 
-    `print` function သည် console တွင် pass လုပ်ထားသောအရာကို print လုပ်ပါမည်။
+    ဤ `print` လုပ်ဆောင်ချက်သည် ၎င်းထံပေးပို့ထားသည့် မည်သည့်အရာကိုမဆို console သို့ ပရင့်ထုတ်သည်။
 
-1. VS Code terminal မှ Python app ကို run လုပ်ရန် အောက်ပါ command ကို run လုပ်ပါ:
+1. Python အက်ပ်ကို လုပ်ဆောင်ရန် VS Code terminal မှ အောက်ပါအမိန့်ကို လုပ်ဆောင်ပါ-
 
     ```sh
     python app.py
     ```
 
-    Output တွင် အောက်ပါအရာများပါဝင်ရမည်:
+    ရလဒ်တွင် အောက်ပါတို့ ပါဝင်မည်-
 
     ```output
     (.venv) ➜  nightlight python app.py 
     Hello World!
     ```
 
-😀 သင်၏ 'Hello World' program အောင်မြင်ခဲ့ပါသည်!
+😀 သင့် 'Hello World' ပရိုဂရမ် အောင်မြင်ခဲ့ပါသည်!
 
-### 'hardware' ကို connect လုပ်ပါ
+### 'ဟာ့ဒ်ဝဲ' ကို ချိတ်ဆက်ခြင်း
 
-'Hello World' ၏ ဒုတိယအဆင့်အနေဖြင့် CounterFit app ကို run လုပ်ပြီး သင်၏ code ကို connect လုပ်ပါမည်။ ဒါဟာ IoT hardware တစ်ခုကို dev kit တွင် plug လုပ်သကဲ့သို့ virtual အနေဖြင့်လုပ်ဆောင်ခြင်းဖြစ်သည်။
+ဒုတိယ 'Hello World' အဆင့်အနေဖြင့် CounterFit အက်ပ်ကို လုပ်ဆောင်ပြီး သင့်ကုဒ်ကို ၎င်းနှင့် ချိတ်ဆက်မည်ဖြစ်သည်။ ဤသည်မှာ IoT ဟာ့ဒ်ဝဲတစ်ခုကို dev kit သို့ ချိတ်ဆက်ခြင်းနှင့် တူညီသော အတုလုပ်ထားသည့်နည်းလမ်းဖြစ်သည်။
 
-#### Task - 'hardware' ကို connect လုပ်ပါ
+#### လုပ်ဆောင်ရန် - 'ဟာ့ဒ်ဝဲ' ကို ချိတ်ဆက်ခြင်း
 
-1. VS Code terminal မှ CounterFit app ကို အောက်ပါ command ဖြင့် launch လုပ်ပါ:
+1. VS Code terminal မှ အောက်ပါအမိန့်ဖြင့် CounterFit အက်ပ်ကို စတင်ပါ-
 
     ```sh
     counterfit
     ```
 
-    App သည် run လုပ်ပြီး သင်၏ web browser တွင် open လုပ်ပါမည်:
+    အက်ပ်သည် စတင်လည်ပတ်ပြီး သင့်ဝဘ်ဘရောက်ဆာတွင် ဖွင့်လာမည်-
 
     ![The Counter Fit app running in a browser](../../../../../translated_images/my/counterfit-first-run.433326358b669b31.webp)
 
-    App သည် *Disconnected* ဟုပြထားပြီး LED သည် အပိတ်ထားသည်။
+    It will be marked as *Disconnected*, with the LED in the top-right corner turned off.
 
-1. `app.py` file ၏ အပေါ်ပိုင်းတွင် အောက်ပါ code ကို ထည့်သွင်းပါ:
+1. အောက်ပါကုဒ်ကို `app.py`:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-    ဒီ code သည် `counterfit_connection` module မှ `CounterFitConnection` class ကို import လုပ်ပြီး၊ `127.0.0.1` (သင်၏ local computer ကို access လုပ်ရန်အမြဲအသုံးပြုနိုင်သော IP address) တွင် port 5000 ကို အသုံးပြု၍ CounterFit app ကို initialize လုပ်ပါမည်။
+    ၏ အပေါ်ဆုံးတွင် ထည့်ပါ `CounterFitConnection` ဤကုဒ်သည် `counterfit_connection` module မှ `counterfit-connection` pip ပက်ကေ့ဂျ်မှ ရရှိလာသော class ကို တင်သွင်းသည်။ ထို့နောက် ၎င်းသည် `127.0.0.1`တွင် လုပ်ဆောင်နေသော CounterFit အက်ပ်နှင့် ချိတ်ဆက်မှုတစ်ခုကို စတင်ပြင်ဆင်သည်။ ၎င်းသည် သင့်စက်တွင်းကွန်ပျူတာကို ဝင်ရောက်အသုံးပြုရန် အမြဲသုံးနိုင်သည့် IP လိပ်စာဖြစ်သည် (ကို မကြာခဏ *localhost*)ဟု ခေါ်ပြီး port 5000 ကို အသုံးပြုသည်။
 
-    > 💁 Port 5000 တွင် အခြား app များ run လုပ်နေပါက code တွင် port ကို update လုပ်ပြီး `CounterFit --port <port_number>` command ကို run လုပ်ပါ။ `<port_number>` ကို သင်အသုံးပြုလိုသော port ဖြင့် အစားထိုးပါ။
+    > 💁 If you have other apps running on port 5000, you can change this by updating the port in the code, and running CounterFit using `CounterFit --port <port_number>`, replacing `<port_number>` with the port you want to use.
 
-1. VS Code terminal အသစ်ကို **Create a new integrated terminal** button ကို select လုပ်ခြင်းဖြင့် launch လုပ်ပါ။ ဒါဟာ လက်ရှိ terminal တွင် CounterFit app run လုပ်နေသောကြောင့်ဖြစ်သည်။
+1. VS Code terminal အသစ်တစ်ခုကို ဖွင့်ရန် **ပေါင်းစည်းထားသော terminal အသစ် ဖန်တီးရန်** ခလုတ်ကို ရွေးချယ်ရမည်။ အကြောင်းမှာ CounterFit အက်ပ်သည် လက်ရှိ terminal တွင် လုပ်ဆောင်နေသောကြောင့် ဖြစ်သည်။
 
-    ![VS Code Create a new integrated terminal button](../../../../../translated_images/my/vscode-new-terminal.77db8fc0f9cd3182.webp)
+    ![ပေါင်းစည်းထားသော terminal အသစ် ဖန်တီးရန် VS Code ခလုတ်](../../../../../translated_images/my/vscode-new-terminal.77db8fc0f9cd3182.webp)
 
-1. Terminal အသစ်တွင် `app.py` file ကို အရင်ကအတိုင်း run လုပ်ပါ။ CounterFit ၏ status သည် **Connected** ဟုပြောင်းပြီး LED သည် အလင်းပေးပါမည်။
+1. ဤ terminal အသစ်တွင် `app.py` ဖိုင်ကို ယခင်အတိုင်း လုပ်ဆောင်ပါ။ CounterFit ၏ အခြေအနေသည် **ချိတ်ဆက်ထားသည်** ဟု ပြောင်းလဲပြီး LED မီး လင်းလာမည်ဖြစ်သည်။
 
-    ![Counter Fit showing as connected](../../../../../translated_images/my/counterfit-connected.ed30b46d8f79b092.webp)
+    ![ချိတ်ဆက်ထားကြောင်း ပြသနေသော Counter Fit](../../../../../translated_images/my/counterfit-connected.ed30b46d8f79b092.webp)
 
-> 💁 ဒီ code ကို [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) folder တွင် ရှာနိုင်ပါသည်။
+> 💁 ဤကုဒ်ကို [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) ဖိုလ်ဒါတွင် တွေ့နိုင်သည်။
 
-😀 သင်၏ hardware နှင့် connection အောင်မြင်ခဲ့ပါသည်!
+😀 ဟာ့ဒ်ဝဲနှင့် သင့်ချိတ်ဆက်မှု အောင်မြင်ခဲ့ပါသည်!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာရှိသော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအမှားများ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

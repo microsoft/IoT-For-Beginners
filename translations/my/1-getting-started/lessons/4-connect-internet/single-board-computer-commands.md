@@ -1,28 +1,28 @@
-# အင်တာနက်မှ သင့်ညဉ့်မီးကို ထိန်းချုပ်ပါ - အတု IoT ဟာ့ဒ်ဝဲနှင့် Raspberry Pi
+# အင်တာနက်မှတစ်ဆင့် သင့်ညမီးကို ထိန်းချုပ်ပါ - Virtual IoT Hardware နှင့် Raspberry Pi
 
-ဒီသင်ခန်းစာပိုင်းမှာ သင်သည် MQTT broker မှ သင့် Raspberry Pi သို့မဟုတ် အတု IoT စက်ပစ္စည်းသို့ ပေးပို့သော အမိန့်များကို စာရင်းသွင်းပါမည်။
+ဤသင်ခန်းစာအပိုင်းတွင် MQTT broker မှ သင့် Raspberry Pi သို့မဟုတ် virtual IoT စက်ထံ ပေးပို့သော command များကို subscribe လုပ်ပါမည်။
 
-## အမိန့်များကို စာရင်းသွင်းပါ
+## Command များကို subscribe လုပ်ခြင်း
 
-နောက်တစ်ဆင့်မှာ MQTT broker မှ ပေးပို့သော အမိန့်များကို စာရင်းသွင်းပြီး အဲဒီအမိန့်များကို တုံ့ပြန်ပါမည်။
+နောက်တစ်ဆင့်မှာ MQTT broker မှ ပေးပို့သော command များကို subscribe လုပ်ပြီး ၎င်းတို့ကို တုံ့ပြန်ရန်ဖြစ်သည်။
 
-### တာဝန်
+### လုပ်ဆောင်ရန်
 
-အမိန့်များကို စာရင်းသွင်းပါ။
+Command များကို subscribe လုပ်ပါ။
 
-1. VS Code တွင် nightlight project ကို ဖွင့်ပါ။
+1. VS Code တွင် nightlight ပရောဂျက်ကို ဖွင့်ပါ။
 
-1. သင်အတု IoT စက်ပစ္စည်းကို အသုံးပြုနေပါက terminal သည် virtual environment ကို run လုပ်နေကြောင်း သေချာစေပါ။ သင် Raspberry Pi ကို အသုံးပြုနေပါက virtual environment ကို အသုံးမပြုရပါ။
+1. virtual IoT စက်ကို အသုံးပြုနေပါက terminal တွင် virtual environment လည်ပတ်နေကြောင်း သေချာပါစေ။ Raspberry Pi ကို အသုံးပြုနေပါက virtual environment ကို အသုံးပြုမည်မဟုတ်ပါ။
 
-1. `client_telemetry_topic` ကို သတ်မှတ်ထားသော နောက်တွင် အောက်ပါကုဒ်ကို ထည့်ပါ-
+1. အောက်ပါကုဒ်ကို သတ်မှတ်ချက်များ၏ `client_telemetry_topic`:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-    `server_command_topic` သည် စက်ပစ္စည်းသည် LED အမိန့်များကို လက်ခံရန် စာရင်းသွင်းမည့် MQTT topic ဖြစ်သည်။
+    အဆိုပါ `server_command_topic` သည် LED command များကို လက်ခံရရှိရန် စက်က subscribe လုပ်မည့် MQTT topic ဖြစ်သည်။
 
-1. `mqtt_client.loop_start()` လိုင်း၏ အပေါ်တွင်၊ main loop မစတင်မီ အောက်ပါကုဒ်ကို ထည့်ပါ-
+1. အောက်ပါကုဒ်ကို main loop ၏အပေါ်၊ `mqtt_client.loop_start()` လိုင်း၏နောက်တွင် ထည့်ပါ။
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,21 +38,23 @@
     mqtt_client.on_message = handle_command
     ```
 
-    ဒီကုဒ်သည် `handle_command` ဟုခေါ်သော function တစ်ခုကို သတ်မှတ်ပြီး၊ JSON စာရွက်စာတမ်းအဖြစ် message ကို ဖတ်ပြီး `led_on` property ၏ တန်ဖိုးကို ရှာဖွေပါသည်။ အကယ်၍ `True` သတ်မှတ်ထားပါက LED ကို ဖွင့်မည်ဖြစ်ပြီး၊ မဟုတ်ပါက LED ကို ပိတ်မည်ဖြစ်သည်။
+    ဤကုဒ်သည် `handle_command`ဟူသော function တစ်ခုကို သတ်မှတ်ထားပြီး၊ ၎င်းသည် message တစ်ခုကို JSON document အဖြစ်ဖတ်ကာ `led_on` property ၏တန်ဖိုးကို ရှာဖွေသည်။ ၎င်းကို `True` ဟု သတ်မှတ်ထားပါက LED ကို ဖွင့်မည်၊ မဟုတ်ပါက ပိတ်မည်။
 
-    MQTT client သည် server မှ message ပေးပို့မည့် topic ကို စာရင်းသွင်းပြီး၊ message လက်ခံသောအခါ `handle_command` function ကို ခေါ်ရန် သတ်မှတ်ထားသည်။
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 `on_message` handler သည် စာရင်းသွင်းထားသော topic အားလုံးအတွက် ခေါ်ခံရသည်။ နောက်ပိုင်းတွင် သင်သည် topics များစွာကို နားထောင်ရန် ကုဒ်ရေးပါက၊ message object မှ message ပေးပို့ထားသော topic ကို ရယူနိုင်သည်။
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. ယခင်အလုပ်အပိုင်းမှ ကုဒ်ကို run လုပ်သည့် နည်းလမ်းအတိုင်း ကုဒ်ကို run လုပ်ပါ။ သင်အတု IoT စက်ပစ္စည်းကို အသုံးပြုနေပါက CounterFit app သည် run လုပ်နေပြီး၊ light sensor နှင့် LED ကို မှန်ကန်သော pin များတွင် ဖန်တီးထားကြောင်း သေချာစေပါ။
+1. တာဝန်၏ ယခင်အပိုင်းမှ ကုဒ်ကို လုပ်ဆောင်ခဲ့သည့်နည်းအတိုင်း ဤကုဒ်ကို လုပ်ဆောင်ပါ။ virtual IoT စက်ကို အသုံးပြုနေပါက CounterFit app လည်ပတ်နေပြီး အလင်းအာရုံခံကိရိယာနှင့် LED ကို မှန်ကန်သော pin များတွင် ဖန်တီးထားကြောင်း သေချာပါစေ။
 
-1. သင့်ရဲ့ ရုပ်ပိုင်းဆိုင်ရာ သို့မဟုတ် အတုစက်ပစ္စည်းမှ သိရှိသော အလင်းအဆင့်များကို ချိန်ညှိပါ။ လက်ခံနေသော message များနှင့် ပေးပို့နေသော အမိန့်များကို terminal တွင် ရေးသားထားမည်ဖြစ်သည်။ အလင်းအဆင့်ပေါ်မူတည်၍ LED ကိုလည်း ဖွင့်/ပိတ် လုပ်မည်ဖြစ်သည်။
+1. သင့်ရုပ်ပိုင်းဆိုင်ရာ သို့မဟုတ် virtual စက်က သိရှိသည့် အလင်းအဆင့်များကို ပြောင်းလဲပါ။ လက်ခံရရှိသော message များနှင့် ပေးပို့သော command များကို terminal တွင် ရေးသားဖော်ပြမည်။ အလင်းအဆင့်ပေါ်မူတည်၍ LED ကိုလည်း ဖွင့်ပိတ်လုပ်မည်။
 
-> 💁 ဒီကုဒ်ကို [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) folder သို့မဟုတ် [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) folder တွင် ရှာဖွေနိုင်ပါသည်။
+> 💁 ဤကုဒ်ကို [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) ဖိုလ်ဒါ သို့မဟုတ် [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) ဖိုလ်ဒါတွင် ရှာတွေ့နိုင်သည်။
 
-😀 သင်၏စက်ပစ္စည်းကို MQTT broker မှ အမိန့်များကို တုံ့ပြန်စေရန် အောင်မြင်စွာ ကုဒ်ရေးပြီးဖြစ်ပါသည်။
+😀 MQTT broker မှ command များကို တုံ့ပြန်ရန် သင့်စက်ကို အောင်မြင်စွာ ကုဒ်ရေးသားပြီးပါပြီ။
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါရှိနိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် ရှုလေ့လာသင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

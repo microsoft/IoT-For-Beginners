@@ -1,10 +1,10 @@
-# Valdykite savo naktinę lemputę internetu - Wio Terminal
+# Valdykite savo naktinę lemputę internetu – Wio Terminal
 
-Šioje pamokos dalyje jūs prenumeruosite komandas, siunčiamas iš MQTT brokerio į jūsų Wio Terminal.
+Šioje pamokos dalyje prenumeruosite komandas, siunčiamas iš MQTT tarpininko į jūsų Wio Terminal.
 
-## Prenumeruokite komandas
+## Komandų prenumeravimas
 
-Kitas žingsnis – prenumeruoti komandas, siunčiamas iš MQTT brokerio, ir į jas reaguoti.
+Kitas žingsnis – prenumeruoti iš MQTT tarpininko siunčiamas komandas ir į jas reaguoti.
 
 ### Užduotis
 
@@ -12,21 +12,21 @@ Prenumeruokite komandas.
 
 1. Atidarykite naktinės lemputės projektą VS Code.
 
-1. Pridėkite šį kodą į `config.h` failo apačią, kad apibrėžtumėte komandų temos pavadinimą:
+1. Pridėkite šį kodą `config.h` failo pabaigoje, kad apibrėžtumėte komandų temos pavadinimą:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC` yra tema, kurią įrenginys prenumeruos, kad gautų LED komandas.
+    Konstanta `SERVER_COMMAND_TOPIC` yra tema, kurią įrenginys prenumeruos, kad gautų LED komandas.
 
-1. Pridėkite šią eilutę į `reconnectMQTTClient` funkcijos pabaigą, kad prenumeruotumėte komandų temą, kai MQTT klientas bus vėl prijungtas:
+1. Pridėkite šią eilutę `reconnectMQTTClient` funkcijos pabaigoje, kad vėl prisijungus MQTT klientui būtų prenumeruojama komandų tema:
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. Pridėkite šį kodą žemiau `reconnectMQTTClient` funkcijos.
+1. Pridėkite šį kodą po `reconnectMQTTClient` funkcijos.
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,11 +54,11 @@ Prenumeruokite komandas.
     }
     ```
 
-    Ši funkcija bus atgalinis iškvietimas (callback), kurį MQTT klientas iškvies, kai gaus pranešimą iš serverio.
+    Ši funkcija bus atgalinio iškvietimo funkcija, kurią MQTT klientas iškvies, kai gaus pranešimą iš serverio.
 
-    Pranešimas gaunamas kaip nesigned 8 bitų sveikųjų skaičių masyvas, todėl jį reikia konvertuoti į simbolių masyvą, kad būtų galima apdoroti kaip tekstą.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    Pranešime yra JSON dokumentas, kuris dekoduojamas naudojant ArduinoJson biblioteką. JSON dokumento `led_on` savybė yra perskaitoma, ir priklausomai nuo jos reikšmės LED įjungiamas arba išjungiamas.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
 1. Pridėkite šį kodą į `createMQTTClient` funkciją:
 
@@ -66,19 +66,21 @@ Prenumeruokite komandas.
     client.setCallback(clientCallback);
     ```
 
-    Šis kodas nustato `clientCallback` kaip atgalinį iškvietimą, kuris bus iškviečiamas, kai MQTT brokeris atsiųs pranešimą.
+    Šis kodas nustato `clientCallback` kaip atgalinio iškvietimo funkciją, kuri bus iškviesta gavus pranešimą iš MQTT tarpininko.
 
-    > 💁 `clientCallback` apdorojimo funkcija yra iškviečiama visoms prenumeruojamoms temoms. Jei vėliau rašysite kodą, kuris klausosi kelių temų, galite gauti temą, kuriai buvo išsiųstas pranešimas, iš `topic` parametro, perduoto atgalinio iškvietimo funkcijai.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. Įkelkite kodą į savo Wio Terminal ir naudokite Serial Monitor, kad matytumėte šviesos lygius, siunčiamus į MQTT brokerį.
+1. Įkelkite kodą į Wio Terminal ir naudodami nuosekliojo prievado monitorių stebėkite į MQTT tarpininką siunčiamus šviesos lygius.
 
-1. Pakeiskite šviesos lygius, kuriuos aptinka jūsų fizinis arba virtualus įrenginys. Terminale matysite gaunamus pranešimus ir siunčiamas komandas. Taip pat matysite, kaip LED įsijungia arba išsijungia priklausomai nuo šviesos lygio.
+1. Pakeiskite fizinio arba virtualaus įrenginio aptinkamus šviesos lygius. Terminale matysite gaunamus pranešimus ir siunčiamas komandas. Taip pat matysite, kaip LED įsijungia ir išsijungia, priklausomai nuo šviesos lygio.
 
-> 💁 Šį kodą galite rasti [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) aplanke.
+> 💁 Šį kodą rasite aplanke [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) aplanke.
 
-😀 Jūs sėkmingai užkodavote savo įrenginį, kad jis reaguotų į komandas iš MQTT brokerio.
+😀 Sėkmingai užprogramavote įrenginį reaguoti į MQTT tarpininko siunčiamas komandas.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,104 +1,104 @@
-# Matuokite temperatūrą - Virtuali IoT Aparatūra
+# Temperatūros matavimas – virtualioji IoT aparatinė įranga
 
-Šioje pamokos dalyje pridėsite temperatūros jutiklį prie savo virtualaus IoT įrenginio.
+Šioje pamokos dalyje prie virtualiojo IoT įrenginio pridėsite temperatūros jutiklį.
 
-## Virtuali Aparatūra
+## Virtualioji aparatinė įranga
 
-Virtualus IoT įrenginys naudos simuliuotą Grove skaitmeninį drėgmės ir temperatūros jutiklį. Tai leidžia šį laboratorinį darbą atlikti taip pat, kaip naudojant Raspberry Pi su fiziniu Grove DHT11 jutikliu.
+Virtualiajame IoT įrenginyje bus naudojamas imituojamas „Grove“ skaitmeninis drėgmės ir temperatūros jutiklis. Taip šis laboratorinis darbas bus toks pat, kaip naudojant „Raspberry Pi“ su fiziniu „Grove DHT11“ jutikliu.
 
-Jutiklis sujungia **temperatūros jutiklį** su **drėgmės jutikliu**, tačiau šioje laboratorijoje jus domina tik temperatūros jutiklio komponentas. Fizinėje IoT įrangoje temperatūros jutiklis būtų [termistorius](https://wikipedia.org/wiki/Thermistor), kuris matuoja temperatūrą, fiksuodamas varžos pokyčius keičiantis temperatūrai. Temperatūros jutikliai dažniausiai yra skaitmeniniai ir viduje konvertuoja išmatuotą varžą į temperatūrą Celsijaus (arba Kelvino, arba Farenheito) laipsniais.
+Jutiklis apjungia **temperatūros jutiklį** ir **drėgmės jutiklį**, tačiau šiame laboratoriniame darbe jus domina tik temperatūros jutiklio dalis. Fiziniame IoT įrenginyje temperatūros jutiklis būtų [termistorius](https://wikipedia.org/wiki/Thermistor) kuris temperatūrą matuoja nustatydamas varžos pokytį kintant temperatūrai. Temperatūros jutikliai paprastai yra skaitmeniniai jutikliai, kurie viduje konvertuoja išmatuotą varžą į temperatūrą Celsijaus laipsniais (arba kelvinais, arba Farenheito laipsniais).
 
-### Pridėkite jutiklius prie CounterFit
+### Jutiklių pridėjimas prie „CounterFit“
 
-Norėdami naudoti virtualų drėgmės ir temperatūros jutiklį, turite pridėti abu jutiklius prie CounterFit programos.
+Norėdami naudoti virtualų drėgmės ir temperatūros jutiklį, turite pridėti abu jutiklius prie „CounterFit“ programos
 
-#### Užduotis - pridėkite jutiklius prie CounterFit
+#### Užduotis – pridėti jutiklius prie „CounterFit“
 
-Pridėkite drėgmės ir temperatūros jutiklius prie CounterFit programos.
+Pridėkite drėgmės ir temperatūros jutiklius prie „CounterFit“ programos.
 
-1. Sukurkite naują Python programą savo kompiuteryje aplanke `temperature-sensor` su vienu failu, pavadintu `app.py`, ir Python virtualią aplinką, tada pridėkite CounterFit pip paketus.
+1. Kompiuteryje sukurkite naują Python programą aplanke, pavadintame `temperature-sensor` su vienu failu, pavadintu `app.py` ir Python virtualiąja aplinka, tada pridėkite CounterFit pip paketus.
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip sukurti ir nustatyti CounterFit Python projektą 1-oje pamokoje](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Jei reikia, galite peržiūrėti [1 pamokos instrukcijas, kaip sukurti ir nustatyti CounterFit Python projektą](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Įdiekite papildomą Pip paketą, kad įdiegtumėte CounterFit shim DHT11 jutikliui. Įsitikinkite, kad tai darote terminale su aktyvuota virtualia aplinka.
+1. Įdiekite papildomą Pip paketą, skirtą DHT11 jutiklio CounterFit shim įdiegti. Įsitikinkite, kad diegiate jį terminale, kuriame aktyvinta virtualioji aplinka.
 
     ```sh
     pip install counterfit-shims-seeed-python-dht
     ```
 
-1. Įsitikinkite, kad CounterFit žiniatinklio programa veikia.
+1. Įsitikinkite, kad veikia „CounterFit“ žiniatinklio programa
 
 1. Sukurkite drėgmės jutiklį:
 
-    1. Laukelyje *Create sensor* skiltyje *Sensors* išskleidžiamajame meniu *Sensor type* pasirinkite *Humidity*.
+    1. Lauke *Kurti jutiklį* srityje, esančioje *Jutikliai* srityje, išskleiskite *Jutiklio tipas* lauką ir pasirinkite *Drėgmė*.
 
-    1. Palikite *Units* nustatytus kaip *Percentage*.
+    1. Palikite *Vienetai* nustatytą į *Procentai*
 
-    1. Įsitikinkite, kad *Pin* nustatytas į *5*.
+    1. Įsitikinkite, kad *Kontaktas* nustatytas į *5*
 
-    1. Paspauskite mygtuką **Add**, kad sukurtumėte drėgmės jutiklį ant 5 kaiščio.
+    1. Pasirinkite **Pridėti** mygtuką, kad sukurtumėte drėgmės jutiklį 5 kontakte
 
     ![Drėgmės jutiklio nustatymai](../../../../../translated_images/lt/counterfit-create-humidity-sensor.2750e27b6f30e09c.webp)
 
-    Drėgmės jutiklis bus sukurtas ir pasirodys jutiklių sąraše.
+    Drėgmės jutiklis bus sukurtas ir rodomas jutiklių sąraše.
 
     ![Sukurtas drėgmės jutiklis](../../../../../translated_images/lt/counterfit-humidity-sensor.7b12f7f339e430cb.webp)
 
 1. Sukurkite temperatūros jutiklį:
 
-    1. Laukelyje *Create sensor* skiltyje *Sensors* išskleidžiamajame meniu *Sensor type* pasirinkite *Temperature*.
+    1. Lauke *Kurti jutiklį* srityje, esančioje *Jutikliai* srityje, išskleiskite *Jutiklio tipas* lauką ir pasirinkite *Temperatūra*.
 
-    1. Palikite *Units* nustatytus kaip *Celsius*.
+    1. Palikite *Vienetai* nustatytus į *Celsijaus laipsniai*
 
-    1. Įsitikinkite, kad *Pin* nustatytas į *6*.
+    1. Įsitikinkite, kad *Kontaktas* nustatytas į *6*
 
-    1. Paspauskite mygtuką **Add**, kad sukurtumėte temperatūros jutiklį ant 6 kaiščio.
+    1. Pasirinkite **Pridėti** mygtuką, kad sukurtumėte temperatūros jutiklį 6 kontakte
 
     ![Temperatūros jutiklio nustatymai](../../../../../translated_images/lt/counterfit-create-temperature-sensor.199350ed34f7343d.webp)
 
-    Temperatūros jutiklis bus sukurtas ir pasirodys jutiklių sąraše.
+    Temperatūros jutiklis bus sukurtas ir rodomas jutiklių sąraše.
 
     ![Sukurtas temperatūros jutiklis](../../../../../translated_images/lt/counterfit-temperature-sensor.f0560236c96a9016.webp)
 
-## Programuokite temperatūros jutiklio programą
+## Temperatūros jutiklio programos programavimas
 
-Dabar galima programuoti temperatūros jutiklio programą naudojant CounterFit jutiklius.
+Dabar temperatūros jutiklio programą galima programuoti naudojant „CounterFit“ jutiklius.
 
-### Užduotis - programuokite temperatūros jutiklio programą
+### Užduotis – programuoti temperatūros jutiklio programą
 
 Programuokite temperatūros jutiklio programą.
 
-1. Įsitikinkite, kad `temperature-sensor` programa atidaryta VS Code.
+1. Įsitikinkite, kad `temperature-sensor` programa atidaryta VS Code
 
-1. Atidarykite `app.py` failą.
+1. Atidarykite `app.py` failą
 
-1. Pridėkite šį kodą į `app.py` viršų, kad prijungtumėte programą prie CounterFit:
+1. Pridėkite šį kodą į `app.py` viršų, kad programa prisijungtų prie CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Pridėkite šį kodą į `app.py` failą, kad importuotumėte reikalingas bibliotekas:
+1. Pridėkite šį kodą į `app.py` failą, kad importuotumėte reikiamas bibliotekas:
 
     ```python
     import time
     from counterfit_shims_seeed_python_dht import DHT
     ```
 
-    `from seeed_dht import DHT` eilutė importuoja `DHT` jutiklio klasę, skirtą sąveikai su virtualiu Grove temperatūros jutikliu, naudojant shim iš `counterfit_shims_seeed_python_dht` modulio.
+    Šis `from seeed_dht import DHT` teiginys importuoja `DHT` jutiklio klasę, skirtą sąveikauti su virtualiu „Grove“ temperatūros jutikliu, naudojant shim iš `counterfit_shims_seeed_python_dht` modulio.
 
-1. Pridėkite šį kodą po aukščiau esančio kodo, kad sukurtumėte klasės egzempliorių, kuris valdo virtualų drėgmės ir temperatūros jutiklį:
+1. Po anksčiau pateikto kodo pridėkite šį kodą, kad sukurtumėte klasės, valdančios virtualų drėgmės ir temperatūros jutiklį, egzempliorių:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    Tai deklaruoja `DHT` klasės egzempliorių, kuris valdo virtualų **D**igital **H**umidity ir **T**emperature jutiklį. Pirmasis parametras nurodo, kad naudojamas virtualus *DHT11* jutiklis. Antrasis parametras nurodo, kad jutiklis prijungtas prie 5 prievado.
+    Taip deklaruojamas `DHT` klasės egzempliorius, valdantis virtualaus **S**kaitmeninio **D**rėgmės ir **T**emperatūros jutiklio. Pirmasis parametras nurodo kodui, kad naudojamas jutiklis yra virtualus *DHT11* jutiklis. Antrasis parametras nurodo kodui, kad jutiklis prijungtas prie prievado `5`.
 
-    > 💁 CounterFit simuliuoja šį kombinuotą drėgmės ir temperatūros jutiklį, prijungdamas prie 2 jutiklių: drėgmės jutiklio ant nurodyto kaiščio, kai `DHT` klasė sukuriama, ir temperatūros jutiklio, kuris veikia ant kito kaiščio. Jei drėgmės jutiklis yra ant 5 kaiščio, shim tikisi, kad temperatūros jutiklis bus ant 6 kaiščio.
+    > 💁 CounterFit simulates this combined humidity and temperature sensor by connecting to 2 sensors, a humidity sensor on the pin given when the `DHT` class is created, and a temperature sensor that runs on the next pin. If the humidity sensor is on pin 5, the shim expects the temperatures sensor to be on pin 6.
 
-1. Pridėkite begalinę kilpą po aukščiau esančio kodo, kad nuskaitytumėte temperatūros jutiklio reikšmę ir atspausdintumėte ją konsolėje:
+1. Po anksčiau pateikto kodo pridėkite begalinį ciklą, kuris nuskaitytų temperatūros jutiklio reikšmę ir išspausdintų ją konsolėje:
 
     ```python
     while True:
@@ -106,27 +106,27 @@ Programuokite temperatūros jutiklio programą.
         print(f'Temperature {temp}°C')
     ```
 
-    `sensor.read()` iškvietimas grąžina drėgmės ir temperatūros duomenų rinkinį. Jums reikia tik temperatūros reikšmės, todėl drėgmė ignoruojama. Temperatūros reikšmė tada atspausdinama konsolėje.
+    Kvietimas `sensor.read()` grąžina drėgmės ir temperatūros reikšmių porą. Jums reikia tik temperatūros reikšmės, todėl drėgmės reikšmė ignoruojama. Tada temperatūros reikšmė išspausdinama konsolėje.
 
-1. Pridėkite trumpą dešimties sekundžių pauzę kilpos pabaigoje, nes temperatūros lygiai neturi būti tikrinami nuolat. Pauzė sumažina įrenginio energijos suvartojimą.
+1. Pabaigoje pridėkite trumpą dešimties sekundžių pauzę `loop` nes temperatūros lygio nereikia tikrinti nuolat. Pauzė sumažina įrenginio energijos sąnaudas.
 
     ```python
     time.sleep(10)
     ```
 
-1. VS Code terminale su aktyvuota virtualia aplinka paleiskite šią komandą, kad paleistumėte savo Python programą:
+1. VS Code terminale, kuriame aktyvinta virtualioji aplinka, paleiskite šią komandą, kad paleistumėte Python programą:
 
     ```sh
     python app.py
     ```
 
-1. CounterFit programoje pakeiskite temperatūros jutiklio reikšmę, kurią programa nuskaitys. Tai galite padaryti dviem būdais:
+1. „CounterFit“ programoje pakeiskite temperatūros jutiklio reikšmę, kurią nuskaitys programa. Tai galite padaryti vienu iš dviejų būdų:
 
-    * Įveskite skaičių į *Value* laukelį temperatūros jutikliui, tada paspauskite mygtuką **Set**. Įvestas skaičius bus reikšmė, kurią grąžins jutiklis.
+    * Įveskite skaičių laukelyje „ *Reikšmė* “ temperatūros jutikliui, tada pasirinkite **Nustatyti** mygtuką. Įvestas skaičius bus jutiklio grąžinama reikšmė.
 
-    * Pažymėkite *Random* žymimąjį laukelį ir įveskite *Min* bei *Max* reikšmes, tada paspauskite mygtuką **Set**. Kiekvieną kartą, kai jutiklis nuskaitys reikšmę, ji bus atsitiktinis skaičius tarp *Min* ir *Max*.
+    * Pažymėkite žymimąjį langelį „ *Atsitiktinis* “ ir įveskite „ *Min* “ bei „ *Max* “, tada pasirinkite **Nustatyti** mygtuką. Kiekvieną kartą nuskaitęs reikšmę jutiklis grąžins atsitiktinį skaičių nuo *Min* iki *Max*.
 
-    Konsolėje turėtumėte matyti jūsų nustatytas reikšmes. Pakeiskite *Value* arba *Random* nustatymus, kad pamatytumėte, kaip keičiasi reikšmės.
+    Konsolėje turėtumėte matyti nustatytas reikšmes. Pakeiskite *Reikšmės* arba *Atsitiktinio parinkimo* nustatymus, kad pamatytumėte, kaip keičiasi reikšmė.
 
     ```output
     (.venv) ➜  temperature-sensor python app.py
@@ -135,11 +135,13 @@ Programuokite temperatūros jutiklio programą.
     Temperature 25.17°C
     ```
 
-> 💁 Šį kodą galite rasti [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device) aplanke.
+> 💁 Šį kodą rasite aplanke [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device) .
 
-😀 Jūsų temperatūros jutiklio programa pavyko!
+😀 Temperatūros jutiklio programa veikia sėkmingai!!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

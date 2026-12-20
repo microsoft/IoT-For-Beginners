@@ -1,18 +1,20 @@
-# Atsakas į klasifikacijos rezultatus
+# Reagavimas į klasifikavimo rezultatus
 
 ## Instrukcijos
 
-Jūsų įrenginys klasifikavo vaizdus ir turi prognozių reikšmes. Jūsų įrenginys gali naudoti šią informaciją tam tikriems veiksmams atlikti – pavyzdžiui, siųsti ją į „IoT Hub“, kad kitos sistemos galėtų apdoroti, arba valdyti vykdiklį, pavyzdžiui, įjungti LED lemputę, kai vaisius yra neprinokęs.
+Jūsų įrenginys suklasifikavo vaizdus ir turi prognozių reikšmes. Jis gali panaudoti šią informaciją kokiam nors veiksmui atlikti – nusiųsti ją į IoT Hub, kad ją apdorotų kitos sistemos, arba valdyti vykdiklį, pavyzdžiui, įjungti šviesos diodą, kai vaisius neprinokęs.
 
-Pridėkite kodą savo įrenginyje, kad jis reaguotų jūsų pasirinktu būdu – arba siųstų duomenis į „IoT Hub“, valdytų vykdiklį, arba derintų abu būdus ir siųstų duomenis į „IoT Hub“ kartu su serverless kodu, kuris nustato, ar vaisius yra prinokęs, ir siunčia atgal komandą vykdikliui valdyti.
+Pridėkite prie įrenginio kodą, kad jis reaguotų pasirinktu būdu – siųstų duomenis į IoT Hub, valdytų vykdiklį arba atliktų abu veiksmus: siųstų duomenis į IoT Hub, kuriame serverless kodas nustatytų, ar vaisius prinokęs, ir grąžintų komandą vykdikliui valdyti.
 
 ## Vertinimo kriterijai
 
 | Kriterijai | Puikiai | Pakankamai | Reikia tobulinti |
-| ---------- | ------- | ---------- | ---------------- |
-| Atsakas į prognozes | Gebėjo įgyvendinti atsaką į prognozes, kuris nuosekliai veikia su tokiomis pačiomis prognozių reikšmėmis. | Gebėjo įgyvendinti atsaką, kuris nepriklauso nuo prognozių, pavyzdžiui, tiesiog siunčiant neapdorotus duomenis į „IoT Hub“. | Nepavyko užprogramuoti įrenginio, kad jis reaguotų į prognozes. |
+| -------- | --------- | -------- | ----------------- |
+| Reagavimas į prognozes | Pavyko įgyvendinti reakciją į prognozes, kuri nuosekliai veikia gavus to paties rezultato prognozes. | Pavyko įgyvendinti reakciją, kuri nepriklauso nuo prognozių, pavyzdžiui, tiesiog siųsti neapdorotus duomenis į IoT Hub. | Nepavyko užprogramuoti įrenginio reaguoti į prognozes. |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

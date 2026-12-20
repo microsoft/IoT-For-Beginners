@@ -1,21 +1,23 @@
-# Treniruokite savo klasifikatorių keliems vaisiams ir daržovėms
+# Išmokykite klasifikatorių atpažinti kelių rūšių vaisius ir daržoves
 
 ## Instrukcijos
 
-Šioje pamokoje jūs treniravote vaizdų klasifikatorių, kad jis galėtų atskirti prinokusius ir neprinokusius vaisius, tačiau tik vieno tipo vaisius. Klasifikatorių galima išmokyti atpažinti kelis vaisius, nors sėkmės rodikliai gali skirtis priklausomai nuo vaisių tipo ir skirtumo tarp prinokusių ir neprinokusių vaisių.
+Šioje pamokoje išmokėte vaizdų klasifikatorių atskirti prinokusius vaisius nuo neprinokusių, tačiau naudojote tik vienos rūšies vaisius. Klasifikatorių galima išmokyti atpažinti kelias vaisių rūšis, o sėkmė priklauso nuo vaisių rūšies ir prinokusių bei neprinokusių vaisių skirtumų.
 
-Pavyzdžiui, vaisiams, kurie prinokdami keičia spalvą, vaizdų klasifikatoriai gali būti mažiau efektyvūs nei spalvų jutikliai, nes jie dažniausiai dirba su pilkos spalvos vaizdais, o ne pilnos spalvos.
+Pavyzdžiui, su vaisiais, kurie prinokdami pakeičia spalvą, vaizdų klasifikatoriai gali veikti prasčiau nei spalvų jutiklis, nes paprastai jie apdoroja nespalvotus, o ne spalvotus vaizdus.
 
-Išbandykite savo klasifikatorių su kitais vaisiais, kad pamatytumėte, kaip gerai jis veikia, ypač kai vaisiai atrodo panašūs. Pavyzdžiui, obuoliai ir pomidorai.
+Išmokykite klasifikatorių atpažinti kitų rūšių vaisius ir patikrinkite, kaip gerai jis veikia, ypač kai vaisiai panašūs. Pavyzdžiui, obuolius ir pomidorus.
 
 ## Vertinimo kriterijai
 
 | Kriterijai | Puikiai | Pakankamai | Reikia tobulinti |
-| ---------- | ------- | ---------- | ---------------- |
-| Treniruoti klasifikatorių keliems vaisiams | Gebėjo išmokyti klasifikatorių atpažinti kelis vaisius | Gebėjo išmokyti klasifikatorių atpažinti vieną papildomą vaisių | Nepavyko išmokyti klasifikatoriaus atpažinti daugiau vaisių |
-| Nustatyti, kaip gerai veikia klasifikatorius | Gebėjo teisingai pakomentuoti, kaip klasifikatorius veikė su skirtingais vaisiais | Gebėjo stebėti ir pasiūlyti idėjas, kaip gerai jis veikė | Nepavyko pakomentuoti, kaip gerai veikė klasifikatorius |
+| -------- | --------- | -------- | ----------------- |
+| Išmokyti klasifikatorių atpažinti kelias vaisių rūšis | Pavyko išmokyti klasifikatorių atpažinti kelias vaisių rūšis | Pavyko išmokyti klasifikatorių atpažinti dar vieną vaisių rūšį | Nepavyko išmokyti klasifikatoriaus atpažinti daugiau vaisių rūšių |
+| Nustatyti, kaip gerai veikia klasifikatorius | Pavyko teisingai įvertinti, kaip gerai klasifikatorius veikė su skirtingais vaisiais | Pavyko stebėti ir pateikti pasiūlymų, kaip gerai jis veikė | Nepavyko įvertinti, kaip gerai veikė klasifikatorius |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

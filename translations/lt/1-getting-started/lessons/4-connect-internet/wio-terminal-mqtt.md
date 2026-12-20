@@ -1,26 +1,26 @@
-# Valdykite savo naktinę lemputę internetu - Wio Terminal
+# Valdykite naktinę lemputę internetu – Wio Terminal
 
-IoT įrenginys turi būti užprogramuotas taip, kad naudotų MQTT protokolą ir bendrautų su *test.mosquitto.org*, siųsdamas telemetrijos duomenis su šviesos jutiklio rodmenimis bei priimdamas komandas LED valdymui.
+IoT įrenginio kodas turi būti parengtas taip, kad jis galėtų bendrauti su *test.mosquitto.org* naudodamas MQTT telemetrijos reikšmėms su šviesos jutiklio rodmenimis siųsti ir komandoms LED valdyti gauti.
 
-Šioje pamokos dalyje prijungsite savo Wio Terminal prie MQTT brokerio.
+Šioje pamokos dalyje prijungsite Wio Terminal prie MQTT brokerio.
 
-## Įdiekite WiFi ir MQTT Arduino bibliotekas
+## Įdiekite „WiFi“ ir MQTT „Arduino“ bibliotekas
 
-Norint bendrauti su MQTT brokeriu, reikia įdiegti keletą Arduino bibliotekų, kurios leis naudoti Wio Terminal WiFi lustą ir bendrauti per MQTT. Kurdami Arduino įrenginiams, galite naudoti daugybę bibliotekų, kurios yra atvirojo kodo ir suteikia įvairias funkcijas. Seeed skelbia bibliotekas, leidžiančias Wio Terminal bendrauti per WiFi. Kiti kūrėjai yra paskelbę bibliotekas, skirtas MQTT brokeriams, ir jūs naudosite jas savo įrenginyje.
+Norėdami bendrauti su MQTT brokeriu, turite įdiegti „Arduino“ bibliotekas, skirtas naudoti Wio Terminal „WiFi“ lustą ir palaikyti MQTT ryšį. Kuriant programas „Arduino“ įrenginiams, galima naudoti daugybę bibliotekų, kuriose yra atvirojo kodo ir įgyvendinamos įvairios funkcijos. „Seeed“ publikuoja Wio Terminal bibliotekas, leidžiančias jam bendrauti per „WiFi“. Kiti kūrėjai yra publikavę bibliotekų, skirtų bendrauti su MQTT brokeriais; šiame darbe jas naudosite savo įrenginyje.
 
-Šios bibliotekos pateikiamos kaip šaltinio kodas, kurį galima automatiškai importuoti į PlatformIO ir sukompiliuoti jūsų įrenginiui. Tokiu būdu Arduino bibliotekos veiks bet kuriame įrenginyje, palaikančiame Arduino sistemą, jei tik įrenginys turi specifinę aparatūrą, reikalingą tai bibliotekai. Kai kurios bibliotekos, pavyzdžiui, Seeed WiFi bibliotekos, yra skirtos tik tam tikrai aparatūrai.
+Šios bibliotekos pateikiamos kaip pradinis kodas, kurį galima automatiškai importuoti į PlatformIO ir sukompiliuoti jūsų įrenginiui. Taip „Arduino“ bibliotekos veiks bet kuriame „Arduino“ sistemą palaikančiame įrenginyje, jei jame yra konkrečiai bibliotekai reikalinga aparatinė įranga. Kai kurios bibliotekos, pavyzdžiui, „Seeed WiFi“ bibliotekos, yra skirtos konkrečiai aparatinei įrangai.
 
-Bibliotekos gali būti įdiegtos globaliai ir sukompiliuotos, jei reikia, arba konkrečiam projektui. Šiai užduočiai bibliotekos bus įdiegtos į projektą.
+Bibliotekas galima įdiegti visuotinai ir prireikus kompiliuoti arba įdiegti konkrečiame projekte. Šiam darbui bibliotekos bus įdiegtos į projektą.
 
-✅ Daugiau apie bibliotekų valdymą ir kaip jas rasti bei įdiegti galite sužinoti [PlatformIO bibliotekų dokumentacijoje](https://docs.platformio.org/en/latest/librarymanager/index.html).
+✅ Daugiau apie bibliotekų tvarkymą, paiešką ir diegimą sužinosite [PlatformIO bibliotekų dokumentacijoje](https://docs.platformio.org/en/latest/librarymanager/index.html).
 
-### Užduotis - įdiekite WiFi ir MQTT Arduino bibliotekas
+### Užduotis – įdiekite „WiFi“ ir MQTT „Arduino“ bibliotekas
 
-Įdiekite Arduino bibliotekas.
+Įdiekite „Arduino“ bibliotekas.
 
 1. Atidarykite naktinės lemputės projektą VS Code.
 
-1. Pridėkite šį kodą į `platformio.ini` failo pabaigą:
+1. Failo pabaigoje pridėkite šį tekstą `platformio.ini` failą:
 
     ```ini
     lib_deps =
@@ -31,33 +31,33 @@ Bibliotekos gali būti įdiegtos globaliai ir sukompiliuotos, jei reikia, arba k
         seeed-studio/Seeed_Arduino_mbedtls @ 3.0.1
     ```
 
-    Tai importuoja Seeed WiFi bibliotekas. Sintaksė `@ <number>` nurodo specifinę bibliotekos versiją.
+    Taip importuojamos „Seeed WiFi“ bibliotekos. Ši `@ <number>` sintaksė nurodo konkrečios bibliotekos versijos numerį.
 
-    > 💁 Galite pašalinti `@ <number>`, kad visada naudotumėte naujausią bibliotekos versiją, tačiau nėra garantijos, kad naujesnės versijos veiks su žemiau pateiktu kodu. Šis kodas buvo išbandytas su šia bibliotekos versija.
+    > 💁 You can remove the `@ <number>` to always use the latest version of the libraries, but there are no guarantees the later versions will work with the code below. The code here has been tested with this version of the libraries.
 
-    Tai viskas, ką reikia padaryti norint pridėti bibliotekas. Kitą kartą, kai PlatformIO kompiliuos projektą, jis atsisiųs šių bibliotekų šaltinio kodą ir įtrauks jį į jūsų projektą.
+    This is all you need to do to add the libraries. Next time PlatformIO builds the project it will download the source code for these libraries and compile it into your project.
 
-1. Pridėkite šį kodą į `lib_deps`:
+1. Pridėkite toliau pateiktą tekstą į `lib_deps`:
 
     ```ini
     knolleary/PubSubClient @ 2.8
     ```
 
-    Tai importuoja [PubSubClient](https://github.com/knolleary/pubsubclient), Arduino MQTT klientą.
+    Taip importuojamas [PubSubClient](https://github.com/knolleary/pubsubclient)– „Arduino“ MQTT klientas
 
-## Prisijunkite prie WiFi
+## Prisijunkite prie „WiFi“
 
-Dabar Wio Terminal gali būti prijungtas prie WiFi.
+Dabar Wio Terminal galima prijungti prie „WiFi“.
 
-### Užduotis - prisijunkite prie WiFi
+### Užduotis – prisijunkite prie „WiFi“
 
-Prijunkite Wio Terminal prie WiFi.
+Prijunkite Wio Terminal prie „WiFi“.
 
-1. Sukurkite naują failą `src` aplanke, pavadintą `config.h`. Tai galite padaryti pasirinkę `src` aplanką arba `main.cpp` failą viduje ir paspaudę **Naujo failo** mygtuką naršyklėje. Šis mygtukas pasirodo tik tada, kai jūsų žymeklis yra virš naršyklės.
+1. Sukurkite naują failą aplanke `src` pavadinimu `config.h`. Tai galite padaryti pasirinkę `src` aplanką arba jame esantį `main.cpp` failą ir pasirinkę **Naujas failas** mygtuką naršyklėje. Šis mygtukas rodomas tik užvedus žymeklį ant naršyklės.
 
     ![Naujo failo mygtukas](../../../../../translated_images/lt/vscode-new-file-button.182702340fe6723c.webp)
 
-1. Pridėkite šį kodą į failą, kad apibrėžtumėte konstantas savo WiFi prisijungimo duomenims:
+1. Į šį failą įtraukite toliau pateiktą kodą, kad apibrėžtumėte „WiFi“ prisijungimo duomenų konstantas:
 
     ```cpp
     #pragma once
@@ -71,11 +71,11 @@ Prijunkite Wio Terminal prie WiFi.
     const char *PASSWORD = "<PASSWORD>";
     ```
 
-    Pakeiskite `<SSID>` savo WiFi SSID. Pakeiskite `<PASSWORD>` savo WiFi slaptažodžiu.
+    Pakeiskite `<SSID>` savo „WiFi“ tinklo SSID. Pakeiskite `<PASSWORD>` savo „WiFi“ slaptažodžiu.
 
-1. Atidarykite `main.cpp` failą.
+1. Atidarykite `main.cpp` failą
 
-1. Pridėkite šias `#include` direktyvas failo viršuje:
+1. Failo viršuje pridėkite šias `#include` direktyvas:
 
     ```cpp
     #include <PubSubClient.h>
@@ -85,9 +85,9 @@ Prijunkite Wio Terminal prie WiFi.
     #include "config.h"
     ```
 
-    Tai įtraukia antraštinius failus bibliotekoms, kurias pridėjote anksčiau, taip pat konfigūracijos antraštinį failą. Šie antraštiniai failai reikalingi, kad PlatformIO įtrauktų bibliotekų kodą. Jei šių antraštinių failų aiškiai neįtrauksite, kai kurie kodai nebus sukompiliuoti ir gausite kompiliavimo klaidų.
+    Taip įtraukiami anksčiau pridėtų bibliotekų antraščių failai ir konfigūracijos antraštės failas. Šie antraščių failai reikalingi tam, kad PlatformIO įtrauktų bibliotekų kodą. Jei šių antraščių failų aiškiai neįtrauksite, dalis kodo nebus sukompiliuota ir gausite kompiliatoriaus klaidų.
 
-1. Pridėkite šį kodą virš `setup` funkcijos:
+1. Virš funkcijos `setup` pridėkite toliau pateiktą kodą:
 
     ```cpp
     void connectWiFi()
@@ -103,15 +103,15 @@ Prijunkite Wio Terminal prie WiFi.
     }
     ```
 
-    Šis kodas kartoja, kol įrenginys neprisijungia prie WiFi, ir bando prisijungti naudodamas SSID ir slaptažodį iš konfigūracijos antraštinio failo.
+    Šis kodas kartojamas tol, kol įrenginys neprisijungęs prie „WiFi“, ir bando prisijungti naudodamas konfigūracijos antraštės faile nurodytą SSID bei slaptažodį.
 
-1. Pridėkite šios funkcijos iškvietimą `setup` funkcijos apačioje, po to, kai sukonfigūruojami pinai.
+1. Šios funkcijos iškvietimą pridėkite funkcijos `setup` pabaigoje, sukonfigūravę kontaktus.
 
     ```cpp
     connectWiFi();
     ```
 
-1. Įkelkite šį kodą į savo įrenginį, kad patikrintumėte, ar WiFi ryšys veikia. Tai turėtumėte matyti serijiniame monitoriuje.
+1. Įkelkite šį kodą į įrenginį ir patikrinkite, ar veikia „WiFi“ ryšys. Tai turėtumėte matyti nuosekliojo ryšio monitoriuje.
 
     ```output
     > Executing task: platformio device monitor <
@@ -126,13 +126,13 @@ Prijunkite Wio Terminal prie WiFi.
 
 ## Prisijunkite prie MQTT
 
-Kai Wio Terminal prisijungia prie WiFi, jis gali prisijungti prie MQTT brokerio.
+Kai Wio Terminal bus prijungtas prie „WiFi“, jis galės prisijungti prie MQTT brokerio.
 
-### Užduotis - prisijunkite prie MQTT
+### Užduotis – prisijunkite prie MQTT
 
 Prisijunkite prie MQTT brokerio.
 
-1. Pridėkite šį kodą į `config.h` failo apačią, kad apibrėžtumėte prisijungimo duomenis MQTT brokeriui:
+1. Failo `config.h` pabaigoje pridėkite šį kodą, kad apibrėžtumėte MQTT brokerio ryšio duomenis:
 
     ```cpp
     // MQTT settings
@@ -142,24 +142,24 @@ Prisijunkite prie MQTT brokerio.
     const string CLIENT_NAME = ID + "nightlight_client";
     ```
 
-    Pakeiskite `<ID>` unikaliu ID, kuris bus naudojamas kaip šio įrenginio kliento pavadinimas ir vėliau kaip temos, kurias šis įrenginys publikuoja ir prenumeruoja, pavadinimai. *test.mosquitto.org* brokeris yra viešas ir naudojamas daugelio žmonių, įskaitant kitus studentus, dirbančius su šia užduotimi. Turėdami unikalų MQTT kliento pavadinimą ir temos pavadinimus, užtikrinsite, kad jūsų kodas nesikirs su kitų žmonių kodu. Šio ID jums taip pat reikės, kai vėliau kursite serverio kodą šiai užduočiai.
+    Pakeiskite `<ID>` unikaliu ID, kuris bus naudojamas kaip šio įrenginio kliento pavadinimas, o vėliau – šio įrenginio skelbiamų ir prenumeruojamų temų pavadinimuose. Brokeris *test.mosquitto.org* yra viešas ir juo naudojasi daug žmonių, įskaitant kitus šią užduotį atliekančius mokinius. Unikalus MQTT kliento pavadinimas ir temų pavadinimai užtikrins, kad jūsų kodas nesikirs su kitų naudotojų kodu. Šio ID taip pat prireiks kuriant serverio kodą vėliau šiame darbe.
 
-    > 💁 Galite naudoti tokią svetainę kaip [GUIDGen](https://www.guidgen.com), kad sugeneruotumėte unikalų ID.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `BROKER` yra MQTT brokerio URL.
+    The `BROKER` is the URL of the MQTT broker.
 
-    `CLIENT_NAME` yra unikalus šio MQTT kliento pavadinimas brokeriui.
+    The `CLIENT_NAME` is a unique name for this MQTT client on the broker.
 
-1. Atidarykite `main.cpp` failą ir pridėkite šį kodą po `connectWiFi` funkcijos ir virš `setup` funkcijos:
+1. Atidarykite `main.cpp` failą ir pridėkite toliau pateiktą kodą po funkcijos `connectWiFi` ir prieš funkciją `setup` :
 
     ```cpp
     WiFiClient wioClient;
     PubSubClient client(wioClient);
     ```
 
-    Šis kodas sukuria WiFi klientą, naudodamas Wio Terminal WiFi bibliotekas, ir naudoja jį MQTT klientui sukurti.
+    Šis kodas sukuria „WiFi“ klientą naudodamas Wio Terminal „WiFi“ bibliotekas, o tada sukuria MQTT klientą.
 
-1. Po šio kodo pridėkite:
+1. Po šiuo kodu pridėkite:
 
     ```cpp
     void reconnectMQTTClient()
@@ -183,11 +183,11 @@ Prisijunkite prie MQTT brokerio.
     }
     ```
 
-    Ši funkcija tikrina ryšį su MQTT brokeriu ir prisijungia iš naujo, jei ryšys nutrūksta. Ji kartoja, kol nėra prisijungusi, ir bando prisijungti naudodama unikalų kliento pavadinimą, apibrėžtą konfigūracijos antraštiniame faile.
+    Ši funkcija patikrina ryšį su MQTT brokeriu ir, jei ryšio nėra, bando prisijungti iš naujo. Kol ryšys neužmegztas, ji nuolat kartojama ir bando prisijungti naudodama konfigūracijos antraštės faile apibrėžtą unikalų kliento pavadinimą.
 
-    Jei prisijungimas nepavyksta, bandoma iš naujo po 5 sekundžių.
+    If the connection fails, it retries after 5 seconds.
 
-1. Pridėkite šį kodą po `reconnectMQTTClient` funkcijos:
+1. Po funkcija `reconnectMQTTClient` pridėkite šį kodą:
 
     ```cpp
     void createMQTTClient()
@@ -197,11 +197,11 @@ Prisijunkite prie MQTT brokerio.
     }
     ```
 
-    Šis kodas nustato MQTT brokerį klientui, taip pat nustato atgalinio iškvietimo funkciją, kai gaunama žinutė. Tada bandoma prisijungti prie brokerio.
+    Šis kodas nustato klientui MQTT brokerį ir priskiria iškvietimo funkciją, kuri bus naudojama gavus pranešimą. Tada bandoma prisijungti prie brokerio.
 
-1. Iškvieskite `createMQTTClient` funkciją `setup` funkcijoje po to, kai prisijungiama prie WiFi.
+1. Iškvieskite funkciją `createMQTTClient` funkcijoje `setup` prisijungus prie „WiFi“.
 
-1. Pakeiskite visą `loop` funkciją šiuo kodu:
+1. Pakeiskite visą funkciją `loop` toliau pateiktu kodu:
 
     ```cpp
     void loop()
@@ -213,11 +213,11 @@ Prisijunkite prie MQTT brokerio.
     }
     ```
 
-    Šis kodas pradeda nuo prisijungimo prie MQTT brokerio patikrinimo. Šie ryšiai gali lengvai nutrūkti, todėl verta reguliariai tikrinti ir prisijungti iš naujo, jei reikia. Tada jis iškviečia `loop` metodą MQTT kliente, kad apdorotų bet kokias žinutes, kurios ateina į prenumeruojamą temą. Ši programa yra vienos gijos, todėl žinutės negali būti gaunamos fone, todėl pagrindinėje gijoje reikia skirti laiko laukiančių žinučių apdorojimui.
+    Šis kodas pirmiausia vėl prisijungia prie MQTT brokerio. Ryšiai gali lengvai nutrūkti, todėl verta reguliariai juos tikrinti ir prireikus prisijungti iš naujo. Tada iškviečiamas MQTT kliento `loop` metodas, kuris apdoroja gaunamus pranešimus iš prenumeruojamos temos. Ši programa veikia vienoje gijoje, todėl pranešimų negalima gauti foninėje gijoje. Dėl to pagrindinėje gijoje reikia skirti laiko tinkle laukiančių pranešimų apdorojimui.
 
-    Galiausiai, 2 sekundžių uždelsimas užtikrina, kad šviesos lygiai nebūtų siunčiami per dažnai ir sumažina įrenginio energijos suvartojimą.
+    Finally, a delay of 2 seconds ensures the light levels are not sent too often and reduces the power consumption of the device.
 
-1. Įkelkite kodą į savo Wio Terminal ir naudokite serijinį monitorių, kad pamatytumėte, kaip įrenginys prisijungia prie WiFi ir MQTT.
+1. Įkelkite kodą į Wio Terminal ir nuosekliojo ryšio monitoriuje stebėkite, kaip įrenginys prisijungia prie „WiFi“ ir MQTT.
 
     ```output
     > Executing task: platformio device monitor <
@@ -232,11 +232,13 @@ Prisijunkite prie MQTT brokerio.
     Attempting MQTT connection...connected
     ```
 
-> 💁 Šį kodą galite rasti [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) aplanke.
+> 💁 Šį kodą rasite aplanke [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) .
 
-😀 Jūs sėkmingai prijungėte savo įrenginį prie MQTT brokerio.
+😀 Sėkmingai prijungėte įrenginį prie MQTT brokerio.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,20 +1,20 @@
 # ပုံတစ်ပုံကို အမျိုးအစားခွဲခြားခြင်း - Wio Terminal
 
-ဒီသင်ခန်းစာအပိုင်းမှာ ကင်မရာက ရိုက်ယူထားတဲ့ပုံကို Custom Vision ဝန်ဆောင်မှုဆီပို့ပြီး အမျိုးအစားခွဲခြားပေးမှာဖြစ်ပါတယ်။
+ဤသင်ခန်းစာအပိုင်းတွင် ကင်မရာဖြင့် ရိုက်ကူးထားသောပုံကို Custom Vision ဝန်ဆောင်မှုထံ ပို့ပြီး အမျိုးအစားခွဲခြားမည်ဖြစ်သည်။
 
 ## ပုံတစ်ပုံကို အမျိုးအစားခွဲခြားခြင်း
 
-Custom Vision ဝန်ဆောင်မှုမှာ REST API တစ်ခုရှိပြီး Wio Terminal ကနေ အမျိုးအစားခွဲခြားဖို့ ခေါ်ယူနိုင်ပါတယ်။ ဒီ REST API ကို HTTPS ချိတ်ဆက်မှု - လုံခြုံသော HTTP ချိတ်ဆက်မှုမှတစ်ဆင့် အသုံးပြုနိုင်ပါတယ်။
+Custom Vision ဝန်ဆောင်မှုတွင် Wio Terminal မှ ပုံများကို အမျိုးအစားခွဲခြားရန် ခေါ်ဆိုနိုင်သော REST API တစ်ခုရှိသည်။ ဤ REST API ကို HTTPS ချိတ်ဆက်မှုဖြင့် အသုံးပြုသည်။ HTTPS သည် လုံခြုံသော HTTP ချိတ်ဆက်မှုဖြစ်သည်။
 
-HTTPS endpoint တွေနဲ့ အပြန်အလှန်ဆက်သွယ်တဲ့အခါ client code က ချိတ်ဆက်မယ့် server က public key certificate ကို တောင်းယူပြီး traffic ကို encrypt လုပ်ဖို့ အသုံးပြုရပါမယ်။ သင့် web browser က အလိုအလျောက်လုပ်ပေးနိုင်ပေမယ့် microcontroller တွေကတော့ မလုပ်နိုင်ပါဘူး။ သင့် application မှာ certificate ကို hard code လုပ်ဖို့အတွက် ဒီ certificate ကို manually တောင်းယူရပါမယ်။
+HTTPS endpoint များနှင့် အပြန်အလှန်လုပ်ဆောင်ရာတွင် client က ဝင်ရောက်အသုံးပြုမည့် server ထံမှ အများသုံးသော့လက်မှတ်ကို တောင်းခံပြီး ၎င်းကို အသုံးပြု၍ ပေးပို့မည့်အသွားအလာကို စာဝှက်ရန် လိုအပ်သည်။ သင့်ဝဘ်ဘရောက်ဇာက ဤအလုပ်ကို အလိုအလျောက်လုပ်ဆောင်ပေးသော်လည်း microcontroller များက မလုပ်ဆောင်ပေးပါ။ ဤလက်မှတ်ကို ကိုယ်တိုင်တောင်းခံပြီး REST API သို့ လုံခြုံသောချိတ်ဆက်မှုတစ်ခု ဖန်တီးရန် အသုံးပြုရမည်။ ဤလက်မှတ်များသည် မပြောင်းလဲသောကြောင့် လက်မှတ်တစ်ခုရရှိပြီးသည်နှင့် ၎င်းကို သင့်အက်ပ်လီကေးရှင်းတွင် တိုက်ရိုက်ထည့်သွင်းထားနိုင်သည်။
 
-ဒီ certificate တွေမှာ public key တွေပါဝင်ပြီး လုံခြုံစွာထားရမယ့်အရာမဟုတ်ပါဘူး။ သင့် source code မှာ အသုံးပြုနိုင်ပြီး GitHub ကဲ့သို့သော public နေရာတွေမှာ share လုပ်နိုင်ပါတယ်။
+ဤလက်မှတ်များတွင် အများသုံးသော့များပါဝင်ပြီး လုံခြုံစွာထိန်းသိမ်းထားရန် မလိုအပ်ပါ။ ၎င်းတို့ကို သင့် source code တွင် အသုံးပြုနိုင်သည့်အပြင် GitHub ကဲ့သို့သော နေရာများတွင် အများမြင်နိုင်အောင် မျှဝေနိုင်သည်။
 
-### Task - SSL client ကို set up လုပ်ပါ
+### လုပ်ဆောင်ရန် - SSL client ကို စနစ်ထည့်သွင်းပါ
 
-1. `fruit-quality-detector` app project ကို မဖွင့်ထားရင် ဖွင့်ပါ။
+1. ဖွင့်ပါ `fruit-quality-detector` app ပရောဂျက်ကို မဖွင့်ရသေးပါက။
 
-1. `config.h` header file ကို ဖွင့်ပြီး အောက်ပါ code ကို ထည့်ပါ။
+1. ဖွင့်ပါ `config.h` header ဖိုင်ကိုဖွင့်ပြီး အောက်ပါတို့ကို ထည့်ပါ။
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@ HTTPS endpoint တွေနဲ့ အပြန်အလှန်ဆက်သွ�
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    ဒီဟာက *Microsoft Azure DigiCert Global Root G2 certificate* ဖြစ်ပြီး Azure ဝန်ဆောင်မှုများအတွက် အများအားဖြင့် အသုံးပြုတဲ့ certificate တစ်ခုဖြစ်ပါတယ်။
+    ဤသည်မှာ *Microsoft Azure DigiCert Global Root G2 လက်မှတ်* ဖြစ်သည်။ ၎င်းသည် ကမ္ဘာတစ်ဝန်းရှိ Azure ဝန်ဆောင်မှုများစွာ အသုံးပြုသော လက်မှတ်များအနက် တစ်ခုဖြစ်သည်။
 
-    > 💁 ဒီ certificate ကို အသုံးပြုဖို့အတွက် macOS သို့မဟုတ် Linux မှာ အောက်ပါ command ကို run လုပ်ပါ။ Windows အသုံးပြုနေပါက [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) ကို အသုံးပြုပြီး run လုပ်နိုင်ပါတယ်။
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > output မှာ DigiCert Global Root G2 certificate ကို ပြပါလိမ့်မယ်။
+    > ထွက်လာသောရလဒ်တွင် DigiCert Global Root G2 လက်မှတ်ကို ဖော်ပြမည်ဖြစ်သည်။
 
-1. `main.cpp` ကို ဖွင့်ပြီး အောက်ပါ include directive ကို ထည့်ပါ။
+1. ဖွင့်ပြီး `main.cpp` အောက်ပါ include directive ကို ထည့်ပါ။
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. include directive တွေ့အောက်မှာ `WifiClientSecure` instance တစ်ခုကို ကြေညာပါ။
+1. include directive များအောက်တွင် အောက်ပါတစ်ခုကို ကြေညာပါ `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    ဒီ class မှာ HTTPS မှတစ်ဆင့် web endpoint တွေနဲ့ ဆက်သွယ်ဖို့ code ပါဝင်ပါတယ်။
+    ဤ class တွင် HTTPS မှတစ်ဆင့် ဝဘ် endpoint များနှင့် ဆက်သွယ်ရန် ကုဒ်ပါဝင်သည်။
 
-1. `connectWiFi` method မှာ WiFiClientSecure ကို DigiCert Global Root G2 certificate ကို အသုံးပြုဖို့ set လုပ်ပါ။
+1. method တွင် WiFiClientSecure ကို DigiCert Global Root G2 လက်မှတ် အသုံးပြုရန် သတ်မှတ်ပါ။ `connectWiFi` နည်းလမ်းတွင်
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Task - ပုံတစ်ပုံကို အမျိုးအစားခွဲခြားပါ
+### လုပ်ဆောင်ရန် - ပုံတစ်ပုံကို အမျိုးအစားခွဲခြားပါ
 
-1. `platformio.ini` file ရဲ့ `lib_deps` list မှာ အောက်ပါ additional line ကို ထည့်ပါ။
+1. အောက်ပါတို့ကို နောက်ထပ်တစ်ကြောင်းအဖြစ် ထည့်ပါ `lib_deps` စာရင်းထဲသို့ `platformio.ini` ဖိုင်တွင်။
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    ဒီဟာ [ArduinoJson](https://arduinojson.org) ကို import လုပ်ပြီး REST API response ကို decode လုပ်ဖို့ အသုံးပြုမယ်။
+    ဤအရာက [ArduinoJson](https://arduinojson.org)ကို ထည့်သွင်းပေးသည်။ ၎င်းသည် Arduino JSON library ဖြစ်ပြီး REST API မှ JSON တုံ့ပြန်ချက်ကို ဖတ်ရှုရန် အသုံးပြုမည်ဖြစ်သည်။
 
-1. `config.h` မှာ Custom Vision ဝန်ဆောင်မှုရဲ့ prediction URL နဲ့ Key အတွက် constants တွေကို ထည့်ပါ။
+1. တွင် `config.h`Custom Vision ဝန်ဆောင်မှုမှ prediction URL နှင့် Key အတွက် constants များကို ထည့်ပါ။
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    `<PREDICTION_URL>` ကို Custom Vision ရဲ့ prediction URL နဲ့ အစားထိုးပါ။ `<PREDICTION_KEY>` ကို prediction key နဲ့ အစားထိုးပါ။
+    ကို အစားထိုးပါ `<PREDICTION_URL>` Custom Vision မှ prediction URL ဖြင့် အစားထိုးပါ။ အစားထိုးပါ `<PREDICTION_KEY>` prediction key ဖြင့်။
 
-1. `main.cpp` မှာ ArduinoJson library အတွက် include directive ကို ထည့်ပါ။
+1. တွင် `main.cpp`ArduinoJson library အတွက် include directive ကို ထည့်ပါ။
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. `main.cpp` မှာ `buttonPressed` function ရဲ့ အပေါ်မှာ အောက်ပါ function ကို ထည့်ပါ။
+1. အောက်ပါ function ကို ထည့်ပါ `main.cpp`အထက်တွင် `buttonPressed` function ကို။
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ HTTPS endpoint တွေနဲ့ အပြန်အလှန်ဆက်သွ�
     }
     ```
 
-    ဒီ code က `HTTPClient` ကို ကြေညာပြီး REST API တွေနဲ့ ဆက်သွယ်ဖို့ method တွေပါဝင်ပါတယ်။ client ကို Azure public key နဲ့ setup လုပ်ထားတဲ့ prediction URL ကို ချိတ်ဆက်ပေးပါတယ်။
+    ဤကုဒ်သည် အောက်ပါတစ်ခုကို ကြေညာခြင်းဖြင့် စတင်သည် `HTTPClient` - ၎င်းသည် REST API များနှင့် အပြန်အလှန်လုပ်ဆောင်ရန် method များပါဝင်သော class ဖြစ်သည်။ ထို့နောက် Azure အများသုံးသော့ဖြင့် စနစ်ထည့်သွင်းထားသော `WiFiClientSecure` instance ကို အသုံးပြုပြီး client ကို prediction URL နှင့် ချိတ်ဆက်ပေးသည်။
 
-    ချိတ်ဆက်ပြီးရင် headers တွေကို ပို့ပါတယ် - REST API ကို request လုပ်မယ့်အကြောင်းအရာကို ဖော်ပြတဲ့ header တွေပါ။ `Content-Type` header က raw binary data ပို့မယ်ဆိုတာကို ဖော်ပြပြီး `Prediction-Key` header က Custom Vision prediction key ကို ပို့ပါတယ်။
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    နောက်ဆုံးမှာ HTTP client ကို POST request တစ်ခုလုပ်ပြီး byte array တစ်ခုကို upload လုပ်ပါတယ်။ ဒီ byte array မှာ ကင်မရာက ရိုက်ယူထားတဲ့ JPEG ပုံပါဝင်မှာဖြစ်ပါတယ်။
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST request တွေက data ပို့ပြီး response ရယူဖို့အတွက် ဖြစ်ပါတယ်။ GET request တွေက data ရယူဖို့အတွက် ဖြစ်ပါတယ်။ သင့် web browser က web page တွေ load လုပ်ဖို့ GET request ကို အသုံးပြုပါတယ်။
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST request က response status code ကို ပြန်ပေးပါတယ်။ 200 ဆိုတာ **OK** - POST request အောင်မြင်ခဲ့တယ်ဆိုတာကို ဆိုလိုပါတယ်။
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 response status code တွေကို [Wikipedia ရဲ့ List of HTTP status codes page](https://wikipedia.org/wiki/List_of_HTTP_status_codes) မှာ ကြည့်ရှုနိုင်ပါတယ်။
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    200 ကို ပြန်ပေးရင် REST API ရဲ့ prediction ရလဒ်ကို JSON document အနေနဲ့ HTTP client မှာ ဖတ်ယူနိုင်ပါတယ်။ JSON format က အောက်ပါအတိုင်းဖြစ်ပါတယ်။
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ HTTPS endpoint တွေနဲ့ အပြန်အလှန်ဆက်သွ�
     }
     ```
 
-    အရေးကြီးတဲ့အပိုင်းက `predictions` array ဖြစ်ပါတယ်။ ဒီမှာ tag တစ်ခုစီအတွက် tag name နဲ့ probability ပါဝင်ပါတယ်။ probability တွေက 0-1 အတွင်း floating point number တွေဖြစ်ပြီး 0 က 0% chance, 1 က 100% chance ကို ဆိုလိုပါတယ်။
+    ဤနေရာတွင် အရေးကြီးသည့်အပိုင်းမှာ `predictions` array ဖြစ်သည်။ ၎င်းတွင် ခန့်မှန်းရလဒ်များပါဝင်ပြီး tag တစ်ခုစီအတွက် tag အမည်နှင့် ဖြစ်နိုင်ခြေတန်ဖိုး ပါဝင်သော entry တစ်ခုစီ ရှိသည်။ ပြန်ပေးသော ဖြစ်နိုင်ခြေတန်ဖိုးများသည် 0 မှ 1 အထိရှိသော floating point ကိန်းဂဏန်းများဖြစ်သည်။ 0 သည် ထို tag နှင့် ကိုက်ညီနိုင်ခြေ 0% ရှိခြင်းဖြစ်ပြီး 1 သည် 100% ရှိခြင်းဖြစ်သည်။
 
-    > 💁 ပုံခွဲခြားစက်တွေက အသုံးပြုထားတဲ့ tag အားလုံးအတွက် percentage တွေကို ပြန်ပေးပါမယ်။ tag တစ်ခုစီမှာ ပုံဟာ tag နဲ့ ကိုက်ညီနိုင်တဲ့ probability ပါဝင်ပါတယ်။
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    ဒီ JSON ကို decode လုပ်ပြီး tag တစ်ခုစီရဲ့ probability တွေကို serial monitor မှာ ပို့ပါတယ်။
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. `buttonPressed` function မှာ SD card ကို save လုပ်တဲ့ code ကို `classifyImage` ကို ခေါ်ယူဖို့ အစားထိုးပါ၊ ဒါမှမဟုတ် ပုံကို ရေးပြီး buffer ကို delete လုပ်မယ့်အခါ **မတိုင်မီ** ထည့်ပါ။
+1. ရှိ `buttonPressed` function တွင် SD card သို့ သိမ်းဆည်းသည့်ကုဒ်ကို အောက်ပါခေါ်ဆိုမှုဖြင့် အစားထိုးပါ `classifyImage`သို့မဟုတ် ပုံကို ရေးသားပြီးနောက် ထည့်ပါ၊ သို့သော် **မတိုင်မီ** buffer ကို ဖျက်ပစ်ပါ။
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 SD card ကို save လုပ်တဲ့ code ကို အစားထိုးလိုက်ရင် `setupSDCard` နဲ့ `saveToSDCard` function တွေကို ဖယ်ရှားပြီး code ကို သန့်စင်နိုင်ပါတယ်။
+    > 💁 SD card သို့ သိမ်းဆည်းသည့်ကုဒ်ကို အစားထိုးပါက အောက်ပါတို့ကို ဖယ်ရှားပြီး ကုဒ်ကို ရှင်းလင်းနိုင်သည် `setupSDCard` နှင့် `saveToSDCard` function များ။
 
-1. သင့် code ကို upload လုပ်ပြီး run လုပ်ပါ။ ကင်မရာကို သစ်သီးတစ်ခုဆီကို ဦးတည်ပြီး C button ကို နှိပ်ပါ။ serial monitor မှာ output ကို ကြည့်နိုင်ပါမယ်။
+1. သင့်ကုဒ်ကို အပ်လုဒ်လုပ်ပြီး အလုပ်လုပ်စေပါ။ ကင်မရာကို သစ်သီးအချို့ဘက်သို့ ဦးတည်ပြီး C ခလုတ်ကို နှိပ်ပါ။ serial monitor တွင် ရလဒ်ကို မြင်ရမည်ဖြစ်သည်။
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ HTTPS endpoint တွေနဲ့ အပြန်အလှန်ဆက်သွ�
     unripe: 43.16%
     ```
 
-    ရိုက်ယူထားတဲ့ပုံနဲ့ prediction value တွေကို Custom Vision ရဲ့ **Predictions** tab မှာ ကြည့်နိုင်ပါမယ်။
+    ရိုက်ကူးထားသောပုံနှင့် ဤတန်ဖိုးများကို Custom Vision ရှိ **Predictions** တဘ်တွင် မြင်နိုင်မည်ဖြစ်သည်။
 
-    ![Custom Vision မှာ prediction ပြထားတဲ့ သစ်သီးပုံ](../../../../../translated_images/my/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/my/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 ဒီ code ကို [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) folder မှာ ရှာနိုင်ပါတယ်။
+> ဤကုဒ်ကို အောက်ပါဖိုင်တွဲတွင် ရှာတွေ့နိုင်သည် [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) ဖိုင်တွဲ။
 
-😀 သင့်ရဲ့ သစ်သီးအရည်အသွေးခွဲခြားစက်က အောင်မြင်ခဲ့ပါတယ်!
+😀 သင့်သစ်သီးအရည်အသွေး အမျိုးအစားခွဲခြားသည့် ပရိုဂရမ် အောင်မြင်သွားပါပြီ!
 
 ---
 
-**ဝက်ဘ်ဆိုက်မှတ်ချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက်ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်ကြောင်း သတိပြုပါ။ မူလဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတည်သော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုမှားများ သို့မဟုတ် အဓိပ္ပါယ်မှားများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

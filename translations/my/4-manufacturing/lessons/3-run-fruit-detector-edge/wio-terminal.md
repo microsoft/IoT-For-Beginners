@@ -1,42 +1,42 @@
-# IoT Edge အခြေခံ Image Classifier - Wio Terminal ကို အသုံးပြု၍ ပုံတစ်ပုံကို ခွဲခြားခြင်း
+# IoT Edge အခြေခံ ရုပ်ပုံခွဲခြားစက်ကို အသုံးပြု၍ ရုပ်ပုံတစ်ပုံကို အမျိုးအစားခွဲခြားခြင်း - Wio Terminal
 
-ဒီသင်ခန်းစာအပိုင်းမှာ၊ သင်သည် IoT Edge စက်ပစ္စည်းပေါ်တွင် လည်ပတ်နေသော Image Classifier ကို အသုံးပြုမည်ဖြစ်သည်။
+ဤသင်ခန်းစာ၏ ဤအပိုင်းတွင် IoT Edge စက်ပေါ်တွင် လုပ်ဆောင်နေသော Image Classifier ကို အသုံးပြုပါမည်။
 
-## IoT Edge Classifier ကို အသုံးပြုပါ
+## IoT Edge ခွဲခြားစက်ကို အသုံးပြုခြင်း
 
-IoT စက်ပစ္စည်းကို IoT Edge Image Classifier ကို အသုံးပြုရန် ပြောင်းလဲနိုင်သည်။ Image Classifier အတွက် URL သည် `http://<IP address or name>/image` ဖြစ်ပြီး `<IP address or name>` ကို IoT Edge လည်ပတ်နေသော ကွန်ပျူတာ၏ IP လိပ်စာ သို့မဟုတ် host name ဖြင့် အစားထိုးပါ။
+IoT စက်ကို IoT Edge ရုပ်ပုံခွဲခြားစက်ကို အသုံးပြုရန် ပြန်လည်သတ်မှတ်နိုင်သည်။ Image Classifier အတွက် URL သည် `http://<IP address or name>/image`ကို အစားထိုး၍ `<IP address or name>` IoT Edge လုပ်ဆောင်နေသော ကွန်ပျူတာ၏ IP လိပ်စာ သို့မဟုတ် host name ကို ထည့်ပါ။
 
-### အလုပ် - IoT Edge Classifier ကို အသုံးပြုပါ
+### လုပ်ငန်းတာဝန် - IoT Edge ခွဲခြားစက်ကို အသုံးပြုခြင်း
 
-1. `fruit-quality-detector` app project ကို ဖွင့်ထားမရှိသေးပါက ဖွင့်ပါ။
+1. ဖွင့်ပါ `fruit-quality-detector` မဖွင့်ရသေးပါက app project ကို။
 
-1. Image Classifier သည် HTTP ကို အသုံးပြုသော REST API အနေဖြင့် လည်ပတ်နေပြီး HTTPS မဟုတ်ပါ။ ထို့ကြောင့် WiFi client သည် HTTP calls တွင်သာ အလုပ်လုပ်နိုင်ရမည်ဖြစ်သည်။ အဆိုပါ client အတွက် certificate မလိုအပ်ပါ။ `config.h` ဖိုင်မှ `CERTIFICATE` ကို ဖျက်ပါ။
+1. ရုပ်ပုံခွဲခြားစက်သည် HTTPS မဟုတ်ဘဲ HTTP ကို အသုံးပြုသော REST API အဖြစ် လုပ်ဆောင်နေသဖြင့်၊ ခေါ်ဆိုမှုတွင် HTTP ခေါ်ဆိုမှုများကိုသာ ပံ့ပိုးသော WiFi client ကို အသုံးပြုရန် လိုအပ်သည်။ ထို့ကြောင့် လက်မှတ် မလိုအပ်ပါ။ `CERTIFICATE` မှ ဖျက်ပါ `config.h` ဖိုင်။
 
-1. `config.h` ဖိုင်ရှိ prediction URL ကို အသစ်သော URL သို့ ပြောင်းလဲရန် လိုအပ်ပါသည်။ `PREDICTION_KEY` ကိုလည်း ဖျက်ပစ်နိုင်သည်၊ အဲဒါမလိုအပ်ပါ။
+1. ရှိသော ခန့်မှန်းချက် URL ကို `config.h` ဖိုင်တွင် URL အသစ်သို့ ပြောင်းရန် လိုအပ်သည်။ ထို့အပြင် မလိုအပ်သောကြောင့် `PREDICTION_KEY` ကိုလည်း ဖျက်နိုင်သည်။
 
     ```cpp
     const char *PREDICTION_URL = "<URL>";
     ```
 
-    `<URL>` ကို သင့် classifier အတွက် URL ဖြင့် အစားထိုးပါ။
+    အစားထိုးပါ `<URL>` သင့်ခွဲခြားစက်၏ URL ဖြင့်။
 
-1. `main.cpp` တွင် WiFi Client Secure အတွက် include directive ကို standard HTTP version ကို import ပြောင်းပါ:
+1. တွင် `main.cpp`WiFi Client Secure အတွက် include ညွှန်ကြားချက်ကို ပြောင်းလဲပြီး ပုံမှန် HTTP ဗားရှင်းကို ထည့်သွင်းပါ-
 
     ```cpp
     #include <WiFiClient.h>
     ```
 
-1. `WiFiClient` ကို standard HTTP version အဖြစ် ပြောင်းလဲကြေညာပါ:
+1. ၏ ကြေညာချက်ကို ပြောင်းလဲပါ `WiFiClient` HTTP ဗားရှင်း ဖြစ်စေရန်-
 
     ```cpp
     WiFiClient client;
     ```
 
-1. WiFi client တွင် certificate ကို သတ်မှတ်ထားသော line ကို ရွေးပါ။ `connectWiFi` function မှ `client.setCACert(CERTIFICATE);` line ကို ဖျက်ပါ။
+1. WiFi client တွင် လက်မှတ်ကို သတ်မှတ်ပေးထားသော စာကြောင်းကို ရွေးပါ။ အောက်ပါစာကြောင်းကို ဖယ်ရှားပါ `client.setCACert(CERTIFICATE);` မှ `connectWiFi` လုပ်ဆောင်ချက်။
 
-1. `classifyImage` function တွင် header ထဲတွင် prediction key ကို သတ်မှတ်ထားသော `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` line ကို ဖျက်ပါ။
+1. ရှိ `classifyImage` လုပ်ဆောင်ချက်တွင်၊ အောက်ပါ `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` ခေါင်းစီးတွင် ခန့်မှန်းချက်ကီးကို သတ်မှတ်ပေးထားသော စာကြောင်းကို ဖယ်ရှားပါ။
 
-1. သင့် code ကို upload လုပ်ပြီး run လုပ်ပါ။ ကင်မရာကို သစ်သီးတစ်ခုခုဆီသို့ ဦးတည်ပြီး C ခလုတ်ကို နှိပ်ပါ။ Serial monitor တွင် output ကို မြင်ရပါမည်:
+1. သင့်ကုဒ်ကို အပ်လုဒ်လုပ်ပြီး လုပ်ဆောင်ပါ။ ကင်မရာကို သစ်သီးအချို့ဘက်သို့ ချိန်ပြီး C ခလုတ်ကို နှိပ်ပါ။ Serial Monitor တွင် ရလဒ်ကို မြင်ရပါမည်-
 
     ```output
     Connecting to WiFi..
@@ -47,11 +47,13 @@ IoT စက်ပစ္စည်းကို IoT Edge Image Classifier ကို 
     unripe: 43.16%
     ```
 
-> 💁 ဒီ code ကို [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) folder တွင် ရှာနိုင်ပါသည်။
+> 💁 ဤကုဒ်ကို [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) ဖိုလ်ဒါတွင် ရှာတွေ့နိုင်သည်။
 
-😀 သင့် fruit quality classifier program အောင်မြင်ခဲ့ပါပြီ!
+😀 သင့်သစ်သီးအရည်အသွေး ခွဲခြားသည့်ပရိုဂရမ် အောင်မြင်ပါပြီ!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းစာရွက်စာတမ်းကို ၎င်း၏ မူရင်းဘာသာစကားဖြင့် အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် ရှုလေ့လာသင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှုကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားယူမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

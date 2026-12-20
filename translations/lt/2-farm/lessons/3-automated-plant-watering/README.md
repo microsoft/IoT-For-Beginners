@@ -1,221 +1,223 @@
 # Automatinis augalų laistymas
 
-![Pamokos apžvalga sketchnote formatu](../../../../../translated_images/lt/lesson-7.30b5f577d3cb8e03.webp)
+![Šios pamokos vizualinių užrašų apžvalga](../../../../../translated_images/lt/lesson-7.30b5f577d3cb8e03.webp)
 
-> Sketchnote sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Vizualinius užrašus sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite vaizdą, kad pamatytumėte didesnę versiją.
 
-Ši pamoka buvo dėstoma kaip dalis [IoT pradedantiesiems 2 projekto - Skaitmeninė žemdirbystė serijos](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) iš [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Ši pamoka buvo vedama kaip dalis [„IoT pradedantiesiems“ projekto 2 „Skaitmeninis žemės ūkis“ serijos](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) „ [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![IoT pagrįstas automatinis augalų laistymas](https://img.youtube.com/vi/g9FfZwv9R58/0.jpg)](https://youtu.be/g9FfZwv9R58)
+[![Automatinis augalų laistymas naudojant IoT](https://img.youtube.com/vi/g9FfZwv9R58/0.jpg)](https://youtu.be/g9FfZwv9R58)
 
-## Klausimynas prieš paskaitą
+## Pasirengimo pamokai viktorina
 
-[Klausimynas prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/13)
+[Pasirengimo pamokai viktorina](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/13)
 
 ## Įvadas
 
-Praeitoje pamokoje išmokote stebėti dirvožemio drėgmę. Šioje pamokoje sužinosite, kaip sukurti pagrindinius automatizuotos laistymo sistemos komponentus, kurie reaguoja į dirvožemio drėgmę. Taip pat sužinosite apie laiko aspektą – kaip jutikliams gali prireikti laiko reaguoti į pokyčius, o aktuatoriams – pakeisti jutiklių matuojamas savybes.
+Praeitoje pamokoje išmokote stebėti dirvožemio drėgmę. Šioje pamokoje sužinosite, kaip sukurti pagrindinius automatinės laistymo sistemos komponentus, kurie reaguoja į dirvožemio drėgmę. Taip pat aptarsite laiko aspektus – kaip jutikliai gali užtrukti, kol sureaguos į pokyčius, o vykdikliams gali prireikti laiko pakeisti jutiklių matuojamas savybes.
 
 Šioje pamokoje aptarsime:
 
-* [Kaip valdyti didelės galios įrenginius iš mažos galios IoT įrenginio](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Kaip valdyti relę](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Kaip valdyti augalą per MQTT](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Jutiklių ir aktuatorių laiko aspektai](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Kaip pridėti laiko aspektą augalų valdymo serveriui](../../../../../2-farm/lessons/3-automated-plant-watering)
+* [Valdyti didelės galios įrenginius mažos galios IoT įrenginiu](#control-high-power-devices-from-a-low-power-iot-device)
+* [Valdyti relę](#control-a-relay)
+* [Valdyti augalą per MQTT](#control-a-relay)
+* [Jutiklių ir vykdiklių veikimo laikas](#sensor-and-actuator-timing)
+* [Pridėti laiko valdymą prie augalų valdymo serverio](#add-timing-to-your-plant-control-server)
 
-## Kaip valdyti didelės galios įrenginius iš mažos galios IoT įrenginio
+## Valdyti didelės galios įrenginius mažos galios IoT įrenginiu
 
-IoT įrenginiai naudoja mažą įtampą. Nors to pakanka jutikliams ir mažos galios aktuatoriams, tokiems kaip LED, tai yra per mažai didesniems įrenginiams, pavyzdžiui, vandens siurbliui, naudojamam drėkinimui. Net mažiems siurbliams, kuriuos galėtumėte naudoti kambariniams augalams, reikia per daug srovės IoT kūrimo rinkiniui, ir tai galėtų sugadinti plokštę.
+IoT įrenginiai naudoja žemą įtampą. Jos pakanka jutikliams ir mažos galios vykdikliams, pavyzdžiui, LED, tačiau jos nepakanka didesnei įrangai, tokiai kaip drėkinimui naudojamas vandens siurblys, valdyti. Net maži kambarinėms gėlėms skirti siurbliai naudoja per daug srovės IoT kūrimo rinkiniui ir sudegintų plokštę.
 
-> 🎓 Srovė, matuojama amperais (A), yra elektros kiekis, judantis per grandinę. Įtampa suteikia postūmį, o srovė nurodo, kiek yra stumiama. Daugiau apie srovę galite perskaityti [elektros srovės puslapyje Vikipedijoje](https://wikipedia.org/wiki/Electric_current).
+> 🎓 Srovė, matuojama amperais (A), yra elektros kiekis, tekantis grandine. Įtampa suteikia stūmą, o srovė nusako, kiek elektros stumiama. Daugiau apie srovę galite paskaityti [Vikipedijos elektros srovės puslapyje](https://wikipedia.org/wiki/Electric_current).
 
-Sprendimas yra prijungti siurblį prie išorinio maitinimo šaltinio ir naudoti aktuatorių, kad įjungtumėte siurblį, panašiai kaip įjungtumėte šviesą. Jūsų pirštui reikia labai mažai energijos (kūno energijos forma), kad perjungtumėte jungiklį, ir tai sujungia šviesą su elektros tinklu, veikiančiu 110V/240V.
+Sprendimas – prijungti siurblį prie išorinio maitinimo šaltinio ir naudoti vykdiklį siurbliui įjungti, panašiai kaip įjungtumėte šviesą. Tam reikia labai mažai energijos (jūsų kūne esančios energijos pavidalu) kad pirštu perjungtumėte jungiklį, ir taip šviesa prijungiama prie 110 V elektros tinklo/240 V.
 
-![Šviesos jungiklis įjungia šviesą](../../../../../translated_images/lt/light-switch.760317ad6ab8bd6d.webp)
+![Šviesos jungiklis įjungia šviestuvą](../../../../../translated_images/lt/light-switch.760317ad6ab8bd6d.webp)
 
-> 🎓 [Elektros tinklas](https://wikipedia.org/wiki/Mains_electricity) reiškia elektrą, tiekiamą namams ir verslui per nacionalinę infrastruktūrą daugelyje pasaulio vietų.
+> 🎓 [Elektros tinklo elektra](https://wikipedia.org/wiki/Mains_electricity) reiškia elektros energiją, tiekiamą namams ir įmonėms per nacionalinę infrastruktūrą daugelyje pasaulio vietų.
 
-✅ IoT įrenginiai paprastai gali tiekti 3.3V arba 5V, mažiau nei 1 amperą (1A) srovės. Palyginkite tai su elektros tinklu, kuris dažniausiai yra 230V (120V Šiaurės Amerikoje ir 100V Japonijoje) ir gali tiekti energiją įrenginiams, kuriems reikia 30A.
+✅ IoT įrenginiai paprastai gali tiekti 3,3 V arba 5 V, kai srovė nesiekia 1 A (1 A) srovės. Palyginkite tai su elektros tinklo įtampa, kuri dažniausiai yra 230 V (120 V Šiaurės Amerikoje ir 100 V Japonijoje), ir gali tiekti energiją įrenginiams, kurių srovė siekia 30 A.
 
-Yra keletas aktuatorių, kurie gali tai padaryti, įskaitant mechaninius įrenginius, kuriuos galite pritvirtinti prie esamų jungiklių, imituojančių piršto veiksmą. Populiariausias yra relė.
+Tai gali atlikti įvairūs vykdikliai, įskaitant mechaninius įtaisus, kuriuos galima pritvirtinti prie esamų jungiklių ir kurie juos įjungia taip, tarsi tai darytų pirštas. Populiariausias iš jų – relė.
 
 ### Relės
 
-Relė yra elektromagnetinis jungiklis, kuris elektrinį signalą paverčia mechaniniu judesiu, įjungiančiu jungiklį. Relės šerdis yra elektromagnetas.
+Relė yra elektromechaninis jungiklis, kuris elektros signalą paverčia mechaniniu judesiu, įjungiančiu jungiklį. Relės pagrindas yra elektromagnetas.
 
-> 🎓 [Elektromagnetai](https://wikipedia.org/wiki/Electromagnet) yra magnetai, kurie sukuriami leidžiant elektrą per vielos ritę. Kai elektra įjungiama, ritė tampa magnetinė. Kai elektra išjungiama, ritė praranda magnetizmą.
+> 🎓 [Elektromagnetai](https://wikipedia.org/wiki/Electromagnet) yra magnetai, sukuriami leidžiant elektros srovę per vielos ritę. Įjungus srovę, ritė įsimagnetina. Išjungus srovę, ritė praranda magnetines savybes.
 
-![Kai įjungta, elektromagnetas sukuria magnetinį lauką, įjungdamas jungiklį išvesties grandinei](../../../../../translated_images/lt/relay-on.4db16a0fd6b66926.webp)
+![Įjungtas elektromagnetas sukuria magnetinį lauką ir įjungia išvesties grandinės jungiklį](../../../../../translated_images/lt/relay-on.4db16a0fd6b66926.webp)
 
-Relėje valdymo grandinė maitina elektromagnetą. Kai elektromagnetas įjungtas, jis traukia svirtį, kuri perkelia jungiklį, uždarydama kontaktus ir užbaigdama išvesties grandinę.
+Relėje valdymo grandinė maitina elektromagnetą. Kai elektromagnetas įjungtas, jis pritraukia svirtelę, kuri perjungia jungiklį, uždaro kontaktų porą ir uždaro išvesties grandinę.
 
-![Kai išjungta, elektromagnetas nesukuria magnetinio lauko, išjungdamas jungiklį išvesties grandinei](../../../../../translated_images/lt/relay-off.c34a178a2960fecd.webp)
+![Išjungtas elektromagnetas nesukuria magnetinio lauko, todėl išjungiamas išvesties grandinės jungiklis](../../../../../translated_images/lt/relay-off.c34a178a2960fecd.webp)
 
-Kai valdymo grandinė išjungta, elektromagnetas išsijungia, atleidžia svirtį ir atidaro kontaktus, išjungdamas išvesties grandinę. Relės yra skaitmeniniai aktuatoriai – aukštas signalas į relę ją įjungia, žemas signalas ją išjungia.
+Kai valdymo grandinė išjungiama, elektromagnetas išsijungia, atleidžia svirtelę ir atveria kontaktus, taip išjungdamas išvesties grandinę. Relės yra skaitmeniniai vykdikliai: aukštas signalas relę įjungia, o žemas – išjungia.
 
-Išvesties grandinė gali būti naudojama papildomai įrangai maitinti, pavyzdžiui, drėkinimo sistemai. IoT įrenginys gali įjungti relę, užbaigdamas išvesties grandinę, kuri maitina drėkinimo sistemą, ir augalai bus laistomi. IoT įrenginys gali tada išjungti relę, nutraukdamas energiją drėkinimo sistemai, išjungdamas vandenį.
+Išvesties grandinė gali būti naudojama papildomai įrangai, pavyzdžiui, drėkinimo sistemai, maitinti. IoT įrenginys gali įjungti relę ir uždaryti išvesties grandinę, kuri maitina drėkinimo sistemą, todėl augalai palaistomi. Tada IoT įrenginys gali išjungti relę, nutraukti drėkinimo sistemos maitinimą ir sustabdyti vandens tiekimą.
 
-![Relė įjungia siurblį, kuris laisto augalą](../../../../../images/strawberry-pump.gif)
+![Relė įsijungia, įjungia siurblį ir tiekia vandenį augalui](../../../../../images/strawberry-pump.gif)
 
-Vaizdo įraše aukščiau relė įjungiama. Relės LED užsidega, kad parodytų, jog ji įjungta (kai kurios relės plokštės turi LED, rodančius, ar relė įjungta, ar išjungta), ir energija siunčiama į siurblį, kuris įsijungia ir pumpuoja vandenį į augalą.
+Aukščiau esančiame vaizdo įraše relė įjungiama. Relės LED indikatorius užsidega ir parodo, kad ji įjungta (kai kuriose relių plokštėse yra LED indikatoriai, rodantys, ar relė įjungta, ar išjungta), o siurbliui tiekiama energija, todėl jis įsijungia ir pumpuoja vandenį į augalą.
 
-> 💁 Relės taip pat gali būti naudojamos perjungti tarp dviejų išvesties grandinių, o ne įjungti arba išjungti vieną. Kai svirtis juda, ji perkelia jungiklį nuo vienos išvesties grandinės užbaigimo prie kitos, paprastai dalijantis bendru maitinimo arba bendru žemės jungimu.
+> 💁 Relės taip pat gali būti naudojamos perjungti tarp dviejų išvesties grandinių, užuot vieną grandinę įjungus ir išjungus. Svirtelei judant, jungiklis perjungiamas iš vienos uždaromos išvesties grandinės į kitą, paprastai naudojančią bendrą maitinimo arba įžeminimo jungtį.
 
-✅ Atlikite tyrimą: Yra keli relės tipai, turintys skirtumų, pavyzdžiui, ar valdymo grandinė įjungia ar išjungia relę, kai tiekiama energija, arba kelių išvesties grandinių. Sužinokite apie šiuos skirtingus tipus.
+✅ Pasidomėkite: yra kelių tipų relės, kurios skiriasi, pavyzdžiui, tuo, ar prijungus maitinimą valdymo grandinė relę įjungia, ar išjungia, taip pat išvesties grandinių skaičiumi. Išsiaiškinkite, kokie yra šie tipai.
 
-Kai svirtis juda, paprastai galite girdėti, kaip ji kontaktuoja su elektromagnetu, skleidžiant aiškų spragtelėjimo garsą.
+Svirtelei judant, paprastai girdimas aiškus spragtelėjimas, kai ji prisiliečia prie elektromagneto.
 
-> 💁 Relė gali būti sujungta taip, kad jungimas iš tikrųjų nutrauktų energiją relėje, išjungdamas ją, o tai tada siunčia energiją atgal į relę, vėl ją įjungdama, ir taip toliau. Tai reiškia, kad relė spragtelės labai greitai, skleidžiant dūzgimo garsą. Taip veikė kai kurie pirmieji elektriniai durų skambučiai.
+> 💁 Relę galima sujungti taip, kad užmezgus jungtį būtų nutrauktas relės maitinimas ir ji išsijungtų; tada maitinimas vėl įjungia relę, ir taip toliau. Dėl to relė spragsi nepaprastai greitai ir skleidžia zvimbimą. Taip veikė kai kurie pirmieji elektrinių durų skambučių garsiniai signalai.
 
-### Relės galia
+### Relės maitinimas
 
-Elektromagnetui nereikia daug energijos, kad aktyvuotų ir trauktų svirtį, jis gali būti valdomas naudojant 3.3V arba 5V iš IoT kūrimo rinkinio. Išvesties grandinė gali perduoti daug daugiau energijos, priklausomai nuo relės, įskaitant elektros tinklo įtampą ar net didesnės galios lygius pramoniniam naudojimui. Tokiu būdu IoT kūrimo rinkinys gali valdyti drėkinimo sistemą – nuo mažo siurblio vienam augalui iki didžiulės pramoninės sistemos visam komerciniam ūkiui.
+Elektromagnetui įjungti ir svirtelei pritraukti nereikia daug energijos; jį galima valdyti naudojant 3,3 V arba 5 V išvestį iš IoT kūrimo rinkinio. Išvesties grandinė gali perduoti gerokai daugiau galios, priklausomai nuo relės, įskaitant tinklo įtampą ar net didesnę galią pramonėje. Taip IoT kūrimo rinkinys gali valdyti drėkinimo sistemą – nuo mažo vieno augalo siurblio iki milžiniškos sistemos visam komerciniam ūkiui.
 
 ![Grove relė su pažymėtomis valdymo grandine, išvesties grandine ir rele](../../../../../translated_images/lt/grove-relay-labelled.293e068f5c3c2a19.webp)
 
-Paveikslėlyje aukščiau parodyta Grove relė. Valdymo grandinė jungiasi prie IoT įrenginio ir įjungia arba išjungia relę naudojant 3.3V arba 5V. Išvesties grandinė turi du terminalus, bet kuris iš jų gali būti maitinimas arba žemė. Išvesties grandinė gali valdyti iki 250V ir 10A, pakankamai įvairiems elektros tinklo įrenginiams. Galite gauti relės, kurios gali valdyti dar didesnės galios lygius.
+Aukščiau esančiame paveikslėlyje parodyta Grove relė. Valdymo grandinė jungiama prie IoT įrenginio ir įjungia arba išjungia relę naudodama 3,3 V arba 5 V. Išvesties grandinėje yra du gnybtai; bet kuris iš jų gali būti maitinimo arba įžeminimo gnybtas. Išvesties grandinė gali atlaikyti iki 250 V ir 10 A – to pakanka įvairiems iš elektros tinklo maitinamiems įrenginiams. Galima įsigyti relių, galinčių atlaikyti dar didesnę galią.
 
-![Siurblys prijungtas per relę](../../../../../translated_images/lt/pump-wired-to-relay.66c5cfc0d8918990.webp)
+![Siurblys, prijungtas per relę](../../../../../translated_images/lt/pump-wired-to-relay.66c5cfc0d8918990.webp)
 
-Paveikslėlyje aukščiau energija tiekiama siurbliui per relę. Raudonas laidas jungia +5V terminalą USB maitinimo šaltinio su vienu išvesties grandinės terminalu relėje, o kitas raudonas laidas jungia kitą išvesties grandinės terminalą su siurbliu. Juodas laidas jungia siurblį su USB maitinimo šaltinio žeme. Kai relė įjungiama, ji užbaigia grandinę, siunčia 5V į siurblį, įjungia siurblį.
+Aukščiau esančiame paveikslėlyje siurblys maitinamas per relę. Raudonas laidas jungia USB maitinimo šaltinio +5 V gnybtą su vienu relės išvesties grandinės gnybtu, o kitas raudonas laidas jungia kitą išvesties grandinės gnybtą su siurbliu. Juodas laidas jungia siurblį su USB maitinimo šaltinio įžeminimu. Kai relė įsijungia, ji uždaro grandinę ir tiekia siurbliui 5 V įtampą, todėl siurblys pradeda veikti.
 
-## Kaip valdyti relę
+## Valdyti relę
 
 Relę galite valdyti iš savo IoT kūrimo rinkinio.
 
-### Užduotis - valdyti relę
+### Užduotis – valdyti relę
 
-Atlikite atitinkamą vadovą, kad valdytumėte relę naudodami savo IoT įrenginį:
+Atlikite atitinkamą vadovą ir išmokite valdyti relę naudodami IoT įrenginį:
 
-* [Arduino - Wio Terminal](wio-terminal-relay.md)
-* [Vieno plokštės kompiuteris - Raspberry Pi](pi-relay.md)
-* [Vieno plokštės kompiuteris - Virtualus įrenginys](virtual-device-relay.md)
+* [Arduino – Wio Terminal](wio-terminal-relay.md)
+* [Vienplokštis kompiuteris – Raspberry Pi](pi-relay.md)
+* [Vienplokštis kompiuteris – virtualus įrenginys](virtual-device-relay.md)
 
-## Kaip valdyti augalą per MQTT
+## Valdyti augalą per MQTT
 
-Iki šiol jūsų relė buvo valdoma tiesiogiai IoT įrenginiu, remiantis vienu dirvožemio drėgmės matavimu. Komercinėje drėkinimo sistemoje valdymo logika bus centralizuota, leidžianti priimti sprendimus dėl laistymo naudojant duomenis iš kelių jutiklių ir leidžianti bet kokius nustatymus pakeisti vienoje vietoje. Norėdami tai imituoti, galite valdyti relę per MQTT.
+Iki šiol relę tiesiogiai valdė IoT įrenginys, remdamasis vienu dirvožemio drėgmės matavimu. Komercinėje drėkinimo sistemoje valdymo logika būtų centralizuota, kad galėtų priimti laistymo sprendimus pagal kelių jutiklių duomenis ir visus nustatymus keisti vienoje vietoje. Norėdami tai imituoti, galite valdyti relę per MQTT.
 
-### Užduotis - valdyti relę per MQTT
+### Užduotis – valdyti relę per MQTT
 
-1. Pridėkite atitinkamas MQTT bibliotekas/pip paketus ir kodą į savo `soil-moisture-sensor` projektą, kad prisijungtumėte prie MQTT. Pavadinkite kliento ID kaip `soilmoisturesensor_client`, pridėdami savo ID priešdėlį.
+1. Įtraukite reikiamas MQTT bibliotekas/pip paketus ir kodą į savo `soil-moisture-sensor` projektą, kad prisijungtumėte prie MQTT. Kliento ID nurodykite kaip `soilmoisturesensor_client` , prieš jį įrašydami savo ID.
 
-    > ⚠️ Galite pasinaudoti [instrukcijomis, kaip prisijungti prie MQTT 1 projekte, 4 pamokoje, jei reikia](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
+    > ⚠️ Jei reikia, galite peržiūrėti [instrukcijas, kaip prisijungti prie MQTT 1 projekto 4 pamokoje](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
 
-1. Pridėkite atitinkamą įrenginio kodą, kad siųstumėte telemetriją su dirvožemio drėgmės nustatymais. Telemetrijos pranešime pavadinkite savybę `soil_moisture`.
+1. Įtraukite reikiamą įrenginio kodą, kad būtų siunčiama telemetrija su dirvožemio drėgmės reikšmėmis. Telemetrijos pranešimo ypatybę pavadinkite `soil_moisture`.
 
-    > ⚠️ Galite pasinaudoti [instrukcijomis, kaip siųsti telemetriją į MQTT 1 projekte, 4 pamokoje, jei reikia](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
+    > ⚠️ Jei reikia, galite peržiūrėti [instrukcijas, kaip siųsti telemetriją į MQTT 1 projekto 4 pamokoje](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
 
-1. Sukurkite vietinio serverio kodą, kuris prenumeruotų telemetriją ir siųstų komandą valdyti relę aplanke, pavadintame `soil-moisture-sensor-server`. Pavadinkite savybę komandos pranešime `relay_on`, o kliento ID kaip `soilmoisturesensor_server`, pridėdami savo ID priešdėlį. Išlaikykite tą pačią struktūrą kaip serverio kodas, kurį rašėte 1 projekte, 4 pamokoje, nes vėliau šioje pamokoje pridėsite prie šio kodo.
+1. Sukurkite vietinio serverio kodą, kuris užsiprenumeruotų telemetriją ir siųstų komandą relei valdyti, aplanke, pavadintame `soil-moisture-sensor-server`. Komandos pranešimo ypatybę pavadinkite `relay_on`, o kliento ID nustatykite kaip `soilmoisturesensor_server` , prieš jį įrašydami savo ID. Išlaikykite tokią pačią struktūrą kaip serverio kode, kurį parašėte 1 projekto 4 pamokoje, nes vėliau šioje pamokoje šį kodą papildysite.
 
-    > ⚠️ Galite pasinaudoti [instrukcijomis, kaip siųsti telemetriją į MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) ir [siųsti komandas per MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) 1 projekte, 4 pamokoje, jei reikia.
+    > ⚠️ Jei reikia, galite peržiūrėti [instrukcijas, kaip siųsti telemetriją į MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) ir [siųsti komandas per MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) 1 projekto 4 pamokoje.
 
-1. Pridėkite atitinkamą įrenginio kodą, kad valdytumėte relę iš gautų komandų, naudodami `relay_on` savybę iš pranešimo. Siųskite true `relay_on`, jei `soil_moisture` yra didesnis nei 450, kitaip siųskite false, kaip logiką, kurią pridėjote IoT įrenginiui anksčiau.
+1. Įtraukite reikiamą įrenginio kodą, kad pagal gautas komandas būtų valdoma relė, naudojant pranešimo `relay_on` ypatybę. Priskirkite reikšmę true `relay_on` jei `soil_moisture` reikšmė didesnė nei 450; kitu atveju siųskite false, kaip ir anksčiau į IoT įrenginį įtrauktoje logikoje.
 
-    > ⚠️ Galite pasinaudoti [instrukcijomis, kaip reaguoti į komandas iš MQTT 1 projekte, 4 pamokoje, jei reikia](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
+    > ⚠️ Jei reikia, galite peržiūrėti [instrukcijas, kaip reaguoti į MQTT komandas 1 projekto 4 pamokoje](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
 
-> 💁 Šį kodą galite rasti [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt) aplanke.
+> 💁 Šį kodą rasite [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt) aplanke.
 
-Įsitikinkite, kad kodas veikia jūsų įrenginyje ir vietiniame serveryje, ir išbandykite jį, keisdami dirvožemio drėgmės lygius, arba keisdami vertes, siunčiamas virtualaus jutiklio, arba keisdami dirvožemio drėgmės lygius, pridėdami vandens arba išimdami jutiklį iš dirvožemio.
+Įsitikinkite, kad kodas veikia jūsų įrenginyje ir vietiniame serveryje, tada išbandykite jį keisdami dirvožemio drėgmės lygį – pakeiskite virtualiojo jutiklio siunčiamas reikšmes arba pakeiskite dirvožemio drėgmės lygį įpildami vandens ar išimdami jutiklį iš dirvožemio.
 
-## Jutiklių ir aktuatorių laiko aspektai
+## Jutiklių ir vykdiklių veikimo laikas
 
-Trečioje pamokoje sukūrėte naktinę lemputę – LED, kuris įsijungia, kai šviesos lygis, aptiktas šviesos jutiklio, yra žemas. Šviesos jutiklis aptiko šviesos lygio pokytį akimirksniu, ir įrenginys galėjo greitai reaguoti, ribojamas tik `loop` funkcijos arba `while True:` ciklo vėlavimo. Kaip IoT kūrėjas, ne visada galite pasikliauti tokiu greitu grįžtamuoju ryšiu.
+3 pamokoje sukūrėte naktinę lemputę – LED, kuris įsijungia vos šviesos jutikliui aptikus mažą apšvietimo lygį. Šviesos jutiklis šviesos lygio pokytį aptiko akimirksniu, o įrenginys galėjo greitai reaguoti; reakciją ribojo tik delsos trukmė `loop` funkcijoje arba `while True:` cikle. Kaip IoT kūrėjas, ne visada galite pasikliauti tokiu greitu grįžtamojo ryšio ciklu.
 
-### Dirvožemio drėgmės laiko aspektas
+### Dirvožemio drėgmės pokyčių laikas
 
-Jei atlikote paskutinę pamoką apie dirvožemio drėgmę, naudodami fizinį jutiklį, pastebėjote, kad dirvožemio drėgmės rodmenims prireikė kelių sekundžių, kad sumažėtų po to, kai palaistėte augalą. Taip yra ne dėl to, kad jutiklis yra lėtas, bet dėl to, kad vandeniui reikia laiko įsigerti į dirvožemį.
-💁 Jei laistėte per arti jutiklio, galėjote pastebėti, kad rodmenys greitai sumažėjo, o vėliau vėl pakilo – tai įvyksta dėl vandens, esančio šalia jutiklio, kuris pasklinda po likusį dirvožemį ir sumažina drėgmę ties jutikliu.
-![Dirvožemio drėgmės matavimas, rodantis 658, nesikeičia laistant, tačiau sumažėja iki 320 po laistymo, kai vanduo įsigeria į dirvožemį](../../../../../translated_images/lt/soil-moisture-travel.a0e31af222cf1438.webp)
+Jei ankstesnėje pamokoje dirvožemio drėgmę matavote fiziniu jutikliu, tikriausiai pastebėjote, kad palaistius augalą prireikė kelių sekundžių, kol dirvožemio drėgmės rodmuo sumažėjo. Taip nutiko ne dėl lėto jutiklio veikimo, o todėl, kad vandeniui reikia laiko susigerti į dirvožemį.
 
-Aukščiau pateiktame diagramoje dirvožemio drėgmės matavimas rodo 658. Augalas yra laistomas, tačiau šis rodmuo iš karto nesikeičia, nes vanduo dar nepasiekė jutiklio. Laistymas gali baigtis dar prieš tai, kai vanduo pasiekia jutiklį, o vertė sumažėja, atspindėdama naują drėgmės lygį.
+> 💁 Jei laistėte visai šalia jutiklio, galėjote pamatyti, kad rodmuo greitai sumažėja, o paskui vėl padidėja. Taip nutinka todėl, kad šalia jutiklio esantis vanduo pasklinda po likusį dirvožemį ir sumažina drėgmę prie jutiklio.
 
-Jei rašytumėte kodą, skirtą valdyti drėkinimo sistemą per relę, remiantis dirvožemio drėgmės lygiais, turėtumėte atsižvelgti į šį vėlavimą ir įdiegti išmanesnį laiko valdymą savo IoT įrenginyje.
+![Dirvožemio drėgmės rodmuo 658 laistant nesikeičia; iki 320 jis sumažėja tik palaistius, kai vanduo susigeria į dirvožemį](../../../../../translated_images/lt/soil-moisture-travel.a0e31af222cf1438.webp)
 
-✅ Skirkite akimirką pagalvoti, kaip galėtumėte tai padaryti.
+Aukščiau esančioje diagramoje dirvožemio drėgmės rodmuo yra 658. Augalas palaistomas, tačiau rodmuo iškart nepasikeičia, nes vanduo dar nepasiekė jutiklio. Laistymas gali net baigtis dar prieš vandeniui pasiekiant jutiklį ir rodmeniui sumažėjant, kad parodytų naują drėgmės lygį.
 
-### Valdykite jutiklio ir vykdiklio laiką
+Jei rašytumėte kodą, kuris pagal dirvožemio drėgmės lygį valdo drėkinimo sistemą per relę, turėtumėte atsižvelgti į šį delsą ir savo IoT įrenginyje įdiegti išmanesnį laiko valdymą.
 
-Įsivaizduokite, kad jums pavesta sukurti drėkinimo sistemą ūkiui. Remiantis dirvožemio tipu, idealus dirvožemio drėgmės lygis augalams atitinka analoginį įtampos matavimą nuo 400 iki 450.
+✅ Skirkite akimirką ir pagalvokite, kaip tai galėtumėte padaryti.
 
-Galėtumėte užprogramuoti įrenginį taip pat, kaip naktinę lemputę – visą laiką, kai jutiklis rodo daugiau nei 450, įjungti relę, kad įjungtumėte siurblį. Problema ta, kad vandeniui reikia laiko, kad jis iš siurblio patektų per dirvožemį iki jutiklio. Jutiklis sustabdys vandens tiekimą, kai aptiks 450 lygį, tačiau vandens lygis ir toliau mažės, nes pumpuojamas vanduo toliau įsigeria į dirvožemį. Galutinis rezultatas – švaistomas vanduo ir rizika pažeisti šaknis.
+### Jutiklių ir vykdiklių laiko valdymas
 
-✅ Atminkite – per daug vandens augalams gali būti taip pat blogai, kaip ir per mažai, be to, tai švaisto brangų išteklių.
+Įsivaizduokite, kad jums pavesta sukurti ūkio drėkinimo sistemą. Nustatyta, kad pagal dirvožemio tipą idealus auginamų augalų dirvožemio drėgmės lygis atitinka 400–450 analoginės įtampos rodmenį.
 
-Geresnis sprendimas yra suprasti, kad yra vėlavimas tarp vykdiklio įjungimo ir savybės, kurią matuoja jutiklis, pasikeitimo. Tai reiškia, kad ne tik jutiklis turėtų palaukti, kol vėl išmatuos vertę, bet ir vykdiklis turi būti išjungtas tam tikrą laiką prieš kitą jutiklio matavimą.
+Galėtumėte užprogramuoti įrenginį taip pat kaip naktinę lemputę: kaskart, kai jutiklis rodo daugiau nei 450, įjungti relę, o kartu ir siurblį. Problema ta, kad vandeniui reikia laiko nukeliauti iš siurblio per dirvožemį iki jutiklio. Jutiklis sustabdys vandens tiekimą, kai aptiks 450 lygį, tačiau drėgmės rodmuo toliau mažės, nes pumpuojamas vanduo vis dar skverbsis į dirvožemį. Dėl to eikvojamas vanduo ir kyla šaknų pažeidimo pavojus.
 
-Kiek laiko relė turėtų būti įjungta kiekvieną kartą? Geriau būti atsargiems ir įjungti relę tik trumpam laikui, tada palaukti, kol vanduo įsigers, ir vėl patikrinti drėgmės lygį. Juk visada galite vėl įjungti siurblį, kad pridėtumėte daugiau vandens, tačiau negalite pašalinti vandens iš dirvožemio.
+✅ Atminkite – per didelis vandens kiekis augalams gali būti toks pat žalingas kaip ir per mažas, be to, taip eikvojamas brangus išteklius.
 
-> 💁 Tokio tipo laiko valdymas yra labai specifinis IoT įrenginiui, kurį kuriate, matuojamai savybei ir naudojamiems jutikliams bei vykdikliams.
+Geresnis sprendimas – suprasti, kad tarp pavaros įtaiso įjungimo ir jutiklio matuojamos reikšmės pasikeitimo yra delsa. Tai reiškia, kad jutiklis turi ne tik palaukti prieš vėl matuodamas reikšmę, bet ir pavara turi būti kuriam laikui išjungta prieš atliekant kitą jutiklio matavimą.
 
-![Braškių augalas, prijungtas prie vandens per siurblį, siurblys prijungtas prie relės. Relė ir dirvožemio drėgmės jutiklis augale abu prijungti prie Raspberry Pi](../../../../../translated_images/lt/strawberry-with-pump.b410fc72ac6aabad.webp)
+Kiekvieną kartą įjungus relę, kiek laiko ji turėtų būti įjungta? Geriau elgtis atsargiai: trumpam įjungti relę, palaukti, kol vanduo susigers, ir tada vėl patikrinti drėgmės lygį. Juk visada galite vėl įjungti relę ir įpilti daugiau vandens, tačiau vandens iš dirvožemio pašalinti negalite.
 
-Pavyzdžiui, turiu braškių augalą su dirvožemio drėgmės jutikliu ir siurbliu, valdomu per relę. Pastebėjau, kad kai pridedu vandens, dirvožemio drėgmės rodmuo stabilizuojasi maždaug per 20 sekundžių. Tai reiškia, kad turiu išjungti relę ir palaukti 20 sekundžių prieš tikrindamas drėgmės lygį. Verčiau turėti per mažai vandens nei per daug – visada galiu vėl įjungti siurblį, tačiau negaliu pašalinti vandens iš augalo.
+> 💁 Tokio laiko valdymo ypatumai labai priklauso nuo jūsų kuriamo daiktų interneto įrenginio, matuojamo parametro ir naudojamų jutiklių bei pavarų.
 
-![1 žingsnis: atlikti matavimą. 2 žingsnis: pridėti vandens. 3 žingsnis: palaukti, kol vanduo įsigers į dirvožemį. 4 žingsnis: pakartoti matavimą](../../../../../translated_images/lt/soil-moisture-delay.865f3fae206db01d.webp)
+![Braškių augalas, prijungtas prie vandens siurbliu, o siurblys – prie relės. Relė ir augale esantis dirvožemio drėgmės jutiklis prijungti prie Raspberry Pi](../../../../../translated_images/lt/strawberry-with-pump.b410fc72ac6aabad.webp)
 
-Tai reiškia, kad geriausias procesas būtų laistymo ciklas, kuris atrodytų maždaug taip:
+Pavyzdžiui, turiu braškių augalą su dirvožemio drėgmės jutikliu ir siurbliu, valdomu rele. Pastebėjau, kad įpylus vandens prireikia maždaug 20 sekundžių, kol dirvožemio drėgmės rodmuo stabilizuojasi. Tai reiškia, kad prieš tikrindamas drėgmės lygį turiu išjungti relę ir palaukti 20 sekundžių. Verčiau vandens būtų per mažai, o ne per daug – siurblį visada galiu vėl įjungti, bet vandens iš augalo pašalinti negaliu.
+
+![1 žingsnis – atlikti matavimą. 2 žingsnis – įpilti vandens. 3 žingsnis – palaukti, kol vanduo susigers į dirvožemį. 4 žingsnis – atlikti matavimą dar kartą](../../../../../translated_images/lt/soil-moisture-delay.865f3fae206db01d.webp)
+
+Taigi geriausias procesas būtų maždaug toks laistymo ciklas:
 
 * Įjungti siurblį 5 sekundėms
 * Palaukti 20 sekundžių
 * Patikrinti dirvožemio drėgmę
-* Jei lygis vis dar viršija reikiamą, pakartoti aukščiau nurodytus veiksmus
+* Jei lygis vis dar viršija reikiamą, pakartoti pirmiau nurodytus veiksmus
 
-5 sekundės siurbliui gali būti per ilgas laikas, ypač jei drėgmės lygis tik šiek tiek viršija reikiamą lygį. Geriausias būdas sužinoti, kokį laiką naudoti, yra išbandyti, tada koreguoti, kai turite jutiklio duomenis, su nuolatiniu grįžtamojo ryšio ciklu. Tai gali netgi lemti detalesnį laiko valdymą, pavyzdžiui, įjungti siurblį 1 sekundei už kiekvieną 100 virš reikiamo dirvožemio drėgmės lygio, o ne fiksuotoms 5 sekundėms.
+5 sekundės siurbliui gali būti per ilgai, ypač jei drėgmės lygis tik šiek tiek viršija reikiamą. Geriausias būdas nustatyti tinkamą trukmę – išbandyti ir tada ją pakoreguoti, kai turėsite jutiklio duomenų, nuolat gaudami grįžtamąjį ryšį. Taip galima nustatyti ir tikslesnę trukmę, pavyzdžiui, įjungti siurblį 1 sekundei už kiekvienus 100 vienetų, kuriais dirvožemio drėgmė viršija reikiamą lygį, o ne visada 5 sekundėms.
 
-✅ Atlikite tyrimą: Ar yra kitų laiko valdymo aspektų? Ar augalą galima laistyti bet kuriuo metu, kai dirvožemio drėgmė yra per maža, ar yra tam tikri dienos laikai, kurie yra geri arba blogi augalų laistymui?
+✅ Pasidomėkite: ar reikia atsižvelgti į kitus laiko veiksnius? Ar augalą galima laistyti bet kada, kai dirvožemio drėgmė per maža, ar yra konkretus paros metas, tinkamas arba netinkamas augalams laistyti?
 
-> 💁 Orų prognozės taip pat gali būti įtrauktos į automatizuotų laistymo sistemų valdymą lauko augalams. Jei prognozuojamas lietus, laistymą galima atidėti iki lietaus pabaigos. Tuo metu dirvožemis gali būti pakankamai drėgnas, kad nereikėtų laistyti, o tai yra daug efektyviau nei švaistyti vandenį laistant prieš pat lietų.
+> 💁 Valdant automatines laistymo sistemas, skirtas auginti lauke, galima atsižvelgti ir į orų prognozes. Jei numatomas lietus, laistymą galima atidėti, kol lietus baigsis. Tuomet dirvožemis gali būti pakankamai drėgnas ir jo laistyti nebereikės – taip daug efektyviau, nei švaistyti vandenį laistant prieš pat lietų.
 
-## Pridėkite laiko valdymą savo augalų kontrolės serveriui
+## Pridėkite laiko valdymą prie augalų valdymo serverio
 
-Serverio kodą galima modifikuoti, kad būtų pridėta kontrolė aplink laistymo ciklo laiką ir laukimą, kol dirvožemio drėgmės lygis pasikeis. Serverio logika relės laiko valdymui yra tokia:
+Serverio kodą galima pakeisti taip, kad būtų galima valdyti laistymo ciklo laiką ir laukti, kol pasikeis dirvožemio drėgmės lygis. Serverio logika, skirta relės veikimo laikui valdyti, yra tokia:
 
-1. Gauta telemetrijos žinutė
+1. Gautas telemetrijos pranešimas
 1. Patikrinti dirvožemio drėgmės lygį
-1. Jei viskas gerai, nieko nedaryti. Jei rodmuo per didelis (tai reiškia, kad dirvožemio drėgmė per maža), tada:
-    1. Siųsti komandą įjungti relę
+1. Jei jis tinkamas, nieko nedaryti. Jei rodmuo per didelis (tai reiškia, kad dirvožemio drėgmė per maža) tada:
+    1. Išsiųsti komandą, kad relė įsijungtų
     1. Palaukti 5 sekundes
-    1. Siųsti komandą išjungti relę
+    1. Išsiųsti komandą, kad relė išsijungtų
     1. Palaukti 20 sekundžių, kol dirvožemio drėgmės lygis stabilizuosis
 
-Laistymo ciklas, procesas nuo telemetrijos žinutės gavimo iki pasirengimo vėl apdoroti dirvožemio drėgmės lygį, trunka apie 25 sekundes. Mes siunčiame dirvožemio drėgmės lygius kas 10 sekundžių, todėl yra persidengimas, kai žinutė gaunama, kol serveris laukia, kol dirvožemio drėgmės lygis stabilizuosis, o tai gali pradėti kitą laistymo ciklą.
+Laistymo ciklas – nuo telemetrijos pranešimo gavimo iki pasirengimo vėl apdoroti dirvožemio drėgmės lygį – trunka apie 25 sekundes. Dirvožemio drėgmės lygio duomenis siunčiame kas 10 sekundžių, todėl pranešimas gali būti gautas tuo metu, kai serveris laukia, kol drėgmės lygis stabilizuosis. Dėl to gali prasidėti kitas laistymo ciklas.
 
-Yra du būdai, kaip tai išspręsti:
+Yra du būdai, kaip to išvengti:
 
-* Pakeisti IoT įrenginio kodą, kad telemetrija būtų siunčiama tik kas minutę, tokiu būdu laistymo ciklas bus baigtas prieš siunčiant kitą žinutę
-* Atsisakyti telemetrijos prenumeratos laistymo ciklo metu
+* Pakeisti daiktų interneto įrenginio kodą, kad telemetrija būtų siunčiama tik kas minutę. Taip laistymo ciklas bus užbaigtas dar prieš išsiunčiant kitą pranešimą
+* Laistymo ciklo metu atsisakyti telemetrijos prenumeratos
 
-Pirmasis variantas ne visada yra geras sprendimas dideliems ūkiams. Ūkininkas gali norėti užfiksuoti dirvožemio drėgmės lygius, kol dirvožemis yra laistomas, kad vėliau galėtų analizuoti, pavyzdžiui, kad būtų galima stebėti vandens srautą skirtingose ūkio vietose ir nukreipti tikslinį laistymą. Antrasis variantas yra geresnis – kodas tiesiog ignoruoja telemetriją, kai jos negali panaudoti, tačiau telemetrija vis tiek yra prieinama kitoms paslaugoms, kurios gali ją prenumeruoti.
+Pirmasis variantas ne visada tinka dideliems ūkiams. Ūkininkas gali norėti užfiksuoti dirvožemio drėgmės lygį laistymo metu, kad vėliau galėtų jį išanalizuoti, pavyzdžiui, sužinoti, kaip vanduo pasiskirsto skirtingose ūkio vietose, ir taip tiksliau planuoti laistymą. Antrasis variantas geresnis – kodas tiesiog ignoruoja telemetriją, kai negali jos panaudoti, tačiau ji vis tiek pasiekiama kitoms paslaugoms, kurios gali būti ją užsiprenumeravusios.
 
-> 💁 IoT duomenys nėra siunčiami tik iš vieno įrenginio į vieną paslaugą, vietoj to daugelis įrenginių gali siųsti duomenis į brokerį, o daugelis paslaugų gali klausytis duomenų iš brokerio. Pavyzdžiui, viena paslauga gali klausytis dirvožemio drėgmės duomenų ir saugoti juos duomenų bazėje, kad vėliau būtų galima analizuoti. Kita paslauga taip pat gali klausytis tos pačios telemetrijos, kad valdytų drėkinimo sistemą.
+> 💁 Daiktų interneto duomenys siunčiami ne tik iš vieno įrenginio vienai paslaugai. Daugelis įrenginių gali siųsti duomenis tarpininkui, o daugelis paslaugų gali klausytis tarpininko perduodamų duomenų. Pavyzdžiui, viena paslauga gali klausytis dirvožemio drėgmės duomenų ir saugoti juos duomenų bazėje, kad vėliau būtų galima juos analizuoti. Kita paslauga taip pat gali klausytis tų pačių telemetrijos duomenų ir valdyti drėkinimo sistemą.
 
-### Užduotis – pridėkite laiko valdymą savo augalų kontrolės serveriui
+### Užduotis – pridėti laiko valdymą prie augalų valdymo serverio
 
-Atnaujinkite savo serverio kodą, kad relė veiktų 5 sekundes, tada lauktų 20 sekundžių.
+Atnaujinkite serverio kodą, kad relė veiktų 5 sekundes, o tada būtų daroma 20 sekundžių pauzė.
 
-1. Atidarykite `soil-moisture-sensor-server` aplanką VS Code, jei jis dar neatidarytas. Įsitikinkite, kad virtuali aplinka yra aktyvuota.
+1. Atidarykite `soil-moisture-sensor-server` aplanką programoje VS Code, jei jis dar neatidarytas. Įsitikinkite, kad virtualioji aplinka aktyvinta.
 
 1. Atidarykite `app.py` failą
 
-1. Pridėkite šį kodą į `app.py` failą po esamais importais:
+1. Pridėkite šį kodą į `app.py` failą, po esamų importų:
 
     ```python
     import threading
     ```
 
-    Šis teiginys importuoja `threading` iš Python bibliotekų, threading leidžia Python vykdyti kitą kodą, kol laukia.
+    Šis sakinys importuoja `threading` iš Python bibliotekų; threading leidžia Python vykdyti kitą kodą laukimo metu.
 
-1. Pridėkite šį kodą prieš `handle_telemetry` funkciją, kuri apdoroja telemetrijos žinutes, gautas serverio kode:
+1. Pridėkite šį kodą prieš `handle_telemetry` funkciją, kuri apdoroja serverio kodo gautus telemetrijos pranešimus:
 
     ```python
     water_time = 5
     wait_time = 20
     ```
 
-    Tai apibrėžia, kiek laiko relė turėtų veikti (`water_time`), ir kiek laiko laukti po to, kad patikrintų dirvožemio drėgmę (`wait_time`).
+    Čia nustatoma, kiek laiko turi veikti relė (`water_time`), ir kiek laiko po to reikia laukti prieš tikrinant dirvožemio drėgmę (`wait_time`).
 
-1. Po šio kodo pridėkite šį:
+1. Po šio kodo pridėkite:
 
     ```python
     def send_relay_command(client, state):
@@ -224,9 +226,9 @@ Atnaujinkite savo serverio kodą, kad relė veiktų 5 sekundes, tada lauktų 20 
         client.publish(server_command_topic, json.dumps(command))
     ```
 
-    Šis kodas apibrėžia funkciją, vadinamą `send_relay_command`, kuri siunčia komandą per MQTT, kad valdytų relę. Telemetrija sukuriama kaip žodynas, tada konvertuojama į JSON eilutę. Vertė, perduota į `state`, nustato, ar relė turėtų būti įjungta, ar išjungta.
+    Šiame kode apibrėžiama funkcija, pavadinta `send_relay_command` , kuri per MQTT siunčia komandą relei valdyti. Telemetrija sukuriama kaip žodynas, o tada paverčiama JSON eilute. Į `state` perduodama reikšmė nurodo, ar relė turi būti įjungta, ar išjungta.
 
-1. Po `send_relay_code` funkcijos pridėkite šį kodą:
+1. Po funkcijos `send_relay_code` pridėkite šį kodą:
 
     ```python
     def control_relay(client):
@@ -243,9 +245,9 @@ Atnaujinkite savo serverio kodą, kad relė veiktų 5 sekundes, tada lauktų 20 
         mqtt_client.subscribe(client_telemetry_topic)
     ```
 
-    Tai apibrėžia funkciją, kuri valdo relę pagal reikiamą laiką. Ji pradeda atsisakydama telemetrijos prenumeratos, kad dirvožemio drėgmės žinutės nebūtų apdorojamos laistymo metu. Tada ji siunčia komandą įjungti relę. Po to laukia `water_time`, kol siunčia komandą išjungti relę. Galiausiai ji laukia, kol dirvožemio drėgmės lygis stabilizuosis `wait_time` sekundėmis. Tada ji vėl prenumeruoja telemetriją.
+    Čia apibrėžiama funkcija relei valdyti pagal nustatytą laiką. Pirmiausia atsisakoma telemetrijos prenumeratos, kad laistymo metu nebūtų apdorojami dirvožemio drėgmės pranešimai. Tada siunčiama komanda įjungti relę. Tuomet laukiama `water_time` prieš siunčiant komandą relę išjungti. Galiausiai laukiama, kol dirvožemio drėgmės lygis stabilizuosis – `wait_time` sekundes. Tada vėl užsiprenumeruojama telemetrija.
 
-1. Pakeiskite `handle_telemetry` funkciją į šią:
+1. Pakeiskite funkciją `handle_telemetry` į šią:
 
     ```python
     def handle_telemetry(client, userdata, message):
@@ -256,9 +258,9 @@ Atnaujinkite savo serverio kodą, kad relė veiktų 5 sekundes, tada lauktų 20 
             threading.Thread(target=control_relay, args=(client,)).start()
     ```
 
-    Šis kodas tikrina dirvožemio drėgmės lygį. Jei jis didesnis nei 450, dirvožemiui reikia laistymo, todėl jis iškviečia `control_relay` funkciją. Ši funkcija vykdoma atskiroje gijoje, veikiančioje fone.
+    Šis kodas patikrina dirvožemio drėgmės lygį. Jei jis didesnis nei 450, dirvožemį reikia laistyti, todėl iškviečiama funkcija `control_relay` . Ši funkcija vykdoma atskiroje gijoje, fone.
 
-1. Įsitikinkite, kad jūsų IoT įrenginys veikia, tada paleiskite šį kodą. Pakeiskite dirvožemio drėgmės lygius ir stebėkite, kas vyksta su rele – ji turėtų įsijungti 5 sekundėms, tada likti išjungta bent 20 sekundžių, įsijungdama tik tada, jei dirvožemio drėgmės lygis nėra pakankamas.
+1. Įsitikinkite, kad daiktų interneto įrenginys veikia, tada paleiskite šį kodą. Pakeiskite dirvožemio drėgmės lygį ir stebėkite, kas nutinka relei – ji turėtų įsijungti 5 sekundėms, tada likti išjungta bent 20 sekundžių ir vėl įsijungti tik tada, jei dirvožemio drėgmės nepakanka.
 
     ```output
     (.venv) ➜  soil-moisture-sensor-server ✗ python app.py
@@ -270,30 +272,30 @@ Atnaujinkite savo serverio kodą, kad relė veiktų 5 sekundes, tada lauktų 20 
     Message received: {'soil_moisture': 302}
     ```
 
-    Geras būdas išbandyti tai simuliuotoje drėkinimo sistemoje yra naudoti sausą dirvožemį, tada rankiniu būdu pilti vandenį, kol relė yra įjungta, sustojant pilti, kai relė išsijungia.
+    Geras būdas tai išbandyti imituojamoje drėkinimo sistemoje – naudoti sausą dirvožemį ir rankiniu būdu pilti vandenį, kol relė įjungta, o relei išsijungus nustoti pilti.
 
-> 💁 Šį kodą galite rasti [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing) aplanke.
+> 💁 Šį kodą rasite aplanke [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing) .
 
-> 💁 Jei norite naudoti siurblį, kad sukurtumėte realią drėkinimo sistemą, galite naudoti [6V vandens siurblį](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) su [USB terminalo maitinimo šaltiniu](https://www.adafruit.com/product/3628). Įsitikinkite, kad siurblio maitinimas yra prijungtas per relę.
+> 💁 Jei norite naudoti siurblį tikrai drėkinimo sistemai kurti, galite naudoti [6 V vandens siurblį](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) su [USB gnybtų maitinimo šaltiniu](https://www.adafruit.com/product/3628). Įsitikinkite, kad elektros tiekimas į siurblį arba iš jo prijungtas per relę.
 
 ---
 
 ## 🚀 Iššūkis
 
-Ar galite sugalvoti kitų IoT ar elektrinių įrenginių, kurie turi panašią problemą, kai vykdiklio rezultatai pasiekia jutiklį tik po tam tikro laiko? Tikriausiai turite keletą tokių savo namuose ar mokykloje.
+Ar galite sugalvoti kitų daiktų interneto ar kitų elektros prietaisų, kuriems būdinga panaši problema – praeina šiek tiek laiko, kol pavaros įtaiso poveikis pasiekia jutiklį? Tikriausiai tokių turite namuose arba mokykloje.
 
-* Kokias savybes jie matuoja?
-* Kiek laiko užtrunka, kol savybė pasikeičia po vykdiklio naudojimo?
-* Ar gerai, jei savybė pasikeičia daugiau nei reikia?
-* Kaip ji gali būti grąžinta į reikiamą vertę, jei reikia?
+* Kokius parametrus jie matuoja?
+* Kiek laiko praeina, kol parametras pasikeičia panaudojus pavaros įtaisą?
+* Ar nieko tokio, jei parametras pasikeičia daugiau, nei reikia?
+* Kaip prireikus jį vėl sugrąžinti iki reikiamos reikšmės?
 
-## Po paskaitos testas
+## Testas po paskaitos
 
-[Po paskaitos testas](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/14)
+[Testas po paskaitos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/14)
 
-## Peržiūra ir savarankiškas mokymasis
+## Apžvalga ir savarankiškas mokymasis
 
-* Skaitykite daugiau apie relės, įskaitant jų istorinį naudojimą telefonų stotyse, [relės Wikipedia puslapyje](https://wikipedia.org/wiki/Relay).
+* Daugiau apie reles, įskaitant jų istorinį naudojimą telefono stotyse, skaitykite [„Wikipedia“ relės puslapyje](https://wikipedia.org/wiki/Relay).
 
 ## Užduotis
 
@@ -301,5 +303,7 @@ Ar galite sugalvoti kitų IoT ar elektrinių įrenginių, kurie turi panašią p
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

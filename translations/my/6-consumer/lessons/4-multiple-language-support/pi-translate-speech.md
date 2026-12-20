@@ -1,49 +1,49 @@
 # စကားပြောကို ဘာသာပြန်ခြင်း - Raspberry Pi
 
-ဒီသင်ခန်းစာရဲ့ အပိုင်းမှာ သင်ဘာသာပြန်ဝန်ဆောင်မှုကို အသုံးပြုပြီး စာသားကို ဘာသာပြန်ဖို့ ကုဒ်ရေးပါမည်။
+ဤသင်ခန်းစာအပိုင်းတွင် translator service ကို အသုံးပြု၍ စာသားကို ဘာသာပြန်ရန် code ရေးသားပါမည်။
 
-## ဘာသာပြန်ဝန်ဆောင်မှုကို အသုံးပြု၍ စကားပြောကို စာသားအဖြစ် ပြောင်းခြင်း
+## translator service ကို အသုံးပြု၍ စာသားကို စကားပြောသံအဖြစ် ပြောင်းလဲခြင်း
 
-Speech service REST API သည် တိုက်ရိုက်ဘာသာပြန်ခြင်းကို မပံ့ပိုးပါ၊ ဒါကြောင့် Speech to Text service မှ ထုတ်လုပ်ထားသော စာသားနှင့် ပြန်ပြောသော စကားပြောစာသားကို ဘာသာပြန်ရန် Translator service ကို အသုံးပြုနိုင်ပါသည်။ ဒီဝန်ဆောင်မှုတွင် စာသားကို ဘာသာပြန်ရန် အသုံးပြုနိုင်သော REST API ရှိပါသည်။
+Speech service REST API သည် တိုက်ရိုက်ဘာသာပြန်ခြင်းကို မပံ့ပိုးပါ။ ထိုအစား speech-to-text service မှ ထုတ်ပေးသော စာသားနှင့် ပြောဆိုထားသော တုံ့ပြန်ချက်၏ စာသားကို ဘာသာပြန်ရန် Translator service ကို အသုံးပြုနိုင်သည်။ ဤ service တွင် စာသားဘာသာပြန်ရန် အသုံးပြုနိုင်သော REST API ရှိသည်။
 
-### လုပ်ငန်း - Translator resource ကို အသုံးပြု၍ စာသားကို ဘာသာပြန်ခြင်း
+### လုပ်ဆောင်ရန် - စာသားဘာသာပြန်ရန် translator resource ကို အသုံးပြုပါ
 
-1. သင့် smart timer တွင် ဘာသာစကား ၂ မျိုး သတ်မှတ်ထားမည် - LUIS ကို သင်ကြားရန် အသုံးပြုသော server ဘာသာစကား (user ကို ပြောရန် message များကို ဖန်တီးရန်လည်း အဲဒီဘာသာစကားကို အသုံးပြုသည်) နှင့် user ပြောသော ဘာသာစကား။ `language` variable ကို user ပြောမည့် ဘာသာစကားအဖြစ် update လုပ်ပြီး `server_language` variable အသစ်တစ်ခုကို LUIS ကို သင်ကြားရန် အသုံးပြုသော ဘာသာစကားအဖြစ် ထည့်ပါ။
+1. သင်၏ smart timer တွင် သတ်မှတ်ထားသော ဘာသာစကား ၂ မျိုး ရှိမည် - LUIS ကို လေ့ကျင့်ပေးရန် အသုံးပြုခဲ့သော server ၏ ဘာသာစကား (တူညီသော ဘာသာစကားကို အသုံးပြုသူထံ ပြောမည့် မက်ဆေ့ချ်များ တည်ဆောက်ရာတွင်လည်း အသုံးပြုသည်)၊ နှင့် အသုံးပြုသူ ပြောဆိုသော ဘာသာစကား။ `language` variable ကို အသုံးပြုသူ ပြောမည့် ဘာသာစကားအဖြစ် သတ်မှတ်ပြီး၊ `server_language` LUIS ကို လေ့ကျင့်ပေးရန် အသုံးပြုသော ဘာသာစကားအတွက်
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    `<user language>` ကို သင့်ပြောမည့် ဘာသာစကား၏ locale name ဖြင့် အစားထိုးပါ၊ ဥပမာ `fr-FR` သည် French အတွက်၊ `zn-HK` သည် Cantonese အတွက်။
+    အစားထိုးပါ `<user language>` သင်ပြောဆိုမည့် ဘာသာစကား၏ locale အမည်ဖြင့် အစားထိုးပါ၊ ဥပမာ `fr-FR` ပြင်သစ်ဘာသာစကားအတွက် `zn-HK` သို့မဟုတ် Cantonese အတွက်။
 
-    `<server language>` ကို LUIS ကို သင်ကြားရန် အသုံးပြုသော ဘာသာစကား၏ locale name ဖြင့် အစားထိုးပါ။
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Microsoft docs တွင် [Language and voice support documentation](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) တွင် ပံ့ပိုးထားသော ဘာသာစကားများနှင့် ၎င်းတို့၏ locale name များကို ရှာဖွေနိုင်ပါသည်။
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 သင်သည် ဘာသာစကားများစွာ မပြောနိုင်ပါက [Bing Translate](https://www.bing.com/translator) သို့မဟုတ် [Google Translate](https://translate.google.com) ကဲ့သို့သော ဝန်ဆောင်မှုကို အသုံးပြု၍ သင့်နှစ်သက်သော ဘာသာစကားမှ သင့်ရွေးချယ်သော ဘာသာစကားသို့ ဘာသာပြန်နိုင်ပါသည်။ ဒီဝန်ဆောင်မှုများသည် ဘာသာပြန်ထားသော စာသားကို အသံထွက်ပေးနိုင်ပါသည်။
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > ဥပမာအားဖြင့် သင်သည် LUIS ကို English ဖြင့် သင်ကြားပြီး French ကို user ဘာသာစကားအဖြစ် အသုံးပြုလိုပါက "set a 2 minute and 27 second timer" ကဲ့သို့သော စာကြောင်းများကို Bing Translate ကို အသုံးပြု၍ English မှ French သို့ ဘာသာပြန်နိုင်ပြီး **Listen translation** ခလုတ်ကို အသုံးပြု၍ ဘာသာပြန်ထားသော စာသားကို မိုက်ခရိုဖုန်းထဲသို့ ပြောနိုင်ပါသည်။
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Bing Translate တွင် Listen translation ခလုတ်](../../../../../translated_images/my/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/my/bing-translate.348aa796d6efe2a9.webp)
 
-1. `speech_api_key` အောက်တွင် translator API key ကို ထည့်ပါ:
+1. translator API key ကို အောက်တွင် ထည့်ပါ `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    `<key>` ကို သင့် translator service resource အတွက် API key ဖြင့် အစားထိုးပါ။
+    အစားထိုးပါ `<key>` သင်၏ translator service resource အတွက် API key ဖြင့် အစားထိုးပါ။
 
-1. `say` function အထက်တွင် `translate_text` function ကို သတ်မှတ်ပါ၊ ၎င်းသည် server ဘာသာစကားမှ user ဘာသာစကားသို့ စာသားကို ဘာသာပြန်မည်:
+1. အပေါ်တွင် `say` function၊ `translate_text` server ဘာသာစကားမှ အသုံးပြုသူ ဘာသာစကားသို့ စာသားကို ဘာသာပြန်ပေးမည့် function တစ်ခုကို သတ်မှတ်ပါ -
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    from နှင့် to ဘာသာစကားများကို ဒီ function သို့ ပေးပို့ပါမည် - သင့် app သည် user ဘာသာစကားမှ server ဘာသာစကားသို့ ပြောင်းရန်နှင့် server ဘာသာစကားမှ user ဘာသာစကားသို့ ပြန်ပြောရန် လိုအပ်ပါသည်။
+    ဤ function သို့ from နှင့် to ဘာသာစကားများကို ပေးပို့သည်။ သင့် app သည် စကားပြောကို မှတ်မိသည့်အခါ အသုံးပြုသူဘာသာစကားမှ server ဘာသာစကားသို့၊ ပြောဆိုသည့် တုံ့ပြန်ချက်ကို ပေးသည့်အခါ server ဘာသာစကားမှ အသုံးပြုသူဘာသာစကားသို့ ပြောင်းလဲရန် လိုအပ်သည်။
 
-1. ဒီ function အတွင်း REST API call အတွက် URL နှင့် headers ကို သတ်မှတ်ပါ:
+1. ဤ function အတွင်း REST API ခေါ်ဆိုမှုအတွက် URL နှင့် headers များကို သတ်မှတ်ပါ -
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -55,9 +55,9 @@ Speech service REST API သည် တိုက်ရိုက်ဘာသာပ�
     }
     ```
 
-    ဒီ API အတွက် URL သည် တည်နေရာအထူးသတ်မှတ်ထားခြင်းမရှိပါ၊ တည်နေရာကို header အဖြစ် ပေးပို့ပါသည်။ API key ကို တိုက်ရိုက်အသုံးပြုပါသည်၊ ဒါကြောင့် speech service ကဲ့သို့ token issuer API မှ access token ရယူရန် မလိုအပ်ပါ။
+    ဤ API အတွက် URL သည် တည်နေရာအလိုက် ကွဲပြားခြင်းမရှိပါ။ ၎င်းအစား တည်နေရာကို header အဖြစ် ပေးပို့သည်။ API key ကို တိုက်ရိုက်အသုံးပြုသောကြောင့် speech service ကဲ့သို့ token issuer API မှ access token ရယူရန် မလိုအပ်ပါ။
 
-1. ဒီအောက်တွင် call အတွက် parameters နှင့် body ကို သတ်မှတ်ပါ:
+1. ဤအောက်တွင် ခေါ်ဆိုမှုအတွက် parameters နှင့် body ကို သတ်မှတ်ပါ -
 
     ```python
     params = {
@@ -70,17 +70,17 @@ Speech service REST API သည် တိုက်ရိုက်ဘာသာပ�
     }]
     ```
 
-    `params` သည် API call သို့ ပေးပို့ရန် parameters ကို သတ်မှတ်ပါသည်၊ from နှင့် to ဘာသာစကားများကို ပေးပို့ပါသည်။ ဒီ call သည် `from` ဘာသာစကားရှိ စာသားကို `to` ဘာသာစကားသို့ ဘာသာပြန်မည်။
+    ဤ `params` သည် API ခေါ်ဆိုမှုသို့ ပေးပို့ရမည့် parameters များကို သတ်မှတ်ပြီး from နှင့် to ဘာသာစကားများကို ပေးပို့သည်။ ဤခေါ်ဆိုမှုသည် `from` ဘာသာစကားမှ စာသားကို `to` ဘာသာစကားသို့ ဘာသာပြန်ပေးမည်။
 
-    `body` သည် ဘာသာပြန်ရန် စာသားကို ပါဝင်သည်။ ၎င်းသည် array ဖြစ်ပြီး call တစ်ခုတွင် စာသားအပိုင်းများစွာကို ဘာသာပြန်နိုင်ပါသည်။
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. REST API ကို call လုပ်ပြီး response ကို ရယူပါ:
+1. REST API ကို ခေါ်ဆိုပြီး တုံ့ပြန်ချက်ကို ရယူပါ -
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    ပြန်လာသော response သည် JSON array ဖြစ်ပြီး ဘာသာပြန်ထားသော အချက်အလက်များပါဝင်သည်။ ဒီ item တွင် body တွင် ပေးပို့ထားသော အချက်အလက်များအားလုံး၏ ဘာသာပြန် array ပါဝင်သည်။
+    ပြန်လာသော တုံ့ပြန်ချက်သည် JSON array ဖြစ်ပြီး ဘာသာပြန်ချက်များ ပါဝင်သည့် item တစ်ခု ပါရှိသည်။ ဤ item တွင် body ထဲသို့ ပေးပို့ထားသော အရာအားလုံး၏ ဘာသာပြန်ချက်များအတွက် array တစ်ခု ပါဝင်သည်။
 
     ```json
     [
@@ -95,13 +95,13 @@ Speech service REST API သည် တိုက်ရိုက်ဘာသာပ�
     ]
     ```
 
-1. array တွင် item ပထမဆုံး item မှ ပထမဆုံး ဘာသာပြန်၏ `test` property ကို ပြန်ပေးပါ:
+1. ပထမဆုံး array item ရှိ ပထမဆုံး ဘာသာပြန်ချက်မှ `test` property ကို ပြန်ပေးပါ -
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. `while True` loop ကို update လုပ်ပြီး user ဘာသာစကားမှ server ဘာသာစကားသို့ `convert_speech_to_text` call မှ စာသားကို ဘာသာပြန်ပါ:
+1. ကို အပ်ဒိတ်လုပ်ပါ `while True` loop ကို ခေါ်ဆိုမှုမှ ရရှိသော စာသားကို ဘာသာပြန်ရန် `convert_speech_to_text` အသုံးပြုသူဘာသာစကားမှ server ဘာသာစကားသို့ -
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@ Speech service REST API သည် တိုက်ရိုက်ဘာသာပ�
         device_client.send_message(message)
     ```
 
-    ဒီကုဒ်သည် console တွင် စာသား၏ original နှင့် translated version များကိုလည်း print လုပ်ပါသည်။
+    ဤ code သည် စာသား၏ မူရင်းပုံစံနှင့် ဘာသာပြန်ထားသောပုံစံတို့ကို console တွင်လည်း ပြသသည်။
 
-1. `say` function ကို update လုပ်ပြီး server ဘာသာစကားမှ user ဘာသာစကားသို့ ပြောရန် စာသားကို ဘာသာပြန်ပါ:
+1. ကို အပ်ဒိတ်လုပ်ပါ `say` server ဘာသာစကားမှ အသုံးပြုသူဘာသာစကားသို့ ပြောမည့်စာသားကို ဘာသာပြန်ရန် function ကို -
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@ Speech service REST API သည် တိုက်ရိုက်ဘာသာပ�
         play_speech(speech)
     ```
 
-    ဒီကုဒ်သည် console တွင် စာသား၏ original နှင့် translated version များကိုလည်း print လုပ်ပါသည်။
+    ဤ code သည် စာသား၏ မူရင်းပုံစံနှင့် ဘာသာပြန်ထားသောပုံစံတို့ကို console တွင်လည်း ပြသသည်။
 
-1. သင့်ကုဒ်ကို run လုပ်ပါ။ သင့် function app ကို run လုပ်ထားပြီး user ဘာသာစကားဖြင့် timer တစ်ခုကို တောင်းဆိုပါ၊ သင်ဘာသာစကားကို ကိုယ်တိုင်ပြောခြင်းဖြင့် သို့မဟုတ် ဘာသာပြန် app ကို အသုံးပြုခြင်းဖြင့်။
+1. သင့် code ကို run ပါ။ သင့် function app အလုပ်လုပ်နေကြောင်း သေချာစေပြီး အသုံးပြုသူ၏ ဘာသာစကားဖြင့် timer တစ်ခု သတ်မှတ်ရန် တောင်းဆိုပါ။ ထိုဘာသာစကားကို ကိုယ်တိုင်ပြောနိုင်သလို ဘာသာပြန် app ကိုလည်း အသုံးပြုနိုင်သည်။
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,13 +143,15 @@ Speech service REST API သည် တိုက်ရိုက်ဘာသာပ�
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 ဘာသာစကားများတွင် တစ်ခုနှင့်တစ်ခု မတူညီသော စကားပြောနည်းများကြောင့် သင် LUIS ကို ပေးထားသော ဥပမာများနှင့် အနည်းငယ်ကွဲလွဲသော ဘာသာပြန်များရနိုင်ပါသည်။ ဒီလိုဖြစ်ပါက LUIS တွင် ဥပမာများကို ပိုမိုထည့်ပါ၊ ပြန်လေ့ကျင့်ပြီး model ကို ပြန်လည်ပုံနှိပ်ပါ။
+    > 💁 ဘာသာစကားအမျိုးမျိုးတွင် တစ်စုံတစ်ရာကို ပြောဆိုပုံ မတူညီခြင်းကြောင့် LUIS သို့ သင်ပေးထားသော ဥပမာများနှင့် အနည်းငယ်ကွဲပြားသည့် ဘာသာပြန်ချက်များ ရရှိနိုင်သည်။ ထိုသို့ဖြစ်ပါက LUIS သို့ ဥပမာများ ထပ်ထည့်ပြီး၊ model ကို ပြန်လည်လေ့ကျင့်ကာ ပြန်လည်ထုတ်ဝေပါ။
 
-> 💁 ဒီကုဒ်ကို [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) folder တွင် ရှာနိုင်ပါသည်။
+> ဤ code ကို [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) ဖိုင်တွဲတွင် ရှာတွေ့နိုင်သည်။
 
-😀 သင့် multilingual timer program အောင်မြင်ခဲ့ပါသည်!
+😀 သင်၏ ဘာသာစကားစုံ timer ပရိုဂရမ် အောင်မြင်သွားပါပြီ!
 
 ---
 
-**ဝက်ဘ်ဆိုက်မှတ်ချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက်ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်ကြောင်း သတိပြုပါ။ မူရင်းစာရွက်စာတမ်းကို ၎င်း၏ မူလဘာသာစကားဖြင့် အာဏာတည်သောရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသောအချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုမှားများ သို့မဟုတ် အဓိပ္ပါယ်မှားများအတွက် ကျွန်ုပ်တို့ တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

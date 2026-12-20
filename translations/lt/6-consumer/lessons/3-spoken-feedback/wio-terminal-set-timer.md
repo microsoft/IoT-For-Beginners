@@ -1,28 +1,28 @@
-# Nustatykite laikmatį - Wio Terminal
+# Nustatykite laikmatį – Wio Terminal
 
-Šioje pamokos dalyje jūs iškviesite savo serverless kodą, kad atpažintumėte kalbą, ir nustatytumėte laikmatį savo Wio Terminal įrenginyje pagal gautus rezultatus.
+Šioje pamokos dalyje iškviesite savo serverio neturintį kodą, kad jis apdorotų kalbą, ir pagal gautus rezultatus nustatysite laikmatį savo Wio Terminal įrenginyje.
 
 ## Nustatykite laikmatį
 
-Tekstas, grįžtantis iš kalbos į tekstą konvertavimo, turi būti išsiųstas į jūsų serverless kodą, kad būtų apdorotas naudojant LUIS, kuris grąžins laikmačio sekundžių skaičių. Šis sekundžių skaičius gali būti naudojamas laikmačiui nustatyti.
+Tekstą, gautą iš kalbos vertimo į tekstą funkcijos, reikia nusiųsti jūsų serverio neturinčiam kodui, kad jį apdorotų LUIS ir grąžintų laikmačiui skirtų sekundžių skaičių. Šį sekundžių skaičių galima naudoti laikmačiui nustatyti.
 
-Mikrovaldikliai natūraliai nepalaiko kelių gijų „Arduino“ aplinkoje, todėl nėra standartinių laikmačių klasių, kaip, pavyzdžiui, programavime su Python ar kitomis aukštesnio lygio kalbomis. Vietoj to, galite naudoti laikmačių bibliotekas, kurios veikia matuodamos praėjusį laiką funkcijoje `loop` ir iškviesdamos funkcijas, kai laikas baigiasi.
+Arduino mikrovaldikliai iš esmės nepalaiko kelių gijų, todėl nėra standartinių laikmačio klasių, kokias galėtumėte rasti programuodami Python ar kitomis aukštesnio lygio kalbomis. Vietoj to galite naudoti laikmačio bibliotekas, kurios veikia matuodamos praėjusį laiką funkcijoje `loop` ir iškviesdamos funkcijas, kai laikas baigiasi.
 
-### Užduotis - išsiųskite tekstą į serverless funkciją
+### Užduotis – siųsti tekstą serverio neturinčiai funkcijai
 
-1. Atidarykite projektą `smart-timer` VS Code aplinkoje, jei jis dar neatidarytas.
+1. Atidarykite `smart-timer` projektą VS Code, jei jis dar neatidarytas.
 
-1. Atidarykite antraštės failą `config.h` ir pridėkite savo funkcijos programos URL:
+1. Atidarykite `config.h` antraštės failą ir įrašykite savo Function App URL:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Pakeiskite `<URL>` į savo funkcijos programos URL, kurį gavote paskutiniame ankstesnės pamokos žingsnyje, nurodydami savo vietinio kompiuterio IP adresą, kuriame veikia funkcijos programa.
+    Pakeiskite `<URL>` savo Function App URL, kurį gavote ankstesnės pamokos paskutiniame žingsnyje. Jis turi nurodyti jūsų vietinio kompiuterio, kuriame veikia Function App, IP adresą.
 
-1. Sukurkite naują failą aplanke `src`, pavadintą `language_understanding.h`. Jis bus naudojamas klasei apibrėžti, kuri išsiųs atpažintą kalbą į jūsų funkcijos programą, kad ji būtų konvertuota į sekundes naudojant LUIS.
+1. Sukurkite naują failą aplanke `src` pavadinimu `language_understanding.h`. Jis bus naudojamas klasei, kuri siunčia atpažintą kalbą į jūsų Function App, kad LUIS ją paverstų sekundžių skaičiumi, apibrėžti.
 
-1. Pridėkite šį kodą failo viršuje:
+1. Šio failo pradžioje pridėkite:
 
     ```cpp
     #pragma once
@@ -35,9 +35,9 @@ Mikrovaldikliai natūraliai nepalaiko kelių gijų „Arduino“ aplinkoje, tod�
     #include "config.h"
     ```
 
-    Tai įtraukia reikalingus antraštės failus.
+    Taip įtraukiami keli reikalingi antraštės failai.
 
-1. Apibrėžkite klasę `LanguageUnderstanding` ir deklaruokite šios klasės egzempliorių:
+1. Apibrėžkite klasę, pavadintą `LanguageUnderstanding`, ir deklaruokite šios klasės egzempliorių:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Mikrovaldikliai natūraliai nepalaiko kelių gijų „Arduino“ aplinkoje, tod�
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Norėdami iškviesti savo funkcijos programą, turite deklaruoti „WiFi“ klientą. Pridėkite šį kodą prie klasės `private` sekcijos:
+1. Norėdami iškviesti savo Functions App, turite deklaruoti WiFi klientą. Į klasės `private` sekciją įtraukite:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Klasės `public` sekcijoje deklaruokite metodą `GetTimerDuration`, kuris iškvies funkcijos programą:
+1. sekcijoje `public` deklaruokite metodą, pavadintą `GetTimerDuration` , kuriuo bus iškviesta Functions App:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Mikrovaldikliai natūraliai nepalaiko kelių gijų „Arduino“ aplinkoje, tod�
     }
     ```
 
-1. Metode `GetTimerDuration` pridėkite šį kodą, kad sukurtumėte JSON, kuris bus išsiųstas į funkcijos programą:
+1. metode `GetTimerDuration` įtraukite šį kodą, kad sukurtumėte JSON, kuris bus siunčiamas Functions App:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Mikrovaldikliai natūraliai nepalaiko kelių gijų „Arduino“ aplinkoje, tod�
     serializeJson(doc, body);
     ```
 
-    Tai konvertuoja tekstą, perduotą į metodą `GetTimerDuration`, į šį JSON:
+    Taip tekstas, perduotas `GetTimerDuration` metodui, paverčiamas į šį JSON:
 
     ```json
     {
@@ -81,9 +81,9 @@ Mikrovaldikliai natūraliai nepalaiko kelių gijų „Arduino“ aplinkoje, tod�
     }
     ```
 
-    kur `<text>` yra tekstas, perduotas funkcijai.
+    kur `<text>` yra funkcijai perduotas tekstas.
 
-1. Po to pridėkite šį kodą, kad iškviestumėte funkcijos programą:
+1. Po šiuo kodu pridėkite kodą, kuris iškvies Functions App:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Mikrovaldikliai natūraliai nepalaiko kelių gijų „Arduino“ aplinkoje, tod�
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Tai atlieka POST užklausą į funkcijos programą, perduodant JSON turinį ir gaunant atsakymo kodą.
+    Taip pateikiama POST užklausa Functions App, perduodant JSON turinį ir gaunant atsakymo kodą.
 
-1. Pridėkite šį kodą po to:
+1. Po šiuo kodu pridėkite:
 
     ```cpp
     int seconds = 0;
@@ -116,9 +116,9 @@ Mikrovaldikliai natūraliai nepalaiko kelių gijų „Arduino“ aplinkoje, tod�
     }
     ```
 
-    Šis kodas patikrina atsakymo kodą. Jei jis yra 200 (sėkmė), tada iš atsakymo turinio gaunamas laikmačio sekundžių skaičius. Priešingu atveju klaida siunčiama į serijinį monitorių, o sekundžių skaičius nustatomas į 0.
+    Šis kodas patikrina atsakymo kodą. Jei jis yra 200 (sėkmė), tada iš atsakymo turinio gaunamas laikmačiui skirtų sekundžių skaičius. Kitu atveju į nuoseklųjį monitorių siunčiama klaida, o sekundžių skaičius nustatomas į 0.
 
-1. Pridėkite šį kodą metodo pabaigoje, kad uždarytumėte HTTP ryšį ir grąžintumėte sekundžių skaičių:
+1. Šio metodo pabaigoje pridėkite šį kodą, kad uždarytumėte HTTP ryšį ir grąžintumėte sekundžių skaičių:
 
     ```cpp
     httpClient.end();
@@ -126,45 +126,45 @@ Mikrovaldikliai natūraliai nepalaiko kelių gijų „Arduino“ aplinkoje, tod�
     return seconds;
     ```
 
-1. Pagrindiniame faile `main.cpp` įtraukite šią naują antraštę:
+1. faile `main.cpp` įtraukite šį naują antraštės failą:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Funkcijos `processAudio` pabaigoje iškvieskite metodą `GetTimerDuration`, kad gautumėte laikmačio trukmę:
+1. Funkcijos `processAudio` pabaigoje iškvieskite metodą `GetTimerDuration` , kad gautumėte laikmačio trukmę:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Tai konvertuoja tekstą iš `SpeechToText` klasės iškvietimo į laikmačio sekundžių skaičių.
+    Taip tekstas, gautas iškvietus `SpeechToText` klasę, paverčiamas laikmačiui skirtų sekundžių skaičiumi.
 
-### Užduotis - nustatykite laikmatį
+### Užduotis – nustatyti laikmatį
 
-Sekundžių skaičius gali būti naudojamas laikmačiui nustatyti.
+Sekundžių skaičių galima naudoti laikmačiui nustatyti.
 
-1. Pridėkite šią bibliotekos priklausomybę į failą `platformio.ini`, kad pridėtumėte laikmačio biblioteką:
+1. Įtraukite šią bibliotekos priklausomybę į `platformio.ini` failą, kad pridėtumėte laikmačio nustatymo biblioteką:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Pridėkite šios bibliotekos įtraukimo direktyvą į failą `main.cpp`:
+1. Įtraukite šios bibliotekos include direktyvą į `main.cpp` failą:
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. Virš funkcijos `processAudio` pridėkite šį kodą:
+1. Prieš `processAudio` funkciją pridėkite šį kodą:
 
     ```cpp
     auto timer = timer_create_default();
     ```
 
-    Šis kodas deklaruoja laikmatį, pavadintą `timer`.
+    Šiuo kodu deklaruojamas laikmatis, pavadintas `timer`.
 
-1. Po to pridėkite šį kodą:
+1. Po šiuo kodu pridėkite:
 
     ```cpp
     void say(String text)
@@ -174,9 +174,9 @@ Sekundžių skaičius gali būti naudojamas laikmačiui nustatyti.
     }
     ```
 
-    Funkcija `say` galiausiai konvertuos tekstą į kalbą, tačiau šiuo metu ji tiesiog rašys perduotą tekstą į serijinį monitorių.
+    Ši `say` funkcija galiausiai pavers tekstą kalba, tačiau kol kas ji tik išves perduotą tekstą į nuoseklųjį monitorių.
 
-1. Po funkcijos `say` pridėkite šį kodą:
+1. Po `say` funkcija pridėkite šį kodą:
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ Sekundžių skaičius gali būti naudojamas laikmačiui nustatyti.
     }
     ```
 
-    Tai yra atgalinio iškvietimo funkcija, kuri bus iškviečiama, kai laikmatis baigsis. Jai perduodama žinutė, kurią reikia pasakyti, kai laikmatis baigiasi. Laikmačiai gali kartotis, ir tai galima valdyti grąžinimo reikšme - ši funkcija grąžina `false`, kad laikmatis nebūtų paleistas iš naujo.
+    Tai atgalinio iškvietimo funkcija, kuri bus iškviesta pasibaigus laikmačiui. Jai perduodamas pranešimas, kurį reikia pasakyti laikmačiui pasibaigus. Laikmačius galima kartoti, o tai valdoma šios atgalinio iškvietimo funkcijos grąžinama reikšme – ši funkcija grąžina `false`, kad laikmatis daugiau nebūtų paleistas.
 
-1. Pridėkite šį kodą funkcijos `processAudio` pabaigoje:
+1. Funkcijos `processAudio` pabaigoje pridėkite šį kodą:
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Sekundžių skaičius gali būti naudojamas laikmačiui nustatyti.
     int seconds = total_seconds % 60;
     ```
 
-    Šis kodas patikrina bendrą sekundžių skaičių, ir jei jis yra 0, grąžina funkcijos iškvietimą, kad laikmačiai nebūtų nustatyti. Tada jis konvertuoja bendrą sekundžių skaičių į minutes ir sekundes.
+    Šis kodas patikrina bendrą sekundžių skaičių ir, jei jis yra 0, grįžta iš funkcijos, kad nebūtų nustatytas joks laikmatis. Tada bendras sekundžių skaičius paverčiamas minutėmis ir sekundėmis.
 
-1. Po šio kodo pridėkite šį kodą, kad sukurtumėte žinutę, kurią reikia pasakyti, kai laikmatis pradedamas:
+1. Po šiuo kodu pridėkite toliau pateiktą kodą, kad sukurtumėte pranešimą apie laikmačio paleidimą:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Sekundžių skaičius gali būti naudojamas laikmačiui nustatyti.
     begin_message += "timer started.";
     ```
 
-1. Po to pridėkite panašų kodą, kad sukurtumėte žinutę, kurią reikia pasakyti, kai laikmatis baigiasi:
+1. Po šiuo kodu panašiu būdu sukurkite pranešimą apie laikmačio pabaigą:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,29 +238,29 @@ Sekundžių skaičius gali būti naudojamas laikmačiui nustatyti.
     end_message += "timer.";
     ```
 
-1. Po to pasakykite žinutę apie laikmačio pradžią:
+1. Po to ištarkite pranešimą apie laikmačio paleidimą:
 
     ```cpp
     say(begin_message);
     ```
 
-1. Funkcijos pabaigoje paleiskite laikmatį:
+1. Šios funkcijos pabaigoje paleiskite laikmatį:
 
     ```cpp
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Tai paleidžia laikmatį. Laikmatis nustatomas naudojant milisekundes, todėl bendras sekundžių skaičius padauginamas iš 1,000, kad būtų konvertuotas į milisekundes. Funkcija `timerExpired` perduodama kaip atgalinio iškvietimo funkcija, o `end_message` perduodama kaip argumentas, kuris bus perduotas atgalinio iškvietimo funkcijai. Ši funkcija priima tik `void *` argumentus, todėl eilutė tinkamai konvertuojama.
+    Taip įjungiamas laikmatis. Laikas nustatomas milisekundėmis, todėl bendras sekundžių skaičius dauginamas iš 1 000 ir paverčiamas milisekundėmis. Funkcija `timerExpired` perduodama kaip atgalinio iškvietimo funkcija, o `end_message` perduodamas kaip argumentas, kurį reikia perduoti atgalinio iškvietimo funkcijai. Ši atgalinio iškvietimo funkcija priima tik `void *` argumentus, todėl eilutė atitinkamai konvertuojama.
 
-1. Galiausiai laikmatis turi „tikėti“, ir tai atliekama funkcijoje `loop`. Pridėkite šį kodą funkcijos `loop` pabaigoje:
+1. Galiausiai laikmatis turi *veikti*, ir tai daroma `loop` funkcijoje. Pridėkite šį kodą `loop` funkcijos pabaigoje:
 
     ```cpp
     timer.tick();
     ```
 
-1. Sukompiliuokite šį kodą, įkelkite jį į savo Wio Terminal ir išbandykite per serijinį monitorių. Kai serijiniame monitoriuje pamatysite „Ready“, paspauskite C mygtuką (esantį kairėje pusėje, arčiausiai maitinimo jungiklio) ir kalbėkite. Bus užfiksuota 4 sekundžių trukmės garso įrašas, konvertuotas į tekstą, išsiųstas į jūsų funkcijos programą, ir bus nustatytas laikmatis. Įsitikinkite, kad jūsų funkcijos programa veikia lokaliai.
+1. Sukompiliuokite šį kodą, įkelkite jį į savo Wio Terminal ir išbandykite naudodami nuoseklųjį monitorių. Kai nuosekliajame monitoriuje pamatysite `Ready` , paspauskite mygtuką C (kairėje esantį mygtuką, arčiausiai maitinimo jungiklio), ir kalbėkite. Bus įrašytas 4 sekundžių garso įrašas, jis bus paverstas tekstu, tada nusiųstas į jūsų Function App ir nustatytas laikmatis. Įsitikinkite, kad jūsų Functions App veikia vietiniame kompiuteryje.
 
-    Pamatysite, kada laikmatis pradedamas ir kada jis baigiasi.
+    Pamatysite, kada laikmatis paleidžiamas ir kada baigiasi.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ Sekundžių skaičius gali būti naudojamas laikmačiui nustatyti.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Šį kodą galite rasti aplanke [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal).
+> 💁 Šį kodą rasite aplanke [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) kataloge.
 
-😀 Jūsų laikmačio programa buvo sėkminga!
+😀 Laikmačio programa veikia sėkmingai!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

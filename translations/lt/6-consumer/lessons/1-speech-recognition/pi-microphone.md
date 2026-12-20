@@ -1,52 +1,52 @@
-# Konfigūruokite mikrofoną ir garsiakalbius - Raspberry Pi
+# Konfigūruokite mikrofoną ir garsiakalbius – Raspberry Pi
 
-Šioje pamokos dalyje pridėsite mikrofoną ir garsiakalbius prie savo Raspberry Pi.
+Šioje pamokos dalyje prie Raspberry Pi prijungsite mikrofoną ir garsiakalbius.
 
-## Aparatūra
+## Aparatinė įranga
 
-Raspberry Pi reikalingas mikrofonas.
+Raspberry Pi reikia mikrofono.
 
-Pi neturi integruoto mikrofono, todėl jums reikės pridėti išorinį mikrofoną. Tai galima padaryti keliais būdais:
+Raspberry Pi neturi integruoto mikrofono, todėl reikės prijungti išorinį. Tai galima padaryti keliais būdais:
 
 * USB mikrofonas
 * USB ausinės su mikrofonu
-* USB viskas viename garsiakalbis su mikrofonu
-* USB garso adapteris ir mikrofonas su 3,5 mm jungtimi
+* USB garsiakalbis su mikrofonu
+* USB garso adapteris ir mikrofonas su 3,5 mm kištuku
 * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)
 
-> 💁 Bluetooth mikrofonai ne visi palaikomi Raspberry Pi, todėl jei turite Bluetooth mikrofoną ar ausines, gali kilti problemų sujungiant arba įrašant garsą.
+> 💁 Raspberry Pi palaiko ne visus „Bluetooth“ mikrofonus, todėl naudojant „Bluetooth“ mikrofoną ar ausines gali kilti susiejimo arba garso įrašymo problemų.
 
-Raspberry Pi turi 3,5 mm ausinių jungtį. Galite ją naudoti prijungdami ausines, ausines su mikrofonu arba garsiakalbį. Taip pat galite pridėti garsiakalbius naudodami:
+Raspberry Pi turi 3,5 mm ausinių lizdą. Prie jo galite prijungti ausines su mikrofonu arba garsiakalbį. Garsiakalbius taip pat galite prijungti naudodami:
 
-* HDMI garso išvestį per monitorių ar televizorių
+* HDMI garso išvestį per monitorių arba televizorių
 * USB garsiakalbius
 * USB ausines su mikrofonu
-* USB viskas viename garsiakalbis su mikrofonu
-* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) su prijungtu garsiakalbiu, arba per 3,5 mm jungtį, arba per JST jungtį
+* USB garsiakalbį su mikrofonu
+* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) su prijungtu garsiakalbiu – prie 3,5 mm lizdo arba JST prievado
 
-## Prijunkite ir konfigūruokite mikrofoną ir garsiakalbius
+## Prijunkite ir sukonfigūruokite mikrofoną bei garsiakalbius
 
-Mikrofonas ir garsiakalbiai turi būti prijungti ir sukonfigūruoti.
+Mikrofoną ir garsiakalbius reikia prijungti ir sukonfigūruoti.
 
-### Užduotis - prijunkite ir konfigūruokite mikrofoną
+### Užduotis – prijungti ir sukonfigūruoti mikrofoną
 
-1. Prijunkite mikrofoną naudodami tinkamą metodą. Pavyzdžiui, prijunkite jį per vieną iš USB jungčių.
+1. Prijunkite mikrofoną tinkamu būdu. Pavyzdžiui, prijunkite jį prie vieno iš USB prievadų.
 
-1. Jei naudojate ReSpeaker 2-Mics Pi HAT, galite nuimti Grove bazinę plokštę ir uždėti ReSpeaker plokštę jos vietoje.
+1. Jei naudojate ReSpeaker 2-Mics Pi HAT, galite nuimti „Grove“ pagrindo HAT ir į jo vietą įstatyti „ReSpeaker“ HAT.
 
-    ![Raspberry Pi su ReSpeaker plokšte](../../../../../translated_images/lt/pi-respeaker-hat.f00fabe7dd039a93.webp)
+    ![Raspberry Pi su „ReSpeaker“ HAT](../../../../../translated_images/lt/pi-respeaker-hat.f00fabe7dd039a93.webp)
 
-    Vėliau šioje pamokoje jums reikės Grove mygtuko, tačiau vienas jau yra integruotas šioje plokštėje, todėl Grove bazinė plokštė nereikalinga.
+    Vėliau šioje pamokoje reikės „Grove“ mygtuko, tačiau jis jau įmontuotas šiame HAT, todėl „Grove“ pagrindo HAT nereikalingas.
 
-    Kai plokštė bus pritvirtinta, jums reikės įdiegti keletą tvarkyklių. Žr. [Seeed pradinės instrukcijos](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) tvarkyklių diegimo instrukcijoms.
+    Įdėję HAT turėsite įdiegti tvarkykles. Žr. [„Seeed“ darbo pradžios instrukcijas](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) kuriose pateikiamos tvarkyklių diegimo instrukcijos.
 
-    > ⚠️ Instrukcijose naudojamas `git`, kad būtų galima klonuoti saugyklą. Jei jūsų Pi nėra įdiegta `git`, galite ją įdiegti vykdydami šią komandą:
+    > ⚠️ Instrukcijose naudojama komanda `git` norint klonuoti saugyklą. Jei jūsų Pi nėra įdiegta programa `git` ją galite įdiegti vykdydami šią komandą:
     >
     > ```sh
     > sudo apt install git --yes
     > ```
 
-1. Paleiskite šią komandą savo terminale, arba tiesiogiai Pi, arba prisijungę per VS Code ir nuotolinę SSH sesiją, kad pamatytumėte informaciją apie prijungtą mikrofoną:
+1. Norėdami peržiūrėti informaciją apie prijungtą mikrofoną, terminale vykdykite šią komandą – pačiame Pi arba prisijungę per VS Code nuotoliniu SSH seansu:
 
     ```sh
     arecord -l
@@ -62,15 +62,15 @@ Mikrofonas ir garsiakalbiai turi būti prijungti ir sukonfigūruoti.
       Subdevice #0: subdevice #0
     ```
 
-    Jei turite tik vieną mikrofoną, turėtumėte matyti tik vieną įrašą. Mikrofonų konfigūravimas Linux sistemoje gali būti sudėtingas, todėl geriausia naudoti tik vieną mikrofoną ir atjungti kitus.
+    Jei turite tik vieną mikrofoną, turėtumėte matyti tik vieną įrašą. Mikrofonų konfigūravimas sistemoje „Linux“ gali būti keblus, todėl paprasčiausia naudoti tik vieną mikrofoną ir atjungti visus kitus.
 
-    Užsirašykite kortelės numerį, nes jo prireiks vėliau. Aukščiau pateiktame išvestyje kortelės numeris yra 1.
+    Note down the card number, as you will need this later. In the output above the card number is 1.
 
-### Užduotis - prijunkite ir konfigūruokite garsiakalbį
+### Užduotis – prijungti ir sukonfigūruoti garsiakalbį
 
-1. Prijunkite garsiakalbius naudodami tinkamą metodą.
+1. Prijunkite garsiakalbius tinkamu būdu.
 
-1. Paleiskite šią komandą savo terminale, arba tiesiogiai Pi, arba prisijungę per VS Code ir nuotolinę SSH sesiją, kad pamatytumėte informaciją apie prijungtus garsiakalbius:
+1. Norėdami peržiūrėti informaciją apie prijungtus garsiakalbius, terminale vykdykite šią komandą – pačiame Pi arba prisijungę per VS Code nuotoliniu SSH seansu:
 
     ```sh
     aplay -l
@@ -96,53 +96,55 @@ Mikrofonas ir garsiakalbiai turi būti prijungti ir sukonfigūruoti.
       Subdevice #0: subdevice #0
     ```
 
-    Visada matysite `card 0: Headphones`, nes tai yra integruota ausinių jungtis. Jei pridėjote papildomus garsiakalbius, tokius kaip USB garsiakalbis, jie taip pat bus rodomi sąraše.
+    Visada matysite `card 0: Headphones` nes tai yra integruotas ausinių lizdas. Jei prijungėte papildomų garsiakalbių, pavyzdžiui, USB garsiakalbį, matysite ir jį.
 
-1. Jei naudojate papildomą garsiakalbį, o ne garsiakalbį ar ausines, prijungtas prie integruotos ausinių jungties, turite jį sukonfigūruoti kaip numatytąjį. Norėdami tai padaryti, paleiskite šią komandą:
+1. Jei naudojate papildomą garsiakalbį, o ne garsiakalbį ar ausines, prijungtus prie integruoto ausinių lizdo, turite jį nustatyti kaip numatytąjį. Norėdami tai padaryti, vykdykite šią komandą:
 
     ```sh
     sudo nano /usr/share/alsa/alsa.conf
     ```
 
-    Tai atidarys konfigūracijos failą `nano`, terminalo pagrindu veikiančiame teksto redaktoriuje. Slinkite žemyn naudodami rodyklių klavišus klaviatūroje, kol rasite šią eilutę:
+    Bus atvertas konfigūracijos failas programoje `nano`– tekstų rengyklėje, veikiančioje terminale. Klaviatūros rodyklių klavišais slinkite žemyn, kol rasite šią eilutę:
 
     ```output
     defaults.pcm.card 0
     ```
 
-    Pakeiskite reikšmę iš `0` į kortelės numerį, kurį norite naudoti iš sąrašo, gauto iš `aplay -l` komandos. Pavyzdžiui, aukščiau pateiktame išvestyje yra antra garso kortelė, vadinama `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`, naudojanti kortelę 1. Norėdami ją naudoti, atnaujinsiu eilutę taip:
+    Pakeiskite reikšmę iš `0` į norimos naudoti kortelės numerį iš sąrašo, gauto vykdant komandą `aplay -l`. Pavyzdžiui, aukščiau pateiktame išvesties tekste yra antroji garso plokštė, pavadinta `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`, kurios numeris yra 1. Norint ją naudoti, eilutę reikėtų pakeisti taip:
 
     ```output
     defaults.pcm.card 1
     ```
 
-    Nustatykite šią reikšmę tinkamam kortelės numeriui. Galite naršyti iki numerio naudodami rodyklių klavišus klaviatūroje, tada ištrinti ir įvesti naują numerį kaip įprasta redaguojant tekstinius failus.
+    Nustatykite tinkamą kortelės numerį. Rodyklių klavišais pereikite prie numerio, tada ištrinkite jį ir įrašykite naują taip, kaip įprastai redaguodami tekstinius failus.
 
-1. Išsaugokite pakeitimus ir uždarykite failą paspausdami `Ctrl+x`. Paspauskite `y`, kad išsaugotumėte failą, tada `return`, kad patvirtintumėte failo pavadinimą.
+1. Išsaugokite pakeitimus ir užverkite failą paspausdami `Ctrl+x`. Paspauskite `y` norėdami išsaugoti failą, tada `return` norėdami pasirinkti failo pavadinimą.
 
-### Užduotis - išbandykite mikrofoną ir garsiakalbį
+### Užduotis – išbandyti mikrofoną ir garsiakalbį
 
-1. Paleiskite šią komandą, kad įrašytumėte 5 sekundes garso per mikrofoną:
+1. Norėdami įrašyti 5 sekundžių garsą per mikrofoną, vykdykite šią komandą:
 
     ```sh
     arecord --format=S16_LE --duration=5 --rate=16000 --file-type=wav out.wav
     ```
 
-    Kol ši komanda veikia, skleiskite garsą į mikrofoną, pavyzdžiui, kalbėdami, dainuodami, beatboxindami, grodami instrumentu ar kaip tik norite.
+    Kol ši komanda vykdoma, skleiskite garsą į mikrofoną, pavyzdžiui, kalbėkite, dainuokite, beatboxuokite, grokite instrumentu ar darykite ką tik norite.
 
-1. Po 5 sekundžių įrašymas sustos. Paleiskite šią komandą, kad atkurtumėte garsą:
+1. Įrašymas sustos po 5 sekundžių. Norėdami paleisti įrašą, vykdykite šią komandą:
 
     ```sh
     aplay --format=S16_LE --rate=16000 out.wav
     ```
 
-    Išgirsite garsą, atkuriamą per garsiakalbius. Jei reikia, sureguliuokite garsiakalbio išvesties garsumą.
+    Garsas bus atkurtas per garsiakalbius. Jei reikia, sureguliuokite garsiakalbių išvesties garsumą.
 
-1. Jei reikia sureguliuoti integruotos mikrofono jungties garsumą arba mikrofono stiprinimą, galite naudoti `alsamixer` įrankį. Daugiau apie šį įrankį galite perskaityti [Linux alsamixer man puslapyje](https://linux.die.net/man/1/alsamixer).
+1. Jei reikia reguliuoti integruoto mikrofono prievado garsumą arba mikrofono stiprinimą, galite naudoti `alsamixer` paslaugų programą. Daugiau apie ją galite sužinoti [„Linux“ alsamixer vadovo puslapyje](https://linux.die.net/man/1/alsamixer)
 
-1. Jei gaunate klaidų atkuriant garsą, patikrinkite kortelę, kurią nustatėte kaip `defaults.pcm.card` `alsa.conf` faile.
+1. Jei atkuriant garsą įvyksta klaidų, patikrinkite, ar kortelė, kurią nustatėte kaip `defaults.pcm.card` faile `alsa.conf` yra tinkama.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

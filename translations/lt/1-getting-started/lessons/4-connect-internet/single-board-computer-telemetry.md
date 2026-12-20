@@ -1,36 +1,36 @@
-# Valdykite savo naktinę lempą internetu – virtuali IoT įranga ir Raspberry Pi
+# Valdykite savo naktinę lemputę internetu – virtualioji IoT aparatinė įranga ir Raspberry Pi
 
-Šioje pamokos dalyje siųsite telemetrijos duomenis apie šviesos lygį iš savo Raspberry Pi arba virtualaus IoT įrenginio į MQTT brokerį.
+Šioje pamokos dalyje siųsite telemetriją su apšvietimo lygio duomenimis iš Raspberry Pi arba virtualiojo IoT įrenginio į MQTT tarpininką.
 
-## Telemetrijos publikavimas
+## Publikuokite telemetriją
 
-Kitas žingsnis – sukurti JSON dokumentą su telemetrijos duomenimis ir išsiųsti jį į MQTT brokerį.
+Kitas žingsnis – sukurti JSON dokumentą su telemetrijos duomenimis ir nusiųsti jį į MQTT tarpininką.
 
 ### Užduotis
 
-Publikuokite telemetriją MQTT brokeriui.
+Publikuokite telemetriją MQTT tarpininkui.
 
-1. Atidarykite naktinės lempos projektą VS Code programoje.
+1. Atidarykite naktinės lemputės projektą VS Code.
 
-1. Jei naudojate virtualų IoT įrenginį, įsitikinkite, kad terminale veikia virtuali aplinka. Jei naudojate Raspberry Pi, virtualios aplinkos naudoti nereikės.
+1. Jei naudojate virtualųjį IoT įrenginį, įsitikinkite, kad terminale veikia virtualioji aplinka. Jei naudojate Raspberry Pi, virtualiosios aplinkos nenaudosite.
 
-1. Pridėkite šį importą į `app.py` failo viršų:
+1. Pridėkite šią importo eilutę failo `app.py` viršuje:
 
     ```python
     import json
     ```
 
-    Biblioteka `json` naudojama telemetrijos duomenims užkoduoti kaip JSON dokumentą.
+    Biblioteka `json` naudojama telemetrijai koduoti JSON dokumento formatu.
 
-1. Pridėkite šį kodą po `client_name` deklaracijos:
+1. Pridėkite toliau pateiktą kodą po `client_name` deklaracijos:
 
     ```python
     client_telemetry_topic = id + '/telemetry'
     ```
 
-    `client_telemetry_topic` yra MQTT tema, į kurią įrenginys publikuos šviesos lygius.
+    Ši `client_telemetry_topic` yra MQTT tema, į kurią įrenginys skelbs apšvietimo lygio reikšmes.
 
-1. Pakeiskite `while True:` ciklo turinį failo pabaigoje šiuo kodu:
+1. Pakeiskite `while True:` ciklo, esančio failo pabaigoje, turinį šiuo kodu:
 
     ```python
     while True:
@@ -44,9 +44,9 @@ Publikuokite telemetriją MQTT brokeriui.
         time.sleep(5)
     ```
 
-    Šis kodas supakuoja šviesos lygį į JSON dokumentą ir publikuoja jį MQTT brokeriui. Po to programa padaro pauzę, kad sumažintų siunčiamų pranešimų dažnį.
+    Šis kodas supakuoja apšvietimo lygį į JSON dokumentą ir publikuoja jį MQTT tarpininkui. Tada jis pristabdo vykdymą, kad sumažintų pranešimų siuntimo dažnį.
 
-1. Paleiskite kodą taip pat, kaip paleidote kodą iš ankstesnės užduoties dalies. Jei naudojate virtualų IoT įrenginį, įsitikinkite, kad CounterFit programa veikia ir šviesos jutiklis bei LED yra sukurti tinkamuose kaiščiuose.
+1. Paleiskite kodą taip pat, kaip paleidote kodą iš ankstesnės užduoties dalies. Jei naudojate virtualųjį IoT įrenginį, įsitikinkite, kad veikia CounterFit programa, o šviesos jutiklis ir šviesos diodas sukurti tinkamuose kontaktuose.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -55,11 +55,13 @@ Publikuokite telemetriją MQTT brokeriui.
     Sending telemetry  {"light": 0}
     ```
 
-> 💁 Šį kodą galite rasti [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) aplanke arba [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi) aplanke.
+> 💁 Šį kodą galite rasti aplanke [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) arba aplanke [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi) .
 
-😀 Jūs sėkmingai išsiuntėte telemetrijos duomenis iš savo įrenginio.
+😀 Sėkmingai išsiuntėte telemetriją iš savo įrenginio.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

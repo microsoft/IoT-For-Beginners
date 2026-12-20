@@ -1,26 +1,26 @@
-# Wio Terminal - သင့် IoT စက်ကနေ စတော့အရေအတွက်တွက်ခြင်း
+# သင့် IoT စက်မှ ကုန်ပစ္စည်းလက်ကျန်ကို ရေတွက်ပါ - Wio Terminal
 
-အကြံပြုချက်များနှင့် bounding boxes တွေကိုပေါင်းစပ်ပြီး ပုံထဲမှာရှိတဲ့ စတော့အရေအတွက်ကိုတွက်နိုင်ပါတယ်။
+ခန့်မှန်းချက်များနှင့် ၎င်းတို့၏ bounding box များကို ပေါင်းစပ်အသုံးပြု၍ ပုံတစ်ပုံထဲရှိ ကုန်ပစ္စည်းလက်ကျန်ကို ရေတွက်နိုင်သည်။
 
-## စတော့အရေအတွက်တွက်ခြင်း
+## ကုန်ပစ္စည်းလက်ကျန်ကို ရေတွက်ခြင်း
 
-![တစ်ခုချင်းစီကို bounding boxes ဖြင့်ပတ်ထားသော ခရမ်းချဉ်သီးပေါင်း ၄ ကန်](../../../../../translated_images/my/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![ဗူးတစ်ဗူးစီကို ဝန်းရံထားသော bounding box များပါသည့် ခရမ်းချဉ်သီးဆော့စ်ဗူး ၄ ဗူး](../../../../../translated_images/my/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-အထက်ပါပုံတွင် bounding boxes တွေမှာ အနည်းငယ်တစ်ခုနှင့်တစ်ခုကျော်လွှားမှုရှိပါတယ်။ ကျော်လွှားမှုက ပိုများလာခဲ့ရင် bounding boxes တွေဟာ တစ်ခုတည်းသောအရာကိုပြသနိုင်ပါတယ်။ အရာဝတ္ထုများကိုမှန်ကန်စွာတွက်ရန် ကျော်လွှားမှုများသော boxes တွေကို မထည့်သွင်းစဉ်းစားရပါမည်။
+အထက်တွင်ပြထားသောပုံတွင် bounding box များသည် အနည်းငယ် ထပ်နေသည်။ ဤထပ်နေမှုသည် ပိုမိုများပြားပါက bounding box များသည် တူညီသောအရာဝတ္ထုကို ညွှန်ပြနေနိုင်သည်။ အရာဝတ္ထုများကို မှန်ကန်စွာ ရေတွက်ရန် သိသာထင်ရှားစွာ ထပ်နေသော box များကို လျစ်လျူရှုရန် လိုအပ်သည်။
 
-### လုပ်ငန်း - ကျော်လွှားမှုကို မထည့်သွင်းစဉ်းစားဘဲ စတော့အရေအတွက်တွက်ခြင်း
+### လုပ်ဆောင်ရန် - ထပ်နေမှုကို လျစ်လျူရှုပြီး ကုန်ပစ္စည်းလက်ကျန်ကို ရေတွက်ပါ
 
-1. သင့် `stock-counter` project ကို မဖွင့်ထားသေးရင် ဖွင့်ပါ။
+1. သင့်ရဲ့ `stock-counter` ပရောဂျက်ကို ဖွင့်ထားပြီးသားမဟုတ်ပါက ဖွင့်ပါ။
 
-1. `processPredictions` function အပေါ်တွင် အောက်ပါ code ကို ထည့်ပါ။
+1. အပေါ်ရှိ `processPredictions` function မတိုင်မီ အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    ဒီ code က bounding boxes တွေကို တစ်ခုတည်းသောအရာအဖြစ်စဉ်းစားမည်မဟုတ်သော ကျော်လွှားမှု၏ ရာခိုင်နှုန်းကို သတ်မှတ်ပေးပါတယ်။ 0.20 က 20% ကျော်လွှားမှုကို သတ်မှတ်ပေးပါတယ်။
+    ဤကုဒ်သည် bounding box များကို တူညီသောအရာဝတ္ထုဟု သတ်မှတ်မည့်အချိန်တွင် ခွင့်ပြုထားသော ထပ်နေမှုရာခိုင်နှုန်းကို သတ်မှတ်သည်။ 0.20 ဆိုသည်မှာ 20% ထပ်နေမှုကို သတ်မှတ်ခြင်းဖြစ်သည်။
 
-1. ဒီ code အောက်မှာ၊ `processPredictions` function အပေါ်မှာ အောက်ပါ code ကို ထည့်ပါ။ ဒါက rectangle နှစ်ခုအကြား ကျော်လွှားမှုကိုတွက်ရန်ဖြစ်ပါတယ်။
+1. ဤအောက်တွင်၊ `processPredictions` function မတိုင်မီ စတုဂံနှစ်ခုကြား ထပ်နေမှုကို တွက်ချက်ရန် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@
     }
     ```
 
-    ဒီ code က `Point` struct ကို သတ်မှတ်ပြီး ပုံထဲမှာရှိတဲ့ point တွေကို သိမ်းဆည်းပေးပါတယ်။ `Rect` struct က rectangle ကို အပေါ်ဘက်-ဘယ်ဘက်နှင့် အောက်ဘက်-ညာဘက် coordinates တွေကို သတ်မှတ်ပေးပါတယ်။ ထို့နောက် `area` function က rectangle ရဲ့ အကျယ်အဝန်းကိုတွက်ပေးပါတယ်။
+    ဤကုဒ်တွင် `Point` ပုံပေါ်ရှိ အမှတ်များကို သိမ်းဆည်းရန် struct တစ်ခုနှင့် `Rect` အပေါ်ဘယ်ဘက်နှင့် အောက်ညာဘက် ကိုဩဒိနိတ်များကို အသုံးပြု၍ စတုဂံတစ်ခု သတ်မှတ်ရန် struct တစ်ခုကို သတ်မှတ်ထားသည်။ ထို့နောက် အပေါ်ဘယ်ဘက်နှင့် အောက်ညာဘက် ကိုဩဒိနိတ်များမှ စတုဂံတစ်ခု၏ ဧရိယာကို တွက်ချက်သည့် `area` function ကို သတ်မှတ်ထားသည်။
 
-    နောက်ဆုံးမှာ `overlappingArea` function က rectangle နှစ်ခုရဲ့ ကျော်လွှားမှုအကျယ်အဝန်းကိုတွက်ပေးပါတယ်။ ကျော်လွှားမှုမရှိရင် 0 ကိုပြန်ပေးပါသည်။
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. `overlappingArea` function အောက်မှာ bounding box ကို `Rect` အဖြစ်ပြောင်းရန် function ကို ကြေညာပါ။
+1. အောက်ရှိ `overlappingArea` function နောက်တွင် bounding box တစ်ခုကို `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@
     }
     ```
 
-    ဒီ function က object detector ရဲ့ prediction ကိုယူပြီး bounding box ကိုထုတ်ယူကာ rectangle ကိုသတ်မှတ်ပေးပါတယ်။ ညာဘက်ဘက်ကို ဘယ်ဘက်နှင့် width ကိုပေါင်းပြီးတွက်သည်။ အောက်ဘက်ကို အပေါ်ဘက်နှင့် height ကိုပေါင်းပြီးတွက်သည်။
+    အဖြစ် ပြောင်းပေးမည့် function တစ်ခုကို ကြေညာပါ။
 
-1. predictions တွေကို တစ်ခုနှင့်တစ်ခုနှိုင်းယှဉ်ရန်လိုအပ်ပြီး၊ prediction နှစ်ခုမှာ threshold ကျော်လွှားမှုရှိရင် တစ်ခုကို ဖျက်ရန်လိုအပ်ပါသည်။ overlap threshold က ရာခိုင်နှုန်းဖြစ်ပြီး၊ အငယ်ဆုံး bounding box ရဲ့အရွယ်အစားကို မျိုးဆက်ပြီး ကျော်လွှားမှုက bounding box ရဲ့ ရာခိုင်နှုန်းကို ကျော်လွန်ကြောင်းစစ်ဆေးရန်လိုအပ်ပါသည်။ `processPredictions` function ရဲ့ အကြောင်းအရာကို ဖျက်ပါ။
+1. ခန့်မှန်းချက်များကို အချင်းချင်း နှိုင်းယှဉ်ရန် လိုအပ်ပြီး ခန့်မှန်းချက် ၂ ခုတွင် သတ်မှတ်ထားသည့် ပမာဏထက် ပိုမိုထပ်နေပါက ၎င်းတို့ထဲမှ တစ်ခုကို ဖျက်ပစ်ရန် လိုအပ်သည်။ ထပ်နေမှုသတ်မှတ်ချက်သည် ရာခိုင်နှုန်းဖြစ်သောကြောင့် bounding box အသေးဆုံး၏ အရွယ်အစားနှင့် မြှောက်ပြီး၊ ထပ်နေမှုသည် ပုံတစ်ပုံလုံး၏ ပေးထားသော ရာခိုင်နှုန်းမဟုတ်ဘဲ bounding box ၏ ပေးထားသော ရာခိုင်နှုန်းထက် ကျော်လွန်ကြောင်း စစ်ဆေးရန် လိုအပ်သည်။ `processPredictions` function ၏ အတွင်းပိုင်းရှိ အကြောင်းအရာများကို ဖျက်ခြင်းဖြင့် စတင်ပါ။
 
-1. `processPredictions` function ရဲ့ အလွတ်နေရာတွင် အောက်ပါ code ကို ထည့်ပါ။
+1. ဗလာဖြစ်နေသော `processPredictions` function ထဲသို့ အောက်ပါအတိုင်း ထည့်ပါ။
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@
     }
     ```
 
-    ဒီ code က overlap မရှိသော predictions တွေကို သိမ်းဆည်းရန် vector ကို ကြေညာသည်။ ထို့နောက် prediction အားလုံးကို loop ဖြင့် iterate လုပ်ကာ bounding box ကို `Rect` အဖြစ်ပြောင်းသည်။
+    ဤကုဒ်သည် ထပ်မနေသော ခန့်မှန်းချက်များကို သိမ်းဆည်းရန် vector တစ်ခုကို ကြေညာထားသည်။ ထို့နောက် ခန့်မှန်းချက်အားလုံးကို လှည့်ပတ်ပြီး bounding box မှ `Rect` တစ်ခုကို ဖန်တီးသည်။
 
-    ထို့နောက် code က ကျန်ရှိသော predictions တွေကို loop ဖြင့် iterate လုပ်သည်။ ယခုပြုလုပ်နေသော prediction အပြီးမှစတင်သည်။ ဒါက prediction တွေကို တစ်ခါထက်မကြိမ်နှိုင်းယှဉ်ရန်ကာကွယ်ပေးသည် - 1 နှင့် 2 ကိုနှိုင်းယှဉ်ပြီးရင် 2 ကို 1 နှင့်ပြန်နှိုင်းရန်မလိုတော့ပါ၊ 3, 4 စသည်ဖြင့်သာနှိုင်းရန်လိုအပ်ပါသည်။
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    prediction နှစ်ခုအကြား ကျော်လွှားမှုအကျယ်အဝန်းကိုတွက်သည်။ ထို့နောက် အငယ်ဆုံး bounding box ရဲ့အကျယ်အဝန်းနှင့်နှိုင်းယှဉ်သည် - ကျော်လွှားမှုက bounding box ရဲ့ threshold ရာခိုင်နှုန်းကို ကျော်လွန်ပါက prediction ကို မဖြတ်မတောက်အဖြစ်သတ်မှတ်သည်။ ကျော်လွှားမှုအားလုံးကိုစစ်ဆေးပြီးနောက် prediction က စစ်ဆေးမှုကိုအောင်မြင်ပါက `passed_predictions` collection ထဲသို့ထည့်သည်။
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 ဒီဟာက overlap တွေကိုဖယ်ရှားရန် အလွန်ရိုးရှင်းသောနည်းလမ်းဖြစ်ပြီး overlap ဖြစ်နေသော prediction pair တွေထဲက ပထမတစ်ခုကိုဖယ်ရှားပေးသည်။ production code အတွက်တော့ overlap ဖြစ်နေသော objects များစွာကိုစဉ်းစားခြင်း၊ သို့မဟုတ် bounding box တစ်ခုက အခြား bounding box ကိုပါဝင်ထားခြင်းစသည်တို့ကို ထည့်သွင်းစဉ်းစားရန် logic ပိုမိုထည့်သွင်းရန်လိုအပ်ပါသည်။
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. ထို့နောက် passed predictions ရဲ့ အသေးစိတ်ကို serial monitor သို့ပို့ရန် အောက်ပါ code ကိုထည့်ပါ။
+1. ထို့နောက် အောင်မြင်သော ခန့်မှန်းချက်များ၏ အသေးစိတ်အချက်အလက်များကို serial monitor သို့ ပို့ရန် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@
     }
     ```
 
-    ဒီ code က passed predictions တွေကို loop ဖြင့် iterate လုပ်ကာ serial monitor တွင် အသေးစိတ်ကို print လုပ်သည်။
+    ဤကုဒ်သည် အောင်မြင်သော ခန့်မှန်းချက်များကို လှည့်ပတ်ပြီး ၎င်းတို့၏ အသေးစိတ်အချက်အလက်များကို serial monitor တွင် ရိုက်ထုတ်သည်။
 
-1. ဒီ code အောက်မှာ serial monitor တွင် တွက်ထားသော items အရေအတွက်ကို print လုပ်ရန် code ကိုထည့်ပါ။
+1. ဤအောက်တွင် ရေတွက်ထားသော ပစ္စည်းအရေအတွက်ကို serial monitor တွင် ရိုက်ထုတ်ရန် ကုဒ်ထည့်ပါ။
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@
     Serial.println(" stock items.");
     ```
 
-    ဒီအချက်အလက်ကို IoT service သို့ပို့ကာ စတော့အရေအတွက်နည်းပါက အချက်ပေးနိုင်ပါသည်။
+    ထို့နောက် ကုန်ပစ္စည်းလက်ကျန်နည်းနေပါက သတိပေးရန် ဤအချက်အလက်ကို IoT ဝန်ဆောင်မှုတစ်ခုသို့ ပို့နိုင်သည်။
 
-1. သင့် code ကို upload လုပ်ပြီး run လုပ်ပါ။ ကင်မရာကို စင်ပေါ်ရှိ objects များကိုညွှန်ပြီး C ခလုတ်ကိုနှိပ်ပါ။ `overlap_threshold` တန်ဖိုးကိုပြောင်းပြီး prediction များကို မထည့်သွင်းစဉ်းစားခြင်းကိုကြည့်ပါ။
+1. သင့်ကုဒ်ကို အပ်လုဒ်လုပ်ပြီး လုပ်ဆောင်ပါ။ ကင်မရာကို စင်ပေါ်ရှိ အရာဝတ္ထုများဘက်သို့ ချိန်ပြီး C ခလုတ်ကို နှိပ်ပါ။ `overlap_threshold` တန်ဖိုးကို ချိန်ညှိကြည့်ကာ ခန့်မှန်းချက်များကို လျစ်လျူရှုထားသည်ကို ကြည့်ပါ။
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@
     Counted 4 stock items.
     ```
 
-> 💁 ဒီ code ကို [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) folder မှာတွေ့နိုင်ပါတယ်။
+> 💁 ဤကုဒ်ကို [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) ဖိုင်တွဲတွင် တွေ့နိုင်သည်။
 
-😀 သင့် stock counter program အောင်မြင်ခဲ့ပါပြီ!
+😀 သင့်ကုန်ပစ္စည်းလက်ကျန် ရေတွက်ပရိုဂရမ် အောင်မြင်သွားပါပြီ!
 
 ---
 
-**ဝက်ဘ်ဆိုက်မှတ်ချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေပါသော်လည်း၊ အလိုအလျောက်ဘာသာပြန်ဆိုမှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်ပါသည်။ မူရင်းစာရွက်စာတမ်းကို ၎င်း၏ မူလဘာသာစကားဖြင့် အာဏာတည်သောရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပြန်ဆိုမှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုမှားမှုများ သို့မဟုတ် အဓိပ္ပါယ်မှားမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

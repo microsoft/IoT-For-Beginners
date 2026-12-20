@@ -1,110 +1,110 @@
-# Sukurkite vaisių kokybės detektorių
+# Išmokykite atpažinti vaisių kokybę
 
-![Šios pamokos apžvalga pieštuku](../../../../../translated_images/lt/lesson-15.843d21afdc6fb2bb.webp)
+![Šios pamokos apžvalga sketchnote formatu](../../../../../translated_images/lt/lesson-15.843d21afdc6fb2bb.webp)
 
-> Piešinys sukurtas [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Sketchnote autorė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite vaizdą, kad pamatytumėte didesnę jo versiją.
 
-Šiame vaizdo įraše pateikiama Azure Custom Vision paslaugos apžvalga, kuri bus aptarta šioje pamokoje.
+Šiame vaizdo įraše apžvelgiama Azure Custom Vision paslauga, kurią nagrinėsime šioje pamokoje.
 
-[![Custom Vision – Mašininis mokymasis paprastai | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
+[![Custom Vision – paprastas mašininis mokymasis | „The Xamarin Show“](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
 
-> 🎥 Spustelėkite aukščiau esantį paveikslėlį, kad peržiūrėtumėte vaizdo įrašą
+> 🎥 Spustelėkite aukščiau esantį vaizdą, kad pažiūrėtumėte vaizdo įrašą
 
-## Klausimynas prieš paskaitą
+## Testas prieš pamoką
 
-[Klausimynas prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
+[Testas prieš pamoką](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
 
 ## Įvadas
 
-Pastaruoju metu dirbtinio intelekto (DI) ir mašininio mokymosi (MM) plėtra suteikia šiuolaikiniams kūrėjams daugybę galimybių. MM modeliai gali būti apmokyti atpažinti įvairius dalykus nuotraukose, įskaitant neprinokusius vaisius, ir tai gali būti naudojama IoT įrenginiuose, kad padėtų rūšiuoti derlių tiek jo nuėmimo metu, tiek perdirbant fabrikuose ar sandėliuose.
+Pastaruoju metu išaugęs dirbtinio intelekto (DI) ir mašininio mokymosi (MM) taikymas suteikia šiuolaikiniams kūrėjams daug įvairių galimybių. ML modelius galima išmokyti atpažinti vaizduose įvairius objektus, įskaitant neprinokusius vaisius. Tai galima panaudoti daiktų interneto įrenginiuose, padedančiuose rūšiuoti produkciją derliaus nuėmimo metu arba ją perdirbant gamyklose ar sandėliuose.
 
-Šioje pamokoje sužinosite apie vaizdų klasifikavimą – kaip naudoti MM modelius, kad atskirtumėte skirtingų objektų nuotraukas. Sužinosite, kaip apmokyti vaizdų klasifikatorių atskirti gerus vaisius nuo blogų – pernokusių, neprinokusių, pažeistų ar supuvusių.
+Šioje pamokoje sužinosite apie vaizdų klasifikavimą – ML modelių naudojimą įvairių objektų vaizdams atskirti. Išmoksite išmokyti vaizdų klasifikatorių atskirti gerus vaisius nuo netinkamų: neprinokusių, pernokusių, sumuštų ar supuvusių.
 
 Šioje pamokoje aptarsime:
 
-* [DI ir MM naudojimas maisto rūšiavimui](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Vaizdų klasifikavimas naudojant mašininį mokymąsi](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Kaip apmokyti vaizdų klasifikatorių](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Kaip išbandyti savo vaizdų klasifikatorių](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Kaip perapmokyti savo vaizdų klasifikatorių](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
+* [Maisto rūšiavimą naudojant DI ir ML](#using-ai-and-ml-to-sort-food)
+* [Vaizdų klasifikavimą naudojant mašininį mokymąsi](#image-classification-via-machine-learning)
+* [Vaizdų klasifikatoriaus mokymą](#train-an-image-classifier)
+* [Vaizdų klasifikatoriaus bandymą](#test-your-image-classifier)
+* [Pakartotinį vaizdų klasifikatoriaus mokymą](#retrain-your-image-classifier)
 
-## DI ir MM naudojimas maisto rūšiavimui
+## Maisto rūšiavimas naudojant DI ir ML
 
-Pamaitinti pasaulio gyventojus yra sudėtinga užduotis, ypač užtikrinant, kad maistas būtų prieinamas visiems. Viena didžiausių išlaidų yra darbo jėga, todėl ūkininkai vis dažniau renkasi automatizavimą ir IoT įrankius, kad sumažintų darbo sąnaudas. Rankinis derliaus nuėmimas yra labai darbo imlus (ir dažnai fiziškai sunkus darbas), todėl jis vis dažniau pakeičiamas technika, ypač turtingesnėse šalyse. Nepaisant mažesnių derliaus nuėmimo technikos sąnaudų, yra ir trūkumų – pavyzdžiui, maisto rūšiavimo galimybė derliaus nuėmimo metu.
+Pamaitinti pasaulio gyventojus sunku, ypač už tokią kainą, kad maistas būtų įperkamas visiems. Vienos didžiausių išlaidų tenka darbui, todėl ūkininkai vis dažniau pasitelkia automatizavimą ir tokias priemones kaip daiktų internetas, kad sumažintų darbo sąnaudas. Derliaus nuėmimas rankomis reikalauja daug darbo jėgos (ir dažnai yra labai sunkus darbas), todėl jį keičia technika, ypač turtingesnėse šalyse. Nors technika leidžia sumažinti derliaus nuėmimo išlaidas, ji turi ir trūkumą – nuimant derlių nebegalima rūšiuoti maisto produktų.
 
-Ne visi augalai sunoksta vienodai. Pavyzdžiui, pomidorai gali turėti dar žalių vaisių ant šakų, kai dauguma jau yra prinokę. Nors ankstyvas jų nuėmimas yra švaistymas, ūkininkui yra pigiau ir lengviau nuimti viską naudojant techniką ir vėliau atsikratyti neprinokusio derliaus.
+Ne visi augalai sunoksta vienodai. Pavyzdžiui, kai dauguma pomidorų jau tinkami skinti, ant vynmedžio dar gali būti žalių vaisių. Nors tokius vaisius skinti per anksti yra nuostolinga, ūkininkui pigiau ir paprasčiau technika nuimti visą derlių, o neprinokusią produkciją išmesti vėliau.
 
-✅ Pažvelkite į įvairius vaisius ar daržoves, augančius netoliese esančiuose ūkiuose, savo sode ar parduotuvėse. Ar jie visi vienodai prinokę, ar pastebite skirtumų?
+✅ Apžiūrėkite įvairius vaisius ar daržoves – augančius netoliese esančiuose ūkiuose ar jūsų sode arba parduotuvėse. Ar visi jie vienodai prinokę, o gal pastebite skirtumų?
 
-Automatizuotas derliaus nuėmimas perkėlė maisto rūšiavimą iš lauko į fabriką. Maistas keliaudavo ilgais konvejeriais, o žmonių komandos rankomis pašalindavo viską, kas neatitiko kokybės standartų. Derliaus nuėmimas tapo pigesnis dėl technikos, tačiau maisto rūšiavimas rankomis vis dar kainavo.
+Pradėjus naudoti automatizuotą derliaus nuėmimo techniką, produkciją imta rūšiuoti nebe laukuose, o gamyklose. Maistas keliaudavo ilgais konvejeriais, o žmonių komandos atrinkdavo produkciją ir pašalindavo viską, kas neatitiko reikalaujamo kokybės standarto. Technika sumažino derliaus nuėmimo išlaidas, tačiau maistą vis dar reikėjo rūšiuoti rankomis, o tai kainavo.
 
-![Jei aptinkamas raudonas pomidoras, jis keliauja toliau. Jei aptinkamas žalias pomidoras, jis svirtimi išmetamas į atliekų dėžę](../../../../../translated_images/lt/optical-tomato-sorting.61aa134bdda4e5b1.webp)
+![Aptikus raudoną pomidorą, jis toliau keliauja be sustojimo. Aptikus žalią pomidorą, svirtis nustumia jį į atliekų dėžę](../../../../../translated_images/lt/optical-tomato-sorting.61aa134bdda4e5b1.webp)
 
-Kitas evoliucijos etapas buvo mašinų naudojimas rūšiavimui, įmontuotų į derliaus nuėmimo techniką arba naudojamų perdirbimo gamyklose. Pirmosios šių mašinų kartos naudojo optinius jutiklius spalvoms aptikti, valdančius svirtis ar oro pūtimo įrenginius, kad žali pomidorai būtų pašalinti į atliekų dėžę, o raudoni pomidorai tęstų kelionę konvejeriais.
+Kitas etapas buvo rūšiavimui naudoti mašinas – integruotas į derliaus nuėmimo techniką arba įrengtas perdirbimo gamyklose. Pirmosios tokių mašinų kartos spalvoms aptikti naudojo optinius jutiklius ir valdė pavaras, kurios svirtimis ar oro gūsiais nustumdavo žalius pomidorus į atliekų dėžę, o raudoni toliau keliaudavo konvejerių tinklu.
 
-Šiame vaizdo įraše, kai pomidorai krenta nuo vieno konvejerio ant kito, žali pomidorai aptinkami ir svirtimis pašalinami į dėžę.
+Šiame vaizdo įraše žali pomidorai aptinkami jiems krentant nuo vieno konvejerio ant kito, o svirtimis nustumiami į dėžę.
 
-✅ Kokios sąlygos būtų reikalingos fabrike ar lauke, kad šie optiniai jutikliai veiktų tinkamai?
+✅ Kokios sąlygos turėtų būti gamykloje ar lauke, kad šie optiniai jutikliai veiktų tinkamai?
 
-Naujausios šių rūšiavimo mašinų evoliucijos pasitelkia DI ir MM, naudodamos modelius, apmokytus atskirti gerą derlių nuo blogo ne tik pagal akivaizdžius spalvų skirtumus, tokius kaip žali pomidorai prieš raudonus, bet ir pagal subtilesnius išvaizdos skirtumus, kurie gali rodyti ligas ar pažeidimus.
+Naujausios šių rūšiavimo mašinų versijos pasitelkia DI ir ML: jos naudoja modelius, išmokytus atskirti gerą produkciją nuo netinkamos ne tik pagal akivaizdžius spalvų skirtumus, pavyzdžiui, žalius ir raudonus pomidorus, bet ir pagal subtilesnius išvaizdos požymius, galinčius rodyti ligą ar sumušimus.
 
 ## Vaizdų klasifikavimas naudojant mašininį mokymąsi
 
-Tradicinis programavimas yra tada, kai jūs imate duomenis, taikote jiems algoritmą ir gaunate rezultatą. Pavyzdžiui, ankstesniame projekte jūs naudojote GPS koordinates ir geografinę zoną, taikėte Azure Maps pateiktą algoritmą ir gavote rezultatą, ar taškas yra zonos viduje, ar išorėje. Įvedate daugiau duomenų, gaunate daugiau rezultatų.
+Tradicinis programavimas – tai duomenų paėmimas, algoritmo pritaikymas jiems ir rezultato gavimas. Pavyzdžiui, ankstesniame projekte paėmėte GPS koordinates ir geografinę tvorą, pritaikėte Azure Maps pateiktą algoritmą ir gavote atsakymą, ar taškas yra geografinės tvoros viduje, ar už jos ribų. Įvedate daugiau duomenų – gaunate daugiau rezultatų.
 
-![Tradicinis kūrimas naudoja įvestį ir algoritmą, kad gautų rezultatą. Mašininis mokymasis naudoja įvesties ir išvesties duomenis, kad apmokytų modelį, kuris gali naudoti naujus įvesties duomenis naujiems rezultatams generuoti](../../../../../translated_images/lt/traditional-vs-ml.5c20c169621fa539.webp)
+![Tradiciniame kūrime įvesties duomenys ir algoritmas naudojami rezultatui gauti. Mašininiame mokymesi modelis mokomas naudojant įvesties ir išvesties duomenis, o vėliau jis gali priimti naujus įvesties duomenis ir sugeneruoti naują rezultatą](../../../../../translated_images/lt/traditional-vs-ml.5c20c169621fa539.webp)
 
-Mašininis mokymasis tai apverčia – jūs pradedate nuo duomenų ir žinomų rezultatų, o mašininio mokymosi algoritmas mokosi iš duomenų. Tada galite naudoti šį apmokytą algoritmą, vadinamą *mašininio mokymosi modeliu* arba *modeliu*, ir įvesti naujus duomenis, kad gautumėte naujus rezultatus.
+Mašininis mokymasis veikia atvirkščiai – pradedate nuo duomenų ir žinomų rezultatų, o mašininio mokymosi algoritmas mokosi iš duomenų. Tada galite paimti išmokytą algoritmą, vadinamą *mašininio mokymosi modeliu* arba *modeliu*, ir pateikti jam naujų duomenų, kad gautumėte naują rezultatą.
 
-> 🎓 Procesas, kai mašininio mokymosi algoritmas mokosi iš duomenų, vadinamas *mokymu*. Įvesties ir žinomi rezultatai vadinami *mokymo duomenimis*.
+> 🎓 Mašininio mokymosi algoritmo mokymosi iš duomenų procesas vadinamas *mokymu*. Įvesties duomenys ir žinomi rezultatai vadinami *mokymo duomenimis*.
 
-Pavyzdžiui, galite pateikti modeliui milijonus neprinokusių bananų nuotraukų kaip mokymo duomenis, su mokymo rezultatu `neprinokęs`, ir milijonus prinokusių bananų nuotraukų su rezultatu `prinokęs`. MM algoritmas sukurs modelį pagal šiuos duomenis. Tada pateiksite šiam modeliui naują banano nuotrauką, ir jis prognozuos, ar nauja nuotrauka yra prinokęs, ar neprinokęs bananas.
+Pavyzdžiui, modeliui galite pateikti milijonus neprinokusių bananų nuotraukų kaip mokymo įvesties duomenis, o mokymo rezultatu nurodyti `unripe`, taip pat milijonus prinokusių bananų nuotraukų kaip mokymo duomenis ir nurodyti, kad rezultatas yra `ripe`. Tada ML algoritmas, remdamasis šiais duomenimis, sukurs modelį. Pateikę šiam modeliui naują banano nuotrauką, gausite prognozę, ar bananas prinokęs, ar neprinokęs.
 
-> 🎓 MM modelių rezultatai vadinami *prognozėmis*
+> 🎓 ML modelių rezultatai vadinami *prognozėmis*
 
-![2 bananai: prinokęs su prognoze 99,7% prinokęs, 0,3% neprinokęs, ir neprinokęs su prognoze 1,4% prinokęs, 98,6% neprinokęs](../../../../../translated_images/lt/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
+![Du bananai: vieno prognozė – 99,7 % prinokęs ir 0,3 % neprinokęs, kito – 1,4 % prinokęs ir 98,6 % neprinokęs](../../../../../translated_images/lt/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
 
-MM modeliai nepateikia binarinio atsakymo, o pateikia tikimybes. Pavyzdžiui, modelis gali gauti banano nuotrauką ir prognozuoti `prinokęs` su 99,7% tikimybe ir `neprinokęs` su 0,3% tikimybe. Jūsų kodas tada pasirinktų geriausią prognozę ir nuspręstų, kad bananas yra prinokęs.
+ML modeliai nepateikia dvejetainio atsakymo – jie pateikia tikimybes. Pavyzdžiui, modeliui pateikus banano nuotrauką, jis gali prognozuoti, kad bananas yra `ripe` prinokęs su 99,7 % tikimybe, o `unripe` neprinokęs – su 0,3 % tikimybe. Tada jūsų kodas parinktų labiausiai tikėtiną prognozę ir nuspręstų, kad bananas prinokęs.
 
-MM modelis, naudojamas tokiems vaizdams aptikti, vadinamas *vaizdų klasifikatoriumi* – jis gauna pažymėtas nuotraukas ir klasifikuoja naujas nuotraukas pagal šiuos žymėjimus.
+ML modelis, naudojamas tokiems vaizdams atpažinti, vadinamas *vaizdų klasifikatoriumi* – jam pateikiami pažymėti vaizdai, o vėliau jis klasifikuoja naujus vaizdus pagal šias žymas.
 
-> 💁 Tai yra supaprastinimas, ir yra daug kitų būdų apmokyti modelius, kurie ne visada reikalauja pažymėtų rezultatų, pavyzdžiui, nesupervizuotas mokymasis. Jei norite sužinoti daugiau apie MM, peržiūrėkite [ML pradedantiesiems – 24 pamokų mokymo programą apie mašininį mokymąsi](https://aka.ms/ML-beginners).
+> 💁 Tai supaprastintas paaiškinimas. Modelius galima mokyti ir daugeliu kitų būdų, kuriems ne visada reikia pažymėtų rezultatų, pavyzdžiui, taikant neprižiūrimąjį mokymąsi. Jei norite sužinoti daugiau apie ML, peržiūrėkite [„ML for beginners“ – 24 pamokų mašininio mokymosi mokymo programą](https://aka.ms/ML-beginners).
 
-## Kaip apmokyti vaizdų klasifikatorių
+## Vaizdų klasifikatoriaus mokymas
 
-Norint sėkmingai apmokyti vaizdų klasifikatorių, reikia milijonų nuotraukų. Tačiau, kai jau turite vaizdų klasifikatorių, apmokytą milijonais ar milijardais įvairių nuotraukų, galite jį pernaudoti ir perapmokyti naudodami nedidelį nuotraukų rinkinį, pasitelkdami procesą, vadinamą *perdavimo mokymusi*.
+Norint sėkmingai išmokyti vaizdų klasifikatorių, reikia milijonų vaizdų. Tačiau išmokytą naudojant milijonus ar milijardus įvairių vaizdų klasifikatorių galima panaudoti iš naujo ir papildomai išmokyti naudojant nedidelį vaizdų rinkinį, kad būtų pasiekti puikūs rezultatai. Šis procesas vadinamas *perkėlimu pagrįstu mokymusi*.
 
-> 🎓 Perdavimo mokymasis yra procesas, kai jau egzistuojančio MM modelio mokymasis perkeliamas į naują modelį, pagrįstą naujais duomenimis.
+> 🎓 Perkėlimu pagrįstas mokymasis – tai esamo ML modelio žinių perkėlimas į naują modelį, mokomą naudojant naujus duomenis.
 
-Kai vaizdų klasifikatorius yra apmokytas atpažinti įvairias nuotraukas, jo vidiniai mechanizmai puikiai atpažįsta formas, spalvas ir raštus. Perdavimo mokymasis leidžia modeliui panaudoti jau įgytas žinias apie vaizdų dalis ir pritaikyti jas naujų vaizdų atpažinimui.
+Išmokyto atpažinti daugybę įvairių vaizdų klasifikatoriaus vidinės dalys puikiai atpažįsta formas, spalvas ir raštus. Perkėlimu pagrįstas mokymasis leidžia modeliui panaudoti tai, ką jis jau išmoko atpažindamas vaizdų dalis, ir šias žinias pritaikyti naujiems vaizdams atpažinti.
 
-![Kai atpažįstate formas, jas galima sudėlioti į skirtingas konfigūracijas, kad sudarytumėte laivą arba katę](../../../../../translated_images/lt/shapes-to-images.1a309f0ea88dd66f.webp)
+![Atpažintas formas galima išdėlioti įvairiais būdais, kad susidarytų laivas ar katė](../../../../../translated_images/lt/shapes-to-images.1a309f0ea88dd66f.webp)
 
-Galite tai įsivaizduoti kaip vaikų knygas apie formas, kur, kai jau atpažįstate puslankį, stačiakampį ir trikampį, galite atpažinti burlaivį arba katę, priklausomai nuo šių formų išdėstymo. Vaizdų klasifikatorius gali atpažinti formas, o perdavimo mokymasis moko, kokia kombinacija sudaro laivą ar katę – arba prinokusį bananą.
+Tai galima palyginti su vaikams skirtomis formų knygelėmis: atpažinę pusapskritimį, stačiakampį ir trikampį, galite atpažinti burlaivį ar katę pagal tai, kaip šios formos išdėstytos. Vaizdų klasifikatorius gali atpažinti formas, o perkėlimu pagrįstas mokymasis išmoko jį, koks formų derinys sudaro laivą, katę ar prinokusį bananą.
 
-Yra daugybė įrankių, kurie gali padėti tai padaryti, įskaitant debesų paslaugas, kurios leidžia apmokyti modelį ir naudoti jį per žiniatinklio API.
+Tai padaryti gali padėti įvairūs įrankiai, įskaitant debesijos paslaugas, kurios leidžia išmokyti modelį, o tada naudoti jį per žiniatinklio API.
 
-> 💁 Šių modelių mokymas reikalauja daug kompiuterinės galios, dažniausiai naudojant grafikos procesorius (GPU). Ta pati specializuota įranga, kuri leidžia jūsų Xbox žaidimams atrodyti įspūdingai, taip pat gali būti naudojama mokyti mašininio mokymosi modelius. Naudodamiesi debesų paslaugomis, galite išsinuomoti galingus kompiuterius su GPU tik tam laikui, kurio jums reikia.
+> 💁 Šiems modeliams mokyti reikia daug skaičiavimo galios, kurią paprastai suteikia grafiniai procesoriai (GPU). Ta pati specializuota įranga, dėl kurios žaidimai jūsų Xbox atrodo įspūdingai, gali būti naudojama ir mašininio mokymosi modeliams mokyti. Naudodamiesi debesija galite išsinuomoti laiką galinguose kompiuteriuose su GPU ir mokyti šiuos modelius – taip gausite reikiamą skaičiavimo galią tik tiek laiko, kiek jos reikia.
 
 ## Custom Vision
 
-Custom Vision yra debesų įrankis, skirtas vaizdų klasifikatorių mokymui. Jis leidžia apmokyti klasifikatorių naudojant tik nedidelį nuotraukų kiekį. Galite įkelti nuotraukas per žiniatinklio portalą, API arba SDK, kiekvienai nuotraukai priskirdami *žymą*, kuri nurodo tos nuotraukos klasifikaciją. Tada galite apmokyti modelį ir išbandyti, kaip gerai jis veikia. Kai būsite patenkinti modeliu, galėsite jį publikuoti ir naudoti per žiniatinklio API arba SDK.
+Custom Vision – debesijos įrankis vaizdų klasifikatoriams mokyti. Jis leidžia klasifikatorių išmokyti naudojant vos kelis vaizdus. Vaizdus galite įkelti per žiniatinklio portalą, žiniatinklio API arba SDK, kiekvienam vaizdui priskirdami *žymą* su to vaizdo klasifikacija. Tada išmokote modelį ir išbandote, kaip gerai jis veikia. Kai modelis jus tenkina, galite publikuoti jo versijas, kurias galima pasiekti per žiniatinklio API arba SDK.
 
 ![Azure Custom Vision logotipas](../../../../../translated_images/lt/custom-vision-logo.d3d4e7c8a87ec9da.webp)
 
-> 💁 Galite apmokyti Custom Vision modelį naudodami vos 5 nuotraukas kiekvienai klasifikacijai, tačiau daugiau nuotraukų duoda geresnius rezultatus. Geriausia turėti bent 30 nuotraukų.
+> 💁 Custom Vision modelį galima išmokyti naudojant vos 5 vaizdus kiekvienai klasei, tačiau daugiau vaizdų – geriau. Geresnių rezultatų pasieksite naudodami bent 30 vaizdų.
 
-Custom Vision yra dalis Microsoft DI įrankių rinkinio, vadinamo Cognitive Services. Tai DI įrankiai, kuriuos galima naudoti be jokio mokymo arba su nedideliu mokymu. Jie apima kalbos atpažinimą ir vertimą, kalbos supratimą ir vaizdų analizę. Šios paslaugos yra prieinamos su nemokamu planu Azure platformoje.
+Custom Vision yra viena iš „Microsoft“ DI įrankių grupės, vadinamos „Cognitive Services“, paslaugų. Tai DI įrankiai, kuriuos galima naudoti be mokymo arba išmokyti naudojant nedidelį duomenų kiekį. Tarp jų yra kalbos atpažinimo ir vertimo, kalbos supratimo bei vaizdų analizės įrankiai. Azure šios paslaugos teikiamos su nemokama pakopa.
 
-> 💁 Nemokamas planas yra pakankamas modelio kūrimui, mokymui ir naudojimui kūrimo darbams. Apie nemokamo plano apribojimus galite skaityti [Custom Vision Limits and quotas puslapyje Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
+> 💁 Nemokamos pakopos visiškai pakanka modeliui sukurti, išmokyti ir naudoti kuriant programas. Nemokamos pakopos apribojimus galite peržiūrėti puslapyje [„Custom Vision“ apribojimai ir kvotos“ „Microsoft“ dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
 
-### Užduotis – sukurkite Cognitive Services išteklių
+### Užduotis – sukurti „Cognitive Services“ išteklių
 
-Norėdami naudoti Custom Vision, pirmiausia turite sukurti du Cognitive Services išteklius Azure platformoje naudodami Azure CLI: vieną Custom Vision mokymui ir kitą Custom Vision prognozėms.
+Norėdami naudoti Custom Vision, pirmiausia Azure aplinkoje, naudodami Azure CLI, turite sukurti du „Cognitive Services“ išteklius: vieną Custom Vision mokymui, kitą – prognozavimui.
 
-1. Sukurkite šiam projektui skirtą išteklių grupę, pavadintą `fruit-quality-detector`.
+1. Sukurkite šiam projektui išteklių grupę pavadinimu `fruit-quality-detector`
 
-1. Naudokite šią komandą, kad sukurtumėte nemokamą Custom Vision mokymo išteklių:
+1. Norėdami sukurti nemokamą Custom Vision mokymo išteklių, naudokite šią komandą:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-training \
@@ -115,13 +115,13 @@ Norėdami naudoti Custom Vision, pirmiausia turite sukurti du Cognitive Services
                                         --location <location>
     ```
 
-    Pakeiskite `<location>` vieta, kurią naudojote kurdami išteklių grupę.
+    Pakeiskite `<location>` į vietą, kurią nurodėte kurdami išteklių grupę.
 
-    Tai sukurs Custom Vision mokymo išteklių jūsų išteklių grupėje. Jis bus pavadintas `fruit-quality-detector-training` ir naudos `F0` SKU, kuris yra nemokamas planas. `--yes` parinktis reiškia, kad sutinkate su Cognitive Services sąlygomis.
+    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-> 💁 Naudokite `S0` SKU, jei jau turite nemokamą paskyrą, naudojančią bet kurią Cognitive Services paslaugą.
+> 💁 Naudokite `S0` SKU, jei jau turite nemokamą paskyrą, kurioje naudojama kuri nors „Cognitive Services“ paslauga.
 
-1. Naudokite šią komandą, kad sukurtumėte nemokamą Custom Vision prognozės išteklių:
+1. Norėdami sukurti nemokamą Custom Vision prognozavimo išteklių, naudokite šią komandą:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-prediction \
@@ -132,104 +132,108 @@ Norėdami naudoti Custom Vision, pirmiausia turite sukurti du Cognitive Services
                                         --location <location>
     ```
 
-    Pakeiskite `<location>` vieta, kurią naudojote kurdami išteklių grupę.
+    Pakeiskite `<location>` į vietą, kurią nurodėte kurdami išteklių grupę.
 
-    Tai sukurs Custom Vision prognozės išteklių jūsų išteklių grupėje. Jis bus pavadintas `fruit-quality-detector-prediction` ir naudos `F0` SKU, kuris yra nemokamas planas. `--yes` parinktis reiškia, kad sutinkate su Cognitive Services sąlygomis.
+    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-### Užduotis – sukurkite vaizdų klasifikatoriaus projektą
+### Užduotis – sukurti vaizdų klasifikatoriaus projektą
 
-1. Atidarykite Custom Vision portalą adresu [CustomVision.ai](https://customvision.ai) ir prisijunkite naudodami Microsoft paskyrą, kurią naudojote savo Azure paskyrai.
+1. Atidarykite Custom Vision portalą adresu [CustomVision.ai](https://customvision.ai)ir prisijunkite naudodami „Microsoft“ paskyrą, kurią naudojote savo Azure paskyrai.
 
-1. Sekite [naujo projekto kūrimo skyrių Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project), kad sukurtumėte naują Custom Vision projektą. Sąsaja gali keistis, todėl šie dokumentai visada yra naujausias šaltinis.
+1. Vadovaukitės [„Microsoft“ dokumentacijos greitosios pradžios vadovo „Sukurti naują projektą“ skiltimi „Sukurti klasifikatorių“](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) ir sukurkite naują Custom Vision projektą. Naudotojo sąsaja gali keistis, todėl ši dokumentacija yra naujausias informacijos šaltinis.
 
-    Pavadinkite savo projektą `fruit-quality-detector`.
+    Pavadinkite projektą `fruit-quality-detector`.
 
-    Kurdamas projektą, būtinai naudokite anksčiau sukurtą `fruit-quality-detector-training` išteklį. Pasirinkite *Klasifikacijos* projekto tipą, *Daugiaklasę* klasifikacijos tipą ir *Maisto* domeną.
+    Kurdami projektą būtinai naudokite anksčiau sukurtą `fruit-quality-detector-training` išteklių. Pasirinkite *Klasifikavimo* projekto tipą, *Daugiaklasį* klasifikavimo tipą ir *Maisto* domeną.
 
-    ![Custom Vision projekto nustatymai su pavadinimu fruit-quality-detector, be aprašymo, išteklius nustatytas į fruit-quality-detector-training, projekto tipas nustatytas į klasifikaciją, klasifikacijos tipas nustatytas į daugiaklasį, o domenas nustatytas į maistą](../../../../../translated_images/lt/custom-vision-create-project.cf46325b92d8b131.webp)
+    ![Custom Vision projekto parametrai: pavadinimas fruit-quality-detector, aprašo nėra, išteklius fruit-quality-detector-training, projekto tipas – klasifikavimas, klasifikavimo tipas – daugiaklasis, domenas – maistas](../../../../../translated_images/lt/custom-vision-create-project.cf46325b92d8b131.webp)
 
-✅ Skirkite laiko susipažinti su Custom Vision sąsaja savo vaizdų klasifikatoriui.
+✅ Skirkite šiek tiek laiko ir susipažinkite su Custom Vision naudotojo sąsaja, skirta vaizdų klasifikatoriui.
 
-### Užduotis – apmokykite savo vaizdų klasifikatoriaus projektą
+### Užduotis – išmokyti vaizdų klasifikatoriaus projektą
 
-Norėdami apmokyti vaizdų klasifikatorių, jums reikės kelių vaisių nuotraukų, tiek geros, tiek blogos kokybės, kurias galėtumėte pažymėti kaip geras arba blogas, pavyzdžiui, prinokusį ir pernokusią bananą.
-💁 Šie klasifikatoriai gali klasifikuoti bet kokius vaizdus, todėl, jei neturite skirtingos kokybės vaisių, galite naudoti dviejų skirtingų rūšių vaisius arba kates ir šunis!
-Idealiu atveju kiekvienoje nuotraukoje turėtų būti tik vaisius, su vienodu fonu arba įvairiais fonais. Užtikrinkite, kad fone nebūtų nieko, kas galėtų būti susiję su prinokusiu ar neprinokusiu vaisiumi.
+Norint išmokyti vaizdų klasifikatorių, reikės kelių geros ir prastos kokybės vaisių nuotraukų, kurias pažymėsite kaip geras arba prastas, pavyzdžiui, prinokusio ir pernokusių bananų.
 
-> 💁 Svarbu, kad fone nebūtų specifinių elementų ar objektų, nesusijusių su klasifikuojamu objektu, kitaip klasifikatorius gali pradėti klasifikuoti pagal foną. Buvo atvejis, kai odos vėžio klasifikatorius buvo apmokytas naudoti nuotraukas su apgamais – tiek normaliais, tiek vėžiniais. Paaiškėjo, kad vėžiniai apgamai visada buvo matuojami liniuotėmis. Galiausiai klasifikatorius beveik 100% tikslumu atpažindavo liniuotę nuotraukoje, o ne vėžinius apgamus.
+> 💁 Šie klasifikatoriai gali klasifikuoti bet kokius vaizdus, todėl, jei po ranka neturite skirtingos kokybės vaisių, galite naudoti dviejų skirtingų rūšių vaisius arba kates ir šunis!
 
-Vaizdų klasifikatoriai veikia labai maža raiška. Pavyzdžiui, „Custom Vision“ gali priimti mokymo ir prognozavimo vaizdus iki 10240x10240, tačiau modelis yra mokomas ir veikia su 227x227 dydžio vaizdais. Didesni vaizdai sumažinami iki šio dydžio, todėl užtikrinkite, kad klasifikuojamas objektas užimtų didelę vaizdo dalį, kitaip jis gali būti per mažas mažesniame vaizde, kurį naudoja klasifikatorius.
+Idealiu atveju kiekvienoje nuotraukoje turėtų būti tik vaisius, o fonas turėtų būti vienodas arba labai įvairus. Pasirūpinkite, kad fone nebūtų nieko, kas būtų būdinga tik prinokusiems ar neprinokusiems vaisiams.
 
-1. Surinkite nuotraukas savo klasifikatoriui. Jums reikės bent 5 nuotraukų kiekvienai žymai, kad apmokytumėte klasifikatorių, tačiau kuo daugiau, tuo geriau. Taip pat reikės kelių papildomų nuotraukų klasifikatoriaus testavimui. Šios nuotraukos turėtų būti skirtingos to paties objekto nuotraukos. Pavyzdžiui:
+> 💁 Svarbu, kad fone nebūtų konkrečių, klasifikuojamam objektui nepriklausančių elementų, kitaip klasifikatorius gali spręsti pagal foną. Buvo sukurtas odos vėžio klasifikatorius, mokytas naudojant įprastų ir vėžinių apgamų nuotraukas. Visose vėžinių apgamų nuotraukose šalia buvo liniuotės, skirtos jų dydžiui matuoti. Paaiškėjo, kad klasifikatorius beveik 100 % tikslumu atpažindavo nuotraukose liniuotes, o ne vėžinius apgamus.
 
-    * Naudodami 2 prinokusius bananus, padarykite keletą kiekvieno nuotraukų iš skirtingų kampų, padarydami bent 7 nuotraukas (5 mokymui, 2 testavimui), bet idealiu atveju daugiau.
+Vaizdų klasifikatoriai veikia su labai mažos raiškos vaizdais. Pavyzdžiui, Custom Vision gali priimti mokymo ir prognozavimo vaizdus iki 10240x10240 pikselių, tačiau modelį moko ir naudoja su 227x227 pikselių vaizdais. Didesni vaizdai sumažinami iki tokio dydžio, todėl pasirūpinkite, kad klasifikuojamas objektas užimtų didelę vaizdo dalį. Priešingu atveju sumažintame klasifikatoriaus naudojamame vaizde jis gali būti per mažas.
+
+1. Surinkite klasifikatoriaus vaizdus. Klasifikatoriui išmokyti reikės bent 5 kiekvienos žymos vaizdų, tačiau kuo daugiau, tuo geriau. Taip pat reikės kelių papildomų vaizdų klasifikatoriui išbandyti. Visi šie vaizdai turėtų būti skirtingi to paties objekto vaizdai. Pavyzdžiui:
+
+    * Nufotografuokite 2 prinokusius bananus iš kelių skirtingų kampų, padarydami bent po 7 kiekvieno nuotraukas (5 mokymui, 2 testavimui), bet geriausia – daugiau.
 
         ![2 skirtingų bananų nuotraukos](../../../../../translated_images/lt/banana-training-images.530eb203346d73bc.webp)
 
-    * Pakartokite tą patį procesą su 2 neprinokusiais bananais.
+    * Pakartokite tą patį su 2 neprinokusiais bananais
 
-    Jūs turėtumėte turėti bent 10 mokymo nuotraukų: bent 5 prinokusių ir 5 neprinokusių, bei 4 testavimo nuotraukas: 2 prinokusių ir 2 neprinokusių. Jūsų nuotraukos turėtų būti png arba jpeg formato, mažesnės nei 6 MB. Jei jas kuriate, pavyzdžiui, su iPhone, jos gali būti aukštos raiškos HEIC formato, todėl reikės jas konvertuoti ir galbūt sumažinti. Kuo daugiau nuotraukų, tuo geriau, ir turėtumėte turėti panašų kiekį prinokusių ir neprinokusių.
+    Turėtumėte turėti bent 10 mokymo vaizdų (bent 5 prinokusių ir 5 neprinokusių vaisių) ir 4 testavimo vaizdus (2 prinokusių ir 2 neprinokusių). Vaizdai turi būti PNG arba JPEG formato ir mažesni nei 6 MB. Pavyzdžiui, jei juos sukursite naudodami iPhone, tai gali būti didelės raiškos HEIC vaizdai, todėl juos reikės konvertuoti ir galbūt sumažinti. Kuo daugiau vaizdų, tuo geriau, o prinokusių ir neprinokusių vaisių vaizdų skaičius turėtų būti panašus.
 
-    Jei neturite tiek prinokusių, tiek neprinokusių vaisių, galite naudoti skirtingus vaisius arba bet kokius du turimus objektus. Taip pat galite rasti pavyzdinių nuotraukų [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) aplanke su prinokusiais ir neprinokusiais bananais, kuriuos galite naudoti.
+    Jei neturite ir prinokusių, ir neprinokusių vaisių, galite naudoti skirtingus vaisius arba bet kuriuos du turimus objektus. Taip pat galite rasti pavyzdinių vaizdų [vaizdų](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) aplanke – jame yra prinokusių ir neprinokusių bananų, kuriuos galite naudoti.
 
-1. Sekite [nuotraukų įkėlimo ir žymėjimo skyrių klasifikatoriaus kūrimo greitos pradžios vadove Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images), kad įkeltumėte savo mokymo nuotraukas. Žymėkite prinokusius vaisius kaip `ripe`, o neprinokusius kaip `unripe`.
+1. Vadovaukitės [greitojo vadovo, kaip sukurti klasifikatorių, skiltimi „Vaizdų įkėlimas ir žymėjimas“ Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) kad įkeltumėte mokymo vaizdus. Prinokusius vaisius pažymėkite kaip `ripe`, o neprinokusius – kaip `unripe`.
 
-    ![Prinokusių ir neprinokusių bananų nuotraukų įkėlimo dialogai](../../../../../translated_images/lt/image-upload-bananas.0751639f3815e0ec.webp)
+    ![Dialogo langai, kuriuose įkeliamos prinokusių ir neprinokusių bananų nuotraukos](../../../../../translated_images/lt/image-upload-bananas.0751639f3815e0ec.webp)
 
-1. Sekite [klasifikatoriaus mokymo skyrių klasifikatoriaus kūrimo greitos pradžios vadove Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier), kad apmokytumėte vaizdų klasifikatorių naudodami savo įkeltas nuotraukas.
+1. Vadovaukitės [greitojo vadovo, kaip sukurti klasifikatorių, skiltimi „Klasifikatoriaus mokymas“ Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) kad išmokytumėte vaizdų klasifikatorių naudodami įkeltus vaizdus.
 
-    Jums bus suteikta galimybė pasirinkti mokymo tipą. Pasirinkite **Quick Training**.
+    Galėsite pasirinkti mokymo tipą. Pasirinkite **Greitasis mokymas**.
 
-Klasifikatorius pradės mokytis. Mokymas užtruks kelias minutes.
+Tada klasifikatorius bus mokomas. Mokymas užtruks kelias minutes.
 
-> 🍌 Jei nuspręsite suvalgyti savo vaisius, kol klasifikatorius mokosi, įsitikinkite, kad turite pakankamai nuotraukų testavimui!
+> 🍌 Jei nuspręsite suvalgyti vaisius, kol klasifikatorius mokomas, pirmiausia įsitikinkite, kad turite pakankamai vaizdų testavimui!
 
-## Išbandykite savo vaizdų klasifikatorių
+## Išbandykite vaizdų klasifikatorių
 
-Kai jūsų klasifikatorius bus apmokytas, galėsite jį išbandyti, pateikdami naują vaizdą klasifikavimui.
+Išmokę klasifikatorių, galite jį išbandyti pateikę naują klasifikuotiną vaizdą.
 
-### Užduotis – išbandykite savo vaizdų klasifikatorių
+### Užduotis – išbandykite vaizdų klasifikatorių
 
-1. Sekite [savo modelio testavimo dokumentaciją Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model), kad išbandytumėte savo vaizdų klasifikatorių. Naudokite anksčiau sukurtas testavimo nuotraukas, o ne tas, kurias naudojote mokymui.
+1. Vadovaukitės [modelio testavimo dokumentacija Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) kad išbandytumėte vaizdų klasifikatorių. Naudokite anksčiau sukurtus testavimo vaizdus, o ne mokymui naudotus vaizdus.
 
-    ![Neprinokęs bananas, klasifikuotas kaip neprinokęs su 98,9% tikimybe, prinokęs su 1,1% tikimybe](../../../../../translated_images/lt/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
+    ![Neprinokęs bananas, kurį klasifikatorius 98,9 % tikimybe įvertino kaip neprinokusį, o 1,1 % tikimybe – kaip prinokusį](../../../../../translated_images/lt/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
 
-1. Išbandykite visas turimas testavimo nuotraukas ir stebėkite tikimybes.
+1. Išbandykite visus turimus testavimo vaizdus ir stebėkite tikimybes.
 
-## Pertraukite savo vaizdų klasifikatorių
+## Iš naujo išmokykite vaizdų klasifikatorių
 
-Kai testuosite savo klasifikatorių, jis gali neduoti tikėtinų rezultatų. Vaizdų klasifikatoriai naudoja mašininį mokymąsi, kad prognozuotų, kas yra vaizde, remdamiesi tikimybėmis, jog tam tikros vaizdo savybės atitinka tam tikrą žymą. Jie nesupranta, kas yra vaizde – jie nežino, kas yra bananas, ar kuo bananas skiriasi nuo valties. Galite pagerinti savo klasifikatorių, pertraukdami jį su neteisingai klasifikuotais vaizdais.
+Išbandžius klasifikatorių, jo rezultatai gali neatitikti lūkesčių. Vaizdų klasifikatoriai naudoja mašininį mokymąsi, kad prognozuotų, kas pavaizduota vaizde. Prognozės grindžiamos tikimybėmis, kad tam tikri vaizdo požymiai atitinka konkrečią žymą. Klasifikatorius nesupranta, kas pavaizduota vaizde – jis nežino, kas yra bananas, ir nesupranta, kuo bananas skiriasi nuo laivo. Klasifikatorių galite patobulinti iš naujo jį išmokydami su vaizdais, kuriuos jis klasifikuoja neteisingai.
 
-Kiekvieną kartą, kai naudojate greito testavimo parinktį, vaizdas ir rezultatai yra saugomi. Galite naudoti šiuos vaizdus savo modelio pertraukymui.
+Kiekvieną kartą, kai pateikiate prognozę naudodami greitojo testavimo parinktį, vaizdas ir rezultatai išsaugomi. Šiuos vaizdus galite naudoti modeliui iš naujo išmokyti.
 
-### Užduotis – pertraukite savo vaizdų klasifikatorių
+### Užduotis – iš naujo išmokykite vaizdų klasifikatorių
 
-1. Sekite [numatytų vaizdų naudojimo mokymui dokumentaciją Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training), kad pertrauktumėte savo modelį, naudodami teisingą žymą kiekvienam vaizdui.
+1. Vadovaukitės [dokumentacija apie prognozuoto vaizdo naudojimą mokymui Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) kad iš naujo išmokytumėte modelį, kiekvienam vaizdui priskirdami teisingą žymą.
 
-1. Kai jūsų modelis bus pertrauktas, išbandykite jį su naujais vaizdais.
+1. Iš naujo išmokę modelį, išbandykite jį su naujais vaizdais.
 
 ---
 
 ## 🚀 Iššūkis
 
-Kaip manote, kas nutiktų, jei naudotumėte braškės nuotrauką su modeliu, apmokytu bananams, arba pripučiamo banano nuotrauką, arba žmogų su banano kostiumu, ar net geltoną animacinį personažą, pavyzdžiui, Simpsonų veikėją?
+Kaip manote, kas nutiktų, jei bananų vaizdais išmokytam modeliui pateiktumėte braškės, pripučiamo banano, banano kostiumu apsirengusio žmogaus arba net geltono animacinio veikėjo, pavyzdžiui, vieno iš Simpsonų, nuotrauką?
 
-Išbandykite ir pažiūrėkite, kokios bus prognozės. Galite rasti nuotraukų, kurias išbandyti, naudodami [Bing vaizdų paiešką](https://www.bing.com/images/trending).
+Išbandykite ir pažiūrėkite, kokios bus prognozės. Bandomų vaizdų galite rasti naudodami [Bing vaizdų paiešką](https://www.bing.com/images/trending).
 
-## Po paskaitos testas
+## Testas po paskaitos
 
-[Po paskaitos testas](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
+[Testas po paskaitos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
 
-## Peržiūra ir savarankiškas mokymasis
+## Apžvalga ir savarankiškas mokymasis
 
-* Kai apmokėte savo klasifikatorių, matėte *Tikslumo* (Precision), *Atšaukimo* (Recall) ir *AP* reikšmes, kurios įvertina sukurtą modelį. Perskaitykite, kas tai yra, naudodami [klasifikatoriaus įvertinimo skyrių klasifikatoriaus kūrimo greitos pradžios vadove Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier).
-* Perskaitykite, kaip pagerinti savo klasifikatorių, naudodami [kaip pagerinti savo Custom Vision modelį Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn).
+* Mokydami klasifikatorių, matėte reikšmes *Tikslumas*, *Išsamumas*, ir *AP* kurios įvertina sukurtą modelį. Pasidomėkite šių reikšmių reikšme [greitojo vadovo, kaip sukurti klasifikatorių, skiltyje „Klasifikatoriaus vertinimas“ Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
+* Pasidomėkite, kaip patobulinti klasifikatorių, skaitydami [straipsnį apie tai, kaip patobulinti Custom Vision modelį Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
 
 ## Užduotis
 
-[Apmokykite savo klasifikatorių keliems vaisiams ir daržovėms](assignment.md)
+[Išmokykite klasifikatorių atpažinti kelių rūšių vaisius ir daržoves](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,36 +1,36 @@
-# Nustatykite laikmatį ir pateikite garsinį atsakymą
+# Nustatyti laikmatį ir pateikti garsinį atsaką
 
-![Pamokos apžvalga piešinyje](../../../../../translated_images/lt/lesson-23.f38483e1d4df4828.webp)
+![Šios pamokos apžvalga sketchnote forma](../../../../../translated_images/lt/lesson-23.f38483e1d4df4828.webp)
 
-> Piešinys sukurtas [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Sketchnote autorė: [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
 
-## Klausimynas prieš paskaitą
+## Testas prieš paskaitą
 
-[Klausimynas prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/45)
+[Testas prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/45)
 
 ## Įvadas
 
-Išmanieji asistentai nėra vienpusio bendravimo įrenginiai. Jūs kalbate su jais, o jie atsako:
+Išmanieji asistentai nėra vienkrypčio ryšio įrenginiai. Jūs jiems kalbate, o jie atsako:
 
 „Alexa, nustatyk 3 minučių laikmatį“
 
-„Gerai, jūsų laikmatis nustatytas 3 minutėms“
+„Gerai, nustatytas 3 minučių laikmatis“
 
-Per paskutines 2 pamokas išmokote, kaip paversti kalbą tekstu, o tada išgauti laikmačio nustatymo užklausą iš to teksto. Šioje pamokoje išmoksite, kaip nustatyti laikmatį IoT įrenginyje, atsakyti vartotojui garsiniais žodžiais, patvirtinančiais jų laikmatį, ir pranešti, kai laikmatis baigsis.
+Per pastarąsias 2 pamokas sužinojote, kaip kalbą paversti tekstu, o tada iš to teksto išskirti užklausą nustatyti laikmatį. Šioje pamokoje sužinosite, kaip nustatyti laikmatį IoT įrenginyje, žodžiu patvirtinti naudotojui, kad laikmatis nustatytas, ir įspėti jį, kai laikas baigsis.
 
 Šioje pamokoje aptarsime:
 
-* [Teksto pavertimas kalba](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Laikmačio nustatymas](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Teksto konvertavimas į kalbą](../../../../../6-consumer/lessons/3-spoken-feedback)
+* [Teksto vertimas į kalbą](#text-to-speech)
+* [Laikmačio nustatymas](#set-the-timer)
+* [Teksto vertimas į kalbą](#convert-text-to-speech)
 
-## Teksto pavertimas kalba
+## Teksto vertimas į kalbą
 
-Teksto pavertimas kalba, kaip rodo pavadinimas, yra procesas, kai tekstas paverčiamas garsu, kuriame tekstas pateikiamas kaip ištarti žodžiai. Pagrindinis principas yra suskaidyti teksto žodžius į jų sudedamuosius garsus (vadinamus fonemomis) ir sujungti šių garsų garso įrašus, naudojant iš anksto įrašytą garsą arba AI modelių generuotą garsą.
+Teksto vertimas į kalbą, kaip galima suprasti iš pavadinimo, yra teksto pavertimo garsu, kuriame tekstas ištariamas, procesas. Pagrindinis principas – suskaidyti teksto žodžius į juos sudarančius garsus (vadinamus fonemomis), o tada sujungti šių garsų įrašus, naudojant iš anksto įrašytą arba DI modelių sugeneruotą garsą.
 
-![Tipinių teksto pavertimo kalba sistemų trys etapai](../../../../../translated_images/lt/tts-overview.193843cf3f5ee09f.webp)
+![Trys įprastos teksto vertimo į kalbą sistemos etapai](../../../../../translated_images/lt/tts-overview.193843cf3f5ee09f.webp)
 
-Teksto pavertimo kalba sistemos paprastai turi 3 etapus:
+Teksto vertimo į kalbą sistemas paprastai sudaro 3 etapai:
 
 * Teksto analizė
 * Lingvistinė analizė
@@ -38,56 +38,56 @@ Teksto pavertimo kalba sistemos paprastai turi 3 etapus:
 
 ### Teksto analizė
 
-Teksto analizė apima pateikto teksto konvertavimą į žodžius, kurie gali būti naudojami kalbai generuoti. Pavyzdžiui, jei konvertuojate „Hello world“, teksto analizės nereikia, šie du žodžiai gali būti paversti kalba. Tačiau jei turite „1234“, tai gali reikėti konvertuoti į „Vienas tūkstantis du šimtai trisdešimt keturi“ arba „Vienas, du, trys, keturi“, priklausomai nuo konteksto. Jei sakinyje „Aš turiu 1234 obuolius“, tai būtų „Vienas tūkstantis du šimtai trisdešimt keturi“, bet sakinyje „Vaikas suskaičiavo 1234“ tai būtų „Vienas, du, trys, keturi“.
+Teksto analizė apima pateikto teksto apdorojimą ir pavertimą žodžiais, kuriuos galima panaudoti kalbai generuoti. Pavyzdžiui, verčiant „Hello world“ teksto analizuoti nereikia – abu žodžius galima tiesiog paversti kalba. Tačiau „1234“ gali reikėti paversti žodžiais „Vienas tūkstantis du šimtai trisdešimt keturi“ arba „Vienas, du, trys, keturi“, atsižvelgiant į kontekstą. Sakinyje „I have 1234 apples“ tai būtų „Vienas tūkstantis du šimtai trisdešimt keturi“, o sakinyje „The child counted 1234“ – „Vienas, du, trys, keturi“.
 
-Sukurtų žodžių forma skiriasi ne tik pagal kalbą, bet ir pagal tos kalbos regioną. Pavyzdžiui, amerikietiškoje anglų kalboje 120 būtų „One hundred twenty“, o britiškoje anglų kalboje tai būtų „One hundred and twenty“, naudojant „and“ po šimtų.
+Žodžiai parenkami atsižvelgiant ne tik į kalbą, bet ir į tos kalbos regioninį variantą. Pavyzdžiui, amerikiečių anglų kalboje 120 tariama „One hundred twenty“, o britų anglų kalboje – „One hundred and twenty“: po šimtų įterpiamas žodis „and“.
 
-✅ Kiti pavyzdžiai, kuriems reikalinga teksto analizė, yra „in“ kaip colio trumpinys ir „st“ kaip šventojo ar gatvės trumpinys. Ar galite sugalvoti kitų pavyzdžių savo kalboje, kur žodžiai be konteksto yra dviprasmiški?
+✅ Kiti pavyzdžiai, kuriems reikia teksto analizės, yra „in“ – trumpinys, reiškiantis colį, ir „st“ – trumpinys, reiškiantis šventąjį arba gatvę. Ar galite sugalvoti kitų pavyzdžių savo kalboje, kai žodžio reikšmė be konteksto yra dviprasmiška?
 
-Kai žodžiai yra apibrėžti, jie siunčiami lingvistinei analizei.
+Nustačius žodžius, jie perduodami lingvistinei analizei.
 
 ### Lingvistinė analizė
 
-Lingvistinė analizė suskaido žodžius į fonemas. Fonemos yra pagrįstos ne tik naudojamomis raidėmis, bet ir kitomis raidėmis žodyje. Pavyzdžiui, anglų kalboje „a“ garsas žodyje „car“ ir „care“ yra skirtingas. Anglų kalba turi 44 skirtingas fonemas 26 abėcėlės raidėms, kai kurios dalijasi skirtingomis raidėmis, pavyzdžiui, ta pati fonema naudojama žodžių „circle“ ir „serpent“ pradžioje.
+Lingvistinės analizės metu žodžiai suskaidomi į fonemas. Fonemas lemia ne tik vartojamos raidės, bet ir kitos žodžio raidės. Pavyzdžiui, anglų kalboje garsas „a“ žodžiuose „car“ ir „care“ skiriasi. Anglų kalboje 26 abėcėlės raidėms tenka 44 skirtingos fonemos; kai kurias fonemas žymi skirtingos raidės, pavyzdžiui, ta pati fonema yra žodžių „circle“ ir „serpent“ pradžioje.
 
-✅ Atlikite tyrimą: Kokios fonemos yra jūsų kalboje?
+✅ Pasidomėkite: kokios fonemos yra jūsų kalboje?
 
-Kai žodžiai paverčiami fonemomis, šioms fonemoms reikia papildomų duomenų, kad būtų palaikoma intonacija, koreguojant toną ar trukmę priklausomai nuo konteksto. Vienas pavyzdys yra anglų kalboje, kur aukštesnis tonas gali būti naudojamas sakiniui paversti klausimu, padidėjęs tonas paskutiniam žodžiui reiškia klausimą.
+Pavertus žodžius fonemomis, reikia papildomų duomenų intonacijai nustatyti – tonui ar trukmei koreguoti atsižvelgiant į kontekstą. Pavyzdžiui, anglų kalboje sakinio toną galima pakelti ir taip paversti sakinį klausimu; pakeltas paskutinio žodžio tonas leidžia suprasti, kad tai klausimas.
 
-Pavyzdžiui, sakinys „You have an apple“ yra teiginys, kad turite obuolį. Jei tonas pakyla pabaigoje, padidėja žodžiui „apple“, tai tampa klausimu „You have an apple?“, klausiant, ar turite obuolį. Lingvistinė analizė turi naudoti klaustuką pabaigoje, kad nuspręstų padidinti toną.
+Pavyzdžiui, sakinys „You have an apple“ yra teiginys, kad turite obuolį. Jei sakinio pabaigoje, tariant žodį „apple“, tonas pakyla, jis tampa klausimu „You have an apple?“ – klausiama, ar turite obuolį. Lingvistinės analizės metu reikia atsižvelgti į klaustuką sakinio pabaigoje ir atitinkamai pakelti toną.
 
-Kai fonemos yra sugeneruotos, jos gali būti siunčiamos bangos formos generavimui, kad būtų sukurtas garso išvestis.
+Sugeneravus fonemas, jas galima perduoti bangos formai generuoti ir garsui sukurti.
 
 ### Bangos formos generavimas
 
-Pirmosios elektroninės teksto pavertimo kalba sistemos naudojo vieną garso įrašą kiekvienai fonemai, todėl balsai skambėjo labai monotoniškai, robotizuotai. Lingvistinė analizė sugeneruodavo fonemas, jos būdavo įkeliamos iš garso duomenų bazės ir sujungiamos, kad būtų sukurtas garsas.
+Pirmosiose elektroninėse teksto vertimo į kalbą sistemose kiekvienai fonemai buvo naudojamas atskiras garso įrašas, todėl balsai skambėjo labai monotoniškai ir robotiškai. Lingvistinės analizės metu buvo sukuriamos fonemos, jos įkeliamos iš garsų duomenų bazės ir sujungiamos į garsą.
 
-✅ Atlikite tyrimą: Suraskite garso įrašus iš ankstyvųjų kalbos sintezės sistemų. Palyginkite juos su modernia kalbos sinteze, tokia kaip naudojama išmaniuosiuose asistentuose.
+✅ Pasidomėkite: raskite ankstyvųjų kalbos sintezės sistemų garso įrašų. Palyginkite juos su šiuolaikine kalbos sinteze, pavyzdžiui, naudojama išmaniuosiuose asistentuose.
 
-Modernesnis bangos formos generavimas naudoja ML modelius, sukurtus naudojant gilųjį mokymąsi (labai didelius neuroninius tinklus, veikiančius panašiai kaip neuronai smegenyse), kad sukurtų natūraliau skambančius balsus, kurie gali būti neatskiriami nuo žmonių.
+Šiuolaikiškesniam bangos formos generavimui naudojami giluminiu mokymusi paremti ML modeliai (labai dideli neuroniniai tinklai, veikiantys panašiai kaip smegenų neuronai) ir kuriantys natūraliau skambančius balsus, kurių neįmanoma atskirti nuo žmogaus balso.
 
-> 💁 Kai kurie iš šių ML modelių gali būti pertreniruoti naudojant perkėlimo mokymąsi, kad skambėtų kaip realūs žmonės. Tai reiškia, kad balsas kaip saugumo sistema, kurią bankai vis dažniau bando naudoti, nebėra gera idėja, nes bet kas, turintis kelių minučių jūsų balso įrašą, gali jus imituoti.
+> 💁 Kai kuriuos iš šių ML modelių galima iš naujo apmokyti naudojant perkėlimo mokymąsi, kad jie skambėtų kaip tikri žmonės. Todėl naudoti balsą kaip apsaugos priemonę nebėra gera mintis – bankai tai vis dažniau bando daryti, tačiau užtenka kelių minučių jūsų balso įrašo, kad bet kas galėtų apsimesti jumis.
 
-Šie dideli ML modeliai yra mokomi sujungti visus tris etapus į galutinius kalbos sintezatorius.
+Šie dideli ML modeliai mokomi sujungti visus tris etapus į visą procesą apimančius kalbos sintezatorius.
 
 ## Laikmačio nustatymas
 
-Norėdami nustatyti laikmatį, jūsų IoT įrenginys turi iškviesti REST galinį tašką, kurį sukūrėte naudodami serverless kodą, o tada naudoti gautą sekundžių skaičių laikmačiui nustatyti.
+Norint nustatyti laikmatį, IoT įrenginys turi iškviesti REST galinį tašką, kurį sukūrėte naudodami serverless kodą, o tada gautą sekundžių skaičių panaudoti laikmačiui nustatyti.
 
-### Užduotis - iškviesti serverless funkciją laikmačio laikui gauti
+### Užduotis – iškviesti serverless funkciją ir gauti laikmačio trukmę
 
-Sekite atitinkamą vadovą, kad iškviestumėte REST galinį tašką iš savo IoT įrenginio ir nustatytumėte laikmatį reikiamam laikui:
+Vadovaudamiesi atitinkamu vadovu, iškvieskite REST galinį tašką iš IoT įrenginio ir nustatykite reikiamos trukmės laikmatį:
 
-* [Arduino - Wio Terminal](wio-terminal-set-timer.md)
-* [Vieno plokštės kompiuteris - Raspberry Pi/Virtualus IoT įrenginys](single-board-computer-set-timer.md)
+* [Arduino – Wio Terminal](wio-terminal-set-timer.md)
+* [Vieno plokštės kompiuteris – Raspberry Pi/Virtualus IoT įrenginys](single-board-computer-set-timer.md)
 
-## Teksto konvertavimas į kalbą
+## Teksto vertimas į kalbą
 
-Ta pati kalbos paslauga, kurią naudojote kalbai paversti tekstu, gali būti naudojama tekstui paversti kalba, ir tai gali būti grojama per garsiakalbį jūsų IoT įrenginyje. Tekstas, kurį reikia konvertuoti, siunčiamas kalbos paslaugai kartu su reikalingo garso tipo (pvz., pavyzdžių dažnio) informacija, o grąžinami dvejetainiai duomenys, kuriuose yra garsas.
+Ta pati kalbos paslauga, kurią naudojote kalbai paversti tekstu, gali būti naudojama tekstui vėl paversti kalba; ją galima atkurti per IoT įrenginio garsiakalbį. Verčiamas tekstas siunčiamas kalbos paslaugai kartu su pageidaujamo garso parametrais (pavyzdžiui, diskretizavimo dažniu), o grąžinami dvejetainiai duomenys su garsu.
 
-Kai siunčiate šį užklausą, ją siunčiate naudodami *Kalbos sintezės žymėjimo kalbą* (SSML), XML pagrįstą žymėjimo kalbą, skirtą kalbos sintezės programoms. Ji apibrėžia ne tik tekstą, kurį reikia konvertuoti, bet ir teksto kalbą, balsą, kurį reikia naudoti, ir netgi gali būti naudojama greičiui, garsumui ir tonui keisti kai kuriems ar visiems teksto žodžiams.
+Siųsdami šią užklausą naudojate *kalbos sintezės žymėjimo kalbą* (SSML)– XML pagrįstą žymėjimo kalbą, skirtą kalbos sintezės programoms. Joje nurodomas ne tik verčiamas tekstas, bet ir jo kalba bei naudojamas balsas; ja taip pat galima nustatyti kai kurių arba visų teksto žodžių greitį, garsumą ir toną.
 
-Pavyzdžiui, ši SSML apibrėžia užklausą konvertuoti tekstą „Jūsų 3 minučių 5 sekundžių laikmatis nustatytas“ į kalbą, naudojant britų anglų balsą, vadinamą `en-GB-MiaNeural`
+Pavyzdžiui, šiuo SSML apibrėžiama užklausa tekstui „Your 3 minute 5 second time has been set“ paversti kalba, naudojant britų anglų kalbos balsą, vadinamą `en-GB-MiaNeural`
 
 ```xml
 <speak version='1.0' xml:lang='en-GB'>
@@ -97,31 +97,31 @@ Pavyzdžiui, ši SSML apibrėžia užklausą konvertuoti tekstą „Jūsų 3 min
 </speak>
 ```
 
-> 💁 Dauguma teksto pavertimo kalba sistemų turi kelis balsus skirtingoms kalboms, su atitinkamais akcentais, pvz., britų anglų balsą su anglišku akcentu ir Naujosios Zelandijos anglų balsą su Naujosios Zelandijos akcentu.
+> 💁 Dauguma teksto vertimo į kalbą sistemų turi skirtingų kalbų balsų ir atitinkamų akcentų, pavyzdžiui, britų anglų kalbos balsą su anglų akcentu ir Naujosios Zelandijos anglų kalbos balsą su Naujosios Zelandijos akcentu.
 
-### Užduotis - konvertuoti tekstą į kalbą
+### Užduotis – paversti tekstą kalba
 
-Dirbkite pagal atitinkamą vadovą, kad konvertuotumėte tekstą į kalbą naudodami savo IoT įrenginį:
+Vadovaudamiesi atitinkamu vadovu, IoT įrenginiu paverskite tekstą kalba:
 
-* [Arduino - Wio Terminal](wio-terminal-text-to-speech.md)
-* [Vieno plokštės kompiuteris - Raspberry Pi](pi-text-to-speech.md)
-* [Vieno plokštės kompiuteris - Virtualus įrenginys](virtual-device-text-to-speech.md)
+* [Arduino – Wio Terminal](wio-terminal-text-to-speech.md)
+* [Vieno plokštės kompiuteris – Raspberry Pi](pi-text-to-speech.md)
+* [Vieno plokštės kompiuteris – virtualus įrenginys](virtual-device-text-to-speech.md)
 
 ---
 
 ## 🚀 Iššūkis
 
-SSML turi būdų, kaip pakeisti, kaip žodžiai yra tariami, pvz., pridėti akcentą tam tikriems žodžiams, pridėti pauzes ar pakeisti toną. Išbandykite kai kuriuos iš jų, siųsdami skirtingą SSML iš savo IoT įrenginio ir palygindami rezultatą. Daugiau apie SSML, įskaitant tai, kaip pakeisti žodžių tarimą, galite perskaityti [Kalbos sintezės žymėjimo kalbos (SSML) 1.1 versijos specifikacijoje iš Pasaulinio tinklo konsorciumo](https://www.w3.org/TR/speech-synthesis11/).
+SSML suteikia galimybę keisti žodžių tarimą, pavyzdžiui, pabrėžti tam tikrus žodžius, įterpti pauzes ar keisti toną. Išbandykite šias galimybes: siųskite iš IoT įrenginio skirtingą SSML ir palyginkite rezultatus. Daugiau apie SSML, įskaitant tai, kaip keisti žodžių tarimą, skaitykite [Kalbos sintezės žymėjimo kalbos (SSML) 1.1 versijos specifikacijoje, paskelbtoje World Wide Web konsorciumo](https://www.w3.org/TR/speech-synthesis11/).
 
-## Klausimynas po paskaitos
+## Testas po paskaitos
 
-[Klausimynas po paskaitos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
+[Testas po paskaitos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-* Skaitykite daugiau apie kalbos sintezę [kalbos sintezės puslapyje Vikipedijoje](https://wikipedia.org/wiki/Speech_synthesis)
-* Skaitykite daugiau apie būdus, kaip nusikaltėliai naudoja kalbos sintezę pinigams pavogti, [netikri balsai „padeda kibernetiniams nusikaltėliams vogti pinigus“ straipsnyje BBC naujienose](https://www.bbc.com/news/technology-48908736)
-* Sužinokite daugiau apie riziką, kurią patiria balso aktoriai dėl sintetinių jų balsų versijų, [šiame straipsnyje apie TikTok ieškinį, kuris pabrėžia, kaip AI kenkia balso aktoriams, Vice](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
+* Daugiau apie kalbos sintezę skaitykite [Vikipedijos kalbos sintezės puslapyje](https://wikipedia.org/wiki/Speech_synthesis)
+* Daugiau apie tai, kaip nusikaltėliai naudoja kalbos sintezę vagystėms, skaitykite [BBC naujienų straipsnyje „Suklastoti balsai padeda kibernetiniams sukčiams pasisavinti pinigus“](https://www.bbc.com/news/technology-48908736)
+* Daugiau apie sintetinių aktorių balsų versijų keliamą pavojų balso aktoriams sužinosite [Vice straipsnyje „Šis TikTok ieškinys atskleidžia, kaip DI kenkia balso aktoriams“](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
 
 ## Užduotis
 
@@ -129,5 +129,7 @@ SSML turi būdų, kaip pakeisti, kaip žodžiai yra tariami, pvz., pridėti akce
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

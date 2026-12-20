@@ -1,112 +1,114 @@
-# Aparatūra
+# Aparatinė įranga
 
-**T** IoT reiškia **Daiktus** ir nurodo įrenginius, kurie sąveikauja su aplinka aplink mus. Kiekvienas projektas yra pagrįstas realia aparatūra, prieinama studentams ir entuziastams. Turime du IoT aparatūros pasirinkimus, priklausomai nuo asmeninių pageidavimų, programavimo kalbos žinių ar prioritetų, mokymosi tikslų ir prieinamumo. Taip pat pateikėme „virtualios aparatūros“ versiją tiems, kurie neturi prieigos prie fizinės aparatūros arba nori daugiau sužinoti prieš įsigydami.
+IoT raidė **T** reiškia **Things** ir nurodo įrenginius, kurie sąveikauja su mus supančiu pasauliu. Kiekvienas projektas pagrįstas tikra aparatine įranga, prieinama mokiniams ir mėgėjams. Galite rinktis vieną iš dviejų IoT aparatinės įrangos variantų, atsižvelgdami į asmeninius pageidavimus, programavimo kalbų žinias ar pomėgius, mokymosi tikslus ir prieinamumą. Taip pat parengėme „virtualios aparatinės įrangos“ versiją tiems, kurie neturi prieigos prie aparatinės įrangos arba prieš ją įsigydami nori sužinoti daugiau.
 
-> 💁 Jums nereikia pirkti jokios IoT aparatūros, kad atliktumėte užduotis. Viską galite atlikti naudodami virtualią IoT aparatūrą.
+> 💁 Norint atlikti užduotis, IoT aparatinės įrangos pirkti nereikia. Viską galite atlikti naudodami virtualiąją IoT aparatinę įrangą.
 
-Fizinės aparatūros pasirinkimai yra Arduino arba Raspberry Pi. Kiekviena platforma turi savo privalumų ir trūkumų, kurie aptariami vienoje iš pradinės pamokos dalių. Jei dar neapsisprendėte dėl aparatūros platformos, galite peržiūrėti [antrąją pirmojo projekto pamoką](./1-getting-started/lessons/2-deeper-dive/README.md), kad nuspręstumėte, kuri platforma jus labiausiai domina.
+Galite rinktis fizinę aparatinę įrangą „Arduino“ arba „Raspberry Pi“. Kiekviena platforma turi savų privalumų ir trūkumų, kurie aptariami vienoje iš pradinių pamokų. Jei dar nenusprendėte, kurią aparatinės įrangos platformą rinktis, galite peržiūrėti [pirmojo projekto antrąją pamoką](./1-getting-started/lessons/2-deeper-dive/README.md) ir nuspręsti, kurią aparatinės įrangos platformą labiausiai norėtumėte išmokti naudoti.
 
-Konkreti aparatūra buvo pasirinkta siekiant sumažinti pamokų ir užduočių sudėtingumą. Nors kita aparatūra gali veikti, negalime garantuoti, kad visos užduotys bus palaikomos jūsų įrenginyje be papildomos aparatūros. Pavyzdžiui, daugelis Arduino įrenginių neturi WiFi, kuris reikalingas prisijungimui prie debesies – Wio terminalas buvo pasirinktas, nes turi integruotą WiFi.
+Konkreti aparatinė įranga pasirinkta siekiant sumažinti pamokų ir užduočių sudėtingumą. Nors gali tikti ir kita aparatinė įranga, negalime garantuoti, kad visas užduotis galėsite atlikti savo įrenginyje be papildomos aparatinės įrangos. Pavyzdžiui, daugelis „Arduino“ įrenginių neturi „Wi-Fi“, kurio reikia norint prisijungti prie debesijos. „Wio Terminal“ pasirinktas todėl, kad jame yra integruotas „Wi-Fi“.
 
-Jums taip pat reikės kelių ne techninių daiktų, tokių kaip dirvožemis ar vazoninis augalas, vaisiai ar daržovės.
+Taip pat reikės kelių ne techninių priemonių, pavyzdžiui, dirvožemio arba augalo vazone, taip pat vaisių ar daržovių.
 
 ## Įsigykite rinkinius
 
-![Seeed Studios logotipas](../../translated_images/lt/seeed-logo.74732b6b482b6e8e.webp)
+![„Seeed Studios“ logotipas](../../translated_images/lt/seeed-logo.74732b6b482b6e8e.webp)
 
-Seeed Studios labai maloniai pateikė visą aparatūrą kaip lengvai įsigyjamus rinkinius:
+„Seeed Studios“ maloniai pasirūpino, kad visą aparatinę įrangą būtų galima lengvai įsigyti rinkiniais:
 
-### Arduino - Wio Terminal
+### „Arduino“ – „Wio Terminal“
 
-**[IoT pradedantiesiems su Seeed ir Microsoft - Wio Terminal Starter Kit](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)**
+**[IoT pradedantiesiems su „Seeed“ ir „Microsoft“ – „Wio Terminal“ pradinis rinkinys](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)**
 
-[![Wio Terminal aparatūros rinkinys](../../translated_images/lt/wio-hardware-kit.4c70c48b85e4283a.webp)](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)
+[![„Wio Terminal“ aparatinės įrangos rinkinys](../../translated_images/lt/wio-hardware-kit.4c70c48b85e4283a.webp)](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)
 
-### Raspberry Pi
+### „Raspberry Pi“
 
-**[IoT pradedantiesiems su Seeed ir Microsoft - Raspberry Pi 4 Starter Kit](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)**
+**[IoT pradedantiesiems su „Seeed“ ir „Microsoft“ – „Raspberry Pi 4“ pradinis rinkinys](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)**
 
-[![Raspberry Pi Terminal aparatūros rinkinys](../../translated_images/lt/pi-hardware-kit.26dbadaedb7dd44c.webp)](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)
+[![„Raspberry Pi“ aparatinės įrangos rinkinys](../../translated_images/lt/pi-hardware-kit.26dbadaedb7dd44c.webp)](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)
 
-## Arduino
+## „Arduino“
 
-Visa Arduino įrenginių kodas yra parašytas C++. Norėdami atlikti visas užduotis, jums reikės šių dalykų:
+Visas „Arduino“ įrenginio kodas parašytas C++. Norint atlikti visas užduotis, reikės šių priemonių:
 
-### Arduino aparatūra
+### „Arduino“ aparatinė įranga
 
-* [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html)
-* *Pasirinktinai* - USB-C kabelis arba USB-A į USB-C adapteris. Wio terminalas turi USB-C jungtį ir yra komplektuojamas su USB-C į USB-A kabeliu. Jei jūsų kompiuteryje ar Mac'e yra tik USB-C jungtys, jums reikės USB-C kabelio arba USB-A į USB-C adapterio.
+* [„Wio Terminal“](https://www.seeedstudio.com/Wio-Terminal-p-4509.html)
+* *Pasirinktinai* – USB-C kabelis arba USB-A–USB-C adapteris. „Wio Terminal“ turi USB-C prievadą ir komplektuojamas su USB-C–USB-A kabeliu. Jei jūsų kompiuteryje arba „Mac“ kompiuteryje yra tik USB-C prievadai, reikės USB-C kabelio arba USB-A–USB-C adapterio.
 
-### Arduino specifiniai jutikliai ir aktuatoriai
+### „Arduino“ skirti jutikliai ir vykdikliai
 
-Šie komponentai yra specifiniai naudojant Wio terminalą su Arduino ir nėra aktualūs naudojant Raspberry Pi.
+Šios priemonės skirtos naudoti su „Wio Terminal“ „Arduino“ įrenginiu ir netinka naudoti su „Raspberry Pi“.
 
-* [ArduCam Mini 2MP Plus - OV2640](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/)
-* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)
-* [Breadboard Jumper Wires](https://www.seeedstudio.com/Breadboard-Jumper-Wire-Pack-241mm-200mm-160mm-117m-p-234.html)
-* Ausinės arba kiti garsiakalbiai su 3.5mm jungtimi, arba JST garsiakalbis, pvz.:
-  * [Mono Enclosed Speaker - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
-* microSD kortelė iki 16GB, kartu su jungtimi kortelės naudojimui kompiuteryje, jei neturite integruotos jungties. **PASTABA** - Wio Terminal palaiko tik SD korteles iki 16GB, didesnės talpos kortelės nepalaikomos.
+* [„ArduCam Mini 2MP Plus - OV2640“](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/)
+* [„ReSpeaker 2-Mics Pi HAT“](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)
+* [Jungiamieji laidai maketinėms plokštėms](https://www.seeedstudio.com/Breadboard-Jumper-Wire-Pack-241mm-200mm-160mm-117m-p-234.html)
+* Ausinės arba kitas garsiakalbis su 3,5 mm lizdu, arba JST garsiakalbis, pavyzdžiui:
+  * [„Mono Enclosed Speaker - 2W 6 Ohm“](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
+* Ne didesnė nei 16 GB „microSD“ kortelė ir jungtis, skirta prijungti SD kortelę prie kompiuterio, jei jame nėra integruotos kortelių skaityklės. **PASTABA** – „Wio Terminal“ palaiko tik iki 16 GB talpos SD korteles, didesnės talpos kortelės nepalaikomos.
 
-## Raspberry Pi
+## „Raspberry Pi“
 
-Visa Raspberry Pi įrenginių kodas yra parašytas Python. Norėdami atlikti visas užduotis, jums reikės šių dalykų:
+Visas „Raspberry Pi“ įrenginio kodas parašytas „Python“. Norint atlikti visas užduotis, reikės šių priemonių:
 
-### Raspberry Pi aparatūra
+### „Raspberry Pi“ aparatinė įranga
 
-* [Raspberry Pi](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/)
-  > 💁 Versijos nuo Pi 2B ir naujesnės turėtų veikti su užduotimis šiose pamokose. Jei planuojate naudoti VS Code tiesiogiai Pi įrenginyje, tada reikalingas Pi 4 su 2GB ar daugiau RAM. Jei ketinate pasiekti Pi nuotoliniu būdu, bet kuris Pi 2B ir naujesnis veiks.
-* microSD kortelė (Galite įsigyti Raspberry Pi rinkinius, kurie jau turi microSD kortelę), kartu su jungtimi kortelės naudojimui kompiuteryje, jei neturite integruotos jungties.
-* USB maitinimo šaltinis (Galite įsigyti Raspberry Pi 4 rinkinius, kurie jau turi maitinimo šaltinį). Jei naudojate Raspberry Pi 4, jums reikės USB-C maitinimo šaltinio, ankstesniems įrenginiams reikalingas micro-USB maitinimo šaltinis.
+* [„Raspberry Pi“](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/)
+  > 💁 Su šiose pamokose pateiktomis užduotimis turėtų veikti „Pi 2B“ ir naujesnės versijos. Jei planuojate VS Code paleisti tiesiogiai „Pi“ įrenginyje, reikės „Pi 4“ su bent 2 GB RAM. Jei prie „Pi“ jungsite nuotoliniu būdu, tiks bet kuris „Pi 2B“ ar naujesnis modelis.
+* „microSD“ kortelė (Galite įsigyti „Raspberry Pi“ rinkinių, kuriuose yra „microSD“ kortelė), taip pat jungtis, skirta prijungti SD kortelę prie kompiuterio, jei jame nėra integruotos kortelių skaityklės.
+* USB maitinimo šaltinis (Galite įsigyti „Raspberry Pi 4“ rinkinių su maitinimo šaltiniu). Jei naudojate „Raspberry Pi 4“, reikės USB-C maitinimo šaltinio, o senesniems įrenginiams – „micro-USB“ maitinimo šaltinio.
 
-### Raspberry Pi specifiniai jutikliai ir aktuatoriai
+### „Raspberry Pi“ skirti jutikliai ir vykdikliai
 
-Šie komponentai yra specifiniai naudojant Raspberry Pi ir nėra aktualūs naudojant Arduino įrenginį.
+Šios priemonės skirtos naudoti su „Raspberry Pi“ ir netinka naudoti su „Arduino“ įrenginiu.
 
-* [Grove Pi bazinis HAT](https://www.seeedstudio.com/Grove-Base-Hat-for-Raspberry-Pi.html)
-* [Raspberry Pi kameros modulis](https://www.raspberrypi.org/products/camera-module-v2/)
+* [„Grove Pi“ pagrindo plokštė](https://www.seeedstudio.com/Grove-Base-Hat-for-Raspberry-Pi.html)
+* [„Raspberry Pi“ kameros modulis](https://www.raspberrypi.org/products/camera-module-v2/)
 * Mikrofonas ir garsiakalbis:
 
-  Naudokite vieną iš šių (arba ekvivalentą):
-  * Bet kuris USB mikrofonas su bet kuriuo USB garsiakalbiu arba garsiakalbiu su 3.5mm jungtimi, arba HDMI garso išvestimi, jei jūsų Raspberry Pi prijungtas prie monitoriaus ar televizoriaus su garsiakalbiais
-  * Bet kurios USB ausinės su integruotu mikrofonu
-  * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) su
-    * Ausinėmis arba kitais garsiakalbiais su 3.5mm jungtimi, arba JST garsiakalbiu, pvz.:
-    * [Mono Enclosed Speaker - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
-  * [USB Speakerphone](https://www.amazon.com/USB-Speakerphone-Conference-Business-Microphones/dp/B07Q3D7F8S/ref=sr_1_1?dchild=1&keywords=m0&qid=1614647389&sr=8-1)
-* [Grove šviesos jutiklis](https://www.seeedstudio.com/Grove-Light-Sensor-v1-2-LS06-S-phototransistor.html)
-* [Grove mygtukas](https://www.seeedstudio.com/Grove-Button.html)
+  Naudokite vieną iš šių įrenginių (arba lygiavertį įrenginį):
+  * Bet kokį USB mikrofoną kartu su bet kokiu USB garsiakalbiu arba garsiakalbiu su 3,5 mm lizdo kabeliu; taip pat galite naudoti HDMI garso išvestį, jei „Raspberry Pi“ prijungtas prie monitoriaus arba televizoriaus su garsiakalbiais
+  * Bet kokias USB ausines su integruotu mikrofonu
+  * [„ReSpeaker 2-Mics Pi HAT“](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) kartu su
+    * ausinėmis arba kitu garsiakalbiu su 3,5 mm lizdu, arba JST garsiakalbiu, pavyzdžiui:
+    * [„Mono Enclosed Speaker - 2W 6 Ohm“](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
+  * [USB garsiakalbis-telefonas](https://www.amazon.com/USB-Speakerphone-Conference-Business-Microphones/dp/B07Q3D7F8S/ref=sr_1_1?dchild=1&keywords=m0&qid=1614647389&sr=8-1)
+* [„Grove“ šviesos jutiklis](https://www.seeedstudio.com/Grove-Light-Sensor-v1-2-LS06-S-phototransistor.html)
+* [„Grove“ mygtukas](https://www.seeedstudio.com/Grove-Button.html)
 
-## Jutikliai ir aktuatoriai
+## Jutikliai ir vykdikliai
 
-Dauguma jutiklių ir aktuatorių, reikalingų, yra naudojami tiek Arduino, tiek Raspberry Pi mokymosi keliuose:
+Dauguma reikiamų jutiklių ir vykdiklių naudojami tiek „Arduino“, tiek „Raspberry Pi“ mokymosi keliuose:
 
-* [Grove LED](https://www.seeedstudio.com/Grove-LED-Pack-p-4364.html) x 2
-* [Grove drėgmės ir temperatūros jutiklis](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html)
-* [Grove talpinis dirvožemio drėgmės jutiklis](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html)
-* [Grove relė](https://www.seeedstudio.com/Grove-Relay.html)
-* [Grove GPS (Air530)](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html)
-* [Grove atstumo jutiklis](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html)
+* [„Grove“ šviesos diodas](https://www.seeedstudio.com/Grove-LED-Pack-p-4364.html) x 2
+* [„Grove“ drėgmės ir temperatūros jutiklis](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html)
+* [„Grove“ talpinis dirvožemio drėgmės jutiklis](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html)
+* [„Grove“ relė](https://www.seeedstudio.com/Grove-Relay.html)
+* [„Grove“ GPS („Air530“)](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html)
+* [„Grove“ skrydžio trukmės atstumo jutiklis](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html)
 
-## Pasirinktinė aparatūra
+## Pasirenkama aparatinė įranga
 
-Pamokos apie automatizuotą laistymą veikia naudojant relę. Kaip pasirinkimą, galite prijungti šią relę prie USB maitinamo vandens siurblio, naudodami žemiau išvardytą aparatūrą.
+Automatinio laistymo pamokose naudojama relė. Pasirinktinai šią relę galite prijungti prie USB maitinamo vandens siurblio, naudodami toliau išvardytą aparatinę įrangą.
 
-* [6V vandens siurblys](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html)
-* [USB terminalas](https://www.adafruit.com/product/3628)
-* Silikoniniai vamzdeliai
+* [6 V vandens siurblys](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html)
+* [USB gnybtas](https://www.adafruit.com/product/3628)
+* Silikoninės žarnelės
 * Raudoni ir juodi laidai
 * Mažas plokščias atsuktuvas
 
-## Virtuali aparatūra
+## Virtualioji aparatinė įranga
 
-Virtualios aparatūros maršrutas suteiks jutiklių ir aktuatorių simuliatorius, įgyvendintus Python. Priklausomai nuo jūsų aparatūros prieinamumo, galite tai paleisti savo įprastame kūrimo įrenginyje, pvz., Mac, PC, arba paleisti Raspberry Pi ir simuliuoti tik tą aparatūrą, kurios neturite. Pavyzdžiui, jei turite Raspberry Pi kamerą, bet neturite Grove jutiklių, galėsite paleisti virtualų įrenginio kodą savo Pi ir simuliuoti Grove jutiklius, bet naudoti fizinę kamerą.
+Pasirinkus virtualiąją aparatinę įrangą, bus pateikti jutiklių ir vykdiklių simuliatoriai, sukurti naudojant „Python“. Atsižvelgdami į tai, kokią aparatinę įrangą turite, galite juos paleisti įprastame kūrimo įrenginyje, pavyzdžiui, „Mac“ ar asmeniniame kompiuteryje, arba „Raspberry Pi“ įrenginyje ir imituoti tik tą aparatinę įrangą, kurios neturite. Pavyzdžiui, jei turite „Raspberry Pi“ kamerą, bet neturite „Grove“ jutiklių, virtualiojo įrenginio kodą galėsite paleisti savo „Pi“ įrenginyje ir imituoti „Grove“ jutiklius, o naudoti fizinę kamerą.
 
-Virtuali aparatūra naudos [CounterFit projektą](https://github.com/CounterFit-IoT/CounterFit).
+Virtualiojoje aparatinėje įrangoje bus naudojamas [„CounterFit“ projektas](https://github.com/CounterFit-IoT/CounterFit).
 
-Norėdami atlikti šias pamokas, jums reikės internetinės kameros, mikrofono ir garso išvesties, pvz., garsiakalbių ar ausinių. Jie gali būti integruoti arba išoriniai ir turi būti sukonfigūruoti veikti su jūsų operacine sistema bei būti prieinami visoms programoms.
+Norint atlikti šias pamokas, reikės internetinės kameros, mikrofono ir garso išvesties įrenginio, pavyzdžiui, garsiakalbių arba ausinių. Jie gali būti integruoti arba išoriniai; juos reikia sukonfigūruoti, kad veiktų su jūsų operacine sistema ir būtų pasiekiami visoms programoms.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

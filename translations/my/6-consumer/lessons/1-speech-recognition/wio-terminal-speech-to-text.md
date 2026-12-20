@@ -1,16 +1,16 @@
-# အသံမှ စာသား - Wio Terminal
+# Speech to text - Wio Terminal
 
-ဒီသင်ခန်းစာရဲ့ အပိုင်းမှာ သင်ရဲ့ ကုဒ်ကို အသံဝန်ဆောင်မှုကို အသုံးပြုပြီး ဖမ်းယူထားသော အသံကို စာသားအဖြစ် ပြောင်းလဲရေးလုပ်ဆောင်ပါမည်။
+ဤသင်ခန်းစာအပိုင်းတွင် ဖမ်းယူထားသော အသံထဲမှ စကားသံကို Speech Service ကို အသုံးပြု၍ စာသားအဖြစ် ပြောင်းလဲရန် ကုဒ်ရေးသားရပါမည်။
 
-## အသံကို အသံဝန်ဆောင်မှုဆီသို့ ပို့ပါ
+## အသံကို Speech Service သို့ ပို့ခြင်း
 
-အသံကို REST API ကို အသုံးပြု၍ အသံဝန်ဆောင်မှုဆီသို့ ပို့နိုင်ပါသည်။ အသံဝန်ဆောင်မှုကို အသုံးပြုရန်အတွက် အရင်ဆုံး သင်သည် access token တစ်ခုကို တောင်းဆိုရမည်၊ ထို့နောက် အဆိုပါ token ကို REST API ကို အသုံးပြုရန် အသုံးပြုပါ။ ဒီ access tokens များသည် 10 မိနစ်အတွင်း သက်တမ်းကုန်သွားမည်ဖြစ်သောကြောင့် သင်၏ ကုဒ်သည် အမြဲတမ်း update ဖြစ်နေစေရန် အကြိမ်ကြိမ်တောင်းဆိုရမည်။
+အသံကို REST API ကို အသုံးပြု၍ Speech Service သို့ ပို့နိုင်သည်။ Speech Service ကို အသုံးပြုရန် ဦးစွာ access token တစ်ခု တောင်းခံရပြီး၊ ထို့နောက် ထို token ကို အသုံးပြု၍ REST API ကို အသုံးပြုရပါမည်။ Access token များသည် ၁၀ မိနစ်ကြာပြီးနောက် သက်တမ်းကုန်သွားသဖြင့်၊ ၎င်းတို့ အမြဲနောက်ဆုံးအခြေအနေဖြစ်နေစေရန် ကုဒ်က ပုံမှန်တောင်းခံသင့်သည်။
 
-### လုပ်ဆောင်ရန် - access token ရယူပါ
+### လုပ်ငန်း - access token ရယူခြင်း
 
-1. `smart-timer` project ကို ဖွင့်ပါ၊ project ဖွင့်ထားမရှိလျှင် ဖွင့်ပါ။
+1. ဖွင့်ပါ `smart-timer` project ကို ဖွင့်မထားသေးပါက။
 
-1. WiFi ကို access ပြုလုပ်ရန်နှင့် JSON ကို ကိုင်တွယ်ရန် `platformio.ini` ဖိုင်တွင် အောက်ပါ library dependencies များကို ထည့်ပါ။
+1. အောက်ပါ library dependencies များကို ထည့်ပါ `platformio.ini` WiFi ကို အသုံးပြုရန်နှင့် JSON ကို ကိုင်တွယ်ရန် file ထဲသို့ -
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. `config.h` header ဖိုင်တွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
+1. အောက်ပါကုဒ်ကို ထည့်ပါ `config.h` header file ထဲသို့ -
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    `<SSID>` နှင့် `<PASSWORD>` ကို သင့် WiFi အတွက် သက်ဆိုင်ရာတန်ဖိုးများဖြင့် အစားထိုးပါ။
+    အစားထိုးပါ `<SSID>` နှင့် `<PASSWORD>` သင့် WiFi အတွက် သင့်လျော်သော တန်ဖိုးများဖြင့်။
 
-    `<API_KEY>` ကို သင့်အသံဝန်ဆောင်မှု resource အတွက် API key ဖြင့် အစားထိုးပါ။ `<LOCATION>` ကို သင့်အသံဝန်ဆောင်မှု resource ကို ဖန်တီးခဲ့သောနေရာဖြင့် အစားထိုးပါ။
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    `<LANGUAGE>` ကို သင်ပြောမည့်ဘာသာစကားအတွက် locale name ဖြင့် အစားထိုးပါ၊ ဥပမာ `en-GB` သည် အင်္ဂလိပ်ဘာသာစကား၊ `zn-HK` သည် Cantonese ဖြစ်သည်။ Microsoft docs တွင် [Language and voice support documentation](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) တွင် အထောက်အပံ့ပေးသော ဘာသာစကားများနှင့် locale names များကို ရှာဖွေကြည့်နိုင်ပါသည်။
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    `TOKEN_URL` constant သည် location မပါသော token issuer URL ဖြစ်သည်။ အပြည့်အစုံ URL ကို later တွင် location နှင့် ပေါင်းစပ်မည်ဖြစ်သည်။
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Custom Vision ကို ချိတ်ဆက်သည့်အတိုင်း HTTPS connection ကို အသုံးပြု၍ token issuing service ကို ချိတ်ဆက်ရန်လိုအပ်ပါသည်။ `config.h` အဆုံးတွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
+1. Custom Vision သို့ ချိတ်ဆက်သကဲ့သို့ token ထုတ်ပေးသည့် service သို့ ချိတ်ဆက်ရန် HTTPS connection ကို အသုံးပြုရပါမည်။ ၏ အဆုံးတွင် `config.h`အောက်ပါကုဒ်ကို ထည့်ပါ -
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    ဒီက certificate သည် Custom Vision ကို ချိတ်ဆက်သည့်အခါ အသုံးပြုခဲ့သော certificate တူတူပင်ဖြစ်သည်။
+    ဤသည်မှာ Custom Vision သို့ ချိတ်ဆက်ရာတွင် သင်အသုံးပြုခဲ့သော certificate ပင်ဖြစ်သည်။
 
-1. WiFi header ဖိုင်နှင့် config header ဖိုင်ကို `main.cpp` ဖိုင်၏ အပေါ်ပိုင်းတွင် include လုပ်ပါ။
+1. ၏ အပေါ်ဆုံးတွင် WiFi header file နှင့် config header file အတွက် include ကို ထည့်ပါ `main.cpp` file ထဲသို့ -
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@
     #include "config.h"
     ```
 
-1. WiFi ကို ချိတ်ဆက်ရန် ကုဒ်ကို `main.cpp` တွင် `setup` function အထက်တွင် ထည့်ပါ။
+1. WiFi သို့ ချိတ်ဆက်ရန် ကုဒ်ကို ထည့်ပါ `main.cpp` ထဲတွင်၊ `setup` function မတိုင်မီ -
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@
     }
     ```
 
-1. serial connection တည်ဆောက်ပြီးနောက် `setup` function မှာ ဒီ function ကို ခေါ်ပါ။
+1. ဤ function ကို ခေါ်ပါ `setup` serial connection တည်ဆောက်ပြီးနောက် function ထဲတွင် -
 
     ```cpp
     connectWiFi();
     ```
 
-1. `src` folder တွင် `speech_to_text.h` ဟုခေါ်သော header ဖိုင်အသစ်တစ်ခု ဖန်တီးပါ။ ဒီ header ဖိုင်တွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
+1. ဖိုင်တွဲထဲတွင် header file အသစ်တစ်ခု ဖန်တီးပါ `src` အမည်ပေးပါ `speech_to_text.h`။ ဤ header file ထဲသို့ အောက်ပါကုဒ်ကို ထည့်ပါ -
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@
     SpeechToText speechToText;
     ```
 
-    ဒီမှာ HTTP connection, configuration နှင့် `mic.h` header ဖိုင်များအတွက် လိုအပ်သော header ဖိုင်များကို include လုပ်ပြီး `SpeechToText` ဟုခေါ်သော class ကို သတ်မှတ်ထားပြီး နောက်ပိုင်းတွင် အသုံးပြုနိုင်သော class instance ကို ကြေညာထားသည်။
+    ဤတွင် HTTP connection၊ configuration နှင့် `mic.h` header file အတွက် လိုအပ်သော header file အချို့ကို ထည့်သွင်းထားပြီး၊ `SpeechToText`ဟုခေါ်သော class တစ်ခုကို သတ်မှတ်ကာ နောက်ပိုင်းတွင် အသုံးပြုနိုင်မည့် ထို class ၏ instance တစ်ခုကို ကြေညာထားသည်။
 
-1. ဒီ class ရဲ့ `private` section တွင် အောက်ပါ 2 fields ကို ထည့်ပါ။
+1. အောက်ပါ field ၂ ခုကို ထည့်ပါ `private` ဤ class ၏ section ထဲသို့ -
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    `_token_client` သည် HTTPS ကို အသုံးပြုသော WiFi Client ဖြစ်ပြီး access token ကို ရယူရန် အသုံးပြုမည်။ ဒီ token ကို `_access_token` တွင် သိမ်းဆည်းမည်။
+    သည် `_token_client` သည် HTTPS ကို အသုံးပြုသည့် WiFi Client ဖြစ်ပြီး access token ကို ရယူရန် အသုံးပြုမည်ဖြစ်သည်။ ထို့နောက် ဤ token ကို `_access_token`.
 
-1. `private` section တွင် အောက်ပါ method ကို ထည့်ပါ။
+1. အောက်ပါ method ကို ထည့်ပါ `private` section ထဲသို့ -
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@
     }
     ```
 
-    ဒီကုဒ်သည် အသံ resource ရဲ့ location ကို အသုံးပြု၍ token issuer API အတွက် URL ကို တည်ဆောက်သည်။ ထို့နောက် web request ကို ပြုလုပ်ရန် `HTTPClient` တစ်ခုကို ဖန်တီးပြီး WiFi client ကို token endpoints certificate ဖြင့် configure လုပ်ထားသည်။ API key ကို call အတွက် header အဖြစ် သတ်မှတ်ထားသည်။ POST request ကို ပြုလုပ်ပြီး certificate ကို ရယူသည်၊ error ရရှိပါက retry လုပ်သည်။ access token ကို နောက်ဆုံး return ပြုလုပ်သည်။
+    ဤကုဒ်သည် speech resource ၏ တည်နေရာကို အသုံးပြု၍ token issuer API အတွက် URL ကို တည်ဆောက်သည်။ ထို့နောက် web request ပြုလုပ်ရန် `HTTPClient` တစ်ခုကို ဖန်တီးပြီး၊ token endpoint ၏ certificate ဖြင့် သတ်မှတ်ထားသော WiFi client ကို အသုံးပြုရန် ပြင်ဆင်ပေးသည်။ API key ကို request header အဖြစ် သတ်မှတ်ပေးသည်။ ထို့နောက် certificate ရယူရန် POST request ပြုလုပ်ပြီး error တစ်စုံတစ်ရာရရှိပါက ထပ်ကြိုးစားသည်။ နောက်ဆုံးတွင် access token ကို ပြန်ပေးသည်။
 
-1. `public` section တွင် access token ရယူရန် method တစ်ခုကို ထည့်ပါ။ ဒီ method ကို later lessons တွင် text ကို အသံအဖြစ် ပြောင်းရန် လိုအပ်မည်။
+1. ၏ `public` section ထဲသို့ access token ရယူရန် method တစ်ခု ထည့်ပါ။ နောင်လာမည့်သင်ခန်းစာများတွင် စာသားကို စကားသံအဖြစ် ပြောင်းလဲရန် ၎င်းကို လိုအပ်မည်ဖြစ်သည်။
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@
     }
     ```
 
-1. `public` section တွင် token client ကို setup လုပ်သည့် `init` method ကို ထည့်ပါ။
+1. ၏ `public` တစ်ခု `init` token client ကို ပြင်ဆင်သတ်မှတ်ပေးသည့် method ကို section ထဲသို့ ထည့်ပါ -
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@
     }
     ```
 
-    ဒီ method သည် WiFi client တွင် certificate ကို သတ်မှတ်ပြီး access token ကို ရယူသည်။
+    ဤသည်က WiFi client တွင် certificate ကို သတ်မှတ်ပြီးနောက် access token ကို ရယူသည်။
 
-1. `main.cpp` တွင် ဒီ header ဖိုင်အသစ်ကို include directives တွင် ထည့်ပါ။
+1. တွင် `main.cpp`ဤ header file အသစ်ကို include ညွှန်ကြားချက်များထဲသို့ ထည့်ပါ -
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. `setup` function ရဲ့ အဆုံးတွင် `SpeechToText` class ကို initialize လုပ်ပါ၊ `mic.init` call အပြီး serial monitor တွင် `Ready` ရေးသားမည့်အချိန်မတိုင်မီ။
+1. ကို စတင်ပြင်ဆင်ပါ `SpeechToText` class ကို ၏ အဆုံးတွင် `setup` function ထဲတွင်၊ `mic.init` ခေါ်ဆိုမှု ပြီးနောက်၊ သို့သော် `Ready` ကို serial monitor သို့ မရေးမီ -
 
     ```cpp
     speechToText.init();
     ```
 
-### လုပ်ဆောင်ရန် - flash memory မှ အသံကို ဖတ်ပါ
+### လုပ်ငန်း - flash memory မှ အသံဖတ်ခြင်း
 
-1. သင်ခန်းစာရဲ့ အစပိုင်းတွင် အသံကို flash memory တွင် record လုပ်ထားသည်။ ဒီအသံကို Speech Services REST API ကို ပို့ရန်လိုအပ်သည်၊ ထို့ကြောင့် flash memory မှ ဖတ်ရန်လိုအပ်သည်။ memory buffer တွင် load လုပ်၍ မရပါ၊ အကြီးမားလွန်းသည်။ REST calls ပြုလုပ်သည့် `HTTPClient` class သည် Arduino Stream ကို အသုံးပြု၍ data ကို stream လုပ်နိုင်သည် - data ကို အပိုင်းပိုင်းအနည်းငယ်ဖြင့် load လုပ်ပြီး request အတွင်း data ကို တစ်ခါတစ်ခါ ပို့သည်။ Stream ကို call လုပ်တိုင်း next block of data ကို return ပြုလုပ်သည်။ Arduino stream ကို flash memory မှ data ကို ဖတ်နိုင်ရန် ဖန်တီးနိုင်သည်။ `src` folder တွင် `flash_stream.h` ဟုခေါ်သော ဖိုင်အသစ်တစ်ခု ဖန်တီးပြီး အောက်ပါကုဒ်ကို ထည့်ပါ။
+1. ဤသင်ခန်းစာ၏ အစောပိုင်းအပိုင်းတွင် အသံကို flash memory ထဲသို့ မှတ်တမ်းတင်ခဲ့သည်။ ဤအသံကို Speech Services REST API သို့ ပို့ရမည်ဖြစ်သဖြင့် flash memory မှ ဖတ်ယူရန် လိုအပ်သည်။ အရွယ်အစားကြီးလွန်းသဖြင့် memory buffer ထဲသို့ တစ်ခါတည်း တင်၍မရပါ။ REST call များပြုလုပ်သည့် `HTTPClient` class သည် Arduino Stream ကို အသုံးပြု၍ ဒေတာကို stream လုပ်နိုင်သည်။ Arduino Stream သည် ဒေတာများကို အပိုင်းငယ်များဖြင့် တင်နိုင်ပြီး request ၏ အစိတ်အပိုင်းအဖြစ် တစ်ကြိမ်လျှင် အပိုင်းတစ်ခုစီ ပို့ပေးသည့် class ဖြစ်သည်။ Stream တစ်ခုတွင် `read` ကို ခေါ်တိုင်း နောက်ထပ် data block ကို ပြန်ပေးသည်။ Flash memory မှ ဖတ်နိုင်သည့် Arduino stream တစ်ခုကို ဖန်တီးနိုင်သည်။ အမည်ကို ခေါ်သော file အသစ်တစ်ခုကို ဖန်တီးပါ `flash_stream.h` ဖိုင်တွဲထဲတွင် `src` ပြီးလျှင် အောက်ပါကုဒ်ကို ထည့်ပါ -
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@
     };
     ```
 
-    ဒီမှာ `FlashStream` class ကို Arduino `Stream` class မှ ဆင်းသက်ထားသည်။ ဒီဟာက abstract class ဖြစ်ပြီး derived classes တွေက အချို့ method များကို implement လုပ်ရမည်၊ ဒီ method များကို ဒီ class တွင် သတ်မှတ်ထားသည်။
+    ကို ကြေညာထားသည် `FlashStream` class ဖြစ်ပြီး Arduino ၏ `Stream` class မှ ဆင်းသက်လာသည်။ ဤသည် abstract class ဖြစ်သည်။ ဆင်းသက်လာသော class များကို instance ပြုလုပ်နိုင်ရန် method အချို့ကို အကောင်အထည်ဖော်ရမည်ဖြစ်ပြီး၊ ထို method များကို ဤ class ထဲတွင် သတ်မှတ်ထားသည်။
 
-    ✅ Arduino Streams အကြောင်းကို [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/) တွင် ပိုမိုဖတ်ရှုနိုင်ပါသည်။
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. `private` section တွင် အောက်ပါ fields များကို ထည့်ပါ။
+1. အောက်ပါ field များကို ထည့်ပါ `private` section ထဲသို့ -
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    ဒီဟာက flash memory မှ data ကို ဖတ်ရန် temporary buffer ကို သတ်မှတ်ထားပြီး buffer မှ current position, flash memory မှ current address နှင့် flash memory device ကို သိမ်းဆည်းထားသည်။
+    ဤသည် flash memory မှ ဖတ်ယူထားသော ဒေတာကို သိမ်းဆည်းရန် ယာယီ buffer တစ်ခုကို သတ်မှတ်ပေးသည်။ ထို့အပြင် buffer မှ ဖတ်ရာတွင် လက်ရှိတည်နေရာ၊ flash memory မှ ဖတ်ရမည့် လက်ရှိလိပ်စာနှင့် flash memory စက်ပစ္စည်းတို့ကို သိမ်းဆည်းရန် field များကိုလည်း သတ်မှတ်ပေးသည်။
 
-1. `private` section တွင် အောက်ပါ method ကို ထည့်ပါ။
+1. ၏ `private` section ထဲတွင် အောက်ပါ method ကို ထည့်ပါ -
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@
     }
     ```
 
-    ဒီကုဒ်သည် flash memory မှ current address တွင် data ကို ဖတ်ပြီး buffer တွင် သိမ်းဆည်းသည်။ ထို့နောက် address ကို တိုးမြှင့်ပြီး နောက်တစ်ကြိမ် call လုပ်သောအခါ memory ရဲ့ next block ကို ဖတ်သည်။ buffer size ကို REST API ကို တစ်ခါတစ်ခါ ပို့မည့် HTTPClient ရဲ့ largest chunk အတိုင်း သတ်မှတ်ထားသည်။
+    ဤကုဒ်သည် လက်ရှိလိပ်စာမှ flash memory ကို ဖတ်ပြီး ဒေတာကို buffer ထဲတွင် သိမ်းဆည်းသည်။ ထို့နောက် လိပ်စာကို တိုးမြှင့်ပေးသဖြင့် နောက်တစ်ကြိမ်ခေါ်ဆိုပါက memory ၏ နောက်ထပ် block ကို ဖတ်မည်ဖြစ်သည်။ Buffer ၏ အရွယ်အစားကို `HTTPClient` က REST API သို့ တစ်ကြိမ်လျှင် ပို့မည့် အကြီးဆုံးအပိုင်းအရွယ်အစားအပေါ် မူတည်၍ သတ်မှတ်ထားသည်။
 
-    > 💁 flash memory ကို ဖျက်ရန် grain size ကို အသုံးပြုရမည်၊ ဖတ်ရန်အတွက်တော့ မလိုအပ်ပါ။
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. ဒီ class ရဲ့ `public` section တွင် constructor ကို ထည့်ပါ။
+1. ဤ class ၏ `public` section ထဲတွင် constructor တစ်ခု ထည့်ပါ -
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@
     }
     ```
 
-    ဒီ constructor သည် flash memory block ရဲ့ start မှ data ကို ဖတ်ရန် field များကို setup လုပ်ပြီး buffer တွင် ပထမဆုံး chunk ကို load လုပ်သည်။
+    ဤ constructor သည် flash memory block ၏အစမှ စတင်ဖတ်ရှုနိုင်ရန် field အားလုံးကို ပြင်ဆင်ပေးပြီး ဒေတာ၏ ပထမအပိုင်းကို buffer ထဲသို့ တင်ပေးသည်။
 
-1. `write` method ကို implement လုပ်ပါ။ ဒီ stream သည် data ကို ဖတ်ရန်သာဖြစ်သောကြောင့် ဘာမှမလုပ်ဘဲ 0 ကို return ပြုလုပ်နိုင်သည်။
+1. ကို အကောင်အထည်ဖော်ပါ `write` method ကို။ ဤ stream သည် ဒေတာကိုသာ ဖတ်မည်ဖြစ်သောကြောင့် ဤ method သည် ဘာမှမလုပ်ဘဲ 0 ကို ပြန်ပေးနိုင်သည် -
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@
     }
     ```
 
-1. `peek` method ကို implement လုပ်ပါ။ ဒီဟာက current position မှ data ကို stream ကို မရွှေ့ဘဲ return ပြုလုပ်သည်။ `peek` ကို အကြိမ်ကြိမ် call လုပ်ပါက data ကို မဖတ်မီအချိန်အထိ အတူတူ data ကို return ပြုလုပ်မည်။
+1. ကို အကောင်အထည်ဖော်ပါ `peek` method ကို။ ဤသည် stream ကို ရှေ့သို့မရွှေ့ဘဲ လက်ရှိတည်နေရာရှိ ဒေတာကို ပြန်ပေးသည်။ `peek` ကို အကြိမ်များစွာ ခေါ်သော်လည်း stream မှ ဒေတာမဖတ်သရွေ့ အမြဲတူညီသောဒေတာကို ပြန်ပေးမည်။
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@
     }
     ```
 
-1. `available` function ကို implement လုပ်ပါ။ stream မှ data ကို ဘယ်လောက်ဖတ်နိုင်မည်ကို return ပြုလုပ်သည်၊ stream ပြီးဆုံးပါက -1 ကို return ပြုလုပ်သည်။ ဒီ class အတွက် HTTPClient ရဲ့ chunk size ထက် မပိုသော data ကို return ပြုလုပ်မည်။ stream ကို HTTP client တွင် အသုံးပြုသောအခါ available function ကို call လုပ်ပြီး data ကို ဘယ်လောက် request ပြုလုပ်မည်ကို ဆုံးဖြတ်သည်။ chunk size ထက် data မပိုပါက chunk size ကို return ပြုလုပ်သည်။ data မရှိတော့ပါက -1 ကို return ပြုလုပ်သည်။
+1. ကို အကောင်အထည်ဖော်ပါ `available` function ကို။ ဤသည် stream မှ ဖတ်နိုင်သည့် byte အရေအတွက်ကို ပြန်ပေးသည်၊ သို့မဟုတ် stream ပြီးဆုံးပါက -1 ကို ပြန်ပေးသည်။ ဤ class အတွက် အများဆုံးရရှိနိုင်သည့် ဒေတာပမာဏသည် HTTPClient ၏ chunk size ထက် မပိုပါ။ ဤ stream ကို HTTP client တွင် အသုံးပြုသည့်အခါ ၎င်းသည် ရရှိနိုင်သော ဒေတာပမာဏကို သိရန် ဤ function ကို ခေါ်ပြီး၊ ထိုပမာဏအတိုင်း ဒေတာကို တောင်းခံကာ REST API သို့ ပို့သည်။ Chunk တစ်ခုစီသည် HTTP client ၏ chunk size ထက် ပိုမကြီးစေလိုပါ။ ထို့ကြောင့် ထိုအရွယ်အစားထက် ပိုရရှိနိုင်ပါက chunk size ကို ပြန်ပေးသည်။ ပိုနည်းပါက ရရှိနိုင်သည့်ပမာဏကို ပြန်ပေးသည်။ ဒေတာအားလုံးကို stream လုပ်ပြီးသွားပါက -1 ကို ပြန်ပေးသည်။
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@
     }
     ```
 
-1. `read` method ကို implement လုပ်ပြီး buffer မှ next byte ကို return ပြုလုပ်ပါ၊ position ကို တိုးမြှင့်ပါ။ position သည် buffer size ထက် ကျော်လွန်ပါက flash memory မှ next block ကို buffer တွင် populate လုပ်ပြီး position ကို reset လုပ်ပါ။
+1. ကို အကောင်အထည်ဖော်ပါ `read` buffer မှ နောက် byte ကို ပြန်ပေးပြီး position ကို တိုးမြှင့်ပေးမည့် method ကို။ Position သည် buffer အရွယ်အစားထက် ကျော်လွန်ပါက flash memory မှ နောက်ထပ် block ကို buffer ထဲသို့ ဖြည့်ပြီး position ကို ပြန်လည်သတ်မှတ်ပေးသည်။
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@
     }
     ```
 
-1. `speech_to_text.h` header ဖိုင်တွင် ဒီ header ဖိုင်အသစ်ကို include directive အဖြစ် ထည့်ပါ။
+1. ၏ `speech_to_text.h` header file ထဲသို့ ဤ header file အသစ်အတွက် include ညွှန်ကြားချက်ကို ထည့်ပါ -
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### လုပ်ဆောင်ရန် - အသံကို စာသားအဖြစ် ပြောင်းပါ
+### လုပ်ငန်း - စကားသံကို စာသားအဖြစ် ပြောင်းလဲခြင်း
 
-1. အသံကို REST API ကို အသုံးပြု၍ Speech Service ကို ပို့ခြင်းအားဖြင့် စာသားအဖြစ် ပြောင်းနိုင်သည်။ ဒီ REST API သည် token issuer နှင့် certificate မတူသောကြောင့် `config.h` header ဖိုင်တွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
+1. အသံကို REST API မှတစ်ဆင့် Speech Service သို့ ပို့ခြင်းဖြင့် စကားသံကို စာသားအဖြစ် ပြောင်းလဲနိုင်သည်။ ဤ REST API တွင် token issuer နှင့် မတူညီသော certificate ရှိသဖြင့် အောက်ပါကုဒ်ကို ထည့်ပါ `config.h` ဤ certificate ကို သတ်မှတ်ရန် header file ထဲသို့ -
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. location မပါသော speech URL အတွက် constant ကို ဒီဖိုင်တွင် ထည့်ပါ။ location နှင့် language ကို later တွင် ပေါင်းစပ်ပြီး full URL ကို ရယူမည်။
+1. တည်နေရာမပါသော speech URL အတွက် constant တစ်ခုကို ဤ file ထဲသို့ ထည့်ပါ။ နောက်ပိုင်းတွင် တည်နေရာနှင့် ဘာသာစကားတို့ကို ပေါင်းစပ်၍ URL အပြည့်အစုံကို ရယူမည်ဖြစ်သည်။
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. `speech_to_text.h` header ဖိုင်တွင် `SpeechToText` class ရဲ့ `private` section တွင် speech certificate ကို အသုံးပြုသော WiFi Client အတွက် field ကို သတ်မှတ်ပါ။
+1. ၏ `speech_to_text.h` header file ထဲတွင်၊ `private` ၏ section ထဲတွင် `SpeechToText` class အတွက် speech certificate ကို အသုံးပြုသည့် WiFi Client field တစ်ခုကို သတ်မှတ်ပါ -
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. `init` method တွင် WiFi Client တွင် certificate ကို သတ်မှတ်ပါ။
+1. ၏ `init` method ထဲတွင် ဤ WiFi Client တွင် certificate ကို သတ်မှတ်ပါ -
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. `SpeechToText` class ရဲ့ `public` section တွင် အသံကို စာသားအဖြစ် ပြောင်းရန် method ကို သတ်မှတ်ပါ။
+1. အောက်ပါကုဒ်ကို ထည့်ပါ `public` ၏ section ထဲသို့ `SpeechToText` class ထဲတွင် စကားသံကို စာသားအဖြစ် ပြောင်းလဲရန် method တစ်ခု သတ်မှတ်ရန် -
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@
     }
     ```
 
-1. ဒီ method တွင် speech certificate ဖြင့် configure လုပ်ထားသော WiFi client ကို အသုံးပြု၍ HTTP client ကို ဖန်တီးပြီး location နှင့် language ဖြင့် speech URL ကို အသုံးပြုပါ။
+1. speech certificate ဖြင့် သတ်မှတ်ထားသော WiFi client ကို အသုံးပြုပြီး၊ တည်နေရာနှင့် ဘာသာစကားတို့ သတ်မှတ်ထားသော speech URL ကို အသုံးပြုသည့် HTTP client တစ်ခု ဖန်တီးရန် ဤ method ထဲသို့ အောက်ပါကုဒ်ကို ထည့်ပါ -
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@
     httpClient.begin(_speech_client, url);
     ```
 
-1. connection အတွက် headers များကို သတ်မှတ်ရန်လိုအပ်သည်။
+1. Connection တွင် header အချို့ သတ်မှတ်ရန် လိုအပ်သည် -
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    ဒီဟာက authorization ကို access token ဖြင့်၊ audio format ကို sample rate ဖြင့်၊ client သည် result ကို JSON အဖြစ် ရရှိရန် သတ်မှတ်ထားသည်။
+    ဤသည် access token ကို အသုံးပြု၍ authorization အတွက် header များကို သတ်မှတ်ပေးသည်။ sample rate ကို အသုံးပြု၍ audio format ကို သတ်မှတ်ပြီး client သည် ရလဒ်ကို JSON အဖြစ် မျှော်လင့်ကြောင်းလည်း သတ်မှတ်ပေးသည်။
 
-1. ဒီအပြီး REST API call ကို ပြုလုပ်ရန် အောက်ပါကုဒ်ကို ထည့်ပါ။
+1. ထို့နောက် REST API call ပြုလုပ်ရန် အောက်ပါကုဒ်ကို ထည့်ပါ -
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@
     Serial.println("Speech sent!");
     ```
 
-    ဒီဟာက `FlashStream` ကို ဖန်တီးပြီး REST API ကို data ကို stream လုပ်ရန် အသုံးပြုသည်။
+    ဤသည် `FlashStream` တစ်ခုကို ဖန်တီးပြီး ၎င်းကို အသုံးပြု၍ REST API သို့ ဒေတာကို stream လုပ်ပေးသည်။
 
-1. ဒီအောက်တွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
+1. ဤအောက်တွင် အောက်ပါကုဒ်ကို ထည့်ပါ -
 
     ```cpp
     String text = "";
@@ -483,15 +483,15 @@
     }
     ```
 
-    response code ကို စစ်ဆေးသည်။
+    ဤကုဒ်သည် တုံ့ပြန်မှုကုဒ်ကို စစ်ဆေးသည်။
 
-    response code သည် 200 ဖြစ်ပါက (success code) result ကို JSON မှ decode လုပ်ပြီး `DisplayText` property ကို `text` variable တွင် ထည့်သည်။ ဒီ property သည် အသံ၏ စာသား version ကို return ပြုလုပ်သည်။
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    response code သည် 401 ဖြစ်ပါက access token သက်တမ်းကုန်သွားသည် (ဒီ tokens များသည် 10 မိနစ်သာ သက်တမ်းရှိသည်)။ အသစ် access token ကို တောင်းဆိုပြီး call ကို ထပ်မံပြုလုပ်သည်။
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    အခြား response code ဖြစ်ပါက serial monitor တွင် error ကို ပို့ပြီး `text` ကို blank ထားသည်။
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. ဒီ method ရဲ့ အဆုံးတွင် HTTP client ကို ပိတ်ပြီး text ကို return ပြုလုပ်ရန် အောက်ပါကုဒ်ကို ထည့်ပါ။
+1. HTTP client ကို ပိတ်ပြီး စာသားကို ပြန်ပေးရန် ဤ method ၏ အဆုံးတွင် အောက်ပါကုဒ်ကို ထည့်ပါ -
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@
     return text;
     ```
 
-1. `main.cpp` တွင် `processAudio` function တွင် ဒီ `convertSpeechToText` method ကို call လုပ်ပြီး speech ကို serial monitor တွင် log လုပ်ပါ။
+1. တွင် `main.cpp` ဤအသစ်ကို ခေါ်ပါ `convertSpeechToText` method ကို `processAudio` function ထဲတွင်၊ ထို့နောက် စကားသံမှရရှိသောစာသားကို serial monitor တွင် မှတ်တမ်းတင်ပါ -
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. ဒီကုဒ်ကို build လုပ်ပြီး Wio Terminal သို့ upload လုပ်ပါ၊ serial monitor မှာ စမ်းသပ်ပါ။ `Ready` ကို serial monitor တွင် မြင်တွေ့သောအခါ၊ C button (power switch အနီးဆုံး ဘယ်ဘက်မှာရှိသော button) ကို နှိပ်ပြီး ပြောပါ။ 4 စက္ကန့်အတွင်း အသံကို ဖမ်းယူပြီး စာသားအဖြစ် ပြောင်းလဲမည်။
+1. ဤကုဒ်ကို build လုပ်ပြီး သင့် Wio Terminal သို့ upload လုပ်ကာ serial monitor မှတစ်ဆင့် စမ်းသပ်ပါ။ serial monitor တွင် `Ready` ကို မြင်ရသည်နှင့် C ခလုတ်ကို နှိပ်ပါ (ဘယ်ဘက်တွင်ရှိပြီး power switch နှင့် အနီးဆုံးခလုတ်)၊ ထို့နောက် စကားပြောပါ။ အသံကို ၄ စက္ကန့်ကြာ ဖမ်းယူပြီးနောက် စာသားအဖြစ် ပြောင်းလဲမည်ဖြစ်သည်။
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 ဒီကုဒ်ကို [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) folder တွင် ရှာဖွေကြည့်နိုင်ပါသည်။
+> 💁 ဤကုဒ်ကို [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) ဖိုင်တွဲထဲတွင် ရှာတွေ့နိုင်သည်။
 
-😀 သင်၏ အသံမှ စာသား ပြောင်းလဲရေး အစီအစဉ်အောင်မြင်ခဲ့ပါသည်!
+😀 သင့် speech-to-text ပရိုဂရမ် အောင်မြင်ပါပြီ!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါရှိနိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် ရှုလေ့လာသင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွဲအချော်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

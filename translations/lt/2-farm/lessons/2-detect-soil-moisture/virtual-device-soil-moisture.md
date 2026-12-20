@@ -1,82 +1,82 @@
-# Matuokite dirvožemio drėgmę - Virtuali IoT įranga
+# Dirvožemio drėgmės matavimas – virtualioji IoT aparatinė įranga
 
-Šioje pamokos dalyje pridėsite talpinį dirvožemio drėgmės jutiklį prie savo virtualaus IoT įrenginio ir nuskaitysite jo vertes.
+Šioje pamokos dalyje prie virtualiojo IoT įrenginio pridėsite talpinį dirvožemio drėgmės jutiklį ir nuskaitysite jo reikšmes.
 
-## Virtuali įranga
+## Virtualioji aparatinė įranga
 
-Virtualus IoT įrenginys naudos simuliuotą Grove talpinį dirvožemio drėgmės jutiklį. Tai leidžia šį praktinį darbą atlikti taip pat, kaip naudojant Raspberry Pi su fiziniu Grove talpiniu dirvožemio drėgmės jutikliu.
+Virtualusis IoT įrenginys naudos imituojamą „Grove“ talpinį dirvožemio drėgmės jutiklį. Taip ši laboratorinė užduotis bus tokia pati kaip naudojant „Raspberry Pi“ su fiziniu „Grove“ talpiniu dirvožemio drėgmės jutikliu.
 
-Fiziniame IoT įrenginyje dirvožemio drėgmės jutiklis būtų talpinis jutiklis, kuris matuoja dirvožemio drėgmę aptikdamas dirvožemio talpą – savybę, kuri keičiasi priklausomai nuo drėgmės kiekio dirvožemyje. Didėjant dirvožemio drėgmei, įtampa mažėja.
+Fiziniame IoT įrenginyje dirvožemio drėgmės jutiklis būtų talpinis jutiklis, kuris matuoja dirvožemio drėgmę nustatydamas dirvožemio talpą – savybę, kuri kinta keičiantis dirvožemio drėgmei. Didėjant dirvožemio drėgmei, įtampa mažėja.
 
-Tai yra analoginis jutiklis, todėl jis naudoja simuliuotą 10 bitų ADC, kad praneštų vertę nuo 1 iki 1,023.
+Tai analoginis jutiklis, todėl jo reikšmei nuo 1 iki 1 023 pateikti naudojamas imituojamas 10 bitų ADC.
 
-### Pridėkite dirvožemio drėgmės jutiklį į CounterFit
+### Pridėkite dirvožemio drėgmės jutiklį prie CounterFit
 
-Norėdami naudoti virtualų dirvožemio drėgmės jutiklį, turite jį pridėti prie CounterFit programos.
+Norėdami naudoti virtualųjį dirvožemio drėgmės jutiklį, turite jį pridėti prie CounterFit programos.
 
-#### Užduotis - Pridėkite dirvožemio drėgmės jutiklį į CounterFit
+#### Užduotis – pridėti dirvožemio drėgmės jutiklį prie CounterFit
 
-Pridėkite dirvožemio drėgmės jutiklį į CounterFit programą.
+Pridėkite dirvožemio drėgmės jutiklį prie CounterFit programos.
 
-1. Sukurkite naują Python programą savo kompiuteryje aplanke `soil-moisture-sensor` su vienu failu, pavadintu `app.py`, ir Python virtualią aplinką, tada pridėkite CounterFit pip paketus.
+1. Kompiuteryje sukurkite naują Python programą aplanke, pavadintame `soil-moisture-sensor` su vienu failu, pavadintu `app.py` ir Python virtualiąja aplinka, tada įdiekite CounterFit pip paketus.
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip sukurti ir nustatyti CounterFit Python projektą 1 pamokoje](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Jei reikia, galite peržiūrėti [1 pamokos instrukcijas, kaip sukurti ir nustatyti CounterFit Python projektą](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Įsitikinkite, kad CounterFit internetinė programa veikia.
+1. Įsitikinkite, kad veikia CounterFit žiniatinklio programa
 
 1. Sukurkite dirvožemio drėgmės jutiklį:
 
-    1. *Create sensor* laukelyje, esančiame *Sensors* skydelyje, išskleidžiamajame *Sensor type* laukelyje pasirinkite *Soil Moisture*.
+    1. Laukelyje *Sukurti jutiklį* srityje *Jutikliai* išskleidžiamąjį *Jutiklio tipas* lauką ir pasirinkite *Dirvožemio drėgmė*.
 
-    1. Palikite *Units* nustatytą kaip *NoUnits*.
+    1. Palikite *Vienetai* nustatytus į *Jokių vienetų*
 
-    1. Įsitikinkite, kad *Pin* nustatytas kaip *0*.
+    1. Įsitikinkite, kad *Kontaktas* nustatytas į *0*
 
-    1. Paspauskite **Add** mygtuką, kad sukurtumėte *Soil Moisture* jutiklį ant Pin 0.
+    1. Pasirinkite **Pridėti** mygtuką, kad sukurtumėte *Dirvožemio drėgmės* jutiklį ties 0 kontaktu
 
-    ![Dirvožemio drėgmės jutiklio nustatymai](../../../../../translated_images/lt/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
+    ![Dirvožemio drėgmės jutiklio nuostatos](../../../../../translated_images/lt/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
 
-    Dirvožemio drėgmės jutiklis bus sukurtas ir pasirodys jutiklių sąraše.
+    Bus sukurtas dirvožemio drėgmės jutiklis ir jis atsiras jutiklių sąraše.
 
     ![Sukurtas dirvožemio drėgmės jutiklis](../../../../../translated_images/lt/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
 
-## Programuokite dirvožemio drėgmės jutiklio programą
+## Užprogramuokite dirvožemio drėgmės jutiklio programą
 
-Dabar dirvožemio drėgmės jutiklio programa gali būti programuojama naudojant CounterFit jutiklius.
+Dabar dirvožemio drėgmės jutiklio programą galima programuoti naudojant CounterFit jutiklius.
 
-### Užduotis - Programuokite dirvožemio drėgmės jutiklio programą
+### Užduotis – užprogramuoti dirvožemio drėgmės jutiklio programą
 
-Programuokite dirvožemio drėgmės jutiklio programą.
+Užprogramuokite dirvožemio drėgmės jutiklio programą.
 
-1. Įsitikinkite, kad `soil-moisture-sensor` programa atidaryta VS Code.
+1. Įsitikinkite, kad `soil-moisture-sensor` programa atidaryta VS Code
 
-1. Atidarykite `app.py` failą.
+1. Atidarykite `app.py` failą
 
-1. Pridėkite šį kodą į `app.py` viršų, kad prijungtumėte programą prie CounterFit:
+1. Failo viršuje įtraukite šį kodą `app.py` kad programa prisijungtų prie CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Pridėkite šį kodą į `app.py` failą, kad importuotumėte reikalingas bibliotekas:
+1. Į failą `app.py` įtraukite šį kodą, kad importuotumėte reikalingas bibliotekas:
 
     ```python
     import time
     from counterfit_shims_grove.adc import ADC
     ```
 
-    `import time` komanda importuoja `time` modulį, kuris bus naudojamas vėliau šiame užduotyje.
+    Sakinys `import time` importuoja `time` modulį, kuris bus naudojamas vėliau šioje užduotyje.
 
-    `from counterfit_shims_grove.adc import ADC` komanda importuoja `ADC` klasę, kad galėtumėte sąveikauti su virtualiu analoginiu skaitmeniniu keitikliu, kuris gali prisijungti prie CounterFit jutiklio.
+    The `from counterfit_shims_grove.adc import ADC` statement imports the `ADC` class to interact with a virtual analog to digital converter that can connect to a CounterFit sensor.
 
-1. Pridėkite šį kodą žemiau, kad sukurtumėte `ADC` klasės egzempliorių:
+1. Žemiau įtraukite šį kodą, kad sukurtumėte klasės `ADC` egzempliorių:
 
     ```python
     adc = ADC()
     ```
 
-1. Sukurkite begalinį ciklą, kuris nuskaito ADC vertę iš Pin 0 ir rašo rezultatą į konsolę. Šis ciklas gali miegoti 10 sekundžių tarp nuskaitymų.
+1. Pridėkite begalinį ciklą, kuris nuskaito šio ADC duomenis iš 0 kontakto ir išveda rezultatą į konsolę. Tada tarp nuskaitymų šis ciklas gali miegoti 10 sekundžių.
 
     ```python
     while True:
@@ -86,13 +86,13 @@ Programuokite dirvožemio drėgmės jutiklio programą.
         time.sleep(10)
     ```
 
-1. CounterFit programoje pakeiskite dirvožemio drėgmės jutiklio vertę, kurią programa nuskaitys. Tai galite padaryti dviem būdais:
+1. CounterFit programoje pakeiskite dirvožemio drėgmės jutiklio reikšmę, kurią nuskaitys programa. Tai galite padaryti vienu iš dviejų būdų:
 
-    * Įveskite skaičių į *Value* laukelį dirvožemio drėgmės jutikliui, tada paspauskite **Set** mygtuką. Skaičius, kurį įvedėte, bus vertė, kurią grąžins jutiklis.
+    * Įveskite skaičių *Reikšmė* dirvožemio drėgmės jutiklio laukelyje, tada pasirinkite **Nustatyti** mygtuką. Įvestas skaičius bus jutiklio grąžinama reikšmė.
 
-    * Pažymėkite *Random* žymės langelį ir įveskite *Min* bei *Max* vertes, tada paspauskite **Set** mygtuką. Kiekvieną kartą, kai jutiklis nuskaito vertę, jis grąžins atsitiktinį skaičių tarp *Min* ir *Max*.
+    * Pažymėkite *Atsitiktinė reikšmė* žymimąjį laukelį ir įveskite *Mažiausią* ir *Didžiausią* reikšmes, tada pasirinkite **mygtuką. Kaskart jutikliui nuskaitant reikšmę, jis nuskaitys atsitiktinį skaičių nuo** iki *Mažiausios* iki *Didžiausios reikšmės.*.
 
-1. Paleiskite Python programą. Matysite dirvožemio drėgmės matavimus, parašytus konsolėje. Pakeiskite *Value* arba *Random* nustatymus, kad pamatytumėte, kaip keičiasi vertė.
+1. Paleiskite Python programą. Konsolėje matysite išvedamus dirvožemio drėgmės matavimus. Pakeiskite *Reikšmės* arba *Atsitiktinės reikšmės* nuostatas, kad pamatytumėte, kaip kinta reikšmė.
 
     ```output
     (.venv) ➜ soil-moisture-sensor $ python app.py 
@@ -104,11 +104,13 @@ Programuokite dirvožemio drėgmės jutiklio programą.
     Soil Moisture: 388
     ```
 
-> 💁 Šį kodą galite rasti [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device) aplanke.
+> 💁 Šį kodą rasite aplanke [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device) aplanke.
 
-😀 Jūsų dirvožemio drėgmės jutiklio programa buvo sėkminga!
+😀 Dirvožemio drėgmės jutiklio programa sėkmingai veikia!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

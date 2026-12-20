@@ -1,113 +1,113 @@
-# Parduotuvės vietos duomenys
+# Vietos duomenų saugojimas
 
-![Šios pamokos eskizų apžvalga](../../../../../translated_images/lt/lesson-12.ca7f53039712a3ec.webp)
+![Šios pamokos apžvalga sketchnote formatu](../../../../../translated_images/lt/lesson-12.ca7f53039712a3ec.webp)
 
-> Eskizą sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Sketchnote sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite vaizdą, kad pamatytumėte didesnę versiją.
 
-## Klausimynas prieš paskaitą
+## Testas prieš paskaitą
 
-[Klausimynas prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
+[Testas prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
 
 ## Įvadas
 
-Praėjusioje pamokoje išmokote naudoti GPS jutiklį vietos duomenims fiksuoti. Norint šiuos duomenis vizualizuoti, pavyzdžiui, stebėti maisto prikrauto sunkvežimio vietą ir kelionę, juos reikia siųsti į debesijos IoT paslaugą ir kažkur saugoti.
+Praeitoje pamokoje sužinojote, kaip GPS jutikliu rinkti vietos duomenis. Norint šiuos duomenis panaudoti maistu pakrauto sunkvežimio vietai ir jo maršrutui vizualizuoti, juos reikia nusiųsti į debesyje veikiančią IoT paslaugą ir kur nors saugoti.
 
-Šioje pamokoje sužinosite apie skirtingus IoT duomenų saugojimo būdus ir išmoksite saugoti duomenis iš savo IoT paslaugos naudojant serverless kodą.
+Šioje pamokoje sužinosite apie įvairius IoT duomenų saugojimo būdus ir išmoksite serverless kodu saugoti duomenis iš savo IoT paslaugos.
 
 Šioje pamokoje aptarsime:
 
-* [Struktūrizuoti ir nestruktūrizuoti duomenys](../../../../../3-transport/lessons/2-store-location-data)
-* [GPS duomenų siuntimas į IoT Hub](../../../../../3-transport/lessons/2-store-location-data)
-* [Karštieji, šiltieji ir šalti keliai](../../../../../3-transport/lessons/2-store-location-data)
-* [GPS įvykių apdorojimas naudojant serverless kodą](../../../../../3-transport/lessons/2-store-location-data)
-* [Azure saugojimo paskyros](../../../../../3-transport/lessons/2-store-location-data)
-* [Serverless kodo prijungimas prie saugyklos](../../../../../3-transport/lessons/2-store-location-data)
+* [Struktūrizuotus ir nestruktūrizuotus duomenis](#structured-and-unstructured-data)
+* [GPS duomenų siuntimą į IoT Hub](#send-gps-data-to-an-iot-hub)
+* [Karštuosius, šiltuosius ir šaltuosius duomenų srautus](#hot-warm-and-cold-paths)
+* [GPS įvykių apdorojimą naudojant serverless kodą](#handle-gps-events-using-serverless-code)
+* [Azure Storage paskyras](#azure-storage-accounts)
+* [Serverless kodo prijungimą prie saugyklos](#connect-your-serverless-code-to-storage)
 
 ## Struktūrizuoti ir nestruktūrizuoti duomenys
 
-Kompiuterinės sistemos dirba su duomenimis, kurie gali būti įvairių formų ir dydžių. Jie gali būti nuo pavienių skaičių iki didelių tekstų, vaizdo įrašų, nuotraukų ar IoT duomenų. Duomenys paprastai skirstomi į dvi kategorijas – *struktūrizuoti* ir *nestruktūrizuoti* duomenys.
+Kompiuterinės sistemos apdoroja duomenis, kurie būna įvairiausių formų ir dydžių. Tai gali būti pavieniai skaičiai, dideli tekstų kiekiai, vaizdo įrašai ir vaizdai, taip pat IoT duomenys. Duomenis paprastai galima suskirstyti į dvi kategorijas: *struktūrizuotus* duomenis ir *nestruktūrizuotus* duomenis.
 
-* **Struktūrizuoti duomenys** – tai duomenys, turintys aiškią, griežtą struktūrą, kuri nesikeičia, ir paprastai atitinka lenteles su tarpusavio ryšiais. Pavyzdys – asmens duomenys, tokie kaip vardas, gimimo data ir adresas.
+* **Struktūrizuoti duomenys** – tai duomenys, kurių struktūra yra aiškiai apibrėžta, nekinta ir paprastai atitinka susijusių duomenų lenteles. Pavyzdžiui, asmens duomenys: vardas, gimimo data ir adresas.
 
-* **Nestruktūrizuoti duomenys** – tai duomenys, neturintys aiškios, griežtos struktūros, įskaitant duomenis, kurių struktūra gali dažnai keistis. Pavyzdys – dokumentai, tokie kaip rašytiniai tekstai ar skaičiuoklės.
+* **Nestruktūrizuoti duomenys** – tai duomenys, neturintys aiškiai apibrėžtos, nekintančios struktūros, įskaitant duomenis, kurių struktūra gali dažnai keistis. Pavyzdžiui, dokumentai, tokie kaip tekstiniai dokumentai ar skaičiuoklės.
 
-✅ Atlikite tyrimą: Ar galite sugalvoti kitų struktūrizuotų ir nestruktūrizuotų duomenų pavyzdžių?
+✅ Pasidomėkite: ar galite sugalvoti kitų struktūrizuotų ir nestruktūrizuotų duomenų pavyzdžių?
 
-> 💁 Taip pat egzistuoja pusiau struktūrizuoti duomenys, kurie turi struktūrą, bet netelpa į fiksuotas lenteles.
+> 💁 Taip pat yra pusiau struktūrizuotų duomenų: jie yra struktūrizuoti, tačiau netelpa į fiksuotas duomenų lenteles
 
 IoT duomenys paprastai laikomi nestruktūrizuotais duomenimis.
 
-Įsivaizduokite, kad įdiegiate IoT įrenginius didelės komercinės fermos transporto priemonių parke. Galbūt norėsite naudoti skirtingus įrenginius skirtingoms transporto priemonėms. Pavyzdžiui:
+Įsivaizduokite, kad didelio komercinio ūkio transporto priemonių parke diegiate IoT įrenginius. Galbūt norėsite skirtingų tipų transporto priemonėse naudoti skirtingus įrenginius. Pavyzdžiui:
 
-* Ūkio technikai, tokiai kaip traktoriai, norite GPS duomenų, kad įsitikintumėte, jog jie dirba tinkamuose laukuose.
-* Maisto pristatymo sunkvežimiams norite GPS duomenų, taip pat greičio ir pagreičio duomenų, kad įsitikintumėte, jog vairuotojas vairuoja saugiai, bei vairuotojo tapatybės ir start/stop duomenų, kad užtikrintumėte darbo valandų laikymąsi pagal vietinius įstatymus.
-* Šaldytuvuose sunkvežimiuose norite temperatūros duomenų, kad maistas nesugestų dėl per aukštos ar žemos temperatūros.
+* Ūkio transporto priemonėse, pavyzdžiui, traktoriuose, norėsite naudoti GPS duomenis, kad įsitikintumėte, jog jie dirba tinkamuose laukuose
+* Maistą į sandėlius vežančiuose sunkvežimiuose norėsite naudoti GPS duomenis, taip pat greičio ir pagreičio duomenis, kad įsitikintumėte, jog vairuotojas vairuoja saugiai, taip pat vairuotojo tapatybės ir darbo pradžios/bei pabaigos duomenis, kad būtų užtikrinta, jog vairuotojas laikosi vietos darbo laiko įstatymų
+* Šaldytuvuose sunkvežimiuose taip pat norėsite naudoti temperatūros duomenis, kad įsitikintumėte, jog maistas kelionėje per daug neįšyla ir neatšąla bei nesugenda
 
-Šie duomenys gali nuolat keistis. Pavyzdžiui, jei IoT įrenginys yra sunkvežimio kabinoje, jis gali siųsti skirtingus duomenis, kai keičiasi priekaba, pavyzdžiui, tik temperatūros duomenis, kai naudojama šaldytuvo priekaba.
+Šie duomenys gali nuolat keistis. Pavyzdžiui, jei IoT įrenginys yra sunkvežimio kabinoje, jo siunčiami duomenys gali keistis priklausomai nuo priekabos, pavyzdžiui, temperatūros duomenys siunčiami tik tada, kai naudojama šaldoma priekaba.
 
-✅ Kokius kitus IoT duomenis galima fiksuoti? Pagalvokite apie krovinius, kuriuos gali vežti sunkvežimiai, taip pat apie techninės priežiūros duomenis.
+✅ Kokie kiti IoT duomenys galėtų būti renkami? Pagalvokite, kokius krovinius gali vežti sunkvežimiai, taip pat apie priežiūros duomenis.
 
-Šie duomenys skiriasi priklausomai nuo transporto priemonės, tačiau visi jie siunčiami į tą pačią IoT paslaugą apdorojimui. IoT paslauga turi sugebėti apdoroti šiuos nestruktūrizuotus duomenis, juos saugoti taip, kad būtų galima ieškoti ar analizuoti, tačiau dirbti su skirtingomis šių duomenų struktūromis.
+Šie duomenys skiriasi priklausomai nuo transporto priemonės, tačiau visi jie siunčiami tai pačiai IoT paslaugai apdoroti. IoT paslauga turi gebėti apdoroti šiuos nestruktūrizuotus duomenis ir saugoti juos taip, kad juos būtų galima ieškoti ar analizuoti, kartu palaikant skirtingas jų struktūras.
 
 ### SQL ir NoSQL saugyklos
 
-Duomenų bazės yra paslaugos, leidžiančios saugoti ir užklausinėti duomenis. Duomenų bazės skirstomos į dvi rūšis – SQL ir NoSQL.
+Duomenų bazės – tai paslaugos, leidžiančios saugoti duomenis ir vykdyti jų užklausas. Duomenų bazės būna dviejų tipų: SQL ir NoSQL
 
 #### SQL duomenų bazės
 
-Pirmosios duomenų bazės buvo reliacinės duomenų bazių valdymo sistemos (RDBMS), dar vadinamos SQL duomenų bazėmis dėl struktūrizuotos užklausų kalbos (SQL), naudojamos duomenims pridėti, pašalinti, atnaujinti ar užklausinėti. Šios duomenų bazės turi schemą – aiškiai apibrėžtą duomenų lentelių rinkinį, panašų į skaičiuoklę. Kiekviena lentelė turi kelis pavadintus stulpelius. Kai įterpiate duomenis, pridedate eilutę į lentelę, įrašydami reikšmes į kiekvieną stulpelį. Tai užtikrina labai griežtą duomenų struktūrą – nors galite palikti stulpelius tuščius, jei norite pridėti naują stulpelį, turite tai padaryti duomenų bazėje, užpildydami reikšmes esamoms eilutėms. Šios duomenų bazės yra reliacinės – viena lentelė gali turėti ryšį su kita.
+Pirmosios duomenų bazės buvo reliacinės duomenų bazių valdymo sistemos (RDBMS), arba reliacinės duomenų bazės. Jos taip pat vadinamos SQL duomenų bazėmis pagal struktūrizuotų užklausų kalbą (SQL) naudojamą sąveikauti su jomis – įtraukti, pašalinti, atnaujinti ar ieškoti duomenų. Šios duomenų bazės turi schemą – aiškiai apibrėžtą duomenų lentelių rinkinį, panašų į skaičiuoklę. Kiekvienoje lentelėje yra keli pavadinti stulpeliai. Įterpdami duomenis, įtraukiate eilutę į lentelę ir įrašote reikšmes į kiekvieną stulpelį. Taip duomenų struktūra išlieka labai griežta, nors stulpelius galima palikti tuščius. Jei norite įtraukti naują stulpelį, tai turite padaryti duomenų bazėje ir užpildyti esamų eilučių reikšmes. Šios duomenų bazės yra reliacinės, nes viena lentelė gali būti susieta su kita.
 
-![Reliacinė duomenų bazė su vartotojo lentelės ID, susijusiu su pirkimų lentelės vartotojo ID stulpeliu, ir produktų lentelės ID, susijusiu su pirkimų lentelės produkto ID](../../../../../translated_images/lt/sql-database.be160f12bfccefd3.webp)
+![Reliacinė duomenų bazė, kurioje lentelės User ID susietas su lentelės purchases stulpeliu user ID, o lentelės products ID susietas su lentelės purchases stulpeliu product ID](../../../../../translated_images/lt/sql-database.be160f12bfccefd3.webp)
 
-Pavyzdžiui, jei saugote vartotojo asmeninius duomenis lentelėje, turėtumėte tam tikrą unikalų ID kiekvienam vartotojui, kuris naudojamas eilutėje lentelėje, kurioje yra vartotojo vardas ir adresas. Jei norėtumėte saugoti kitus duomenis apie tą vartotoją, pavyzdžiui, jo pirkimus, kitoje lentelėje turėtumėte vieną stulpelį tam vartotojo ID. Kai ieškote vartotojo, galite naudoti jo ID, kad gautumėte asmeninius duomenis iš vienos lentelės ir pirkimus iš kitos.
+Pavyzdžiui, jei lentelėje saugotumėte asmens duomenis, kiekvienam asmeniui turėtumėte priskirti tam tikrą unikalų vidinį ID, kuris naudojamas eilutėje, kurioje saugomas asmens vardas ir adresas. Jei norėtumėte kitoje lentelėje saugoti kitą informaciją apie tą asmenį, pavyzdžiui, jo pirkinius, naujoje lentelėje turėtumėte vieną stulpelį to asmens ID. Ieškodami asmens, pagal jo ID galėtumėte vienoje lentelėje rasti jo asmens duomenis, o kitoje – pirkinius.
 
-SQL duomenų bazės idealiai tinka struktūrizuotiems duomenims saugoti ir kai norite užtikrinti, kad duomenys atitiktų jūsų schemą.
+SQL duomenų bazės puikiai tinka struktūrizuotiems duomenims saugoti ir tais atvejais, kai norite užtikrinti, kad duomenys atitiktų jūsų schemą.
 
-✅ Jei dar nesate naudoję SQL, skirkite laiko perskaityti apie tai [SQL puslapyje Vikipedijoje](https://wikipedia.org/wiki/SQL).
+✅ Jei dar nesate naudoję SQL, skirkite akimirką ir pasiskaitykite apie tai [SQL puslapyje Vikipedijoje](https://wikipedia.org/wiki/SQL).
 
-Kai kurios gerai žinomos SQL duomenų bazės yra Microsoft SQL Server, MySQL ir PostgreSQL.
+Žinomos SQL duomenų bazės: Microsoft SQL Server, MySQL ir PostgreSQL.
 
-✅ Atlikite tyrimą: Perskaitykite apie kai kurias iš šių SQL duomenų bazių ir jų galimybes.
+✅ Pasidomėkite: paskaitykite apie kai kurias iš šių SQL duomenų bazių ir jų galimybes.
 
-#### NoSQL duomenų bazės
+#### NoSQL duomenų bazė
 
-NoSQL duomenų bazės vadinamos NoSQL, nes jos neturi tokios griežtos struktūros kaip SQL duomenų bazės. Jos taip pat vadinamos dokumentų duomenų bazėmis, nes gali saugoti nestruktūrizuotus duomenis, tokius kaip dokumentai.
+NoSQL duomenų bazės taip vadinamos todėl, kad neturi tokios griežtos struktūros kaip SQL duomenų bazės. Jos dar vadinamos dokumentų duomenų bazėmis, nes jose galima saugoti nestruktūrizuotus duomenis, pavyzdžiui, dokumentus.
 
-> 💁 Nepaisant jų pavadinimo, kai kurios NoSQL duomenų bazės leidžia naudoti SQL užklausoms vykdyti.
+> 💁 Nepaisant pavadinimo, kai kuriose NoSQL duomenų bazėse duomenų užklausoms vykdyti galima naudoti SQL.
 
 ![Dokumentai aplankuose NoSQL duomenų bazėje](../../../../../translated_images/lt/noqsl-database.62d24ccf5b73f60d.webp)
 
-NoSQL duomenų bazės neturi iš anksto apibrėžtos schemos, kuri ribotų, kaip duomenys saugomi. Vietoj to, galite įterpti bet kokius nestruktūrizuotus duomenis, paprastai naudojant JSON dokumentus. Šie dokumentai gali būti organizuojami į aplankus, panašiai kaip failai jūsų kompiuteryje. Kiekvienas dokumentas gali turėti skirtingus laukus nei kiti dokumentai – pavyzdžiui, jei saugote IoT duomenis iš savo ūkio transporto priemonių, kai kurie gali turėti laukus akselerometro ir greičio duomenims, kiti – priekabos temperatūros duomenims. Jei pridėtumėte naujo tipo sunkvežimį, pavyzdžiui, su įmontuotomis svarstyklėmis, skirtomis stebėti vežamo krovinio svorį, jūsų IoT įrenginys galėtų pridėti šį naują lauką, ir jis būtų saugomas be jokių pakeitimų duomenų bazėje.
+NoSQL duomenų bazės neturi iš anksto nustatytos schemos, kuri ribotų duomenų saugojimo būdą. Vietoj to jose galima įterpti bet kokius nestruktūrizuotus duomenis, paprastai naudojant JSON dokumentus. Šiuos dokumentus galima tvarkyti aplankuose, panašiai kaip failus kompiuteryje. Skirtinguose dokumentuose gali būti skirtingų laukų. Pavyzdžiui, jei saugotumėte IoT duomenis iš ūkio transporto priemonių, kai kuriuose dokumentuose galėtų būti akselerometro ir greičio duomenų laukai, o kituose – priekabos temperatūros laukai. Jei pridėtumėte naujo tipo sunkvežimį, pavyzdžiui, su įmontuotomis svarstyklėmis vežamų produktų svoriui matuoti, IoT įrenginys galėtų įtraukti šį naują lauką, ir jį būtų galima saugoti neatliekant jokių duomenų bazės pakeitimų.
 
-Kai kurios gerai žinomos NoSQL duomenų bazės yra Azure CosmosDB, MongoDB ir CouchDB.
+Žinomos NoSQL duomenų bazės: Azure CosmosDB, MongoDB ir CouchDB.
 
-✅ Atlikite tyrimą: Perskaitykite apie kai kurias iš šių NoSQL duomenų bazių ir jų galimybes.
+✅ Pasidomėkite: paskaitykite apie kai kurias iš šių NoSQL duomenų bazių ir jų galimybes.
 
-Šioje pamokoje naudosite NoSQL saugyklą IoT duomenims saugoti.
+Šioje pamokoje IoT duomenims saugoti naudosite NoSQL saugyklą.
 
 ## GPS duomenų siuntimas į IoT Hub
 
-Praėjusioje pamokoje fiksavote GPS duomenis iš GPS jutiklio, prijungto prie jūsų IoT įrenginio. Norėdami saugoti šiuos IoT duomenis debesyje, turite juos siųsti į IoT paslaugą. Vėl naudosite Azure IoT Hub – tą pačią IoT debesijos paslaugą, kurią naudojote ankstesniame projekte.
+Praeitoje pamokoje rinkote GPS duomenis iš prie IoT įrenginio prijungto GPS jutiklio. Norint šiuos IoT duomenis saugoti debesyje, reikia nusiųsti juos į IoT paslaugą. Kaip ir anksčiau, naudosite Azure IoT Hub – tą pačią debesijos IoT paslaugą, kurią naudojote ankstesniame projekte.
 
 ![GPS telemetrijos siuntimas iš IoT įrenginio į IoT Hub](../../../../../translated_images/lt/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
 
-### Užduotis – GPS duomenų siuntimas į IoT Hub
+### Užduotis – siųsti GPS duomenis į IoT Hub
 
-1. Sukurkite naują IoT Hub, naudodami nemokamą planą.
+1. Naudodami nemokamą planą sukurkite naują IoT Hub.
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip sukurti IoT Hub iš 2 projekto, 4 pamokos](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud).
+    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip sukurti IoT Hub 2 projekto 4 pamokoje](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) .
 
-    Nepamirškite sukurti naujos išteklių grupės. Naują išteklių grupę pavadinkite `gps-sensor`, o naują IoT Hub – unikaliu pavadinimu, pagrįstu `gps-sensor`, pavyzdžiui, `gps-sensor-<jūsų vardas>`.
+    Nepamirškite sukurti naujos išteklių grupės. Pavadinkite naują išteklių grupę `gps-sensor`, o naujajam IoT Hub suteikite unikalų pavadinimą, pagrįstą `gps-sensor`, pavyzdžiui, `gps-sensor-<your name>`.
 
-    > 💁 Jei vis dar turite savo IoT Hub iš ankstesnio projekto, galite jį naudoti iš naujo. Nepamirškite naudoti šio IoT Hub pavadinimo ir išteklių grupės, kurioje jis yra, kai kuriate kitas paslaugas.
+    > 💁 Jei iš ankstesnio projekto vis dar turite IoT Hub, galite jį naudoti pakartotinai. Kurdami kitas paslaugas nepamirškite naudoti šio IoT Hub pavadinimo ir išteklių grupės, kurioje jis yra.
 
-1. Pridėkite naują įrenginį prie IoT Hub. Pavadinkite šį įrenginį `gps-sensor`. Gaukite įrenginio prisijungimo eilutę.
+1. Pridėkite naują įrenginį prie IoT Hub. Pavadinkite jį `gps-sensor`. Gaukite įrenginio ryšio eilutę.
 
-1. Atnaujinkite savo įrenginio kodą, kad GPS duomenys būtų siunčiami į naują IoT Hub, naudojant ankstesniame žingsnyje gautą prisijungimo eilutę.
+1. Atnaujinkite įrenginio kodą, kad GPS duomenys būtų siunčiami į naują IoT Hub, naudojant ankstesniame žingsnyje gautą įrenginio ryšio eilutę.
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip prijungti savo įrenginį prie IoT iš 2 projekto, 4 pamokos](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service).
+    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip prijungti įrenginį prie IoT iš 2 projekto 4 pamokos](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) .
 
-1. Siųskite GPS duomenis JSON formatu, naudodami šią struktūrą:
+1. GPS duomenis siųskite JSON formatu, kaip nurodyta toliau:
 
     ```json
     {
@@ -119,9 +119,9 @@ Praėjusioje pamokoje fiksavote GPS duomenis iš GPS jutiklio, prijungto prie j�
     }
     ```
 
-1. Siųskite GPS duomenis kas minutę, kad neišnaudotumėte savo dienos pranešimų limito.
+1. Siųskite GPS duomenis kas minutę, kad neišnaudotumėte dienos pranešimų limito.
 
-Jei naudojate Wio Terminal, nepamirškite pridėti visų reikalingų bibliotekų ir nustatyti laiką naudojant NTP serverį. Jūsų kodas taip pat turi užtikrinti, kad jis perskaitytų visus duomenis iš serijinio prievado prieš siunčiant GPS vietą, naudodamas esamą kodą iš praėjusios pamokos. Naudokite šį kodą JSON dokumentui sukurti:
+Jei naudojate Wio Terminal, nepamirškite pridėti visų reikiamų bibliotekų ir nustatyti laiką naudojant NTP serverį. Prieš siunčiant GPS vietą jūsų kodas taip pat turi užtikrinti, kad iš nuosekliojo prievado būtų nuskaityti visi duomenys. Tam naudokite esamą ankstesnės pamokos kodą. JSON dokumentui sudaryti naudokite šį kodą:
 
 ```cpp
 DynamicJsonDocument doc(1024);
@@ -129,9 +129,9 @@ doc["gps"]["lat"] = gps.location.lat();
 doc["gps"]["lon"] = gps.location.lng();
 ```
 
-Jei naudojate virtualų IoT įrenginį, nepamirškite įdiegti visų reikalingų bibliotekų, naudodami virtualią aplinką.
+Jei naudojate virtualų IoT įrenginį, nepamirškite virtualioje aplinkoje įdiegti visų reikiamų bibliotekų.
 
-Tiek Raspberry Pi, tiek virtualiam IoT įrenginiui naudokite esamą kodą iš praėjusios pamokos, kad gautumėte platumos ir ilgumos reikšmes, tada siųskite jas tinkamu JSON formatu, naudodami šį kodą:
+Tiek Raspberry Pi, tiek virtualiam IoT įrenginiui naudokite esamą ankstesnės pamokos kodą platumos ir ilgumos reikšmėms gauti, tada toliau pateiktu kodu išsiųskite jas tinkamu JSON formatu:
 
 ```python
 message_json = { "gps" : { "lat":lat, "lon":lon } }
@@ -139,96 +139,104 @@ print("Sending telemetry", message_json)
 message = Message(json.dumps(message_json))
 ```
 
-> 💁 Šį kodą galite rasti [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) arba [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) aplankuose.
+> 💁 Šį kodą rasite aplanke [kodas/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [kodas/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) arba [kodas/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) .
 
-Paleiskite savo įrenginio kodą ir įsitikinkite, kad pranešimai pasiekia IoT Hub, naudodami `az iot hub monitor-events` CLI komandą.
+Paleiskite įrenginio kodą ir įsitikinkite, kad pranešimai siunčiami į IoT Hub, naudodami `az iot hub monitor-events` CLI komandą.
 
-## Karštieji, šiltieji ir šalti keliai
+## Karštieji, šiltieji ir šaltieji duomenų srautai
 
-Duomenys, kurie teka iš IoT įrenginio į debesį, ne visada apdorojami realiuoju laiku. Kai kurie duomenys turi būti apdorojami realiuoju laiku, kiti – šiek tiek vėliau, o dar kiti – daug vėliau. Duomenų srautas į skirtingas paslaugas, kurios apdoroja duomenis skirtingu laiku, vadinamas karštaisiais, šiltaisiais ir šaltaisiais keliais.
+Iš IoT įrenginio į debesį siunčiami duomenys ne visada apdorojami realiuoju laiku. Kai kuriuos duomenis reikia apdoroti realiuoju laiku, kitus galima apdoroti po trumpo laiko, o dar kitus – gerokai vėliau. Duomenų srautai, nukreipiami į skirtingas paslaugas ir apdorojami skirtingu laiku, vadinami karštaisiais, šiltaisiais ir šaltaisiais srautais.
 
-### Karštasis kelias
+### Karštasis srautas
 
-Karštasis kelias reiškia duomenis, kuriuos reikia apdoroti realiuoju arba beveik realiuoju laiku. Karštieji duomenys naudojami įspėjimams, pavyzdžiui, kai transporto priemonė artėja prie sandėlio arba kai šaldytuvo sunkvežimio temperatūra yra per aukšta.
+Karštasis srautas – tai duomenys, kuriuos reikia apdoroti realiuoju laiku arba beveik realiuoju laiku. Karštojo srauto duomenys naudojami įspėjimams, pavyzdžiui, pranešti, kad transporto priemonė artėja prie bazės arba kad temperatūra šaldytuve sunkvežimyje yra per aukšta.
 
-Norėdami naudoti karštuosius duomenis, jūsų kodas turi reaguoti į įvykius, kai tik jie pasiekia jūsų debesijos paslaugas.
+Norėdamas naudoti karštojo srauto duomenis, jūsų kodas reaguotų į įvykius iškart, kai tik juos gauna debesijos paslaugos.
 
-### Šiltasis kelias
+### Šiltasis srautas
 
-Šiltasis kelias reiškia duomenis, kuriuos galima apdoroti šiek tiek vėliau, pavyzdžiui, ataskaitoms ar trumpalaikei analizei. Šiltieji duomenys gali būti naudojami kasdienėms ataskaitoms apie transporto priemonių ridą, naudojant ankstesnės dienos duomenis.
+Šiltasis srautas – tai duomenys, kuriuos galima apdoroti praėjus šiek tiek laiko nuo jų gavimo, pavyzdžiui, ataskaitoms ar trumpalaikei analizei. Šiltojo srauto duomenis naudotumėte kasdienėms transporto priemonių ridos ataskaitoms rengti pagal praėjusią dieną surinktus duomenis.
 
-Šiltieji duomenys saugomi debesyje, kai tik jie pasiekiami, tam tikroje greitai pasiekiamoje saugykloje.
+Gauti šiltojo srauto duomenys saugomi debesijos paslaugoje esančioje saugykloje, kurią galima greitai pasiekti.
 
-### Šaltasis kelias
+### Šaltasis srautas
 
-Šaltasis kelias reiškia istorinius duomenis, kurie saugomi ilgą laiką ir gali būti apdorojami bet kada. Pavyzdžiui, šaltieji duomenys gali būti naudojami metinėms transporto priemonių ridų ataskaitoms arba maršrutų analizei, siekiant rasti optimaliausią maršrutą degalų sąnaudoms sumažinti.
+Šaltasis srautas apima istorinius duomenis, kurie saugomi ilgą laiką ir apdorojami tada, kai prireikia. Pavyzdžiui, šaltąjį srautą galėtumėte naudoti metinėms transporto priemonių ridos ataskaitoms sudaryti arba maršrutams analizuoti ir optimaliam maršrutui, padedančiam sumažinti degalų sąnaudas, rasti.
 
-Šaltieji duomenys saugomi duomenų sandėliuose – duomenų bazėse, skirtose dideliam nekintančių duomenų kiekiui saugoti, kuriuos galima greitai ir lengvai užklausti. Paprastai jūsų debesijos programoje būtų reguliariai vykdomas darbas, kuris kasdien, kas savaitę ar kas mėnesį perkelia duomenis iš šiltosios saugyklos į duomenų sandėlį.
+Šaltojo srauto duomenys saugomi duomenų saugyklose – duomenų bazėse, skirtose dideliems nekintančių duomenų kiekiams saugoti ir greitai bei lengvai užklausoms vykdyti. Paprastai debesijos programoje turėtumėte suplanuotą užduotį, kuri kasdien, kas savaitę ar kas mėnesį perkeltų duomenis iš šiltojo srauto saugyklos į duomenų saugyklą.
 
-✅ Pagalvokite apie duomenis, kuriuos iki šiol fiksavote šiose pamokose. Ar jie priklauso karštajam, šiltajam ar šaltajam keliui?
+✅ Pagalvokite apie duomenis, kuriuos iki šiol rinkote šiose pamokose. Ar tai karštojo, šiltojo, ar šaltojo srauto duomenys?
 
 ## GPS įvykių apdorojimas naudojant serverless kodą
 
-Kai duomenys pasiekia jūsų IoT Hub, galite parašyti serverless kodą, kuris klausytų įvykių, siunčiamų į Event-Hub suderinamą galinį tašką. Tai yra šiltasis kelias – šie duomenys bus
-> ⚠️ Galite pasinaudoti [instrukcijomis, kaip sukurti Azure Functions projektą iš 2 projekto, 5 pamokos](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application), jei reikia.
-1. Pridėkite IoT Hub įvykio trigerį, kuris naudoja IoT Hub suderinamą Event Hub galinį tašką.
+Kai duomenys pradeda plūsti į IoT Hub, galite parašyti serverless kodą, kuris klausytų įvykių, publikuojamų su Event Hub suderinamame galiniame taške. Tai šiltasis srautas – šie duomenys bus saugomi ir naudojami kitoje pamokoje maršruto ataskaitai rengti.
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip sukurti IoT Hub įvykio trigerį iš projekto 2, pamokos 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+![GPS telemetrijos siuntimas iš IoT įrenginio į IoT Hub, o tada į Azure Functions naudojant Event Hub aktyviklį](../../../../../translated_images/lt/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
 
-1. Nustatykite Event Hub suderinamo galinio taško prisijungimo eilutę `local.settings.json` faile ir naudokite šio įrašo raktą `function.json` faile.
+### Užduotis – apdoroti GPS įvykius naudojant serverless kodą
 
-1. Naudokite Azurite programą kaip vietinį saugyklos emuliatorių.
+1. Naudodami Azure Functions CLI sukurkite Azure Functions programą. Pasirinkite Python vykdymo aplinką ir sukurkite ją aplanke, pavadintame `gps-trigger`, o tą patį pavadinimą naudokite ir Functions App projekto pavadinimui. Būtinai sukurkite virtualiąją aplinką, kurią naudosite.
 
-1. Paleiskite savo funkcijų programą, kad įsitikintumėte, jog ji gauna įvykius iš jūsų GPS įrenginio. Įsitikinkite, kad jūsų IoT įrenginys taip pat veikia ir siunčia GPS duomenis.
+    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip sukurti Azure Functions projektą 2 projekto 5 pamokoje](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) .
+
+1. Pridėkite IoT Hub įvykių aktyviklį, kuris naudoja su IoT Hub suderinamą Event Hub galinį tašką.
+
+    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip sukurti IoT Hub įvykių aktyviklį 2 projekto 5 pamokoje](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) .
+
+1. Su Event Hub suderinamo galinio taško ryšio eilutę nustatykite faile `local.settings.json` , o šio įrašo raktą naudokite faile `function.json` .
+
+1. Naudokite Azurite programą kaip vietinės saugyklos emuliatorių
+
+1. Paleiskite savo Functions programą ir įsitikinkite, kad ji gauna įvykius iš GPS įrenginio. Patikrinkite, ar IoT įrenginys taip pat veikia ir siunčia GPS duomenis.
 
     ```output
     Python EventHub trigger processed an event: {"gps": {"lat": 47.73481, "lon": -122.25701}}
     ```
 
-## Azure saugyklos paskyros
+## Azure Storage paskyros
 
-![Azure saugyklos logotipas](../../../../../translated_images/lt/azure-storage-logo.605c0f602c640d48.webp)
+![Azure Storage logotipas](../../../../../translated_images/lt/azure-storage-logo.605c0f602c640d48.webp)
 
-Azure saugyklos paskyros yra universali saugyklos paslauga, kuri gali saugoti duomenis įvairiais būdais. Duomenis galite saugoti kaip blobus, eilėse, lentelėse arba failuose, ir visa tai vienu metu.
+Azure Storage paskyros – bendrosios paskirties saugyklos paslauga, kurioje duomenis galima saugoti įvairiais būdais. Duomenis galite saugoti kaip objektus, eilėse, lentelėse arba kaip failus – ir visa tai vienu metu.
 
-### Blob saugykla
+### Objektų saugykla
 
-Žodis *Blob* reiškia didelius dvejetainius objektus, tačiau tapo terminu, apibūdinančiu bet kokius nestruktūrizuotus duomenis. Blob saugykloje galite saugoti bet kokius duomenis, nuo JSON dokumentų su IoT duomenimis iki vaizdų ir filmų failų. Blob saugykla turi *konteinerių* koncepciją – pavadintus „kibirus“, kuriuose galite saugoti duomenis, panašiai kaip lentelės reliacinėje duomenų bazėje. Šie konteineriai gali turėti vieną ar daugiau aplankų blobams saugoti, o kiekvienas aplankas gali turėti kitus aplankus, panašiai kaip failai saugomi jūsų kompiuterio kietajame diske.
+Žodis *Blob* reiškia dvejetainius didelius objektus, tačiau dabar šiuo terminu vadinami bet kokie nestruktūrizuoti duomenys. Objektų saugykloje galite saugoti bet kokius duomenis – nuo JSON dokumentų su IoT duomenimis iki vaizdų ir filmų failų. Objektų saugykloje naudojamos *konteineriai*, – pavadinti segmentai, kuriuose galima saugoti duomenis, panašiai kaip reliacinės duomenų bazės lentelėse. Šiuose konteineriuose gali būti vienas ar daugiau aplankų objektams saugoti, o kiekviename aplanke gali būti kitų aplankų, kaip ir failai saugomi kompiuterio standžiajame diske.
 
-Šioje pamokoje naudosite blob saugyklą IoT duomenims saugoti.
+Šioje pamokoje objektų saugyklą naudosite IoT duomenims saugoti.
 
-✅ Atlikite tyrimą: Perskaitykite apie [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
+✅ Pasidomėkite: paskaitykite apie [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
 
 ### Lentelių saugykla
 
-Lentelių saugykla leidžia saugoti pusiau struktūrizuotus duomenis. Lentelių saugykla iš tikrųjų yra NoSQL duomenų bazė, todėl nereikalauja iš anksto apibrėžtų lentelių rinkinio, tačiau ji skirta duomenims saugoti vienoje ar keliose lentelėse, naudojant unikalius raktus kiekvienai eilutei apibrėžti.
+Lentelių saugykloje galima saugoti pusiau struktūrizuotus duomenis. Iš tikrųjų lentelių saugykla yra NoSQL duomenų bazė, todėl nereikia iš anksto apibrėžti lentelių rinkinio. Tačiau ji skirta duomenims saugoti vienoje ar keliose lentelėse, o kiekvieną eilutę apibrėžia unikalūs raktai.
 
-✅ Atlikite tyrimą: Perskaitykite apie [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
+✅ Pasidomėkite: paskaitykite apie [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
 
 ### Eilių saugykla
 
-Eilių saugykla leidžia saugoti iki 64 KB dydžio pranešimus eilėje. Pranešimus galite pridėti eilės gale ir skaityti juos iš eilės priekio. Eilės saugo pranešimus neribotą laiką, kol yra pakankamai saugyklos vietos, todėl leidžia pranešimus saugoti ilgą laiką, o vėliau juos perskaityti, kai reikia. Pavyzdžiui, jei norėtumėte vykdyti mėnesinį darbą GPS duomenims apdoroti, galėtumėte pridėti pranešimus į eilę kiekvieną dieną mėnesį, o mėnesio pabaigoje apdoroti visus pranešimus iš eilės.
+Eilių saugykloje eilėje galima laikyti iki 64 KB dydžio pranešimus. Pranešimus galite įtraukti į eilės galą, o skaityti – iš pradžios. Pranešimai eilėse saugomi neribotą laiką, kol yra laisvos vietos, todėl juos galima laikyti ilgai ir nuskaityti, kai prireikia. Pavyzdžiui, jei norėtumėte kas mėnesį vykdyti GPS duomenų apdorojimo užduotį, galėtumėte visą mėnesį kasdien įtraukti duomenis į eilę, o mėnesio pabaigoje apdoroti visus eilėje esančius pranešimus.
 
-✅ Atlikite tyrimą: Perskaitykite apie [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Pasidomėkite: paskaitykite apie [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
 
 ### Failų saugykla
 
-Failų saugykla yra failų saugojimas debesyje, o bet kokios programos ar įrenginiai gali prisijungti naudodami pramonės standartus. Failus galite rašyti į failų saugyklą, o vėliau prijungti ją kaip diską prie savo kompiuterio ar Mac.
+Failų saugykla – tai failų saugojimas debesyje, prie kurio bet kokios programos ar įrenginiai gali prisijungti naudodami pramonės standartus atitinkančius protokolus. Failus galite įrašyti į failų saugyklą, o tada prijungti ją kaip diską prie savo PC arba Mac.
 
-✅ Atlikite tyrimą: Perskaitykite apie [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Pasidomėkite: paskaitykite apie [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
 
-## Prijunkite savo serverless kodą prie saugyklos
+## Prijunkite savo kodą be serverio prie saugyklos
 
-Dabar jūsų funkcijų programa turi prisijungti prie blob saugyklos, kad galėtų saugoti pranešimus iš IoT Hub. Yra 2 būdai tai padaryti:
+Dabar jūsų funkcijų programai reikia prisijungti prie objektų saugyklos, kad būtų galima saugoti pranešimus iš IoT Hub. Tai galima atlikti dviem būdais:
 
-* Funkcijos kode prisijungti prie blob saugyklos naudojant blob saugyklos Python SDK ir rašyti duomenis kaip blobus
-* Naudoti išvesties funkcijos susiejimą, kad susietumėte funkcijos grąžinimo vertę su blob saugykla ir automatiškai išsaugotumėte blobą
+* Funkcijos kode prisijungti prie objektų saugyklos naudojant objektų saugyklos Python SDK ir įrašyti duomenis kaip objektus
+* Naudoti išvesties funkcijos susiejimą, kad funkcijos grąžinama reikšmė būtų susieta su objektų saugykla ir objektas būtų išsaugotas automatiškai
 
-Šioje pamokoje naudosite Python SDK, kad pamatytumėte, kaip sąveikauti su blob saugykla.
+Šioje pamokoje naudositės Python SDK ir sužinosite, kaip dirbti su objektų saugykla.
 
-![GPS telemetrijos siuntimas iš IoT įrenginio į IoT Hub, tada į Azure Functions per Event Hub trigerį, o vėliau išsaugojimas blob saugykloje](../../../../../translated_images/lt/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
+![GPS telemetrijos siuntimas iš IoT įrenginio į IoT Hub, tada per įvykių telkinio aktyviklį į Azure Functions, o vėliau – išsaugojimas objektų saugykloje](../../../../../translated_images/lt/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
 
-Duomenys bus išsaugoti kaip JSON blobas su šiuo formatu:
+Duomenys bus išsaugoti kaip JSON objektas tokiu formatu:
 
 ```json
 {
@@ -242,42 +250,42 @@ Duomenys bus išsaugoti kaip JSON blobas su šiuo formatu:
 }
 ```
 
-### Užduotis - prijunkite savo serverless kodą prie saugyklos
+### Užduotis – prijunkite savo kodą be serverio prie saugyklos
 
-1. Sukurkite Azure saugyklos paskyrą. Pavadinkite ją, pavyzdžiui, `gps<jūsų vardas>`.
+1. Sukurkite Azure Storage paskyrą. Pavadinkite ją, pavyzdžiui, `gps<your name>`.
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip sukurti saugyklos paskyrą iš projekto 2, pamokos 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources).
+    > ⚠️ Jei reikia, žr. [projekto 2 pamokos 5 instrukcijas, kaip sukurti saugyklos paskyrą](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)  .
 
-    Jei vis dar turite saugyklos paskyrą iš ankstesnio projekto, galite ją pakartotinai naudoti.
+    Jei dar turite ankstesniame projekte sukurtą saugyklos paskyrą, galite ją naudoti iš naujo.
 
-    > 💁 Vėliau šioje pamokoje galėsite naudoti tą pačią saugyklos paskyrą savo Azure Functions programai diegti.
+    > 💁 Tą pačią saugyklos paskyrą galėsite naudoti ir vėliau šioje pamokoje diegdami Azure Functions programą.
 
-1. Paleiskite šią komandą, kad gautumėte saugyklos paskyros prisijungimo eilutę:
+1. Vykdykite šią komandą, kad gautumėte saugyklos paskyros ryšio eilutę:
 
     ```sh
     az storage account show-connection-string --output table \
                                               --name <storage_name>
     ```
 
-    Pakeiskite `<storage_name>` į saugyklos paskyros pavadinimą, kurį sukūrėte ankstesniame žingsnyje.
+    Pakeiskite `<storage_name>` ankstesniame veiksme sukurtos saugyklos paskyros pavadinimu.
 
-1. Pridėkite naują įrašą `local.settings.json` faile savo saugyklos paskyros prisijungimo eilutei, naudodami vertę iš ankstesnio žingsnio. Pavadinkite jį `STORAGE_CONNECTION_STRING`.
+1. Įtraukite naują įrašą į `local.settings.json` failą, skirtą saugyklos paskyros ryšio eilutei, naudodami ankstesniame veiksme gautą reikšmę. Pavadinkite jį `STORAGE_CONNECTION_STRING`
 
-1. Pridėkite šiuos įrašus į `requirements.txt` failą, kad įdiegtumėte Azure saugyklos Pip paketus:
+1. Įtraukite toliau pateiktą informaciją į `requirements.txt` failą, kad įdiegtumėte Azure Storage Pip paketus:
 
     ```sh
     azure-storage-blob
     ```
 
-    Įdiekite paketus iš šio failo savo virtualioje aplinkoje.
+    Įdiekite paketus iš šio failo savo virtualiojoje aplinkoje.
 
-    > Jei gaunate klaidą, atnaujinkite savo Pip versiją virtualioje aplinkoje į naujausią versiją naudodami šią komandą, tada bandykite dar kartą:
+    > If you get an error, then upgrade your Pip version in your virtual environment to the latest version with the following command, then try again:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. `__init__.py` faile `iot-hub-trigger` pridėkite šiuos importavimo teiginius:
+1. Faile `__init__.py` skirtame `iot-hub-trigger`, pridėkite šiuos importavimo sakinius:
 
     ```python
     import json
@@ -286,11 +294,11 @@ Duomenys bus išsaugoti kaip JSON blobas su šiuo formatu:
     from azure.storage.blob import BlobServiceClient, PublicAccess
     ```
 
-    `json` sisteminis modulis bus naudojamas JSON skaitymui ir rašymui, `os` sisteminis modulis bus naudojamas prisijungimo eilutės skaitymui, `uuid` sisteminis modulis bus naudojamas unikaliam GPS skaitymo ID generavimui.
+    Modulis `json` bus naudojamas JSON duomenims skaityti ir įrašyti, modulis `os` bus naudojamas ryšio eilutei nuskaityti, o modulis `uuid` bus naudojamas unikaliam GPS rodmens ID sugeneruoti.
 
-    `azure.storage.blob` paketas turi Python SDK darbui su blob saugykla.
+    The `azure.storage.blob` package contains the Python SDK to work with blob storage.
 
-1. Prieš `main` metodą pridėkite šią pagalbinę funkciją:
+1. Prieš metodą `main` pridėkite šią pagalbinę funkciją:
 
     ```python
     def get_or_create_container(name):
@@ -304,31 +312,31 @@ Duomenys bus išsaugoti kaip JSON blobas su šiuo formatu:
         return blob_service_client.create_container(name, public_access=PublicAccess.Container)
     ```
 
-    Python blob SDK neturi pagalbinio metodo konteinerio sukūrimui, jei jis neegzistuoja. Šis kodas įkels prisijungimo eilutę iš `local.settings.json` failo (arba Application Settings, kai bus įdiegtas debesyje), tada sukurs `BlobServiceClient` klasę, kad sąveikautų su blob saugyklos paskyra. Tada jis peržiūrės visus blob saugyklos paskyros konteinerius, ieškodamas tokio su pateiktu pavadinimu – jei ras, grąžins `ContainerClient` klasę, kuri gali sąveikauti su konteineriu, kad sukurtų blobus. Jei neranda, konteineris bus sukurtas ir grąžinamas naujo konteinerio klientas.
+    Python blob SDK neturi pagalbinio metodo, kuris sukurtų konteinerį, jei jo dar nėra. Šis kodas įkels ryšio eilutę iš `local.settings.json` failo (arba iš programos parametrų, kai ji bus įdiegta debesyje), o tada sukurs klasę `BlobServiceClient` skirtą sąveikai su objektų saugyklos paskyra. Tuomet kodas peržiūri visus objektų saugyklos paskyros konteinerius ir ieško nurodyto pavadinimo konteinerio. Jei jį randa, grąžina klasę `ContainerClient` kuri leidžia sąveikauti su konteineriu ir kurti objektus. Jei tokio konteinerio neranda, jis sukuriamas ir grąžinamas naujo konteinerio klientas.
 
-    Kai naujas konteineris sukuriamas, suteikiama vieša prieiga užklausoms apie konteinerio blobus. Tai bus naudojama kitoje pamokoje GPS duomenims vizualizuoti žemėlapyje.
+    When the new container is created, public access is granted to query the blobs in the container. This will be used in the next lesson to visualize the GPS data on a map.
 
-1. Skirtingai nei su dirvožemio drėgme, šiuo kodu norime saugoti kiekvieną įvykį, todėl pridėkite šį kodą `for event in events:` cikle `main` funkcijoje, po `logging` teiginio:
+1. Kitaip nei dirbant su dirvožemio drėgme, šiuo kodu norime išsaugoti kiekvieną įvykį, todėl įtraukite toliau pateiktą kodą į `for event in events:` ciklą `main` funkcijoje, po sakinio `logging` :
 
     ```python
     device_id = event.iothub_metadata['connection-device-id']
     blob_name = f'{device_id}/{str(uuid.uuid1())}.json'
     ```
 
-    Šis kodas gauna įrenginio ID iš įvykio metaduomenų, tada naudoja jį blob pavadinimui sukurti. Blobai gali būti saugomi aplankuose, o įrenginio ID bus naudojamas kaip aplanko pavadinimas, todėl kiekvienas įrenginys turės visus savo GPS įvykius viename aplanke. Blob pavadinimas yra šis aplankas, po kurio eina dokumento pavadinimas, atskirtas pasviraisiais brūkšniais, panašiai kaip Linux ir macOS keliai (panašiai kaip Windows, tačiau Windows naudoja atgalinius brūkšnius). Dokumento pavadinimas yra unikalus ID, sugeneruotas naudojant Python `uuid` modulį, su failo tipu `json`.
+    Šis kodas paima įrenginio ID iš įvykio metaduomenų, tada pagal jį sukuria objekto pavadinimą. Objektus galima saugoti aplankuose, o aplanko pavadinimui bus naudojamas įrenginio ID, todėl visi vieno įrenginio GPS įvykiai bus viename aplanke. Objekto pavadinimą sudaro šis aplankas ir dokumento pavadinimas, atskirti pasviraisiais brūkšniais, kaip Linux ir macOS keliuose (taip pat ir Windows sistemoje, tačiau Windows naudoja kairiuosius pasviruosius brūkšnius). Dokumento pavadinimas yra unikalus ID, sugeneruotas naudojant Python modulį `uuid` , o failo tipas yra `json`.
 
-    Pavyzdžiui, įrenginio ID `gps-sensor` blob pavadinimas gali būti `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
+    For example, for the `gps-sensor` device ID, the blob name might be `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
 
-1. Pridėkite šį kodą po to:
+1. Po šiuo kodu įtraukite toliau pateiktą kodą:
 
     ```python
     container_client = get_or_create_container('gps-data')
     blob = container_client.get_blob_client(blob_name)
     ```
 
-    Šis kodas gauna konteinerio klientą naudodamas `get_or_create_container` pagalbinę klasę, o tada gauna blob klientą naudodamas blob pavadinimą. Šie blob klientai gali nurodyti esamus blobus arba, kaip šiuo atveju, naujus blobus.
+    Šis kodas gauna konteinerio klientą naudodamas pagalbinę klasę `get_or_create_container` ir pagal objekto pavadinimą gauna objekto kliento objektą. Šie objektų klientai gali nurodyti esamus objektus arba, kaip šiuo atveju, naują objektą.
 
-1. Pridėkite šį kodą po to:
+1. Po šio kodo įtraukite toliau pateiktą kodą:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -339,20 +347,20 @@ Duomenys bus išsaugoti kaip JSON blobas su šiuo formatu:
     }
     ```
 
-    Šis kodas sukuria blob turinį, kuris bus įrašytas į blob saugyklą. Tai JSON dokumentas, kuriame yra įrenginio ID, laikas, kada telemetrija buvo išsiųsta į IoT Hub, ir GPS koordinatės iš telemetrijos.
+    Taip sukuriamas objekto, kuris bus įrašytas į objektų saugyklą, turinys. Tai JSON dokumentas, kuriame pateikiamas įrenginio ID, telemetrijos išsiuntimo į IoT Hub laikas ir telemetrijoje esančios GPS koordinatės.
 
-    > 💁 Svarbu naudoti pranešimo įkėlimo laiką, o ne dabartinį laiką, kad gautumėte laiką, kada pranešimas buvo išsiųstas. Jis gali būti laikomas hub'e kurį laiką, kol bus paimtas, jei Functions App neveikia.
+    > 💁 It is important to use the enqueued time of the message as opposed to the current time to get the time that the message was sent. It could be sitting on the hub for a while before being picked up if the Functions App is not running.
 
-1. Pridėkite šį kodą po to:
+1. Po šiuo kodu įtraukite toliau pateiktą kodą:
 
     ```python
     logging.info(f'Writing blob to {blob_name} - {blob_body}')
     blob.upload_blob(json.dumps(blob_body).encode('utf-8'))
     ```
 
-    Šis kodas registruoja, kad blobas bus įrašytas su jo detalėmis, tada įkelia blob turinį kaip naujo blobo turinį.
+    Šis kodas užregistruoja, kad netrukus bus įrašytas objektas, ir pateikia jo informaciją, tada įkelia objekto turinį kaip naujo objekto turinį.
 
-1. Paleiskite Functions programą. Matysite, kaip blobai įrašomi visiems GPS įvykiams išvestyje:
+1. Paleiskite Functions programą. Išvestyje matysite, kad įrašomi visų GPS įvykių objektai:
 
     ```output
     [2021-05-21T01:31:14.325Z] Python EventHub trigger processed an event: {"gps": {"lat": 47.73092, "lon": -122.26206}}
@@ -360,26 +368,26 @@ Duomenys bus išsaugoti kaip JSON blobas su šiuo formatu:
     [2021-05-21T01:31:14.351Z] Writing blob to gps-sensor/4b6089fe-ba8d-11eb-bc7b-1e00621e3648.json - {'device_id': 'gps-sensor', 'timestamp': '2021-05-21T00:57:53.878Z', 'gps': {'lat': 47.73092, 'lon': -122.26206}}
     ```
 
-    > 💁 Įsitikinkite, kad tuo pačiu metu neveikia IoT Hub įvykių stebėjimo įrankis.
+    > 💁 Įsitikinkite, kad tuo pačiu metu neveikia IoT Hub įvykių stebėjimo priemonė.
 
-> 💁 Šį kodą galite rasti [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) aplanke.
+> 💁 Šį kodą rasite aplanke [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) .
 
-### Užduotis - patikrinkite įkeltus blobus
+### Užduotis – patikrinkite įkeltus objektus
 
-1. Norėdami peržiūrėti sukurtus blobus, galite naudoti [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), nemokamą įrankį, leidžiantį peržiūrėti ir valdyti saugyklos paskyras, arba CLI.
+1. Norėdami peržiūrėti sukurtus objektus, galite naudoti [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn)– nemokamą įrankį, leidžiantį peržiūrėti ir tvarkyti saugyklos paskyras, arba CLI.
 
-    1. Norėdami naudoti CLI, pirmiausia jums reikės paskyros rakto. Paleiskite šią komandą, kad gautumėte šį raktą:
+    1. Norint naudoti CLI, pirmiausia reikės paskyros rakto. Vykdykite šią komandą, kad gautumėte šį raktą:
 
         ```sh
         az storage account keys list --output table \
                                      --account-name <storage_name>
         ```
 
-        Pakeiskite `<storage_name>` į saugyklos paskyros pavadinimą.
+        Pakeiskite `<storage_name>` saugyklos paskyros pavadinimu.
 
-        Nukopijuokite `key1` reikšmę.
+        Copy the value of `key1`.
 
-    1. Paleiskite šią komandą, kad išvardytumėte blobus konteineryje:
+    1. Run the following command to list the blobs in the container:
 
         ```sh
         az storage blob list --container-name gps-data \
@@ -388,9 +396,9 @@ Duomenys bus išsaugoti kaip JSON blobas su šiuo formatu:
                              --account-key <key1>
         ```
 
-        Pakeiskite `<storage_name>` į saugyklos paskyros pavadinimą ir `<key1>` į `key1` reikšmę, kurią nukopijavote ankstesniame žingsnyje.
+        Pakeiskite `<storage_name>` saugyklos paskyros pavadinimu, o `<key1>` – reikšme `key1` , kurią nukopijavote atlikdami ankstesnį veiksmą.
 
-        Tai išvardins visus blobus konteineryje:
+        This will list out all the blobs in the container:
 
         ```output
         Name                                                  Blob Type    Blob Tier    Length    Content Type              Last Modified              Snapshot
@@ -401,7 +409,7 @@ Duomenys bus išsaugoti kaip JSON blobas su šiuo formatu:
         gps-sensor/1894d714-b9cf-11eb-9f5b-1e00621e3648.json  BlockBlob    Hot          45        application/octet-stream  2021-05-21T00:54:28+00:00
         ```
 
-    1. Atsisiųskite vieną iš blobų naudodami šią komandą:
+    1. Atsisiųskite vieną iš objektų naudodami šią komandą:
 
         ```sh
         az storage blob download --container-name gps-data \
@@ -411,52 +419,58 @@ Duomenys bus išsaugoti kaip JSON blobas su šiuo formatu:
                                  --file <file_name>
         ```
 
-        Pakeiskite `<storage_name>` į saugyklos paskyros pavadinimą ir `<key1>` į `key1` reikšmę, kurią nukopijavote ankstesniame žingsnyje.
+        Pakeiskite `<storage_name>` saugyklos paskyros pavadinimu, o `<key1>` – reikšme `key1` , kurią nukopijavote atlikdami ankstesnį veiksmą.
 
-        Pakeiskite `<blob_name>` į pilną pavadinimą iš `Name` stulpelio ankstesnio žingsnio išvestyje, įskaitant aplanko pavadinimą. Pakeiskite `<file_name>` į vietinio failo pavadinimą, kuriame bus išsaugotas blobas.
+        Replace `<blob_name>` with the full name from the `Name` column of the output of the last step, including the folder name. Replace `<file_name>` with the name of a local file to save the blob to.
 
-    Atsisiuntus, galite atidaryti JSON failą VS Code ir matysite blobą su GPS vietos detalėmis:
+    Once downloaded, you can open the JSON file in VS Code, and you will see the blob containing the GPS location details:
 
     ```json
     {"device_id": "gps-sensor", "timestamp": "2021-05-21T00:57:53.878Z", "gps": {"lat": 47.73092, "lon": -122.26206}}
     ```
 
-### Užduotis - įdiekite savo Functions programą į debesį
+### Užduotis – įdiekite Functions programą debesyje
 
-Dabar, kai jūsų Functions programa veikia, galite ją įdiegti į debesį.
+Dabar, kai jūsų Functions programa veikia, galite ją įdiegti debesyje.
 
-1. Sukurkite naują Azure Functions programą, naudodami saugyklos paskyrą, kurią sukūrėte anksčiau. Pavadinkite ją, pavyzdžiui, `gps-sensor-` ir pridėkite unikalų identifikatorių, pvz., kelis atsitiktinius žodžius arba savo vardą.
+1. Sukurkite naują Azure Functions programą naudodami anksčiau sukurtą saugyklos paskyrą. Pavadinkite ją, pavyzdžiui, `gps-sensor-` ir pavadinimo pabaigoje pridėkite unikalų identifikatorių, pavyzdžiui, atsitiktinių žodžių arba savo vardą.
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip sukurti Functions programą iš projekto 2, pamokos 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources).
+    > ⚠️ Jei reikia, žr. [projekto 2 pamokos 5 instrukcijas, kaip sukurti Functions programą](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) .
 
-1. Įkelkite `IOT_HUB_CONNECTION_STRING` ir `STORAGE_CONNECTION_STRING` reikšmes į Application Settings.
+1. Įkelkite `IOT_HUB_CONNECTION_STRING` ir `STORAGE_CONNECTION_STRING` reikšmes į programos parametrus
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip įkelti Application Settings iš projekto 2, pamokos 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ Jei reikia, žr. [projekto 2 pamokos 5 instrukcijas, kaip įkelti programos parametrus](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) .
 
-1. Įdiekite savo vietinę Functions programą į debesį.
-> ⚠️ Galite pasinaudoti [instrukcijomis, kaip įdiegti savo Functions programą iš 2 projekto, 5 pamokos](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud), jei reikia.
-## 🚀 Iššūkis
+1. Įdiekite vietinę Functions programą debesyje.
 
-GPS duomenys nėra visiškai tikslūs, o aptinkamos vietos gali būti netikslios keliais metrais ar net daugiau, ypač tuneliuose ir aukštų pastatų zonose.
-
-Pagalvokite, kaip palydovinė navigacija galėtų įveikti šią problemą? Kokius duomenis jūsų navigacijos sistema turi, kurie leistų tiksliau numatyti jūsų buvimo vietą?
-
-## Klausimai po paskaitos
-
-[Klausimai po paskaitos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
-
-## Peržiūra ir savarankiškas mokymasis
-
-* Perskaitykite apie struktūrizuotus duomenis [Duomenų modelio puslapyje Vikipedijoje](https://wikipedia.org/wiki/Data_model)
-* Perskaitykite apie pusiau struktūrizuotus duomenis [Pusiau struktūrizuotų duomenų puslapyje Vikipedijoje](https://wikipedia.org/wiki/Semi-structured_data)
-* Perskaitykite apie nestruktūrizuotus duomenis [Nestruktūrizuotų duomenų puslapyje Vikipedijoje](https://wikipedia.org/wiki/Unstructured_data)
-* Sužinokite daugiau apie „Azure Storage“ ir skirtingus saugojimo tipus [„Azure Storage“ dokumentacijoje](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
-
-## Užduotis
-
-[Ištirkite funkcijų susiejimus](assignment.md)
+    > ⚠️ Jei reikia, žr. [projekto 2 pamokos 5 instrukcijas, kaip įdiegti Functions programą](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) .
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama kreiptis į profesionalius vertėjus. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+## 🚀 Iššūkis
+
+GPS duomenys nėra visiškai tikslūs, o nustatytos vietos gali skirtis keliais metrais ar net daugiau, ypač tuneliuose ir vietovėse, kuriose yra aukštų pastatų.
+
+Pagalvokite, kaip palydovinė navigacija galėtų tai įveikti. Kokius duomenis turi jūsų navigacijos įrenginys, kurie padėtų tiksliau nustatyti jūsų buvimo vietą?
+
+## Testas po paskaitos
+
+[Testas po paskaitos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
+
+## Apžvalga ir savarankiškas mokymasis
+
+* Skaitykite apie struktūrizuotus duomenis [Vikipedijos duomenų modelio puslapyje](https://wikipedia.org/wiki/Data_model)
+* Skaitykite apie pusiau struktūrizuotus duomenis [Vikipedijos pusiau struktūrizuotų duomenų puslapyje](https://wikipedia.org/wiki/Semi-structured_data)
+* Skaitykite apie nestruktūrizuotus duomenis [Vikipedijos nestruktūrizuotų duomenų puslapyje](https://wikipedia.org/wiki/Unstructured_data)
+* Daugiau apie Azure Storage ir skirtingus saugyklos tipus skaitykite [Azure Storage dokumentacijoje](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
+
+## Užduotis
+
+[Išnagrinėkite funkcijų susiejimus](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
 # Relės valdymas – Wio Terminal
 
-Šioje pamokos dalyje prie Wio Terminal prijungsite ne tik dirvožemio drėgmės jutiklį, bet ir relę, kurią valdysite pagal dirvožemio drėgmės lygį.
+Šioje pamokos dalyje prie Wio Terminal prijungsite relę ir dirvožemio drėgmės jutiklį, o relę valdysite pagal dirvožemio drėgmės lygį.
 
 ## Aparatinė įranga
 
 Wio Terminal reikia relės.
 
-Naudojama relė yra [Grove relė](https://www.seeedstudio.com/Grove-Relay.html), paprastai atvira relė ((tai reiškia, kad išvesties grandinė yra atvira arba atjungta, kai į relę nesiunčiamas signalas)) ji gali valdyti išvesties grandines, kurių įtampa siekia iki 250 V, o srovė – iki 10 A.
+Naudosite [Grove relę](https://www.seeedstudio.com/Grove-Relay.html), įprastai atvirą relę (tai reiškia, kad nesant relės siunčiamo signalo išvesties grandinė yra atvira arba atjungta) , galinčią valdyti išvesties grandines iki 250 V ir 10 A.
 
-Tai skaitmeninis vykdiklis, todėl jungiamas prie Wio Terminal skaitmeninių kontaktų. Kombinuotas analoginis/ir skaitmeninis prievadas jau naudojamas dirvožemio drėgmės jutikliui, todėl relę reikia jungti prie kito prievado – kombinuotojo I<sub>2</sub>²C ir skaitmeninio prievado.
+Tai skaitmeninė vykdymo priemonė, todėl jungiama prie Wio Terminal skaitmeninių kontaktų. Kombinuotas analoginis/skaitmeninis prievadas jau naudojamas dirvožemio drėgmės jutikliui, todėl ši relė jungiama prie kito prievado – kombinuotojo I<sub>2</sub>C ir skaitmeninio prievado.
 
 ### Prijunkite relę
 
@@ -20,33 +20,33 @@ Prijunkite relę.
 
 ![Grove relė](../../../../../translated_images/lt/grove-relay.d426958ca210fbd0.webp)
 
-1. Vieną Grove kabelio galą įkiškite į relės lizdą. Jį galima įkišti tik viena puse.
+1. Vieną Grove kabelio galą įkiškite į relės lizdą. Jį galima įkišti tik viena kryptimi.
 
-1. Atjungę Wio Terminal nuo kompiuterio ar kito maitinimo šaltinio, kitą Grove kabelio galą prijunkite prie kairėje esančio Wio Terminal Grove lizdo, žiūrėdami į ekraną. Dirvožemio drėgmės jutiklį palikite prijungtą prie dešiniojo lizdo.
+1. Atjungę Wio Terminal nuo kompiuterio ar kito maitinimo šaltinio, kitą Grove kabelio galą prijunkite prie kairėje esančio Wio Terminal Grove lizdo, žiūrint į ekraną. Dirvožemio drėgmės jutiklį palikite prijungtą prie dešiniojo lizdo.
 
 ![Grove relė prijungta prie kairiojo lizdo, o dirvožemio drėgmės jutiklis – prie dešiniojo lizdo](../../../../../translated_images/lt/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
 
-1. Įkiškite dirvožemio drėgmės jutiklį į dirvožemį, jei to dar nepadarėte per ankstesnę pamoką.
+1. Įkiškite dirvožemio drėgmės jutiklį į dirvožemį, jei to dar nepadarėte ankstesnėje pamokoje.
 
 ## Užprogramuokite relę
 
-Dabar galima užprogramuoti Wio Terminal, kad jis naudotų prijungtą relę.
+Dabar galima užprogramuoti Wio Terminal prijungtai relei valdyti.
 
 ### Užduotis
 
 Užprogramuokite įrenginį.
 
-1. Atidarykite `soil-moisture-sensor` ankstesnės pamokos projektą VS Code, jei jis dar neatidarytas. Pridėsite kodą prie šio projekto.
+1. Atidarykite `soil-moisture-sensor` ankstesnės pamokos projektą programoje VS Code, jei jis dar neatidarytas. Jį papildysite.
 
-2. Šiam vykdikliui skirtos bibliotekos nėra – tai skaitmeninis vykdiklis, valdomas aukšto arba žemo lygio signalu. Norėdami jį įjungti, į kontaktą siųskite aukšto lygio signalą (3,3 V), o norėdami išjungti – žemo lygio signalą (0 V). Tai galite padaryti naudodami įtaisytąją Arduino [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) funkciją. Pradėkite pridėdami toliau pateiktą kodą į `setup` funkciją, kad kombinuotąjį I<sub>2</sub>C/ir skaitmeninį prievadą nustatytumėte kaip išvesties kontaktą, kuriuo į relę siunčiama įtampa:
+2. Šiai vykdymo priemonei nėra bibliotekos – tai skaitmeninė vykdymo priemonė, valdoma aukšto arba žemo lygio signalu. Norėdami ją įjungti, kontaktui nusiųskite aukšto lygio signalą (3,3 V), o norėdami išjungti, nusiųskite žemo lygio signalą (0 V). Tai galite atlikti naudodami įtaisytąją Arduino [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) funkciją. Pradėkite įtraukdami toliau pateiktą kodą į pabaigą `setup` funkcijos, skirtos kombinuotajam I<sub>2</sub>C/ir skaitmeniniam prievadui nustatyti kaip išvesties kontaktui, kuris siunčia įtampą į relę:
 
     ```cpp
     pinMode(PIN_WIRE_SCL, OUTPUT);
     ```
 
-    `PIN_WIRE_SCL` yra kombinuotojo I<sub>2</sub>C/ir skaitmeninio prievado numeris.
+    `PIN_WIRE_SCL` yra kombinuotojo I prievado numeris<sub>2</sub>C/ir skaitmeninio prievado.
 
-1. Norėdami patikrinti, ar relė veikia, pridėkite toliau pateiktą kodą į `loop` funkciją, po paskutinės `delay`:
+1. Norėdami patikrinti, ar relė veikia, įtraukite toliau pateiktą kodą į `loop` funkciją, po paskutinio `delay`:
 
     ```cpp
     digitalWrite(PIN_WIRE_SCL, HIGH);
@@ -54,13 +54,13 @@ Užprogramuokite įrenginį.
     digitalWrite(PIN_WIRE_SCL, LOW);
     ```
 
-    Šis kodas į kontaktą, prie kurio prijungta relė, siunčia aukšto lygio signalą ir ją įjungia, laukia 500 ms (pusę sekundės), tada siunčia žemo lygio signalą ir išjungia relę.
+    Kodas siunčia aukšto lygio signalą į kontaktą, prie kurio prijungta relė, kad ją įjungtų, palaukia 500 ms (pusę sekundės), tada siunčia žemo lygio signalą ir išjungia relę.
 
-1. Sukompiliuokite kodą ir įkelkite jį į Wio Terminal.
+1. Sukompiliuokite ir įkelkite kodą į Wio Terminal.
 
-1. Įkėlus kodą, relė įsijungs ir išsijungs kas 10 sekundžių, tarp įjungimo ir išjungimo bus pusės sekundės pauzė. Išgirsite, kaip relė spragteli įsijungdama ir išsijungdama. Grove plokštės šviesos diodas švies, kai relė įjungta, ir užges, kai ji išjungta.
+1. Įkėlus kodą relė įsijungs ir išsijungs kas 10 sekundžių, tarp įsijungimo ir išsijungimo palaukdama pusę sekundės. Išgirsite, kaip relė spragtelėdama įsijungia, o paskui išsijungia. Kai relė įjungta, Grove plokštės šviesos diodas šviečia, o kai relė išjungta – užgęsta.
 
-    ![Įsijungianti ir išsijungianti relė](../../../../../images/relay-turn-on-off.gif)
+    ![Relė įsijungia ir išsijungia](../../../../../images/relay-turn-on-off.gif)
 
 ## Valdykite relę pagal dirvožemio drėgmę
 
@@ -85,13 +85,13 @@ Valdykite relę.
     }
     ```
 
-    Šis kodas tikrina dirvožemio drėgmės jutiklio matuojamą drėgmės lygį. Jei jis viršija 450, relė įjungiama, o kai nukrenta žemiau 450 – išjungiama.
+    Šis kodas nuskaito dirvožemio drėgmės lygį dirvožemio drėgmės jutikliu. Jei rodmuo didesnis nei 450, relė įjungiama, o kai jis nukrenta žemiau 450 – išjungiama.
 
     > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Sukompiliuokite kodą ir įkelkite jį į Wio Terminal.
+1. Sukompiliuokite ir įkelkite kodą į Wio Terminal.
 
-1. Stebėkite įrenginį naudodami nuosekliojo prievado monitorių. Matysite, kaip relė įsijungia arba išsijungia, priklausomai nuo dirvožemio drėgmės lygio. Išbandykite sausame dirvožemyje, tada įpilkite vandens.
+1. Stebėkite įrenginį per nuoseklųjį monitorių. Matysite, kaip relė įsijungia arba išsijungia, priklausomai nuo dirvožemio drėgmės lygio. Išbandykite sausame dirvožemyje, tada įpilkite vandens.
 
     ```output
     Soil Moisture: 638
@@ -104,7 +104,7 @@ Valdykite relę.
 
 > 💁 Šį kodą rasite aplanke [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) .
 
-😀 Programa, kurioje dirvožemio drėgmės jutiklis valdo relę, veikia sėkmingai!
+😀 Jums pavyko sukurti programą, kurioje dirvožemio drėgmės jutiklis valdo relę!
 
 ---
 

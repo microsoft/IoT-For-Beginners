@@ -1,26 +1,26 @@
-# အင်တာနက်မှ သင့်ညဉ့်မီးအိမ်ကို ထိန်းချုပ်ပါ - Wio Terminal
+# အင်တာနက်မှတစ်ဆင့် သင့်ညအလင်းမီးကို ထိန်းချုပ်ပါ - Wio Terminal
 
-IoT စက်ပစ္စည်းကို *test.mosquitto.org* နှင့် MQTT ကို အသုံးပြု၍ ဆက်သွယ်ရန် ကုဒ်ရေးရန် လိုအပ်ပါသည်။ မီးအိမ်အလင်းအာရုံခံကိရိယာမှ Telemetry တန်ဖိုးများ ပေးပို့ရန်နှင့် LED ကို ထိန်းချုပ်ရန် အမိန့်များ လက်ခံရန် လိုအပ်ပါသည်။
+IoT စက်ကို ဆက်သွယ်ပြောဆိုနိုင်ရန် ကုဒ်ရေးသားရမည် *test.mosquitto.org* အလင်းအာရုံခံကိရိယာမှ ဖတ်ရှုချက်ပါဝင်သော telemetry တန်ဖိုးများကို ပို့ရန်နှင့် LED ကို ထိန်းချုပ်သည့် command များကို လက်ခံရန် MQTT ကို အသုံးပြုပါ။
 
-ဒီသင်ခန်းစာအပိုင်းတွင် သင့် Wio Terminal ကို MQTT broker နှင့် ချိတ်ဆက်ပါမည်။
+ဤသင်ခန်းစာ၏ အပိုင်းတွင် Wio Terminal ကို MQTT broker တစ်ခုနှင့် ချိတ်ဆက်ပါမည်။
 
-## WiFi နှင့် MQTT Arduino Libraries ကို ထည့်သွင်းပါ
+## WiFi နှင့် MQTT Arduino libraries များကို ထည့်သွင်းပါ
 
-MQTT broker နှင့် ဆက်သွယ်ရန် Wio Terminal ရှိ WiFi chip ကို အသုံးပြုရန် Arduino libraries အချို့ကို ထည့်သွင်းရန် လိုအပ်ပါသည်။ Arduino စက်ပစ္စည်းများအတွက် ဖွံ့ဖြိုးရေးလုပ်စဉ်တွင် အခမဲ့သုံးနိုင်သော ကုဒ်များပါဝင်သည့် libraries များစွာကို အသုံးပြုနိုင်ပါသည်။ Seeed သည် Wio Terminal အတွက် WiFi ဖြင့် ဆက်သွယ်နိုင်ရန် libraries များကို ထုတ်ဝေထားပါသည်။ MQTT broker များနှင့် ဆက်သွယ်ရန် အခြားဖွံ့ဖြိုးရေးသူများက ထုတ်ဝေထားသော libraries များကိုလည်း သင့်စက်ပစ္စည်းနှင့် အသုံးပြုမည်ဖြစ်သည်။
+MQTT broker နှင့် ဆက်သွယ်ရန်၊ Wio Terminal ရှိ WiFi ချစ်ပ်ကို အသုံးပြုရန်နှင့် MQTT နှင့် ဆက်သွယ်ရန် Arduino libraries အချို့ကို ထည့်သွင်းရန် လိုအပ်သည်။ Arduino စက်များအတွက် ဖန်တီးရာတွင် open-source ကုဒ်များပါဝင်ပြီး လုပ်ဆောင်နိုင်စွမ်းမျိုးစုံကို ပံ့ပိုးပေးသော libraries အမြောက်အမြားကို အသုံးပြုနိုင်သည်။ Seeed သည် Wio Terminal ကို WiFi မှတစ်ဆင့် ဆက်သွယ်နိုင်စေသော libraries များကို ထုတ်ဝေထားသည်။ အခြား developer များက MQTT broker များနှင့် ဆက်သွယ်ရန် libraries များကို ထုတ်ဝေထားပြီး၊ သင့်စက်တွင် ၎င်းတို့ကို အသုံးပြုပါမည်။
 
-ဒီ libraries များကို PlatformIO ထဲသို့ အလိုအလျောက် တင်သွင်းပြီး သင့်စက်ပစ္စည်းအတွက် compile လုပ်နိုင်ပါသည်။ ဒီလိုနည်းဖြင့် Arduino libraries များသည် Arduino framework ကို ပံ့ပိုးသည့် စက်ပစ္စည်းများအားလုံးတွင် အလုပ်လုပ်နိုင်ပါသည်။ သို့သော် library တစ်ခုချင်းစီအတွက် လိုအပ်သော hardware ရှိရမည်ဖြစ်သည်။ Seeed WiFi libraries ကဲ့သို့သော libraries အချို့သည် သတ်မှတ်ထားသော hardware များအတွက်သာ ဖြစ်သည်။
+ဤ libraries များကို PlatformIO ထဲသို့ အလိုအလျောက် ထည့်သွင်းနိုင်ပြီး သင့်စက်အတွက် compile လုပ်နိုင်သည့် source code အဖြစ် ပံ့ပိုးထားသည်။ ဤနည်းဖြင့် စက်တွင် ထို library အတွက် လိုအပ်သော သီးခြား hardware ရှိသည်ဟု ယူဆပါက Arduino framework ကို ပံ့ပိုးသည့် မည်သည့်စက်တွင်မဆို Arduino libraries များ အလုပ်လုပ်မည်ဖြစ်သည်။ Seeed WiFi libraries ကဲ့သို့သော အချို့ libraries များသည် သီးခြား hardware များအတွက်သာ ဖြစ်သည်။
 
-Libraries များကို စနစ်တကျ ထည့်သွင်းပြီး compile လုပ်နိုင်သလို သီးခြားပရောဂျက်အတွင်းတွင်သာ ထည့်သွင်းနိုင်ပါသည်။ ဒီအလုပ်အတွက် libraries များကို ပရောဂျက်အတွင်း ထည့်သွင်းပါမည်။
+Libraries များကို ကမ္ဘာလုံးဆိုင်ရာအနေဖြင့် ထည့်သွင်းပြီး လိုအပ်ပါက compile လုပ်နိုင်သကဲ့သို့ သီးခြား project တစ်ခုအတွင်းသို့လည်း ထည့်သွင်းနိုင်သည်။ ဤတာဝန်အတွက် libraries များကို project အတွင်းသို့ ထည့်သွင်းပါမည်။
 
-✅ Library များကို စီမံခန့်ခွဲနည်းနှင့် ထည့်သွင်းနည်းများကို [PlatformIO library documentation](https://docs.platformio.org/en/latest/librarymanager/index.html) တွင် ပိုမိုလေ့လာနိုင်ပါသည်။
+Library များကို စီမံခန့်ခွဲခြင်းနှင့် ၎င်းတို့ကို ရှာဖွေ၊ ထည့်သွင်းနည်းတို့အကြောင်း ပိုမိုလေ့လာနိုင်သည် [PlatformIO library documentation](https://docs.platformio.org/en/latest/librarymanager/index.html).
 
-### လုပ်ငန်း - WiFi နှင့် MQTT Arduino libraries ကို ထည့်သွင်းပါ
+### လုပ်ဆောင်ရန် - WiFi နှင့် MQTT Arduino libraries များကို ထည့်သွင်းပါ
 
 Arduino libraries များကို ထည့်သွင်းပါ။
 
-1. VS Code တွင် nightlight ပရောဂျက်ကို ဖွင့်ပါ။
+1. VS Code တွင် nightlight project ကို ဖွင့်ပါ။
 
-1. `platformio.ini` ဖိုင်၏ အဆုံးတွင် အောက်ပါအတိုင်း ထည့်သွင်းပါ။
+1. အောက်ပါအကြောင်းအရာကို အဆုံးတွင် ထည့်ပါ `platformio.ini` ဖိုင်ထဲသို့-
 
     ```ini
     lib_deps =
@@ -31,33 +31,33 @@ Arduino libraries များကို ထည့်သွင်းပါ။
         seeed-studio/Seeed_Arduino_mbedtls @ 3.0.1
     ```
 
-    ဒီကနေ Seeed WiFi libraries များကို တင်သွင်းပါသည်။ `@ <number>` သည် library ၏ သတ်မှတ်ထားသော ဗားရှင်းနံပါတ်ကို ဆိုလိုသည်။
+    ဤသည် Seeed WiFi libraries များကို import လုပ်သည်။ `@ <number>` syntax သည် library ၏ သတ်မှတ်ထားသော version နံပါတ်ကို ရည်ညွှန်းသည်။
 
-    > 💁 `@ <number>` ကို ဖယ်ရှားပြီး library များ၏ နောက်ဆုံးဗားရှင်းကို အမြဲအသုံးပြုနိုင်သော်လည်း နောက်ဆုံးဗားရှင်းများသည် အောက်ပါကုဒ်နှင့် အလုပ်လုပ်မည်ဆိုသော အာမခံချက်မရှိပါ။ ဒီကုဒ်ကို library ၏ ဤဗားရှင်းနှင့် စမ်းသပ်ပြီးဖြစ်သည်။
+    > 💁 You can remove the `@ <number>` to always use the latest version of the libraries, but there are no guarantees the later versions will work with the code below. The code here has been tested with this version of the libraries.
 
-    Library များကို ထည့်သွင်းရန် လိုအပ်သည့် အရာအားလုံးသည် ဤအပိုင်းဖြစ်သည်။ PlatformIO သည် ပရောဂျက်ကို build လုပ်သည့်အခါ library များ၏ source code ကို ဒေါင်းလုပ်ဆွဲပြီး သင့်ပရောဂျက်အတွင်း compile လုပ်ပါမည်။
+    This is all you need to do to add the libraries. Next time PlatformIO builds the project it will download the source code for these libraries and compile it into your project.
 
-1. `lib_deps` တွင် အောက်ပါအတိုင်း ထည့်သွင်းပါ။
+1. အောက်ပါအကြောင်းအရာကို ထည့်ပါ `lib_deps`:
 
     ```ini
     knolleary/PubSubClient @ 2.8
     ```
 
-    ဒီကနေ [PubSubClient](https://github.com/knolleary/pubsubclient) ကို တင်သွင်းပါသည်။ ၎င်းသည် Arduino MQTT client တစ်ခုဖြစ်သည်။
+    ဤသည်ကို import လုပ်သည် [PubSubClient](https://github.com/knolleary/pubsubclient)ဖြစ်ပြီး Arduino MQTT client တစ်ခုဖြစ်သည်
 
 ## WiFi နှင့် ချိတ်ဆက်ပါ
 
-ယခု Wio Terminal ကို WiFi နှင့် ချိတ်ဆက်နိုင်ပါပြီ။
+ယခုအခါ Wio Terminal ကို WiFi နှင့် ချိတ်ဆက်နိုင်ပါပြီ။
 
-### လုပ်ငန်း - WiFi နှင့် ချိတ်ဆက်ပါ
+### လုပ်ဆောင်ရန် - WiFi နှင့် ချိတ်ဆက်ပါ
 
 Wio Terminal ကို WiFi နှင့် ချိတ်ဆက်ပါ။
 
-1. `src` ဖိုလ်ဒါအတွင်း `config.h` ဟုခေါ်သော ဖိုင်အသစ်တစ်ခု ဖန်တီးပါ။ ၎င်းကို `src` ဖိုလ်ဒါကို ရွေးချယ်ခြင်းဖြင့် သို့မဟုတ် `main.cpp` ဖိုင်အတွင်းမှ **New file** ခလုတ်ကို ရွေးချယ်ခြင်းဖြင့် ပြုလုပ်နိုင်ပါသည်။ 
+1. ဖိုင်အသစ်တစ်ခု ဖန်တီးပါ `src` ဖိုလ်ဒါထဲတွင် အမည်ပေးပါ `config.h`ဤသို့ပြုလုပ်ရန် `src` ဖိုလ်ဒါကို ရွေးချယ်နိုင်သည်၊ သို့မဟုတ် အတွင်းရှိ `main.cpp` ဖိုင်ကို ရွေးချယ်ပြီး Explorer မှ **New file** ခလုတ်ကို ရွေးချယ်ပါ။ ဤခလုတ်သည် သင့် cursor ကို Explorer ပေါ်တွင် ရွှေ့ထားသည့်အခါမှသာ ပေါ်လာသည်။
 
-    ![The new file button](../../../../../translated_images/my/vscode-new-file-button.182702340fe6723c.webp)
+    ![ဖိုင်အသစ်ခလုတ်](../../../../../translated_images/my/vscode-new-file-button.182702340fe6723c.webp)
 
-1. WiFi အချက်အလက်များအတွက် constants များကို သတ်မှတ်ရန် အောက်ပါကုဒ်ကို ထည့်သွင်းပါ။
+1. သင့် WiFi အထောက်အထားအချက်အလက်များအတွက် constant များ သတ်မှတ်ရန် ဤဖိုင်ထဲသို့ အောက်ပါကုဒ်ကို ထည့်ပါ-
 
     ```cpp
     #pragma once
@@ -71,11 +71,11 @@ Wio Terminal ကို WiFi နှင့် ချိတ်ဆက်ပါ။
     const char *PASSWORD = "<PASSWORD>";
     ```
 
-    `<SSID>` ကို သင့် WiFi ၏ SSID ဖြင့် အစားထိုးပါ။ `<PASSWORD>` ကို သင့် WiFi စကားဝှက်ဖြင့် အစားထိုးပါ။
+    အစားထိုးပါ `<SSID>` သင့် WiFi ၏ SSID ဖြင့်။ အစားထိုးပါ `<PASSWORD>` သင့် WiFi စကားဝှက်ဖြင့်။
 
-1. `main.cpp` ဖိုင်ကို ဖွင့်ပါ။
+1. ဖွင့်ပါ `main.cpp` ဖိုင်ကို
 
-1. ဖိုင်၏ အပေါ်ဆုံးတွင် အောက်ပါ `#include` directives များကို ထည့်သွင်းပါ။
+1. အောက်ပါတို့ကို ထည့်ပါ `#include` ဖိုင်၏ ထိပ်ဆုံးတွင် directives များ-
 
     ```cpp
     #include <PubSubClient.h>
@@ -85,9 +85,9 @@ Wio Terminal ကို WiFi နှင့် ချိတ်ဆက်ပါ။
     #include "config.h"
     ```
 
-    ဒီ header ဖိုင်များသည် ယခင်ထည့်သွင်းထားသော libraries များမှ ကုဒ်များကို PlatformIO သို့ ဆွဲယူရန် လိုအပ်ပါသည်။ 
+    ဤသည်မှာ သင်အစောပိုင်းက ထည့်သွင်းခဲ့သော libraries များအတွက် header ဖိုင်များအပြင် config header ဖိုင်ကိုပါ ထည့်သွင်းပေးသည်။ PlatformIO က libraries များမှ ကုဒ်ကို ထည့်သွင်းရန် ဤ header ဖိုင်များ လိုအပ်သည်။ ဤ header ဖိုင်များကို တိတိကျကျ ထည့်သွင်းမထားပါက အချို့ကုဒ်များကို compile လုပ်မည်မဟုတ်ဘဲ compiler အမှားများ ဖြစ်ပေါ်မည်။
 
-1. `setup` function အထက်တွင် အောက်ပါကုဒ်ကို ထည့်သွင်းပါ။
+1. အောက်ပါကုဒ်ကို အပေါ်တွင် ထည့်ပါ `setup` function ၏-
 
     ```cpp
     void connectWiFi()
@@ -103,15 +103,15 @@ Wio Terminal ကို WiFi နှင့် ချိတ်ဆက်ပါ။
     }
     ```
 
-    ဒီကုဒ်သည် စက်ပစ္စည်းသည် WiFi နှင့် မချိတ်ဆက်မီ loop လုပ်ပြီး SSID နှင့် စကားဝှက်ကို အသုံးပြု၍ ချိတ်ဆက်ရန် ကြိုးစားပါသည်။
+    ဤကုဒ်သည် စက်က WiFi နှင့် မချိတ်ဆက်ရသေးသရွေ့ ထပ်ခါတလဲလဲ လုပ်ဆောင်ပြီး config header ဖိုင်မှ SSID နှင့် စကားဝှက်ကို အသုံးပြုကာ ချိတ်ဆက်ရန် ကြိုးစားသည်။
 
-1. `setup` function ၏ အောက်ဆုံးတွင် pins များကို configure ပြီးနောက် ဤ function ကို ခေါ်ပါ။
+1. ဤ function ကို ခေါ်သည့်ကုဒ်ကို အောက်ခြေတွင် ထည့်ပါ `setup` pin များကို သတ်မှတ်ပြီးနောက် function ၏။
 
     ```cpp
     connectWiFi();
     ```
 
-1. WiFi ချိတ်ဆက်မှု အလုပ်လုပ်မှုကို စစ်ဆေးရန် ကုဒ်ကို သင့်စက်ပစ္စည်းသို့ upload လုပ်ပါ။ Serial monitor တွင် အောက်ပါအတိုင်း မြင်ရမည်ဖြစ်သည်။
+1. WiFi ချိတ်ဆက်မှု အလုပ်လုပ်ကြောင်း စစ်ဆေးရန် ဤကုဒ်ကို သင့်စက်ထဲသို့ Upload လုပ်ပါ။ Serial Monitor တွင် ဤအရာကို မြင်ရပါမည်။
 
     ```output
     > Executing task: platformio device monitor <
@@ -126,13 +126,13 @@ Wio Terminal ကို WiFi နှင့် ချိတ်ဆက်ပါ။
 
 ## MQTT နှင့် ချိတ်ဆက်ပါ
 
-Wio Terminal သည် WiFi နှင့် ချိတ်ဆက်ပြီးနောက် MQTT broker နှင့် ချိတ်ဆက်နိုင်ပါသည်။
+Wio Terminal သည် WiFi နှင့် ချိတ်ဆက်ပြီးသည်နှင့် MQTT broker နှင့် ချိတ်ဆက်နိုင်ပါပြီ။
 
-### လုပ်ငန်း - MQTT နှင့် ချိတ်ဆက်ပါ
+### လုပ်ဆောင်ရန် - MQTT နှင့် ချိတ်ဆက်ပါ
 
 MQTT broker နှင့် ချိတ်ဆက်ပါ။
 
-1. MQTT broker ၏ ချိတ်ဆက်မှုအသေးစိတ်ကို သတ်မှတ်ရန် `config.h` ဖိုင်၏ အဆုံးတွင် အောက်ပါကုဒ်ကို ထည့်သွင်းပါ။
+1. အောက်ပါကုဒ်ကို အောက်ခြေတွင် ထည့်ပါ `config.h` MQTT broker အတွက် ချိတ်ဆက်မှုအသေးစိတ်များကို သတ်မှတ်ရန် ဖိုင်ထဲသို့-
 
     ```cpp
     // MQTT settings
@@ -142,24 +142,24 @@ MQTT broker နှင့် ချိတ်ဆက်ပါ။
     const string CLIENT_NAME = ID + "nightlight_client";
     ```
 
-    `<ID>` ကို သင့်စက်ပစ္စည်း client ၏ အထူး ID ဖြင့် အစားထိုးပါ။ 
+    အစားထိုးပါ `<ID>` ဤစက်၏ client အမည်အဖြစ်နှင့် နောက်ပိုင်းတွင် စက်က publish နှင့် subscribe လုပ်မည့် topic များအတွက် အသုံးပြုမည့် ထူးခြားသော ID တစ်ခုဖြင့်။ *test.mosquitto.org* broker သည် အများသုံးဖြစ်ပြီး ဤတာဝန်ကို လုပ်ဆောင်နေသော အခြားကျောင်းသားများအပါအဝင် လူများစွာက အသုံးပြုကြသည်။ ထူးခြားသော MQTT client အမည်နှင့် topic အမည်များ ရှိခြင်းက သင့်ကုဒ်သည် အခြားသူ၏ကုဒ်နှင့် မတိုက်ဆိုင်စေရန် သေချာစေသည်။ ဤတာဝန်၏ နောက်ပိုင်းတွင် server ကုဒ်ကို ဖန်တီးရာ၌လည်း ဤ ID ကို လိုအပ်ပါမည်။
 
-    > 💁 [GUIDGen](https://www.guidgen.com) ကဲ့သို့သော ဝဘ်ဆိုဒ်ကို အသုံးပြု၍ အထူး ID တစ်ခုကို ဖန်တီးနိုင်ပါသည်။
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `BROKER` သည် MQTT broker ၏ URL ဖြစ်သည်။
+    The `BROKER` is the URL of the MQTT broker.
 
-    `CLIENT_NAME` သည် broker ပေါ်တွင် MQTT client ၏ အထူးအမည်ဖြစ်သည်။
+    The `CLIENT_NAME` is a unique name for this MQTT client on the broker.
 
-1. `main.cpp` ဖိုင်ကို ဖွင့်ပြီး `connectWiFi` function ၏ အောက်တွင် အောက်ပါကုဒ်ကို ထည့်သွင်းပါ။
+1. ဖွင့်ပါ `main.cpp` ဖိုင်ကို၊ အောက်ပါကုဒ်ကို ထည့်ပါ `connectWiFi` function ၏အောက်နှင့် `setup` function ၏အပေါ်တွင်-
 
     ```cpp
     WiFiClient wioClient;
     PubSubClient client(wioClient);
     ```
 
-    ဒီကုဒ်သည် Wio Terminal WiFi libraries ကို အသုံးပြု၍ WiFi client တစ်ခု ဖန်တီးပြီး MQTT client တစ်ခု ဖန်တီးပါသည်။
+    ဤကုဒ်သည် Wio Terminal WiFi libraries များကို အသုံးပြု၍ WiFi client တစ်ခုကို ဖန်တီးပြီး ၎င်းကိုအသုံးပြုကာ MQTT client တစ်ခုကို ဖန်တီးသည်။
 
-1. အထက်ပါကုဒ်အောက်တွင် အောက်ပါကုဒ်ကို ထည့်သွင်းပါ။
+1. ဤကုဒ်၏အောက်တွင် အောက်ပါအရာကို ထည့်ပါ-
 
     ```cpp
     void reconnectMQTTClient()
@@ -183,9 +183,11 @@ MQTT broker နှင့် ချိတ်ဆက်ပါ။
     }
     ```
 
-    ဒီ function သည် MQTT broker နှင့် ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ချိတ်ဆက်မရပါက ပြန်လည်ချိတ်ဆက်ရန် ကြိုးစားပါသည်။
+    ဤ function သည် MQTT broker နှင့် ချိတ်ဆက်မှုကို စမ်းသပ်ပြီး ချိတ်ဆက်မထားပါက ပြန်လည်ချိတ်ဆက်သည်။ ချိတ်ဆက်မထားသရွေ့ အချိန်တိုင်း ထပ်ခါတလဲလဲ လုပ်ဆောင်ကာ config header ဖိုင်တွင် သတ်မှတ်ထားသော ထူးခြားသည့် client အမည်ကို အသုံးပြု၍ ချိတ်ဆက်ရန် ကြိုးစားသည်။
 
-1. `reconnectMQTTClient` function ၏ အောက်တွင် အောက်ပါကုဒ်ကို ထည့်သွင်းပါ။
+    If the connection fails, it retries after 5 seconds.
+
+1. အောက်ပါကုဒ်ကို အောက်တွင် ထည့်ပါ `reconnectMQTTClient` function ၏-
 
     ```cpp
     void createMQTTClient()
@@ -195,11 +197,11 @@ MQTT broker နှင့် ချိတ်ဆက်ပါ။
     }
     ```
 
-    ဒီကုဒ်သည် MQTT broker ကို client အတွက် သတ်မှတ်ပြီး message လက်ခံသည့် callback ကို သတ်မှတ်ပါသည်။
+    ဤကုဒ်သည် client အတွက် MQTT broker ကို သတ်မှတ်ပေးပြီး message တစ်ခု လက်ခံရရှိသည့်အခါ ခေါ်ယူမည့် callback ကိုလည်း စီစဉ်ပေးသည်။ ထို့နောက် broker နှင့် ချိတ်ဆက်ရန် ကြိုးစားသည်။
 
-1. WiFi ချိတ်ဆက်ပြီးနောက် `setup` function အတွင်း `createMQTTClient` function ကို ခေါ်ပါ။
+1. ခေါ်ပါ `createMQTTClient` function ကို `setup` WiFi ချိတ်ဆက်ပြီးနောက် function အတွင်းတွင်။
 
-1. `loop` function အား အောက်ပါအတိုင်း အစားထိုးပါ။
+1. တစ်ခုလုံးကို အစားထိုးပါ `loop` အောက်ပါအရာဖြင့်-
 
     ```cpp
     void loop()
@@ -211,9 +213,11 @@ MQTT broker နှင့် ချိတ်ဆက်ပါ။
     }
     ```
 
-    ဒီကုဒ်သည် MQTT broker နှင့် ချိတ်ဆက်မှုကို စစ်ဆေးပြီး လိုအပ်ပါက ပြန်လည်ချိတ်ဆက်ပါသည်။
+    ဤကုဒ်သည် MQTT broker နှင့် ပြန်လည်ချိတ်ဆက်ခြင်းဖြင့် စတင်သည်။ ဤချိတ်ဆက်မှုများသည် အလွယ်တကူ ပြတ်တောက်နိုင်သောကြောင့် ပုံမှန်စစ်ဆေးပြီး လိုအပ်ပါက ပြန်လည်ချိတ်ဆက်သင့်သည်။ ထို့နောက် ၎င်းသည် `loop` subscribe လုပ်ထားသော topic မှ ဝင်လာသည့် message များကို ကိုင်တွယ်ရန် MQTT client ပေါ်ရှိ method ကို ခေါ်သည်။ ဤ app သည် single-threaded ဖြစ်သောကြောင့် နောက်ခံ thread တစ်ခုတွင် message များကို လက်ခံ၍မရပါ။ ထို့ကြောင့် network connection တွင် စောင့်ဆိုင်းနေသော message များကို ကိုင်တွယ်ရန် main thread ၏အချိန်ကို ခွဲဝေပေးရသည်။
 
-1. ကုဒ်ကို Wio Terminal သို့ upload လုပ်ပြီး Serial Monitor ကို အသုံးပြု၍ WiFi နှင့် MQTT ချိတ်ဆက်မှုကို ကြည့်ရှုပါ။
+    Finally, a delay of 2 seconds ensures the light levels are not sent too often and reduces the power consumption of the device.
+
+1. ကုဒ်ကို သင့် Wio Terminal ထဲသို့ Upload လုပ်ပြီး စက်က WiFi နှင့် MQTT သို့ ချိတ်ဆက်နေသည်ကို Serial Monitor တွင် ကြည့်ရှုပါ။
 
     ```output
     > Executing task: platformio device monitor <
@@ -228,11 +232,13 @@ MQTT broker နှင့် ချိတ်ဆက်ပါ။
     Attempting MQTT connection...connected
     ```
 
-> 💁 ဒီကုဒ်ကို [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) ဖိုလ်ဒါတွင် ရှာနိုင်ပါသည်။
+> ဤကုဒ်ကို အောက်ပါနေရာတွင် ရှာနိုင်သည် [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) ဖိုလ်ဒါ။
 
-😀 သင့်စက်ပစ္စည်းကို MQTT broker နှင့် အောင်မြင်စွာ ချိတ်ဆက်ပြီးပါပြီ!
+😀 သင့်စက်ကို MQTT broker တစ်ခုနှင့် အောင်မြင်စွာ ချိတ်ဆက်နိုင်ပါပြီ။
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းစာရွက်စာတမ်းကို ၎င်း၏ မူရင်းဘာသာစကားဖြင့် အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

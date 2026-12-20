@@ -1,22 +1,22 @@
-# Valdykite naktinę lemputę internetu – virtualioji daiktų interneto aparatinė įranga ir Raspberry Pi
+# Valdykite naktinę lemputę internetu – virtualioji IoT įranga ir Raspberry Pi
 
-Daiktų interneto įrenginį reikia užprogramuoti taip, kad jis galėtų bendrauti su *test.mosquitto.org* naudodamas MQTT telemetrijos reikšmėms su šviesos jutiklio rodmenimis siųsti ir komandoms LED valdyti gauti.
+IoT įrenginį reikia užprogramuoti, kad jis galėtų bendrauti su *test.mosquitto.org* naudodamas MQTT telemetrijos reikšmėms su šviesos jutiklio rodmenimis siųsti ir komandoms LED valdyti gauti.
 
-Šioje pamokos dalyje prijungsite Raspberry Pi arba virtualųjį daiktų interneto įrenginį prie MQTT brokerio.
+Šioje pamokos dalyje prijungsite savo Raspberry Pi arba virtualųjį IoT įrenginį prie MQTT tarpininko serverio.
 
 ## Įdiekite MQTT kliento paketą
 
-Kad galėtumėte bendrauti su MQTT brokeriu, turite įdiegti MQTT bibliotekos pip paketą savo Pi arba virtualiojoje aplinkoje, jei naudojate virtualųjį įrenginį.
+Kad galėtumėte bendrauti su MQTT tarpininko serveriu, turite įdiegti MQTT bibliotekos pip paketą savo Raspberry Pi arba virtualiojoje aplinkoje, jei naudojate virtualųjį įrenginį.
 
 ### Užduotis
 
 Įdiekite pip paketą
 
-1. Atidarykite naktinės lemputės projektą VS Code.
+1. Atidarykite naktinės lemputės projektą programoje VS Code.
 
-1. Jei naudojate virtualųjį daiktų interneto įrenginį, įsitikinkite, kad terminale veikia virtualioji aplinka. Jei naudojate Raspberry Pi, virtualiosios aplinkos nenaudosite.
+1. Jei naudojate virtualųjį IoT įrenginį, įsitikinkite, kad terminale veikia virtualioji aplinka. Jei naudojate Raspberry Pi, virtualiosios aplinkos nenaudosite.
 
-1. Vykdykite šią komandą, kad įdiegtumėte MQTT pip paketą:
+1. Paleiskite šią komandą, kad įdiegtumėte MQTT pip paketą:
 
     ```sh
     pip3 install "paho-mqtt>=2.1,<3"
@@ -30,15 +30,15 @@ Kad galėtumėte bendrauti su MQTT brokeriu, turite įdiegti MQTT bibliotekos pi
 
 Parašykite įrenginio kodą.
 
-1. Failo pradžioje pridėkite šią importavimo eilutę `app.py` faile:
+1. Pridėkite šią importo eilutę failo `app.py` viršuje:
 
     ```python
     import paho.mqtt.client as mqtt
     ```
 
-    Ši `paho.mqtt.client` biblioteka leidžia jūsų programai bendrauti per MQTT.
+    Biblioteka `paho.mqtt.client` leidžia jūsų programai bendrauti per MQTT.
 
-1. Po šviesos jutiklio ir LED aprašų pridėkite šį kodą:
+1. Pridėkite šį kodą po šviesos jutiklio ir LED apibrėžčių:
 
     ```python
     id = '<ID>'
@@ -46,13 +46,13 @@ Parašykite įrenginio kodą.
     client_name = id + 'nightlight_client'
     ```
 
-    Pakeiskite `<ID>` unikaliu ID, kuris bus naudojamas kaip šio įrenginio kliento pavadinimas, o vėliau – temoms, kurias šis įrenginys skelbia ir kurių prenumeruoja. Brokeris *test.mosquitto.org* yra viešas ir juo naudojasi daug žmonių, įskaitant kitus mokinius, atliekančius šią užduotį. Unikalus MQTT kliento pavadinimas ir temų pavadinimai užtikrina, kad jūsų kodas nesikirs su kitų naudotojų kodu. Šio ID taip pat reikės vėliau, kuriant serverio kodą šioje užduotyje.
+    Pakeiskite `<ID>` unikaliu ID, kuris bus naudojamas kaip šio įrenginio kliento vardas, o vėliau – temoms, kurias šis įrenginys skelbia ir kurių klausosi. Tarpininko serveris *test.mosquitto.org* yra viešas ir juo naudojasi daug žmonių, įskaitant kitus mokinius, atliekančius šią užduotį. Naudodami unikalų MQTT kliento vardą ir temų pavadinimus užtikrinsite, kad jūsų kodas nesikirstų su kitų naudotojų kodu. Šio ID taip pat prireiks vėliau atliekant šią užduotį, kai kursite serverio kodą.
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
     The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Po šiuo nauju kodu pridėkite šį kodą, kad sukurtumėte MQTT kliento objektą ir prisijungtumėte prie MQTT brokerio:
+1. Po šiuo nauju kodu pridėkite toliau pateiktą kodą, kad sukurtumėte MQTT kliento objektą ir prisijungtumėte prie MQTT tarpininko serverio:
 
     ```python
     mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
@@ -63,9 +63,9 @@ Parašykite įrenginio kodą.
     print("MQTT connected!")
     ```
 
-    Šis kodas sukuria kliento objektą, naudodamas „Paho“ 2 versijos atgalinio iškvietimo API, o `client_id` nustatytas kaip jūsų unikalus kliento pavadinimas. Kodas prisijungia prie viešo MQTT brokerio ir paleidžia apdorojimo ciklą, kuris fone veikiančioje gijoje klausosi pranešimų bet kuriomis prenumeruojamomis temomis. „Paho 2“ reikia „Python 3.7“ arba naujesnės versijos; naudokite šiuo metu palaikomą „Python“ versiją.
+    Šis kodas sukuria kliento objektą naudodamas „Paho“ 2 versijos atgalinio iškvietimo API ir nustatant `client_id` jūsų unikalų kliento vardą. Jis prisijungia prie viešo MQTT tarpininko serverio ir paleidžia apdorojimo ciklą, kuris veikia foninėje gijoje ir klausosi pranešimų visomis prenumeruojamomis temomis. „Paho 2“ reikia Python 3.7 arba naujesnės versijos; naudokite šiuo metu palaikomą Python versiją.
 
-1. Vykdykite kodą taip pat, kaip vykdėte kodą ankstesnėje užduoties dalyje. Jei naudojate virtualųjį daiktų interneto įrenginį, įsitikinkite, kad veikia „CounterFit“ programa ir šviesos jutiklis bei LED sukurti prie tinkamų kontaktų.
+1. Paleiskite kodą taip pat, kaip paleidote kodą ankstesnėje užduoties dalyje. Jei naudojate virtualųjį IoT įrenginį, įsitikinkite, kad veikia CounterFit programa ir šviesos jutiklis bei LED sukurti tinkamuose kontaktuose.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -76,7 +76,7 @@ Parašykite įrenginio kodą.
 
 > 💁 Šį kodą rasite aplanke [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) arba aplanke [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
 
-😀 Sėkmingai prijungėte įrenginį prie MQTT brokerio.
+😀 Sėkmingai prijungėte įrenginį prie MQTT tarpininko serverio.
 
 ---
 

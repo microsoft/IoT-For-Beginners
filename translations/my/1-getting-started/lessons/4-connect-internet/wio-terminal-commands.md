@@ -1,32 +1,32 @@
-# အင်တာနက်မှ သင့်ညဉ့်မီးအိမ်ကို ထိန်းချုပ်ပါ - Wio Terminal
+# အင်တာနက်မှတစ်ဆင့် သင့်ညမီးကို ထိန်းချုပ်ပါ - Wio Terminal
 
-ဒီသင်ခန်းစာအပိုင်းမှာ သင်သည် MQTT broker မှ ပေးပို့သော အမိန့်များကို သင့် Wio Terminal မှ စာရင်းသွင်းပါမည်။
+ဤသင်ခန်းစာ၏ အပိုင်းတွင် MQTT broker မှ သင့် Wio Terminal သို့ ပေးပို့သော command များကို subscribe လုပ်ပါမည်။
 
-## အမိန့်များကို စာရင်းသွင်းပါ
+## command များကို subscribe လုပ်ခြင်း
 
-နောက်တစ်ဆင့်မှာ MQTT broker မှ ပေးပို့သော အမိန့်များကို စာရင်းသွင်းပြီး အမိန့်များကို တုံ့ပြန်ပါမည်။
+နောက်တစ်ဆင့်မှာ MQTT broker မှ ပေးပို့သော command များကို subscribe လုပ်ပြီး ၎င်းတို့ကို တုံ့ပြန်ရန်ဖြစ်သည်။
 
 ### လုပ်ဆောင်ရန်
 
-အမိန့်များကို စာရင်းသွင်းပါ။
+command များကို subscribe လုပ်ပါ။
 
-1. VS Code မှာ nightlight project ကို ဖွင့်ပါ။
+1. VS Code တွင် ညမီးပရောဂျက်ကို ဖွင့်ပါ။
 
-1. `config.h` ဖိုင်၏ အောက်ဆုံးတွင် အမိန့်များအတွက် topic name ကို သတ်မှတ်ရန် အောက်ပါ code ကို ထည့်ပါ။
+1. အောက်ပါကုဒ်ကို `config.h` ဖိုင်၏အောက်ဆုံးတွင် ထည့်ပြီး command များအတွက် topic အမည်ကို သတ်မှတ်ပါ။
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC` သည် LED အမိန့်များကို လက်ခံရန် စာရင်းသွင်းမည့် topic ဖြစ်သည်။
+    ဤ `SERVER_COMMAND_TOPIC` သည် LED command များကို လက်ခံရရှိရန် device က subscribe လုပ်မည့် topic ဖြစ်သည်။
 
-1. MQTT client ကို ပြန်လည်ချိတ်ဆက်သောအခါ အမိန့် topic ကို စာရင်းသွင်းရန် `reconnectMQTTClient` function ၏ အဆုံးတွင် အောက်ပါလိုင်းကို ထည့်ပါ။
+1. အောက်ပါစာကြောင်းကို `reconnectMQTTClient` function ၏အဆုံးတွင် ထည့်ပြီး MQTT client ပြန်လည်ချိတ်ဆက်သောအခါ command topic ကို subscribe လုပ်ပါ။
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. `reconnectMQTTClient` function အောက်တွင် အောက်ပါ code ကို ထည့်ပါ။
+1. အောက်ပါကုဒ်ကို `reconnectMQTTClient` function အောက်တွင် ထည့်ပါ။
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,31 +54,33 @@
     }
     ```
 
-    ဒီ function သည် MQTT client မှ server မှ message လက်ခံသောအခါ ခေါ်သည့် callback ဖြစ်ပါသည်။
+    server မှ message တစ်ခု လက်ခံရရှိသောအခါ MQTT client က ခေါ်ယူမည့် callback function သည် ဤ function ဖြစ်သည်။
 
-    Message ကို unsigned 8-bit integer array အဖြစ် လက်ခံရရှိပြီး၊ text အဖြစ် ဆက်လက်အသုံးပြုရန် character array အဖြစ် ပြောင်းလဲရန် လိုအပ်ပါသည်။
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    Message တွင် JSON document ပါဝင်ပြီး၊ ArduinoJson library ကို အသုံးပြု၍ decode လုပ်ပါသည်။ JSON document ၏ `led_on` property ကို ဖတ်ပြီး၊ အတန်းတန်ဖိုးပေါ်မူတည်၍ LED ကို ဖွင့်ခြင်း သို့မဟုတ် ပိတ်ခြင်းကို ဆောင်ရွက်ပါသည်။
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. `createMQTTClient` function တွင် အောက်ပါ code ကို ထည့်ပါ။
+1. အောက်ပါကုဒ်ကို `createMQTTClient` function တွင် ထည့်ပါ။
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    ဒီ code သည် MQTT broker မှ message လက်ခံသောအခါ ခေါ်သည့် callback အဖြစ် `clientCallback` ကို သတ်မှတ်ပါသည်။
+    ဤကုဒ်သည် `clientCallback` ကို MQTT broker မှ message တစ်ခု လက်ခံရရှိသောအခါ ခေါ်ယူမည့် callback အဖြစ် သတ်မှတ်သည်။
 
-    > 💁 `clientCallback` handler သည် စာရင်းသွင်းထားသော topic အားလုံးအတွက် ခေါ်ပါသည်။ နောက်ပိုင်းတွင် မတူညီသော topic များကို နားထောင်ရန် code ရေးသားပါက callback function သို့ ပေးပို့သော `topic` parameter မှ message ပေးပို့ထားသော topic ကို ရယူနိုင်ပါသည်။
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. Code ကို သင့် Wio Terminal သို့ upload လုပ်ပြီး Serial Monitor ကို အသုံးပြု၍ MQTT broker သို့ ပေးပို့သော အလင်းအဆင့်များကို ကြည့်ပါ။
+1. ကုဒ်ကို သင့် Wio Terminal သို့ upload လုပ်ပြီး MQTT broker သို့ ပေးပို့နေသော အလင်းရောင်အဆင့်များကို Serial Monitor တွင် ကြည့်ပါ။
 
-1. သင့်ရုပ်ပိုင်းဆိုင်ရာ device သို့မဟုတ် အိမ်မက် device မှ အလင်းအဆင့်များကို ချိန်ညှိပါ။ Terminal တွင် message လက်ခံခြင်းနှင့် အမိန့်ပေးပို့ခြင်းကို တွေ့ရပါမည်။ အလင်းအဆင့်ပေါ်မူတည်၍ LED ကို ဖွင့်ခြင်းနှင့် ပိတ်ခြင်းကိုလည်း တွေ့ရပါမည်။
+1. သင့်ရုပ်ပိုင်းဆိုင်ရာ သို့မဟုတ် virtual device က သိရှိသော အလင်းရောင်အဆင့်များကို ချိန်ညှိပါ။ Terminal တွင် message များ လက်ခံရရှိပြီး command များ ပေးပို့နေသည်ကို မြင်ရပါမည်။ အလင်းရောင်အဆင့်ပေါ်မူတည်၍ LED ကို အဖွင့်အပိတ်လုပ်နေသည်ကိုလည်း မြင်ရပါမည်။
 
-> 💁 ဒီ code ကို [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) folder တွင် ရှာဖွေနိုင်ပါသည်။
+> 💁 ဤကုဒ်ကို [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) ဖိုဒါတွင် တွေ့နိုင်သည်။
 
-😀 သင်သည် MQTT broker မှ အမိန့်များကို တုံ့ပြန်ရန် သင့် device ကို အောင်မြင်စွာ code ရေးသားပြီးဖြစ်ပါသည်။
+😀 သင့် device ကို MQTT broker မှ command များကို တုံ့ပြန်စေရန် ကုဒ်ရေးသားခြင်း အောင်မြင်စွာ ပြီးဆုံးပါပြီ။
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေပါသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းစာရွက်စာတမ်းကို ၎င်း၏ မူလဘာသာစကားဖြင့် အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

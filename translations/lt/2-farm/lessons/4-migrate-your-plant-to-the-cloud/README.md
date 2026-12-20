@@ -1,168 +1,170 @@
-# Perkelkite savo augalą į debesį
+# Perkelkite savo augalą į debesiją
 
-![Šios pamokos apžvalga piešiniu](../../../../../translated_images/lt/lesson-8.3f21f3c11159e6a0.webp)
+![Šios pamokos apžvalga, pateikta eskizais](../../../../../translated_images/lt/lesson-8.3f21f3c11159e6a0.webp)
 
-> Piešinys sukurtas [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Eskizus sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite vaizdą, kad pamatytumėte didesnį.
 
-Ši pamoka buvo dėstoma kaip dalis [IoT pradedantiesiems 2 projekto - Skaitmeninė žemdirbystė](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) iš [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Ši pamoka buvo dėstoma kaip dalis [„IoT for Beginners“ 2-ojo projekto „Skaitmeninis žemės ūkis“](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) programos, kurią rengia [„Microsoft Reactor“](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Prijunkite savo įrenginį prie debesies su Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
+[![Prijunkite savo įrenginį prie debesijos naudodami „Azure IoT Hub“](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
 
-## Klausimynas prieš paskaitą
+## Testas prieš pamoką
 
-[Klausimynas prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
+[Testas prieš pamoką](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
 
 ## Įvadas
 
-Paskutinėje pamokoje išmokote, kaip prijungti savo augalą prie MQTT brokerio ir valdyti relę iš serverio kodo, veikiančio vietoje. Tai yra pagrindas interneto prijungtos automatinės laistymo sistemos, kuri naudojama tiek namuose augalams, tiek komerciniuose ūkiuose.
+Praeitoje pamokoje išmokote prijungti augalą prie MQTT tarpininko ir valdyti relę naudodami vietoje vykdomą serverio kodą. Tai yra pagrindas tokiai prie interneto prijungtai automatinio laistymo sistemai, kokia naudojama tiek atskiriems namų augalams, tiek komerciniuose ūkiuose.
 
-IoT įrenginys bendravo su viešu MQTT brokeriu, kad būtų parodyti principai, tačiau tai nėra pats patikimiausias ar saugiausias būdas. Šioje pamokoje sužinosite apie debesį ir IoT galimybes, kurias teikia viešos debesų paslaugos. Taip pat išmoksite, kaip perkelti savo augalą į vieną iš šių debesų paslaugų iš viešo MQTT brokerio.
+Norint pademonstruoti principus, IoT įrenginys bendravo su viešu MQTT tarpininku, tačiau tai nėra patikimiausias ar saugiausias būdas. Šioje pamokoje sužinosite apie debesiją ir viešųjų debesijos paslaugų teikiamas IoT galimybes. Taip pat išmoksite perkelti savo augalą iš viešo MQTT tarpininko į vieną iš šių debesijos paslaugų.
 
 Šioje pamokoje aptarsime:
 
-* [Kas yra debesis?](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Sukurkite debesies prenumeratą](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Debesų IoT paslaugos](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Sukurkite IoT paslaugą debesyje](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Bendraukite su IoT Hub](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Prijunkite savo įrenginį prie IoT paslaugos](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
+* [Kas yra debesija?](#what-is-the-cloud)
+* [Sukurti debesijos prenumeratą](#create-a-cloud-subscription)
+* [Debesijos IoT paslaugos](#cloud-iot-services)
+* [Sukurti IoT paslaugą debesijoje](#create-an-iot-service-in-the-cloud)
+* [Bendrauti su „IoT Hub“](#communicate-with-iot-hub)
+* [Prijungti įrenginį prie IoT paslaugos](#connect-your-device-to-the-iot-service)
 
-## Kas yra debesis?
+## Kas yra debesija?
 
-Prieš atsirandant debesims, kai įmonė norėjo teikti paslaugas savo darbuotojams (pvz., duomenų bazes ar failų saugojimą) arba visuomenei (pvz., svetaines), ji turėjo kurti ir valdyti duomenų centrą. Tai galėjo būti nuo mažo kambario su keliais kompiuteriais iki pastato su daugybe kompiuterių. Įmonė turėjo valdyti viską, įskaitant:
+Prieš atsirandant debesijai, įmonė, norėdama teikti paslaugas savo darbuotojams (pavyzdžiui, duomenų bazes arba failų saugyklą)arba visuomenei (pavyzdžiui, svetaines)turėdavo įrengti ir eksploatuoti duomenų centrą. Tai galėjo būti nuo kambario su keliais kompiuteriais iki pastato, kuriame jų daugybė. Įmonė turėdavo viskuo rūpintis, įskaitant:
 
 * Kompiuterių pirkimą
-* Aparatūros priežiūrą
-* Energiją ir aušinimą
+* Aparatinės įrangos priežiūrą
+* Maitinimą ir vėsinimą
 * Tinklų kūrimą
-* Saugumą, įskaitant pastato ir programinės įrangos saugumą
-* Programinės įrangos diegimą ir atnaujinimus
+* Saugumą, įskaitant pastato ir jame esančių kompiuterių programinės įrangos apsaugą
+* Programinės įrangos diegimą ir atnaujinimą
 
-Tai galėjo būti labai brangu, reikalauti įvairių kvalifikuotų darbuotojų ir būti labai lėta, kai reikėjo pokyčių. Pavyzdžiui, jei internetinė parduotuvė turėjo pasiruošti užimtam šventiniam sezonui, ji turėjo planuoti mėnesiais iš anksto, kad įsigytų daugiau aparatinės įrangos, ją sukonfigūruotų, įdiegtų ir paleistų pardavimo procesą. Po šventinio sezono, kai pardavimai sumažėdavo, jie likdavo su kompiuteriais, už kuriuos sumokėjo, bet kurie stovėdavo nenaudojami iki kito užimto sezono.
+Visa tai galėjo būti labai brangu, reikalauti įvairių sričių kvalifikuotų darbuotojų, o prireikus pokyčius atlikti būdavo labai lėta. Pavyzdžiui, internetinei parduotuvei, norint pasiruošti įtemptam šventiniam laikotarpiui, reikėdavo prieš kelis mėnesius suplanuoti, kaip nusipirkti daugiau aparatinės įrangos, ją sukonfigūruoti ir įdiegti, taip pat įdiegti pardavimo procesui vykdyti reikalingą programinę įrangą. Pasibaigus šventėms ir sumažėjus pardavimams, įmonė likdavo su kompiuteriais, už kuriuos jau buvo sumokėjusi, bet kurie neveikdavo iki kito įtempto sezono.
 
-✅ Ar manote, kad tai leistų įmonėms greitai prisitaikyti? Jei internetinė drabužių parduotuvė staiga išpopuliarėtų dėl to, kad įžymybė buvo pastebėta su jų drabužiais, ar jie galėtų greitai padidinti savo kompiuterinę galią, kad palaikytų staigų užsakymų antplūdį?
+✅ Kaip manote, ar tai leistų įmonėms greitai veikti? Jei internetinė drabužių parduotuvė staiga išpopuliarėtų, nes įžymybė būtų pastebėta vilkinti jos drabužius, ar ji galėtų pakankamai greitai padidinti skaičiavimo pajėgumus, kad susidorotų su staiga išaugusiu užsakymų skaičiumi?
 
-### Kito žmogaus kompiuteris
+### Kieno nors kitas kompiuteris
 
-Debesis dažnai juokais vadinamas „kito žmogaus kompiuteriu“. Pradinė idėja buvo paprasta – vietoj kompiuterių pirkimo, jūs nuomojate kito žmogaus kompiuterį. Kitas žmogus, debesų kompiuterijos teikėjas, valdytų didžiulius duomenų centrus. Jie būtų atsakingi už aparatinės įrangos pirkimą ir diegimą, energijos ir aušinimo valdymą, tinklų kūrimą, pastato saugumą, aparatinės ir programinės įrangos atnaujinimus – viską. Kaip klientas, jūs nuomotumėte kompiuterius, kurių jums reikia, nuomodami daugiau, kai paklausa didėja, ir mažindami nuomą, kai paklausa mažėja. Šie debesų duomenų centrai yra visame pasaulyje.
+Debesija dažnai juokais vadinama „kieno nors kito kompiuteriu“. Pradinė idėja buvo paprasta – užuot pirkus kompiuterius, nuomotis kieno nors kito kompiuterį. Kitas asmuo – debesijos paslaugų teikėjas – valdytų didžiulius duomenų centrus. Jis būtų atsakingas už aparatinės įrangos pirkimą ir diegimą, maitinimo ir vėsinimo užtikrinimą, tinklus, pastatų saugumą, aparatinės ir programinės įrangos atnaujinimus – už viską. Būdami klientu, nuomotumėtės reikalingus kompiuterius, padidintumėte jų skaičių išaugus poreikiui, o poreikiui sumažėjus – sumažintumėte nuomojamų kompiuterių skaičių. Šie debesijos duomenų centrai išsidėstę visame pasaulyje.
 
-![Microsoft debesų duomenų centras](../../../../../translated_images/lt/azure-region-existing.73f704604f2aa6cb.webp)
-![Microsoft debesų duomenų centro planuojama plėtra](../../../../../translated_images/lt/azure-region-planned-expansion.a5074a1e8af74f15.webp)
+![„Microsoft“ debesijos duomenų centras](../../../../../translated_images/lt/azure-region-existing.73f704604f2aa6cb.webp)
+![Planuojama „Microsoft“ debesijos duomenų centro plėtra](../../../../../translated_images/lt/azure-region-planned-expansion.a5074a1e8af74f15.webp)
 
-Šie duomenų centrai gali būti kelių kvadratinių kilometrų dydžio. Aukščiau pateiktos nuotraukos buvo padarytos prieš keletą metų Microsoft debesų duomenų centre ir rodo pradinį dydį bei planuojamą plėtrą. Plėtrai išvalyta teritorija yra daugiau nei 5 kvadratinių kilometrų.
+Šie duomenų centrai gali užimti kelis kvadratinius kilometrus. Viršuje pateikti vaizdai buvo padaryti prieš kelerius metus „Microsoft“ debesijos duomenų centre. Juose matyti pradinis centro dydis ir planuojama plėtra. Plėtrai paruošta teritorija užima daugiau nei 5 kvadratinius kilometrus.
 
-> 💁 Šiems duomenų centrams reikia tokio didelio energijos kiekio, kad kai kurie turi savo elektrines. Dėl savo dydžio ir debesų teikėjų investicijų jie paprastai yra labai ekologiški. Jie yra efektyvesni nei daugybė mažų duomenų centrų, veikia daugiausia naudojant atsinaujinančią energiją, o debesų teikėjai stengiasi mažinti atliekas, mažinti vandens naudojimą ir atsodinti miškus, kad kompensuotų tuos, kurie buvo iškirsti, kad būtų sukurta vieta duomenų centrams. Daugiau apie tai, kaip vienas debesų teikėjas dirba su tvarumu, galite perskaityti [Azure tvarumo svetainėje](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
+> 💁 Šiems duomenų centrams reikia tiek daug elektros energijos, kad kai kurie turi savo elektrines. Dėl savo dydžio ir debesijos paslaugų teikėjų investicijų jie paprastai yra labai draugiški aplinkai. Jie efektyvesni nei daugybė mažų duomenų centrų, dažniausiai naudoja atsinaujinančią energiją, o debesijos paslaugų teikėjai stengiasi mažinti atliekų kiekį, taupyti vandenį ir atsodinti miškus, kad kompensuotų tuos, kurie iškertami duomenų centrų statybai. Daugiau apie vieno debesijos paslaugų teikėjo pastangas siekti tvarumo galite sužinoti [„Azure“ tvarumo svetainėje](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
 
-✅ Atlikite tyrimą: Perskaitykite apie pagrindinius debesų teikėjus, tokius kaip [Microsoft Azure](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) arba [Google GCP](https://cloud.google.com). Kiek duomenų centrų jie turi ir kur jie yra pasaulyje?
+✅ Pasidomėkite: paskaitykite apie pagrindines debesijos platformas, tokias kaip [„Microsoft Azure“](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) arba [„Google GCP“](https://cloud.google.com). Kiek jos turi duomenų centrų ir kuriose pasaulio vietose jie yra?
 
-Naudojant debesį, įmonės gali sumažinti išlaidas ir sutelkti dėmesį į tai, ką jos daro geriausiai, palikdamos debesų kompiuterijos ekspertizę teikėjui. Įmonėms nebereikia nuomotis ar pirkti duomenų centro vietos, mokėti skirtingiems teikėjams už ryšį ir energiją ar samdyti ekspertus. Vietoj to, jos gali mokėti vieną mėnesinį mokestį debesų teikėjui, kad viskas būtų pasirūpinta.
+Naudojant debesiją įmonės gali sumažinti išlaidas ir susitelkti į tai, ką moka geriausiai, o debesijos kompiuterijos kompetenciją patikėti paslaugų teikėjui. Įmonėms nebereikia nuomotis ar pirkti vietos duomenų centruose, mokėti skirtingiems tiekėjams už ryšį ir elektrą ar samdyti specialistų. Vietoj to jos gali mokėti vieną mėnesinę sąskaitą debesijos paslaugų teikėjui, kuris pasirūpins viskuo.
 
-Debesų teikėjas gali naudoti masto ekonomiją, kad sumažintų išlaidas, pirkdamas kompiuterius dideliais kiekiais už mažesnę kainą, investuodamas į įrankius, kad sumažintų savo darbo krūvį priežiūrai, netgi kurdamas ir gamindamas savo aparatinę įrangą, kad pagerintų savo debesų pasiūlą.
+Debesijos paslaugų teikėjas gali pasinaudoti masto ekonomija ir sumažinti išlaidas: pirkti kompiuterius dideliais kiekiais už mažesnę kainą, investuoti į įrankius, kad sumažintų priežiūros darbų apimtį, ir netgi kurti bei gaminti savo aparatinę įrangą, taip tobulindamas debesijos paslaugas.
 
-### Microsoft Azure
+### „Microsoft Azure“
 
-Azure yra Microsoft debesų platforma, kurią naudosite šiose pamokose. Žemiau pateiktas trumpas Azure apžvalgos vaizdo įrašas:
+„Azure“ yra „Microsoft“ kūrėjams skirta debesijos platforma, kurią naudosite šiose pamokose. Toliau pateiktame vaizdo įraše trumpai apžvelgiama „Azure“:
 
-[![Azure apžvalgos vaizdo įrašas](../../../../../translated_images/lt/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
+[![„Azure“ apžvalgos vaizdo įrašas](../../../../../translated_images/lt/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
 
-## Sukurkite debesies prenumeratą
+## Sukurti debesijos prenumeratą
 
-Norėdami naudotis debesų paslaugomis, turėsite užsiregistruoti debesų teikėjo prenumeratai. Šioje pamokoje užsiregistruosite Microsoft Azure prenumeratai. Jei jau turite Azure prenumeratą, galite praleisti šią užduotį. Prenumeratos detalės, aprašytos čia, yra teisingos rašymo metu, tačiau gali keistis.
+Norėdami naudotis debesijos paslaugomis, turėsite užsisakyti debesijos paslaugų teikėjo prenumeratą. Šioje pamokoje užsisakysite „Microsoft Azure“ prenumeratą. Jei jau turite „Azure“ prenumeratą, šią užduotį galite praleisti. Čia aprašyta prenumeratos informacija galiojo rašymo metu, tačiau gali pasikeisti.
 
-> 💁 Jei šias pamokas pasiekiate per savo mokyklą, jums gali būti jau suteikta Azure prenumerata. Pasitarkite su savo mokytoju.
+> 💁 Jei šias pamokas pasiekiate per savo mokyklą, gali būti, kad jau turite „Azure“ prenumeratą. Pasitarkite su mokytoju.
 
-Yra du skirtingi nemokami Azure prenumeratos tipai, kuriuos galite užsiregistruoti:
+Galite užsisakyti dviejų skirtingų tipų nemokamas „Azure“ prenumeratas:
 
-* **Azure for Students** – Tai prenumerata, skirta studentams nuo 18 metų. Jums nereikia kredito kortelės, kad užsiregistruotumėte, ir naudojate savo mokyklos el. pašto adresą, kad patvirtintumėte, jog esate studentas. Užsiregistravę gaunate 100 USD, kuriuos galite išleisti debesų ištekliams, kartu su nemokamomis paslaugomis, įskaitant nemokamą IoT paslaugos versiją. Tai galioja 12 mėnesių, ir galite atnaujinti kiekvienais metais, kol esate studentas.
+* **„Azure for Students“** – Ši prenumerata skirta 18 metų ir vyresniems studentams. Norint ją užsisakyti, nereikia kredito kortelės, o studento statusui patvirtinti naudojamas mokyklos el. pašto adresas. Užsisakę gausite$100 JAV dolerių debesijos ištekliams ir nemokamas paslaugas, įskaitant nemokamą IoT paslaugos versiją. Ji galioja 12 mėnesių, o kol studijuojate, galite ją kasmet pratęsti.
 
-* **Azure nemokama prenumerata** – Tai prenumerata visiems, kurie nėra studentai. Jums reikės kredito kortelės, kad užsiregistruotumėte, tačiau jūsų kortelė nebus apmokestinta, ji naudojama tik tam, kad patvirtintumėte, jog esate tikras žmogus, o ne robotas. Pirmąsias 30 dienų gaunate 200 USD kreditą, kurį galite naudoti bet kuriai paslaugai, kartu su nemokamais Azure paslaugų lygiais. Kai jūsų kreditas bus išnaudotas, jūsų kortelė nebus apmokestinta, nebent konvertuosite į mokėjimo pagal naudojimą prenumeratą.
+* **Nemokama „Azure“ prenumerata** – Ši prenumerata skirta ne studentams. Norint ją užsisakyti, reikės kredito kortelės, tačiau mokestis nuo jos nebus nuskaičiuotas – ji naudojama tik patikrinti, ar esate tikras žmogus, o ne robotas. Gaunate $200 kreditų, kuriuos per pirmąsias 30 dienų galite panaudoti bet kuriai paslaugai, taip pat nemokamus „Azure“ paslaugų planus. Išnaudojus kreditą, mokestis nuo kortelės nebus nuskaičiuojamas, nebent pereisite prie mokėjimo pagal naudojimą prenumeratos.
 
-> 💁 Microsoft siūlo Azure for Students Starter prenumeratą studentams iki 18 metų, tačiau rašymo metu ji nepalaiko jokių IoT paslaugų.
+> 💁 „Microsoft“ siūlo ir „Azure for Students Starter“ prenumeratą jaunesniems nei 18 metų mokiniams, tačiau rašymo metu ji nepalaikė jokių IoT paslaugų.
 
-### Užduotis – užsiregistruokite nemokamai debesies prenumeratai
+### Užduotis – užsisakyti nemokamą debesijos prenumeratą
 
-Jei esate studentas nuo 18 metų, galite užsiregistruoti Azure for Students prenumeratai. Jums reikės patvirtinti mokyklos el. pašto adresą. Tai galite padaryti dviem būdais:
+Jei esate 18 metų ar vyresnis studentas, galite užsisakyti „Azure for Students“ prenumeratą. Turėsite patvirtinti savo statusą mokyklos el. pašto adresu. Tai galite padaryti vienu iš dviejų būdų:
 
-* Užsiregistruokite GitHub studentų kūrėjų pakete [education.github.com/pack](https://education.github.com/pack). Tai suteikia jums prieigą prie įvairių įrankių ir pasiūlymų, įskaitant GitHub ir Microsoft Azure. Užsiregistravę kūrėjų pakete, galite aktyvuoti Azure for Students pasiūlymą.
+* Užsisakykite „GitHub Student Developer Pack“ adresu [education.github.com/pack](https://education.github.com/pack). Taip gausite prieigą prie įvairių įrankių ir pasiūlymų, įskaitant „GitHub“ ir „Microsoft Azure“. Užsisakę „Developer Pack“, galėsite aktyvinti „Azure for Students“ pasiūlymą.
 
-* Tiesiogiai užsiregistruokite Azure for Students paskyrai [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
+* Tiesiogiai užsisakykite „Azure for Students“ paskyrą adresu [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
 
-> ⚠️ Jei jūsų mokyklos el. pašto adresas nėra atpažintas, pateikite [problemą šiame repo](https://github.com/Microsoft/IoT-For-Beginners/issues), ir mes pažiūrėsime, ar jis gali būti pridėtas prie Azure for Students leidžiamo sąrašo.
+> ⚠️ Jei jūsų mokyklos el. pašto adresas neatpažįstamas, pateikite [problemą šiame saugyklos projekte](https://github.com/Microsoft/IoT-For-Beginners/issues) ir pažiūrėsime, ar jį galima įtraukti į „Azure for Students“ leidžiamų adresų sąrašą.
 
-Jei nesate studentas arba neturite galiojančio mokyklos el. pašto adreso, galite užsiregistruoti Azure nemokamai prenumeratai.
+Jei nesate studentas arba neturite galiojančio mokyklos el. pašto adreso, galite užsisakyti nemokamą „Azure“ prenumeratą.
 
-* Užsiregistruokite Azure nemokamai prenumeratai [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
+* Užsisakykite nemokamą „Azure“ prenumeratą adresu [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
 
-## Debesų IoT paslaugos
+## Debesijos IoT paslaugos
 
-Viešas testinis MQTT brokeris, kurį naudojote, yra puikus įrankis mokantis, tačiau turi keletą trūkumų kaip įrankis, skirtas naudoti komercinėje aplinkoje:
+Jūsų naudojamas viešas bandomasis MQTT tarpininkas yra puikus mokymosi įrankis, tačiau komercinėje aplinkoje jis turi keletą trūkumų:
 
-* Patikimumas – tai nemokama paslauga be garantijų, kuri gali būti išjungta bet kuriuo metu
-* Saugumas – ji yra vieša, todėl bet kas galėtų klausytis jūsų telemetrijos arba siųsti komandas jūsų įrangai valdyti
-* Našumas – ji skirta tik keliems testiniams pranešimams, todėl nesusidorotų su dideliu pranešimų kiekiu
-* Aptikimas – nėra būdo sužinoti, kokie įrenginiai yra prijungti
+* Patikimumas – tai nemokama paslauga be jokių garantijų, kuri bet kada gali būti išjungta
+* Saugumas – paslauga vieša, todėl bet kas gali klausytis telemetrijos arba siųsti komandas jūsų aparatinei įrangai valdyti
+* Našumas – paslauga skirta vos kelioms bandomosioms žinutėms, todėl nesusidorotų su dideliu siunčiamų žinučių kiekiu
+* Aptikimas – nėra galimybės sužinoti, kokie įrenginiai prijungti
 
-IoT paslaugos debesyje išsprendžia šias problemas. Jas prižiūri dideli debesų teikėjai, kurie daug investuoja į patikimumą ir yra pasiruošę spręsti bet kokias iškilusias problemas. Jos turi integruotą saugumą, kad užkirstų kelią įsilaužėliams skaityti jūsų duomenis ar siųsti netikras komandas. Jos taip pat yra labai našios, galinčios apdoroti milijonus pranešimų kasdien, pasinaudodamos debesies galimybėmis masto didinimui.
+Debesijos IoT paslaugos padeda išspręsti šias problemas. Jas prižiūri dideli debesijos paslaugų teikėjai, daug investuojantys į patikimumą ir pasirengę šalinti galimas problemas. Jose įdiegtos saugumo priemonės, neleidžiančios įsilaužėliams skaityti jūsų duomenų ar siųsti neteisėtų komandų. Jos taip pat pasižymi dideliu našumu ir gali apdoroti daugybę milijonų žinučių per dieną, prireikus pasinaudodamos debesija mastui didinti.
 
-> 💁 Nors už šiuos privalumus mokate mėnesinį mokestį, dauguma debesų teikėjų siūlo nemokamą savo IoT paslaugos versiją su ribotu pranešimų per dieną ar prijungtų įrenginių skaičiumi. Ši nemokama versija paprastai yra daugiau nei pakankama, kad kūrėjas galėtų susipažinti su paslauga. Šioje pamokoje naudosite nemokamą versiją.
+> 💁 Už šiuos privalumus mokama mėnesiniu mokesčiu, tačiau dauguma debesijos paslaugų teikėjų siūlo nemokamą IoT paslaugos versiją, kurioje ribojamas žinučių skaičius per dieną arba prijungiamų įrenginių skaičius. Šios nemokamos versijos paprastai visiškai pakanka, kad kūrėjas susipažintų su paslauga. Šioje pamokoje naudosite nemokamą versiją.
 
-IoT įrenginiai prisijungia prie debesų paslaugos naudodami įrenginio SDK (biblioteką, kuri teikia kodą darbui su paslaugos funkcijomis) arba tiesiogiai per komunikacijos protokolą, pvz., MQTT arba HTTP. Įrenginio SDK paprastai yra lengviausias kelias, nes jis viską tvarko už jus, pvz., žino, kokias temas publikuoti ar prenumeruoti, ir kaip tvarkyti saugumą.
+IoT įrenginiai prie debesijos paslaugos jungiasi naudodami įrenginio SDK (biblioteką, kurioje pateikiamas kodas, skirtas darbui su paslaugos funkcijomis)arba tiesiogiai per ryšio protokolą, pavyzdžiui, MQTT ar HTTP. Įrenginio SDK paprastai yra lengviausias būdas, nes jis viskuo pasirūpina už jus, pavyzdžiui, nustato, kokias temas skelbti ar kurių prenumeruoti ir kaip užtikrinti saugumą.
 
-![Įrenginiai prisijungia prie paslaugos naudodami įrenginio SDK. Serverio kodas taip pat prisijungia prie paslaugos per SDK](../../../../../translated_images/lt/iot-service-connectivity.7e873847921a5d6f.webp)
+![Įrenginiai prie paslaugos jungiasi naudodami įrenginio SDK. Serverio kodas prie paslaugos taip pat jungiasi per SDK](../../../../../translated_images/lt/iot-service-connectivity.7e873847921a5d6f.webp)
 
-Jūsų įrenginys tada bendrauja su kitomis jūsų programos dalimis per šią paslaugą – panašiai kaip jūs siuntėte telemetriją ir gavote komandas per MQTT. Tai paprastai vyksta naudojant paslaugos SDK arba panašią biblioteką. Pranešimai ateina iš jūsų įrenginio į paslaugą, kur kiti jūsų programos komponentai gali juos perskaityti, o pranešimai gali būti siunčiami atgal į jūsų įrenginį.
+Tada jūsų įrenginys per šią paslaugą bendrauja su kitomis jūsų programos dalimis – panašiai kaip MQTT protokolu siuntėte telemetriją ir gaudavote komandas. Paprastai tam naudojamas paslaugos SDK arba panaši biblioteka. Žinutės iš jūsų įrenginio siunčiamos į paslaugą, kur jas gali perskaityti kiti programos komponentai; tada žinutės gali būti siunčiamos atgal į įrenginį.
 
-![Įrenginiai be galiojančio slapto rakto negali prisijungti prie IoT paslaugos](../../../../../translated_images/lt/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
+![Įrenginiai, neturintys galiojančio slaptojo rakto, negali prisijungti prie IoT paslaugos](../../../../../translated_images/lt/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
 
-Šios paslaugos įgyvendina saugumą, žinodamos apie visus įrenginius, kurie gali prisijungti ir siųsti duomenis, arba turėdamos iš anksto registruotus įrenginius, arba suteikdamos įrenginiams slaptus raktus ar sertifikatus, kuriuos jie gali naudoti registruodamiesi paslaugoje pirmą kartą prisijungdami. Nežinomi įrenginiai negali prisijungti – jei jie bando, paslauga atmeta prisijungimą ir ignoruoja jų siunčiamus pranešimus.
+Šios paslaugos užtikrina saugumą žinodamos visus įrenginius, kuriems leidžiama prisijungti ir siųsti duomenis. Įrenginiai gali būti iš anksto užregistruojami paslaugoje arba jiems gali būti suteikiami slapti raktai ar sertifikatai, kuriais jie gali užsiregistruoti patys, pirmą kartą prisijungdami prie paslaugos. Nežinomi įrenginiai negali prisijungti: bandant tai padaryti, paslauga atmeta ryšį ir ignoruoja jų siunčiamas žinutes.
 
-✅ Atlikite tyrimą: Koks yra atviro IoT paslaugos, kur bet kuris įrenginys ar kodas gali prisijungti, trūkumas? Ar galite rasti konkrečių pavyzdžių, kai įsilaužėliai pasinaudojo tokia situacija?
+✅ Pasidomėkite: kokių trūkumų turi atvira IoT paslauga, prie kurios gali prisijungti bet kuris įrenginys ar kodas? Ar galite rasti konkrečių pavyzdžių, kai įsilaužėliai tuo pasinaudojo?
 
-Kiti jūsų programos komponentai gali prisijungti prie IoT paslaugos ir sužinoti apie visus prijungtus ar registruotus įrenginius, taip pat bendrauti su jais tiesiogiai arba masiškai.
-💁 IoT paslaugos taip pat įgyvendina papildomas funkcijas, o debesijos paslaugų teikėjai turi papildomas paslaugas ir programas, kurias galima prijungti prie paslaugos. Pavyzdžiui, jei norite saugoti visus telemetrijos pranešimus, kuriuos siunčia visi įrenginiai, duomenų bazėje, dažniausiai užtenka kelių paspaudimų debesijos paslaugų teikėjo konfigūracijos įrankyje, kad prijungtumėte paslaugą prie duomenų bazės ir pradėtumėte duomenų srautą.
-## Sukurkite IoT paslaugą debesyje
+Kiti jūsų programos komponentai gali prisijungti prie IoT paslaugos, sužinoti apie visus prijungtus ar užregistruotus įrenginius ir tiesiogiai su jais bendrauti – su visais iš karto arba po vieną.
 
-Dabar, kai turite „Azure“ prenumeratą, galite užsiregistruoti IoT paslaugai. „Microsoft“ IoT paslauga vadinama „Azure IoT Hub“.
+> 💁 IoT paslaugos taip pat turi papildomų galimybių, o debesijos paslaugų teikėjai siūlo papildomas paslaugas ir programas, kurias galima prijungti prie šios paslaugos. Pavyzdžiui, jei norite duomenų bazėje saugoti visas visų įrenginių siunčiamas telemetrijos žinutes, paprastai tereikia keliais spustelėjimais debesijos paslaugų teikėjo konfigūravimo įrankyje prijungti duomenų bazę prie paslaugos ir nukreipti į ją duomenų srautą.
 
-![Azure IoT Hub logotipas](../../../../../translated_images/lt/azure-iot-hub-logo.28a19de76d0a1932.webp)
+## Sukurti IoT paslaugą debesijoje
 
-Žemiau pateiktame vaizdo įraše rasite trumpą „Azure IoT Hub“ apžvalgą:
+Dabar, kai turite „Azure“ prenumeratą, galite užsisakyti IoT paslaugą. „Microsoft“ IoT paslauga vadinama „Azure IoT Hub“.
 
-[![Azure IoT Hub apžvalgos vaizdo įrašas](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
+![„Azure IoT Hub“ logotipas](../../../../../translated_images/lt/azure-iot-hub-logo.28a19de76d0a1932.webp)
 
-> 🎥 Spustelėkite paveikslėlį aukščiau, kad peržiūrėtumėte vaizdo įrašą
+Toliau pateiktame vaizdo įraše trumpai apžvelgiama „Azure IoT Hub“:
 
-✅ Skirkite šiek tiek laiko tyrimams ir perskaitykite IoT Hub apžvalgą [Microsoft IoT Hub dokumentacijoje](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
+[![„Azure IoT Hub“ apžvalgos vaizdo įrašas](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
 
-„Azure“ debesų paslaugas galima konfigūruoti per internetinį portalą arba komandinės eilutės sąsają (CLI). Šiai užduočiai atlikti naudosite CLI.
+> 🎥 Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte vaizdo įrašą
 
-### Užduotis - įdiekite „Azure CLI“
+✅ Skirkite šiek tiek laiko ir pasidomėkite bei perskaitykite „IoT Hub“ apžvalgą [„Microsoft IoT Hub“ dokumentacijoje](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
 
-Norėdami naudoti „Azure CLI“, pirmiausia turite ją įdiegti savo kompiuteryje ar „Mac“.
+„Azure“ debesijos paslaugas galima konfigūruoti interneto portale arba naudojant komandų eilutės sąsają (CLI). Šiai užduočiai naudosite CLI.
 
-1. Vadovaukitės instrukcijomis [Azure CLI dokumentacijoje](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn), kad įdiegtumėte CLI.
+### Užduotis – įdiegti „Azure CLI“
 
-1. „Azure CLI“ palaiko daugybę plėtinių, kurie prideda galimybes valdyti įvairias „Azure“ paslaugas. Įdiekite IoT plėtinį, vykdydami šią komandą iš savo komandinės eilutės arba terminalo:
+Norint naudoti „Azure CLI“, pirmiausia ją reikia įdiegti kompiuteryje, kuriame veikia „PC“ arba „Mac“.
+
+1. Vadovaukitės instrukcijomis, pateiktomis [„Azure CLI“ dokumentacijoje](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) , kad įdiegtumėte CLI.
+
+1. „Azure CLI“ palaiko įvairius plėtinius, suteikiančius galimybę valdyti daugybę skirtingų „Azure“ paslaugų. Įdiekite IoT plėtinį komandų eilutėje arba terminale vykdydami šią komandą:
 
     ```sh
     az extension add --name azure-iot
     ```
 
-1. Iš savo komandinės eilutės arba terminalo vykdykite šią komandą, kad prisijungtumėte prie savo „Azure“ prenumeratos per „Azure CLI“.
+1. Komandų eilutėje arba terminale vykdykite šią komandą, kad prisijungtumėte prie „Azure“ prenumeratos naudodami „Azure CLI“.
 
     ```sh
     az login
     ```
 
-    Jūsų numatytoji naršyklė atidarys tinklalapį. Prisijunkite naudodami paskyrą, kurią naudojote registruodamiesi „Azure“ prenumeratai. Kai prisijungsite, galite uždaryti naršyklės skirtuką.
+    A web page will be launched in your default browser. Log in using the account you used to sign up for your Azure subscription. Once you are logged in, you can close the browser tab.
 
-1. Jei turite kelias „Azure“ prenumeratas, pvz., mokyklos suteiktą ir savo „Azure for Students“ prenumeratą, turėsite pasirinkti, kurią norite naudoti. Vykdykite šią komandą, kad pamatytumėte visas prenumeratas, prie kurių turite prieigą:
+1. Jei turite kelias Azure prenumeratas, pavyzdžiui, mokyklos suteiktą ir savo Azure for Students prenumeratą, turėsite pasirinkti, kurią norite naudoti. Vykdykite šią komandą, kad išvardytumėte visas prenumeratas, prie kurių turite prieigą:
 
     ```sh
     az account list --output table
     ```
 
-    Rezultatuose matysite kiekvienos prenumeratos pavadinimą kartu su jos `SubscriptionId`.
+    Išvestyje matysite kiekvienos prenumeratos pavadinimą ir jos `SubscriptionId`.
 
     ```output
     ➜  ~ az account list --output table
@@ -172,29 +174,29 @@ Norėdami naudoti „Azure CLI“, pirmiausia turite ją įdiegti savo kompiuter
     Azure for Students      AzureCloud   fa51c31b-162c-4599-add6-781def2e1fbf  Enabled  False
     ```
 
-    Norėdami pasirinkti norimą prenumeratą, naudokite šią komandą:
+    Norėdami pasirinkti prenumeratą, kurią norite naudoti, vykdykite šią komandą:
 
     ```sh
     az account set --subscription <SubscriptionId>
     ```
 
-    Pakeiskite `<SubscriptionId>` į prenumeratos ID, kurią norite naudoti. Po šios komandos vykdymo dar kartą paleiskite komandą, kad pamatytumėte savo paskyras. Matysite, kad `IsDefault` stulpelis bus pažymėtas kaip `True` prenumeratai, kurią ką tik nustatėte.
+    Pakeiskite `<SubscriptionId>` prenumeratos, kurią norite naudoti, ID. Paleidę šią komandą, dar kartą vykdykite komandą paskyroms išvardyti. Pamatysite, kad `IsDefault` stulpelis bus pažymėtas kaip `True` ką tik nustatytai prenumeratai.
 
-### Užduotis - sukurkite išteklių grupę
+### Užduotis – sukurti išteklių grupę
 
-„Azure“ paslaugos, tokios kaip IoT Hub instancijos, virtualios mašinos, duomenų bazės ar AI paslaugos, vadinamos **ištekliais**. Kiekvienas išteklius turi būti priskirtas **išteklių grupei**, loginei vieno ar daugiau išteklių grupavimui.
+Azure paslaugos, pavyzdžiui, IoT Hub egzemplioriai, virtualiosios mašinos, duomenų bazės ar DI paslaugos, vadinamos **ištekliais**. Kiekvienas išteklius turi būti išteklių **grupėje**, – tai loginis vieno ar kelių išteklių grupavimas.
 
-> 💁 Naudojant išteklių grupes, galima valdyti kelias paslaugas vienu metu. Pavyzdžiui, baigus visas pamokas šiam projektui, galite ištrinti išteklių grupę, ir visi joje esantys ištekliai bus automatiškai ištrinti.
+> 💁 Naudodami išteklių grupes galite vienu metu valdyti kelias paslaugas. Pavyzdžiui, baigę visas šio projekto pamokas galite panaikinti išteklių grupę, o visi joje esantys ištekliai bus panaikinti automatiškai.
 
-1. „Azure“ duomenų centrai yra išsidėstę visame pasaulyje, suskirstyti į regionus. Kai kuriate „Azure“ išteklius ar išteklių grupę, turite nurodyti, kur norite ją sukurti. Vykdykite šią komandą, kad gautumėte vietų sąrašą:
+1. Visame pasaulyje yra keli Azure duomenų centrai, suskirstyti į regionus. Kurdami Azure išteklių arba išteklių grupę turite nurodyti, kur norite ją sukurti. Vykdykite šią komandą, kad gautumėte vietų sąrašą:
 
     ```sh
     az account list-locations --output table
     ```
 
-    Matysite vietų sąrašą. Šis sąrašas bus ilgas.
+    Matysite vietų sąrašą. Jis bus ilgas.
 
-    > 💁 Rašymo metu yra 65 vietos, kuriose galite diegti.
+    > 💁 At the time of writing, there are 65 locations you can deploy to.
 
     ```output
         ➜  ~ az account list-locations --output table
@@ -206,22 +208,22 @@ Norėdami naudoti „Azure CLI“, pirmiausia turite ją įdiegti savo kompiuter
     ...
     ```
 
-    Užsirašykite vertę iš `Name` stulpelio regiono, kuris yra arčiausiai jūsų. Regionus galite rasti žemėlapyje [Azure geographies puslapyje](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
+    Užsirašykite reikšmę iš `Name` stulpelio, nurodančią jums artimiausią regioną. Regionus žemėlapyje galite rasti [Azure geografinių regionų puslapyje](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
 
-1. Vykdykite šią komandą, kad sukurtumėte išteklių grupę, pavadintą `soil-moisture-sensor`. Išteklių grupės pavadinimai turi būti unikalūs jūsų prenumeratoje.
+1. Vykdykite šią komandą, kad sukurtumėte išteklių grupę, pavadintą `soil-moisture-sensor`. Išteklių grupių pavadinimai turi būti unikalūs jūsų prenumeratoje.
 
     ```sh
     az group create --name soil-moisture-sensor \
                     --location <location>
     ```
 
-    Pakeiskite `<location>` į vietą, kurią pasirinkote ankstesniame žingsnyje.
+    Pakeiskite `<location>` ankstesniame veiksme pasirinkta vieta.
 
-### Užduotis - sukurkite IoT Hub
+### Užduotis – sukurti IoT Hub
 
 Dabar galite sukurti IoT Hub išteklių savo išteklių grupėje.
 
-1. Naudokite šią komandą, kad sukurtumėte savo IoT Hub išteklių:
+1. Vykdykite šią komandą, kad sukurtumėte IoT Hub išteklių:
 
     ```sh
     az iot hub create --resource-group soil-moisture-sensor \
@@ -230,51 +232,51 @@ Dabar galite sukurti IoT Hub išteklių savo išteklių grupėje.
                       --name <hub_name>
     ```
 
-    Pakeiskite `<hub_name>` į savo hub pavadinimą. Šis pavadinimas turi būti globaliai unikalus - tai reiškia, kad jokio kito IoT Hub, sukurto bet kieno, negali turėti tokio paties pavadinimo. Šis pavadinimas naudojamas URL, kuris nukreipia į hub, todėl turi būti unikalus. Naudokite kažką panašaus į `soil-moisture-sensor-` ir pridėkite unikalų identifikatorių, pvz., keletą atsitiktinių žodžių ar savo vardą.
+    Pakeiskite `<hub_name>` savo centro pavadinimu. Jis turi būti unikalus visame pasaulyje, t. y. niekas kitas negali sukurti IoT Hub tokiu pačiu pavadinimu. Šis pavadinimas naudojamas URL adresui, kuris nurodo į centrą, todėl jis turi būti unikalus. Galite pasirinkti, pavyzdžiui, pavadinimą `soil-moisture-sensor-` ir gale pridėti unikalų identifikatorių, pavyzdžiui, atsitiktinių žodžių ar savo vardą.
 
-    `--sku F1` parinktis nurodo naudoti nemokamą planą. Nemokamas planas palaiko 8,000 pranešimų per dieną kartu su dauguma pilno kainos planų funkcijų.
+    The `--sku F1` option tells it to use a free tier. The free tier supports 8,000 messages a day along with most of the features of the full-price tiers.
 
-    > 🎓 Skirtingi „Azure“ paslaugų kainų lygiai vadinami planais. Kiekvienas planas turi skirtingą kainą ir siūlo skirtingas funkcijas ar duomenų apimtis.
+    > 🎓 Different pricing levels of Azure services are referred to as tiers. Each tier has a different cost and provides different features or data volumes.
 
-    > 💁 Jei norite sužinoti daugiau apie kainas, galite peržiūrėti [Azure IoT Hub kainų vadovą](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
+    > 💁 If you want to learn more about pricing, you can check out the [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
 
-    `--partition-count 2` parinktis apibrėžia, kiek duomenų srautų palaiko IoT Hub, daugiau skaidinių sumažina duomenų blokavimą, kai keli dalykai skaito ir rašo iš IoT Hub. Skaidinių tema yra už šių pamokų ribų, tačiau ši vertė turi būti nustatyta, kad būtų sukurtas nemokamas IoT Hub planas.
+    The `--partition-count 2` option defines how many streams of data the IoT Hub supports, more partitions reduce data blocking when multiple things read and write from the IoT Hub. Partitions are outside the scope of these lessons, but this value needs to be set to create a free tier IoT Hub.
 
-    > 💁 Vienoje prenumeratoje galite turėti tik vieną nemokamą IoT Hub.
+    > 💁 You can only have one free tier IoT Hub per subscription.
 
-IoT Hub bus sukurtas. Tai gali užtrukti minutę ar dvi.
+IoT Hub bus sukurtas. Tai gali užtrukti maždaug minutę.
 
-## Bendravimas su IoT Hub
+## Ryšys su IoT Hub
 
-Ankstesnėje pamokoje naudojote MQTT ir siuntėte pranešimus pirmyn ir atgal skirtingomis temomis, kurių kiekviena turėjo skirtingą paskirtį. Vietoj pranešimų siuntimo skirtingomis temomis, IoT Hub turi keletą apibrėžtų būdų, kaip įrenginys gali bendrauti su Hub arba kaip Hub gali bendrauti su įrenginiu.
+Ankstesnėje pamokoje naudojote MQTT ir siuntėte pranešimus pirmyn ir atgal skirtingomis temomis, kurių kiekviena buvo skirta kitam tikslui. Užuot siuntęs pranešimus skirtingomis temomis, IoT Hub siūlo kelis apibrėžtus būdus įrenginiui bendrauti su centru arba centrui – su įrenginiu.
 
-> 💁 Viduje šis bendravimas tarp IoT Hub ir jūsų įrenginio gali naudoti MQTT, HTTPS arba AMQP.
+> 💁 Po gaubtu ryšiui tarp IoT Hub ir jūsų įrenginio gali būti naudojamas MQTT, HTTPS arba AMQP.
 
-* Pranešimai iš įrenginio į debesį (D2C) - tai pranešimai, siunčiami iš įrenginio į IoT Hub, pvz., telemetrija. Juos gali perskaityti jūsų programos kodas.
+* Iš įrenginio į debesį (D2C) pranešimai – tai iš įrenginio į IoT Hub siunčiami pranešimai, pavyzdžiui, telemetrijos duomenys. Tada jūsų programos kodas gali juos nuskaityti iš IoT Hub.
 
-    > 🎓 Viduje IoT Hub naudoja „Azure“ paslaugą, vadinamą [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Kai rašote kodą, kad perskaitytumėte pranešimus, siunčiamus į hub, jie dažnai vadinami įvykiais.
+    > 🎓 Po gaubtu IoT Hub naudoja Azure paslaugą, vadinamą [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Kai rašote kodą, kuris nuskaito į centrą siunčiamus pranešimus, jie dažnai vadinami įvykiais.
 
-* Pranešimai iš debesies į įrenginį (C2D) - tai pranešimai, siunčiami iš programos kodo per IoT Hub į IoT įrenginį.
+* Iš debesies į įrenginį (C2D) pranešimai – tai iš programos kodo per IoT Hub į IoT įrenginį siunčiami pranešimai
 
-* Tiesioginiai metodų užklausos - tai pranešimai, siunčiami iš programos kodo per IoT Hub į IoT įrenginį, kad būtų paprašyta, jog įrenginys atliktų tam tikrą veiksmą, pvz., valdyti aktuatorių. Šie pranešimai reikalauja atsakymo, kad jūsų programos kodas galėtų sužinoti, ar jie buvo sėkmingai apdoroti.
+* Tiesioginio metodo užklausos – tai pranešimai, siunčiami iš programos kodo per IoT Hub į IoT įrenginį, kad jis atliktų kokį nors veiksmą, pavyzdžiui, valdytų pavarą. Į šiuos pranešimus reikia atsakyti, kad programos kodas galėtų sužinoti, ar jie buvo sėkmingai apdoroti.
 
-* Įrenginio dvyniai - tai JSON dokumentai, sinchronizuojami tarp įrenginio ir IoT Hub, ir naudojami nustatymams ar kitoms savybėms saugoti, kurias praneša įrenginys arba kurias turėtų nustatyti IoT Hub (vadinamos pageidaujamomis).
+* Įrenginių dvyniai – tai JSON dokumentai, kurių kopijos sinchronizuojamos įrenginyje ir IoT Hub. Jie naudojami įrenginio nustatymams ar kitoms savybėms saugoti: tai gali būti įrenginio pateiktos savybės arba savybės, kurias reikia įrenginyje nustatyti (kaip norimas) IoT Hub.
 
-IoT Hub gali saugoti pranešimus ir tiesioginių metodų užklausas tam tikrą laiką (numatytasis laikotarpis yra viena diena), todėl jei įrenginys ar programos kodas praranda ryšį, jis vis tiek gali gauti pranešimus, kurie buvo išsiųsti, kol jis buvo neprisijungęs, kai vėl prisijungia. Įrenginio dvyniai saugomi IoT Hub nuolat, todėl bet kuriuo metu įrenginys gali prisijungti ir gauti naujausią įrenginio dvynį.
+IoT Hub gali saugoti pranešimus ir tiesioginio metodo užklausas nustatomą laikotarpį (pagal numatytuosius nustatymus – vieną dieną), todėl, jei įrenginys ar programos kodas praranda ryšį, vėl prisijungęs jis gali gauti pranešimus, išsiųstus jam esant atsijungus. Įrenginių dvyniai IoT Hub saugomi visam laikui, todėl įrenginys bet kada gali vėl prisijungti ir gauti naujausią įrenginio dvynį.
 
-✅ Atlikite tyrimą: Skaitykite daugiau apie šių pranešimų tipus [Device-to-cloud communications guidance](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn) ir [Cloud-to-device communications guidance](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) IoT Hub dokumentacijoje.
+✅ Pasidomėkite: daugiau apie šiuos pranešimų tipus skaitykite [įrenginio ir debesies ryšio gairėse](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn), taip pat [debesies ir įrenginio ryšio gairėse](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) IoT Hub dokumentacijoje.
 
-## Prijunkite savo įrenginį prie IoT paslaugos
+## Prijunkite įrenginį prie IoT paslaugos
 
-Kai hub bus sukurtas, jūsų IoT įrenginys galės prie jo prisijungti. Tik registruoti įrenginiai gali prisijungti prie paslaugos, todėl pirmiausia turėsite užregistruoti savo įrenginį. Registruodami gausite prisijungimo eilutę, kurią įrenginys galės naudoti prisijungimui. Ši prisijungimo eilutė yra specifinė įrenginiui ir joje yra informacija apie IoT Hub, įrenginį ir slaptą raktą, kuris leis šiam įrenginiui prisijungti.
+Sukūrus centrą, jūsų IoT įrenginys gali prie jo prisijungti. Prie paslaugos gali prisijungti tik užregistruoti įrenginiai, todėl pirmiausia turėsite užregistruoti savo įrenginį. Registruodami įrenginį gausite ryšio eilutę, kurią jis galės naudoti prisijungdamas. Ši ryšio eilutė skirta konkrečiam įrenginiui, joje pateikiama informacija apie IoT Hub, įrenginį ir slaptasis raktas, leidžiantis šiam įrenginiui prisijungti.
 
-> 🎓 Prisijungimo eilutė yra bendras terminas tekstui, kuriame yra prisijungimo detalės. Jos naudojamos prisijungiant prie IoT Hub, duomenų bazių ir daugelio kitų paslaugų. Paprastai jos susideda iš paslaugos identifikatoriaus, pvz., URL, ir saugumo informacijos, pvz., slapto rakto. Jos perduodamos SDK, kad būtų galima prisijungti prie paslaugos.
+> 🎓 Ryšio eilutė – bendrinis terminas, reiškiantis tekstą, kuriame pateikiama ryšio informacija. Tokios eilutės naudojamos jungiantis prie IoT Hub, duomenų bazių ir daugelio kitų paslaugų. Paprastai jose yra paslaugos identifikatorius, pavyzdžiui, URL adresas, ir saugos informacija, pavyzdžiui, slaptasis raktas. Ši informacija perduodama SDK, kad būtų galima prisijungti prie paslaugos.
 
-> ⚠️ Prisijungimo eilutės turėtų būti laikomos saugiai! Saugumas bus aptartas išsamiau būsimoje pamokoje.
+> ⚠️ Ryšio eilutes reikia saugoti! Sauga išsamiau bus aptarta būsimoje pamokoje.
 
-### Užduotis - užregistruokite savo IoT įrenginį
+### Užduotis – užregistruoti IoT įrenginį
 
-IoT įrenginį galima užregistruoti jūsų IoT Hub naudojant „Azure CLI“.
+IoT įrenginį IoT Hub galima užregistruoti naudojant Azure CLI.
 
 1. Vykdykite šią komandą, kad užregistruotumėte įrenginį:
 
@@ -283,11 +285,11 @@ IoT įrenginį galima užregistruoti jūsų IoT Hub naudojant „Azure CLI“.
                                       --hub-name <hub_name>
     ```
 
-    Pakeiskite `<hub_name>` į pavadinimą, kurį naudojote savo IoT Hub.
+    Pakeiskite `<hub_name>` pavadinimu, kurį naudojote savo IoT Hub.
 
-    Tai sukurs įrenginį su ID `soil-moisture-sensor`.
+    This will create a device with an ID of `soil-moisture-sensor`.
 
-1. Kai jūsų IoT įrenginys prisijungia prie jūsų IoT Hub naudodamas SDK, jis turi naudoti prisijungimo eilutę, kurioje yra hub URL ir slaptas raktas. Vykdykite šią komandą, kad gautumėte prisijungimo eilutę:
+1. Kai jūsų IoT įrenginys prisijungia prie IoT Hub naudodamas SDK, jam reikia ryšio eilutės, kurioje nurodytas centro URL adresas ir slaptasis raktas. Vykdykite šią komandą, kad gautumėte ryšio eilutę:
 
     ```sh
     az iot hub device-identity connection-string show --device-id soil-moisture-sensor \
@@ -295,32 +297,32 @@ IoT įrenginį galima užregistruoti jūsų IoT Hub naudojant „Azure CLI“.
                                                       --hub-name <hub_name>
     ```
 
-    Pakeiskite `<hub_name>` į pavadinimą, kurį naudojote savo IoT Hub.
+    Pakeiskite `<hub_name>` pavadinimu, kurį naudojote savo IoT Hub.
 
-1. Išsaugokite prisijungimo eilutę, kuri bus rodoma rezultatuose, nes jums jos reikės vėliau.
+1. Išsaugokite išvestyje pateiktą ryšio eilutę – jos prireiks vėliau.
 
-### Užduotis - prijunkite savo IoT įrenginį prie debesies
+### Užduotis – prijungti IoT įrenginį prie debesies
 
-Peržiūrėkite atitinkamą vadovą, kad prijungtumėte savo IoT įrenginį prie debesies:
+Vadovaudamiesi atitinkamomis instrukcijomis, prijunkite IoT įrenginį prie debesies:
 
-* [Arduino - Wio Terminal](wio-terminal-connect-hub.md)
-* [Vieno plokštės kompiuteris - Raspberry Pi/Virtualus IoT įrenginys](single-board-computer-connect-hub.md)
+* [Arduino – Wio Terminal](wio-terminal-connect-hub.md)
+* [Vieno plokštės kompiuteris – Raspberry Pi/Virtualus IoT įrenginys](single-board-computer-connect-hub.md)
 
-### Užduotis - stebėkite įvykius
+### Užduotis – stebėti įvykius
 
-Kol kas neatnaujinsite savo serverio kodo. Vietoj to galite naudoti „Azure CLI“, kad stebėtumėte įvykius iš savo IoT įrenginio.
+Kol kas neatnaujinsite serverio kodo. Vietoj to galite naudoti Azure CLI ir stebėti įvykius iš savo IoT įrenginio.
 
-1. Įsitikinkite, kad jūsų IoT įrenginys veikia ir siunčia dirvožemio drėgmės telemetrijos reikšmes.
+1. Įsitikinkite, kad jūsų IoT įrenginys veikia ir siunčia dirvožemio drėgmės telemetrijos reikšmes
 
-1. Vykdykite šią komandą savo komandinėje eilutėje arba terminale, kad stebėtumėte pranešimus, siunčiamus į jūsų IoT Hub:
+1. Vykdykite šią komandą komandų eilutėje arba terminale, kad stebėtumėte į IoT Hub siunčiamus pranešimus:
 
     ```sh
     az iot hub monitor-events --hub-name <hub_name>
     ```
 
-    Pakeiskite `<hub_name>` į pavadinimą, kurį naudojote savo IoT Hub.
+    Pakeiskite `<hub_name>` pavadinimu, kurį naudojote savo IoT Hub.
 
-    Matysite pranešimus, rodomus konsolės išvestyje, kai jie bus siunčiami jūsų IoT įrenginiu.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -344,19 +346,19 @@ Kol kas neatnaujinsite savo serverio kodo. Vietoj to galite naudoti „Azure CLI
     }
     ```
 
-    `payload` turinys atitiks pranešimą, siunčiamą jūsų IoT įrenginiu.
+    Lauko `payload` turinys atitiks jūsų IoT įrenginio išsiųstą pranešimą.
 
-    > Rašymo metu `az iot` plėtinys nėra visiškai suderinamas su „Apple Silicon“. Jei naudojate „Apple Silicon“ įrenginį, turėsite stebėti pranešimus kitu būdu, pvz., naudodami [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
+    > At the time of writing, the `az iot` extension is not fully working on Apple Silicon. If you are using an Apple Silicon device, you will need to monitor the messages a different way, such as using the [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
 
-1. Šie pranešimai turi keletą savybių, kurios automatiškai pridedamos, pvz., laiko žymą, kada jie buvo išsiųsti. Šios savybės vadinamos *anotacijomis*. Norėdami peržiūrėti visas pranešimų anotacijas, naudokite šią komandą:
+1. Prie šių pranešimų automatiškai pridedama įvairių savybių, pavyzdžiui, jų išsiuntimo laiko žyma. Jos vadinamos *anotacijomis*. Norėdami peržiūrėti visas pranešimų anotacijas, vykdykite šią komandą:
 
     ```sh
     az iot hub monitor-events --properties anno --hub-name <hub_name>
     ```
 
-    Pakeiskite `<hub_name>` į pavadinimą, kurį naudojote savo IoT Hub.
+    Pakeiskite `<hub_name>` pavadinimu, kurį naudojote savo IoT Hub.
 
-    Matysite pranešimus, rodomus konsolės išvestyje, kai jie bus siunčiami jūsų IoT įrenginiu.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -382,15 +384,15 @@ Kol kas neatnaujinsite savo serverio kodo. Vietoj to galite naudoti „Azure CLI
     }
     ```
 
-    Laiko reikšmės anotacijose yra [UNIX laikas](https://wikipedia.org/wiki/Unix_time), kuris reiškia sekundžių skaičių nuo 1970 m. sausio 1 d. vidurnakčio.
+    Laiko reikšmės anotacijose pateiktos [UNIX laiku](https://wikipedia.org/wiki/Unix_time), kuris nurodo sekundžių skaičių nuo 1970 m. sausio 1<sup>osios</sup> vidurnakčio.
 
-    Baigę stebėti įvykius, išeikite iš stebėjimo režimo.
+    Exit the event monitor when you are done.
 
-### Užduotis - valdykite savo IoT įrenginį
+### Užduotis – valdyti IoT įrenginį
 
-Taip pat galite naudoti „Azure CLI“, kad iškviestumėte tiesioginius metodus savo IoT įrenginyje.
+Taip pat galite naudoti Azure CLI ir iškviesti tiesioginius metodus savo IoT įrenginyje.
 
-1. Vykdykite šią komandą savo komandinėje eilutėje arba terminale, kad iškviestumėte `relay_on` metodą savo IoT įrenginyje:
+1. Vykdykite šią komandą komandų eilutėje arba terminale, kad iškviestumėte IoT įrenginio metodą `relay_on` :
 
     ```sh
     az iot hub invoke-device-method --device-id soil-moisture-sensor \
@@ -399,44 +401,44 @@ Taip pat galite naudoti „Azure CLI“, kad iškviestumėte tiesioginius metodu
                                     --hub-name <hub_name>
     ```
 
-    Pakeiskite `
-<hub_name>
-` naudodami savo IoT Hub pavadinimą.
+    Pakeiskite `<hub_name>` pavadinimu, kurį naudojote savo IoT Hub.
 
-    Tai siunčia tiesioginį metodo užklausą nurodytam metodui, kurio pavadinimas yra `method-name`. Tiesioginiai metodai gali priimti naudingąją apkrovą su duomenimis metodui, kurią galima nurodyti `method-payload` parametru JSON formatu.
+    This sends a direct method request for the method specified by `method-name`. Direct methods can take a payload containing data for the method, and this can be specified in the `method-payload` parameter as JSON.
 
-    Pamatysite, kaip įsijungia relė, ir atitinkamą išvestį iš jūsų IoT įrenginio:
+    You will see the relay turn on, and the corresponding output from your IoT device:
 
     ```output
     Direct method received -  relay_on
     ```
 
-1. Pakartokite aukščiau nurodytą veiksmą, tačiau nustatykite `--method-name` į `relay_off`. Pamatysite, kaip relė išsijungia, ir atitinkamą išvestį iš IoT įrenginio.
+1. Pakartokite ankstesnį veiksmą, bet nustatykite `--method-name` į `relay_off`. Pamatysite, kad relė išsijungs, o IoT įrenginys pateiks atitinkamą išvestį.
 
 ---
 
 ## 🚀 Iššūkis
 
-Nemokamas IoT Hub planas leidžia siųsti 8 000 pranešimų per dieną. Jūsų parašytas kodas siunčia telemetrijos pranešimus kas 10 sekundžių. Kiek pranešimų per dieną sudaro vienas pranešimas kas 10 sekundžių?
+Nemokama IoT Hub pakopa leidžia siųsti 8 000 pranešimų per dieną. Jūsų parašytas kodas siunčia telemetrijos pranešimus kas 10 sekundžių. Kiek pranešimų per dieną bus išsiųsta, jei pranešimas siunčiamas kas 10 sekundžių?
 
-Pagalvokite, kaip dažnai turėtų būti siunčiami dirvožemio drėgmės matavimai? Kaip galite pakeisti savo kodą, kad liktumėte nemokamame plane, tikrintumėte taip dažnai, kaip reikia, bet ne per dažnai? O kas, jei norėtumėte pridėti antrą įrenginį?
+Pagalvokite, kaip dažnai reikėtų siųsti dirvožemio drėgmės matavimus. Kaip pakeisti kodą, kad neviršytumėte nemokamos pakopos limito ir matavimus tikrintumėte taip dažnai, kaip reikia, bet ne per dažnai? O kas, jei norėtumėte pridėti antrą įrenginį?
 
-## Po paskaitos testas
+## Testas po paskaitos
 
-[Po paskaitos testas](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
+[Testas po paskaitos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-IoT Hub SDK yra atvirojo kodo tiek Arduino, tiek Python platformoms. GitHub kodų saugyklose yra daugybė pavyzdžių, kaip dirbti su įvairiomis IoT Hub funkcijomis.
+Arduino ir Python skirtas IoT Hub SDK yra atvirojo kodo. „GitHub“ kodo saugyklose rasite pavyzdžių, rodančių, kaip dirbti su įvairiomis IoT Hub funkcijomis.
 
-* Jei naudojate Wio Terminal, peržiūrėkite [Arduino pavyzdžius GitHub](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
-* Jei naudojate Raspberry Pi arba virtualų įrenginį, peržiūrėkite [Python pavyzdžius GitHub](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
+* Jei naudojate Wio Terminal, peržiūrėkite [Arduino pavyzdžius „GitHub“](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
+* Jei naudojate Raspberry Pi arba virtualųjį įrenginį, peržiūrėkite [Python pavyzdžius „GitHub“](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
 
 ## Užduotis
 
-[Sužinokite apie debesų paslaugas](assignment.md)
+[Sužinokite apie debesijos paslaugas](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

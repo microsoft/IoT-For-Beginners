@@ -1,8 +1,10 @@
-# Garso įrašymas - Virtualus IoT įrenginys
+# Garso įrašymas – virtualus IoT įrenginys
 
-Python bibliotekos, kurias naudosite vėliau šioje pamokoje kalbos pavertimui tekstu, turi įmontuotą garso įrašymo funkciją Windows, macOS ir Linux sistemose. Jums čia nieko papildomai daryti nereikia.
+Python bibliotekose, kurias vėliau šioje pamokoje naudosite kalbai į tekstą konvertuoti, yra integruota garso įrašymo funkcija, skirta Windows, macOS ir Linux. Čia nieko daryti nereikia.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

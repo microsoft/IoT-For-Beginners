@@ -1,37 +1,37 @@
-# GPS ဒေတာကို ဖော်ထုတ်ခြင်း - Wio Terminal
+# GPS ဒေတာကို Decode လုပ်ခြင်း - Wio Terminal
 
-ဒီသင်ခန်းပိုင်းမှာ Wio Terminal မှ GPS ဆင်ဆာကနေဖတ်ထားတဲ့ NMEA မက်ဆေ့ချ်တွေကို ဖော်ထုတ်ပြီး latitude နဲ့ longitude ကို ရယူပါမယ်။
+ဤသင်ခန်းစာအပိုင်းတွင် Wio Terminal က GPS အာရုံခံကိရိယာမှ ဖတ်ယူထားသော NMEA မက်ဆေ့ချ်များကို decode လုပ်ပြီး လတ္တီတွဒ်နှင့် လောင်ဂျီတွဒ်ကို ထုတ်ယူပါမည်။
 
-## GPS ဒေတာကို ဖော်ထုတ်ခြင်း
+## GPS ဒေတာကို Decode လုပ်ခြင်း
 
-Serial port ကနေ raw NMEA ဒေတာကို ဖတ်ပြီးရင် open source NMEA library ကို အသုံးပြုပြီး ဖော်ထုတ်နိုင်ပါတယ်။
+Serial port မှ raw NMEA ဒေတာကို ဖတ်ယူပြီးသည်နှင့် open source NMEA library ကို အသုံးပြု၍ decode လုပ်နိုင်သည်။
 
-### အလုပ် - GPS ဒေတာကို ဖော်ထုတ်ခြင်း
+### လုပ်ဆောင်ရန် - GPS ဒေတာကို decode လုပ်ခြင်း
 
-GPS ဒေတာကို ဖော်ထုတ်ဖို့ device ကို programming လုပ်ပါ။
+GPS ဒေတာကို decode လုပ်ရန် စက်ကို ပရိုဂရမ်ရေးပါ။
 
-1. `gps-sensor` app project ကို မဖွင့်ထားရင် ဖွင့်ပါ။
+1. ဖွင့်ပါ `gps-sensor` မဖွင့်ရသေးပါက အက်ပ်ပရောဂျက်ကို
 
-1. Project ရဲ့ `platformio.ini` ဖိုင်မှာ [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) library အတွက် library dependency ကို ထည့်ပါ။ ဒီ library မှာ NMEA ဒေတာကို ဖော်ထုတ်ဖို့ code ပါပါတယ်။
+1. အောက်ပါအတွက် library dependency တစ်ခု ထည့်ပါ [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) library ကို ပရောဂျက်၏ `platformio.ini` ဖိုင်ထဲသို့ ထည့်ပါ။ ဤ library တွင် NMEA ဒေတာကို decode လုပ်ရန် ကုဒ်ပါရှိသည်။
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. `main.cpp` မှာ TinyGPSPlus library အတွက် include directive ကို ထည့်ပါ:
+1. အတွင်း `main.cpp`တွင် TinyGPSPlus library အတွက် include directive တစ်ခု ထည့်ပါ-
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. `Serial3` ရဲ့ ကြေညာချက်အောက်မှာ TinyGPSPlus object ကို NMEA sentences ကို process လုပ်ဖို့ ကြေညာပါ:
+1. ၏ ကြေညာချက်အောက်တွင် `Serial3`NMEA စာကြောင်းများကို လုပ်ဆောင်ရန် TinyGPSPlus object တစ်ခုကို ကြေညာပါ-
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. `printGPSData` function ရဲ့ အကြောင်းအရာကို အောက်ပါအတိုင်း ပြောင်းပါ:
+1. ၏ အကြောင်းအရာများကို ပြောင်းလဲပါ `printGPSData` function ကို အောက်ပါအတိုင်း ပြောင်းလဲပါ-
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,11 +48,11 @@ GPS ဒေတာကို ဖော်ထုတ်ဖို့ device ကို 
     }
     ```
 
-    ဒီ code က UART serial port ကနေ character တစ်ခုချင်းစီကို `gps` NMEA decoder ထဲကို ဖတ်ပါတယ်။ Character တစ်ခုချင်းစီဖတ်ပြီးရင် decoder က valid sentence ဖတ်ထားမထား စစ်ဆေးပြီး valid location ဖတ်ထားမထားကို စစ်ဆေးပါမယ်။ Location valid ဖြစ်ရင် serial monitor ကို satellites အရေအတွက်နဲ့ location data ကို ပို့ပါမယ်။
+    ဤကုဒ်သည် UART serial port မှ နောက်စာလုံးကို ဖတ်ယူပြီး `gps` NMEA decoder ထဲသို့ ထည့်ပေးသည်။ စာလုံးတစ်လုံးစီပြီးနောက် decoder က မှန်ကန်သော စာကြောင်းတစ်ကြောင်းကို ဖတ်ပြီးပြီလား စစ်ဆေးပြီး၊ ထို့နောက် မှန်ကန်သော တည်နေရာကို ဖတ်ပြီးပြီလား စစ်ဆေးသည်။ တည်နေရာသည် မှန်ကန်ပါက၊ ထိုတည်နေရာကို ရှာဖွေရာတွင် အထောက်အကူပြုခဲ့သော ဂြိုဟ်တုအရေအတွက်နှင့်အတူ serial monitor သို့ ပေးပို့သည်။
 
-1. Code ကို build လုပ်ပြီး Wio Terminal ထဲကို upload လုပ်ပါ။
+1. ကုဒ်ကို build လုပ်ပြီး Wio Terminal သို့ upload လုပ်ပါ။
 
-1. Upload ပြီးရင် serial monitor ကို အသုံးပြုပြီး GPS location data ကို ကြည့်နိုင်ပါမယ်။
+1. Upload လုပ်ပြီးသည်နှင့် serial monitor ကို အသုံးပြု၍ GPS တည်နေရာဒေတာကို စောင့်ကြည့်နိုင်သည်။
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,11 +64,13 @@ GPS ဒေတာကို ဖော်ထုတ်ဖို့ device ကို 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 ဒီ code ကို [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) folder မှာ ရှာနိုင်ပါတယ်။
+> 💁 ဤကုဒ်ကို [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) ဖိုလ်ဒါတွင် ရှာတွေ့နိုင်သည်။
 
-😀 GPS sensor program နဲ့ data decoding အောင်မြင်ပါတယ်!
+😀 ဒေတာကို decode လုပ်သည့် သင်၏ GPS အာရုံခံကိရိယာ ပရိုဂရမ် အောင်မြင်ပါပြီ!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းစာရွက်စာတမ်းကို ၎င်း၏ မူရင်းဘာသာစကားဖြင့် အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှု ဝန်ဆောင်မှုကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားယူမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

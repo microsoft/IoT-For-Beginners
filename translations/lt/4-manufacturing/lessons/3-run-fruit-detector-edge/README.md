@@ -1,121 +1,121 @@
 # Paleiskite vaisių detektorių krašte
 
-![Pamokos apžvalga piešiniu](../../../../../translated_images/lt/lesson-17.bc333c3c35ba8e42.webp)
+![Šios pamokos apžvalga, pateikta sketchnote forma](../../../../../translated_images/lt/lesson-17.bc333c3c35ba8e42.webp)
 
-> Piešinys sukurtas [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Sketchnote sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite vaizdą, kad pamatytumėte didesnę jo versiją.
 
-Šiame vaizdo įraše pateikiama apžvalga apie vaizdų klasifikatorių veikimą IoT įrenginiuose, tema, kuri aptariama šioje pamokoje.
+Šiame vaizdo įraše apžvelgiama, kaip IoT įrenginiuose paleisti vaizdų klasifikatorius. Tai šioje pamokoje nagrinėjama tema.
 
-[![Custom Vision AI on Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
+[![Custom Vision AI sistemoje Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
-## Klausimynas prieš paskaitą
+## Testas prieš pamoką
 
-[Klausimynas prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
+[Testas prieš pamoką](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
 
 ## Įvadas
 
-Praeitoje pamokoje jūs naudojote vaizdų klasifikatorių, kad atskirtumėte prinokusius ir neprinokusius vaisius, siųsdami vaizdą, užfiksuotą jūsų IoT įrenginio kamera, per internetą į debesų paslaugą. Tokie skambučiai užtrunka, kainuoja pinigus, o priklausomai nuo naudojamų vaizdų duomenų tipo, gali turėti privatumo pasekmių.
+Praeitoje pamokoje naudojote vaizdų klasifikatorių prinokusiems ir neprinokusiems vaisiams klasifikuoti. Vaizdas, užfiksuotas IoT įrenginio kamera, internetu buvo nusiųstas į debesijos paslaugą. Tokie kreipiniai užtrunka, kainuoja, o, atsižvelgiant į naudojamų vaizdų duomenų pobūdį, gali kelti ir privatumo problemų.
 
-Šioje pamokoje sužinosite, kaip paleisti mašininio mokymosi (ML) modelius krašte – IoT įrenginiuose, veikiančiuose jūsų pačių tinkle, o ne debesyje. Sužinosite kraštinio skaičiavimo privalumus ir trūkumus, kaip diegti savo AI modelį krašte ir kaip pasiekti jį iš savo IoT įrenginio.
+Šioje pamokoje sužinosite, kaip vykdyti mašininio mokymosi (ML) modelius krašte – IoT įrenginiuose, veikiančiuose jūsų tinkle, o ne debesijoje. Sužinosite apie kraštinio ir debesijos skaičiavimo privalumus bei trūkumus, kaip įdiegti DI modelį krašte ir kaip jį pasiekti iš IoT įrenginio.
 
 Šioje pamokoje aptarsime:
 
-* [Kraštinis skaičiavimas](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge įrenginio registravimas](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge įrenginio nustatymas](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Modelio eksportavimas](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Konteinerio paruošimas diegimui](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Konteinerio diegimas](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge įrenginio naudojimas](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Kraštinį skaičiavimą](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [IoT Edge įrenginio registravimą](#register-an-iot-edge-device)
+* [IoT Edge įrenginio parengimą](#set-up-an-iot-edge-device)
+* [Modelio eksportavimą](#export-your-model)
+* [Konteinerio parengimą diegti](#prepare-your-container-for-deployment)
+* [Konteinerio diegimą](#deploy-your-container)
+* [IoT Edge įrenginio naudojimą](#use-your-iot-edge-device)
 
 ## Kraštinis skaičiavimas
 
-Kraštinis skaičiavimas apima kompiuterius, kurie apdoroja IoT duomenis kuo arčiau vietos, kurioje tie duomenys generuojami. Vietoj to, kad apdorojimas vyktų debesyje, jis perkeliamas į debesies kraštą – jūsų vidinį tinklą.
+Kraštinis skaičiavimas – tai IoT duomenų apdorojimas kuo arčiau jų generavimo vietos. Užuot apdorojus duomenis debesijoje, apdorojimas perkeliamas į debesijos kraštą – į jūsų vidinį tinklą.
 
-![Architektūros diagrama, rodanti interneto paslaugas debesyje ir IoT įrenginius vietiniame tinkle](../../../../../translated_images/lt/cloud-without-edge.b4da641f6022c95e.webp)
+![Architektūros diagrama, kurioje pavaizduotos debesijos interneto paslaugos ir vietiniame tinkle esantys IoT įrenginiai](../../../../../translated_images/lt/cloud-without-edge.b4da641f6022c95e.webp)
 
-Iki šiol pamokose jūsų įrenginiai rinko duomenis ir siuntė juos į debesį analizei, vykdydami serverless funkcijas arba AI modelius debesyje.
+Iki šiol pamokose įrenginiai rinko duomenis ir siuntė juos į debesiją analizei, o ten buvo vykdomos beserverės funkcijos arba DI modeliai.
 
-![Architektūros diagrama, rodanti IoT įrenginius vietiniame tinkle, jungiančius prie kraštinių įrenginių, kurie jungiasi prie debesies](../../../../../translated_images/lt/cloud-with-edge.1e26462c62c126fe.webp)
+![Architektūros diagrama, kurioje pavaizduoti vietiniame tinkle esantys IoT įrenginiai, prijungti prie krašto įrenginių, o šie – prie debesijos](../../../../../translated_images/lt/cloud-with-edge.1e26462c62c126fe.webp)
 
-Kraštinis skaičiavimas apima dalies debesų paslaugų perkėlimą iš debesies į kompiuterius, veikiančius tame pačiame tinkle kaip IoT įrenginiai, tik bendraujant su debesiu, jei reikia. Pavyzdžiui, galite paleisti AI modelius kraštiniuose įrenginiuose, kad analizuotumėte vaisių prinokimą, ir tik siųsti analizės duomenis į debesį, pvz., prinokusių ir neprinokusių vaisių skaičių.
+Kraštinis skaičiavimas – tai kai kurios debesijos paslaugos perkeliamos iš debesijos į kompiuterius, veikiančius tame pačiame tinkle kaip IoT įrenginiai, o su debesija susisiekiama tik prireikus. Pavyzdžiui, krašto įrenginiuose galite vykdyti DI modelius, kurie įvertina vaisių prinokimą, o į debesiją siųsti tik analizės rezultatus, pavyzdžiui, prinokusių ir neprinokusių vaisių skaičių.
 
-✅ Pagalvokite apie IoT programas, kurias sukūrėte iki šiol. Kurias jų dalis būtų galima perkelti į kraštą?
+✅ Pagalvokite apie iki šiol sukurtas IoT programas. Kurias jų dalis būtų galima perkelti į kraštą?
 
 ### Privalumai
 
 Kraštinio skaičiavimo privalumai:
 
-1. **Greitis** – kraštinis skaičiavimas yra idealus laiko jautriems duomenims, nes veiksmai atliekami tame pačiame tinkle kaip įrenginys, o ne atliekant skambučius per internetą. Tai leidžia pasiekti didesnį greitį, nes vidiniai tinklai gali veikti žymiai greičiau nei interneto ryšiai, o duomenys keliauja daug trumpesnį atstumą.
+1. **Sparta** – kraštinis skaičiavimas idealiai tinka laiko požiūriu jautriems duomenims, nes veiksmai atliekami tame pačiame tinkle kaip įrenginys, užuot siuntus užklausas internetu. Taip užtikrinama didesnė sparta, nes vidiniai tinklai gali veikti gerokai sparčiau nei interneto ryšys, o duomenims tenka nukeliauti daug trumpesnį atstumą.
 
-    > 💁 Nors optiniai kabeliai naudojami interneto ryšiams leidžia duomenims keliauti šviesos greičiu, duomenys gali užtrukti keliaudami aplink pasaulį iki debesų paslaugų teikėjų. Pavyzdžiui, jei siunčiate duomenis iš Europos į debesų paslaugas JAV, duomenims prireikia bent 28 ms, kad per optinį kabelį perplauktų Atlanto vandenyną, nekalbant apie laiką, reikalingą duomenims pasiekti transatlantinį kabelį, konvertuoti iš elektrinių signalų į šviesos signalus ir atgal, o tada iš optinio kabelio į debesų paslaugų teikėją.
+    > 💁 Nors interneto ryšiui naudojami šviesolaidiniai kabeliai, kuriais duomenys gali keliauti šviesos greičiu, jiems vis tiek gali prireikti laiko, kad pasiektų debesijos paslaugų teikėjus kitoje pasaulio pusėje. Pavyzdžiui, siunčiant duomenis iš Europos į debesijos paslaugas JAV, duomenims šviesolaidiniu kabeliu per Atlantą nukeliauti prireikia mažiausiai 28 ms. Čia dar neįskaičiuotas laikas, per kurį duomenys pasiekia transatlantinį kabelį, elektriniai signalai paverčiami šviesos signalais ir vėl elektriniais kitoje pusėje, o tada duomenys kabeliu pasiekia debesijos paslaugų teikėją.
 
-    Kraštinis skaičiavimas taip pat reikalauja mažiau tinklo srauto, sumažinant riziką, kad jūsų duomenys sulėtės dėl interneto ryšio pralaidumo apribojimų.
+    Kraštiniam skaičiavimui taip pat reikia mažiau tinklo srauto, todėl sumažėja rizika, kad dėl riboto interneto ryšio pralaidumo duomenų perdavimas sulėtės.
 
-1. **Nuotolinė prieiga** – kraštinis skaičiavimas veikia, kai turite ribotą arba jokio ryšio, arba ryšys yra per brangus nuolatiniam naudojimui. Pavyzdžiui, dirbant humanitarinių nelaimių zonose, kur infrastruktūra yra ribota, arba besivystančiose šalyse.
+1. **Nuotolinis pasiekiamumas** – kraštinis skaičiavimas veikia net tada, kai ryšys ribotas arba jo nėra, arba kai nuolatinis ryšys per brangus. Pavyzdžiui, dirbant humanitarinės pagalbos teikimo vietovėse, kuriose infrastruktūra ribota, arba besivystančiose šalyse.
 
-1. **Mažesnės išlaidos** – duomenų rinkimas, saugojimas, analizė ir veiksmų inicijavimas kraštiniuose įrenginiuose sumažina debesų paslaugų naudojimą, o tai gali sumažinti bendras IoT programos išlaidas. Pastaruoju metu padaugėjo įrenginių, skirtų kraštiniam skaičiavimui, pvz., AI akceleratorių plokštės, tokios kaip [Jetson Nano iš NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), kurios gali vykdyti AI užduotis naudodamos GPU pagrįstą aparatinę įrangą įrenginiuose, kurių kaina mažesnė nei 100 USD.
+1. **Mažesnės išlaidos** – renkant, saugant ir analizuojant duomenis bei inicijuojant veiksmus krašto įrenginyje, mažiau naudojamasi debesijos paslaugomis, todėl gali sumažėti bendrosios IoT programos išlaidos. Pastaruoju metu daugėja kraštiniam skaičiavimui skirtų įrenginių, pavyzdžiui, DI spartinimo plokščių, tokių kaip [NVIDIA Jetson Nano](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), kuriose DI užduotims atlikti naudojama GPU pagrindu veikianti aparatinė įranga, o patys įrenginiai kainuoja mažiau nei 100 JAV dolerių.$100.
 
-1. **Privatumas ir saugumas** – naudojant kraštinį skaičiavimą, duomenys lieka jūsų tinkle ir nėra įkeliami į debesį. Tai dažnai yra pageidautina jautriems ir asmeniškai identifikuojamiems duomenims, ypač todėl, kad duomenų nereikia saugoti po analizės, o tai labai sumažina duomenų nutekėjimo riziką. Pavyzdžiai apima medicininius duomenis ir saugumo kamerų vaizdo įrašus.
+1. **Privatumas ir saugumas** – naudojant kraštinį skaičiavimą duomenys lieka jūsų tinkle ir nėra įkeliami į debesiją. Tai dažnai pageidautina tvarkant jautrią ir asmens tapatybę nustatančią informaciją, ypač todėl, kad išanalizuotų duomenų nereikia saugoti, o tai gerokai sumažina duomenų nutekėjimo riziką. Pavyzdžiui, tai gali būti medicininiai duomenys ir apsaugos kamerų įrašai.
 
-1. **Darbas su nesaugiais įrenginiais** – jei turite įrenginių su žinomais saugumo trūkumais, kurių nenorite tiesiogiai prijungti prie savo tinklo ar interneto, galite prijungti juos prie atskiro tinklo, naudojant IoT Edge įrenginį kaip vartų įrenginį. Šis kraštinis įrenginys taip pat gali turėti ryšį su jūsų platesniu tinklu ar internetu ir valdyti duomenų srautus pirmyn ir atgal.
+1. **Nesaugių įrenginių tvarkymas** – jei turite žinomų saugumo spragų turinčių įrenginių, kurių nenorite tiesiogiai prijungti prie savo tinklo ar interneto, galite prijungti juos prie atskiro tinklo kartu su IoT Edge šliuzo įrenginiu. Šis krašto įrenginys gali būti prijungtas ir prie platesnio jūsų tinklo arba interneto bei valdyti duomenų srautus abiem kryptimis.
 
-1. **Palaikymas nesuderinamiems įrenginiams** – jei turite įrenginių, kurie negali prisijungti prie IoT Hub, pavyzdžiui, įrenginių, kurie gali prisijungti tik per HTTP ryšius arba įrenginių, kurie turi tik „Bluetooth“ ryšį, galite naudoti IoT Edge įrenginį kaip vartų įrenginį, perduodantį pranešimus į IoT Hub.
+1. **Nepalaikomų įrenginių palaikymas** – jei turite įrenginių, kurie negali prisijungti prie IoT Hub, pavyzdžiui, galinčių prisijungti tik per HTTP arba turinčių tik „Bluetooth“ ryšį, galite naudoti IoT krašto įrenginį kaip šliuzą, kuris persiunčia pranešimus į IoT Hub.
 
-✅ Atlikite tyrimą: Kokie kiti kraštinio skaičiavimo privalumai galėtų būti?
+✅ Pasidomėkite: kokių dar privalumų gali turėti kraštinis skaičiavimas?
 
 ### Trūkumai
 
-Kraštinio skaičiavimo trūkumai, kai debesų paslaugos gali būti geresnis pasirinkimas:
+Kraštinis skaičiavimas turi ir trūkumų, todėl kai kuriais atvejais geriau rinktis debesiją:
 
-1. **Mastelis ir lankstumas** – debesų skaičiavimas gali realiu laiku prisitaikyti prie tinklo ir duomenų poreikių, pridėdamas arba sumažindamas serverius ir kitus išteklius. Norint pridėti daugiau kraštinių kompiuterių, reikia rankiniu būdu pridėti daugiau įrenginių.
+1. **Mastelis ir lankstumas** – debesijos skaičiavimą galima pritaikyti prie tinklo ir duomenų poreikių realiuoju laiku, didinant arba mažinant serverių ir kitų išteklių skaičių. Norint pridėti daugiau krašto kompiuterių, reikia rankiniu būdu prijungti daugiau įrenginių.
 
-1. **Patikimumas ir atsparumas** – debesų skaičiavimas užtikrina daugybę serverių, dažnai keliose vietose, siekiant užtikrinti atsargumą ir nelaimių atkūrimą. Norint pasiekti tokį patį atsargumo lygį krašte, reikia didelių investicijų ir daug konfigūracijos darbo.
+1. **Patikimumas ir atsparumas** – debesijos skaičiavimo paslaugos teikiamos naudojant kelis serverius, dažnai skirtingose vietovėse, kad būtų užtikrintas rezervavimas ir atkūrimas po nelaimių. Norint pasiekti tokį patį rezervavimo lygį krašte, reikia daug investuoti ir atlikti nemažai konfigūravimo darbų.
 
-1. **Priežiūra** – debesų paslaugų teikėjai teikia sistemų priežiūrą ir atnaujinimus.
+1. **Priežiūra** – debesijos paslaugų teikėjai rūpinasi sistemų priežiūra ir naujinimais.
 
-✅ Atlikite tyrimą: Kokie kiti kraštinio skaičiavimo trūkumai galėtų būti?
+✅ Pasidomėkite: kokių dar trūkumų gali turėti kraštinis skaičiavimas?
 
-Trūkumai iš esmės yra priešingi debesų paslaugų privalumams – jūs turite patys kurti ir valdyti šiuos įrenginius, o ne pasikliauti debesų paslaugų teikėjų patirtimi ir mastu.
+Kraštinio skaičiavimo trūkumai iš esmės yra priešingi debesijos naudojimo privalumams: šiuos įrenginius turite sukurti ir valdyti patys, o ne pasikliauti debesijos paslaugų teikėjų patirtimi ir mastu.
 
-Kai kurie rizikos veiksniai yra sumažinami pačiu kraštinio skaičiavimo pobūdžiu. Pavyzdžiui, jei turite kraštinį įrenginį, veikiantį gamykloje, renkantį duomenis iš mašinų, jums nereikia galvoti apie kai kuriuos nelaimių atkūrimo scenarijus. Jei gamykloje nutrūksta elektros tiekimas, jums nereikia atsarginio kraštinio įrenginio, nes mašinos, generuojančios duomenis, kuriuos kraštinis įrenginys apdoroja, taip pat bus be elektros.
+Kai kurias rizikas sušvelnina pati kraštinio skaičiavimo prigimtis. Pavyzdžiui, jei gamykloje veikiantis krašto įrenginys renka duomenis iš įrenginių, jums nereikia rūpintis kai kuriais atkūrimo po nelaimių scenarijais. Jei gamykloje dingsta elektra, atsarginio krašto įrenginio nereikia, nes duomenis generuojančios mašinos, kurių duomenis apdoroja krašto įrenginys, taip pat neveiks.
 
-IoT sistemoms dažnai norėsite derinti debesų ir kraštinio skaičiavimo paslaugas, pasinaudodami kiekviena paslauga pagal sistemos, jos klientų ir jos prižiūrėtojų poreikius.
+IoT sistemose dažnai norėsite derinti debesijos ir kraštinį skaičiavimą, kiekvieną paslaugą naudodami pagal sistemos, jos klientų ir prižiūrėtojų poreikius.
 
 ## Azure IoT Edge
 
 ![Azure IoT Edge logotipas](../../../../../translated_images/lt/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge yra paslauga, kuri gali padėti perkelti darbo krūvius iš debesies į kraštą. Jūs nustatote įrenginį kaip kraštinį įrenginį, o iš debesies galite diegti kodą į tą kraštinį įrenginį. Tai leidžia derinti debesies ir krašto galimybes.
+Azure IoT Edge – tai paslauga, padedanti perkelti darbo krūvius iš debesijos į kraštą. Krašto įrenginiu nustatote įrenginį, o tada iš debesijos galite į jį įdiegti kodą. Taip galite derinti debesijos ir krašto galimybes.
 
-> 🎓 *Darbo krūviai* – tai terminas, apibūdinantis bet kokią paslaugą, kuri atlieka tam tikrą darbą, pvz., AI modelius, programas ar serverless funkcijas.
+> 🎓 *Darbo krūvis* – tai terminas, apibūdinantis bet kokią užduotis atliekančią paslaugą, pavyzdžiui, DI modelius, programas arba beserveres funkcijas.
 
-Pavyzdžiui, galite išmokyti vaizdų klasifikatorių debesyje, o tada iš debesies jį diegti į kraštinį įrenginį. Jūsų IoT įrenginys tada siunčia vaizdus į kraštinį įrenginį klasifikavimui, o ne siunčia vaizdus per internetą. Jei reikia diegti naują modelio iteraciją, galite jį išmokyti debesyje ir naudoti IoT Edge, kad atnaujintumėte modelį kraštiniame įrenginyje į naują iteraciją.
+Pavyzdžiui, galite apmokyti vaizdų klasifikatorių debesijoje, o tada iš debesijos įdiegti jį krašto įrenginyje. Tuomet IoT įrenginys siunčia vaizdus klasifikuoti į krašto įrenginį, o ne internetu. Jei reikia įdiegti naują modelio versiją, galite apmokyti ją debesijoje ir naudodami IoT Edge atnaujinti krašto įrenginyje esantį modelį.
 
-> 🎓 Programinė įranga, diegiama IoT Edge, vadinama *moduliais*. Pagal numatymą IoT Edge vykdo modulius, kurie bendrauja su IoT Hub, pvz., `edgeAgent` ir `edgeHub` modulius. Kai diegiate vaizdų klasifikatorių, jis diegiamas kaip papildomas modulis.
+> 🎓 IoT Edge įdiegtos programinės įrangos dalys vadinamos *moduliais*. Pagal numatytuosius nustatymus IoT Edge vykdo su IoT Hub susisiekančius modulius, pavyzdžiui, `edgeAgent` ir `edgeHub` modulius. Įdiegus vaizdų klasifikatorių, jis įdiegiamas kaip papildomas modulis.
 
-IoT Edge yra integruotas į IoT Hub, todėl galite valdyti kraštinius įrenginius naudodami tą pačią paslaugą, kurią naudotumėte IoT įrenginiams valdyti, su tokiu pačiu saugumo lygiu.
+IoT Edge yra integruota į IoT Hub, todėl krašto įrenginius galite valdyti naudodami tą pačią paslaugą, kurią naudojate IoT įrenginiams valdyti, ir užtikrinti tokį patį saugumo lygį.
 
-IoT Edge vykdo kodą iš *konteinerių* – savarankiškų programų, kurios veikia izoliuotai nuo kitų programų jūsų kompiuteryje. Kai paleidžiate konteinerį, jis veikia kaip atskiras kompiuteris jūsų kompiuteryje, turintis savo programinę įrangą, paslaugas ir programas. Daugeliu atvejų konteineriai negali pasiekti nieko jūsų kompiuteryje, nebent nuspręsite pasidalinti, pvz., aplanku su konteineriu. Konteineris tada atveria paslaugas per atvirą prievadą, kurį galite prijungti arba atverti savo tinklui.
+IoT Edge vykdo kodą, pateiktą *konteineriuose* – tai savarankiškos programos, veikiančios izoliuotai nuo kitų kompiuteryje esančių programų. Paleistas konteineris veikia tarsi atskiras kompiuteris jūsų kompiuteryje, turintis savo programinę įrangą, paslaugas ir programas. Paprastai konteineriai negali pasiekti nieko jūsų kompiuteryje, nebent nuspręsite bendrinti, pavyzdžiui, aplanką su konteineriu. Tada konteineris pateikia paslaugas per atvirą prievadą, prie kurio galite prisijungti arba kurį galite atverti savo tinkle.
 
-![Žiniatinklio užklausa nukreipta į konteinerį](../../../../../translated_images/lt/container-web-browser.4ee81dd4f0d8838c.webp)
+![Žiniatinklio užklausa, nukreipta į konteinerį](../../../../../translated_images/lt/container-web-browser.4ee81dd4f0d8838c.webp)
 
-Pavyzdžiui, galite turėti konteinerį su tinklalapiu, veikiančiu 80 prievade, numatytame HTTP prievade, ir tada jį atverti iš savo kompiuterio taip pat 80 prievade.
+Pavyzdžiui, galite turėti konteinerį, kuriame svetainė veikia 80 prievade, numatytajame HTTP prievade, ir atverti ją iš savo kompiuterio taip pat per 80 prievadą.
 
-✅ Atlikite tyrimą: Perskaitykite apie konteinerius ir paslaugas, tokias kaip Docker ar Moby.
+✅ Pasidomėkite: paskaitykite apie konteinerius ir tokias paslaugas kaip Docker ar Moby.
 
-Galite naudoti Custom Vision, kad atsisiųstumėte vaizdų klasifikatorius ir diegtumėte juos kaip konteinerius, arba tiesiogiai į įrenginį, arba per IoT Edge. Kai jie veikia konteineryje, juos galima pasiekti naudojant tą patį REST API kaip debesies versiją, tačiau su galiniu tašku, nukreiptu į kraštinį įrenginį, vykdantį konteinerį.
+Naudodami Custom Vision galite atsisiųsti vaizdų klasifikatorius ir įdiegti juos kaip konteinerius – tiesiai įrenginyje arba per IoT Edge. Paleisti konteineryje, jie pasiekiami per tą pačią REST API kaip ir debesijos versija, tik galutinis taškas nurodo krašto įrenginį, kuriame veikia konteineris.
 
 ## IoT Edge įrenginio registravimas
 
 Norint naudoti IoT Edge įrenginį, jį reikia užregistruoti IoT Hub.
 
-### Užduotis – IoT Edge įrenginio registravimas
+### Užduotis – užregistruoti IoT Edge įrenginį
 
-1. Sukurkite IoT Hub `fruit-quality-detector` resursų grupėje. Suteikite jam unikalų pavadinimą, susijusį su `fruit-quality-detector`.
+1. Sukurkite IoT Hub išteklių grupėje `fruit-quality-detector` Suteikite jam unikalų pavadinimą, paremtą `fruit-quality-detector`.
 
-1. Užregistruokite IoT Edge įrenginį, pavadintą `fruit-quality-detector-edge`, savo IoT Hub. Komanda tai padaryti yra panaši į tą, kuri naudojama registruoti ne kraštinį įrenginį, išskyrus tai, kad pridedate `--edge-enabled` vėliavą.
+1. Užregistruokite IoT Edge įrenginį, pavadintą `fruit-quality-detector-edge` savo IoT Hub. Tam skirta komanda panaši į komandą, naudojamą ne krašto įrenginiui užregistruoti, tik reikia perduoti `--edge-enabled` vėliavėlę.
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -123,9 +123,9 @@ Norint naudoti IoT Edge įrenginį, jį reikia užregistruoti IoT Hub.
                                       --hub-name <hub_name>
     ```
 
-    Pakeiskite `<hub_name>` savo IoT Hub pavadinimu.
+    Vietoj `<hub_name>` įrašykite savo IoT Hub pavadinimą.
 
-1. Gaukite savo įrenginio prisijungimo eilutę naudodami šią komandą:
+1. Gaukite įrenginio ryšio eilutę naudodami šią komandą:
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -133,81 +133,90 @@ Norint naudoti IoT Edge įrenginį, jį reikia užregistruoti IoT Hub.
                                                       --hub-name <hub_name>
     ```
 
-    Pakeiskite `<hub_name>` savo IoT Hub pavadinimu.
+    Vietoj `<hub_name>` įrašykite savo IoT Hub pavadinimą.
 
-    Nukopijuokite prisijungimo eilutę, kuri rodoma išvestyje.
+    Take a copy of the connection string that is shown in the output.
 
-## IoT Edge įrenginio nustatymas
+## IoT Edge įrenginio parengimas
 
-Kai sukūrėte kraštinio įrenginio registraciją savo IoT Hub, galite nustatyti kraštinį įrenginį.
+Užregistravę krašto įrenginį savo IoT Hub, galite jį parengti.
 
-### Užduotis – IoT Edge Runtime diegimas ir paleidimas
+### Užduotis – įdiegti ir paleisti IoT Edge vykdymo aplinką
 
-**IoT Edge Runtime veikia tik Linux konteineriuose.** Jis gali būti paleistas Linux arba Windows naudojant Linux virtualias mašinas.
+**IoT Edge vykdymo aplinka palaiko tik Linux konteinerius.** Ją galima paleisti Linux sistemoje arba Windows sistemoje naudojant Linux virtualiąsias mašinas.
 
-* Jei naudojate Raspberry Pi kaip savo IoT įrenginį, jis veikia palaikomą Linux versiją ir gali talpinti IoT Edge Runtime. Sekite [Azure IoT Edge diegimo Linux vadovą Microsoft dokumentacijoje](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn), kad įdiegtumėte IoT Edge ir nustatytumėte prisijungimo eilutę.
+* Jei kaip IoT įrenginį naudojate Raspberry Pi, jame veikia palaikoma Linux versija ir galima paleisti IoT Edge vykdymo aplinką. Vadovaukitės [„Microsoft“ dokumentuose pateiktu vadovu, kaip įdiegti Azure IoT Edge Linux sistemoje](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) kad įdiegtumėte IoT Edge ir nustatytumėte ryšio eilutę.
 
     > 💁 Atminkite, kad Raspberry Pi OS yra Debian Linux variantas.
 
-* Jei nenaudojate Raspberry Pi, bet turite Linux kompiuterį, galite paleisti IoT Edge Runtime. Sekite [Azure IoT Edge diegimo Linux vadovą Microsoft dokumentacijoje](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn), kad įdiegtumėte IoT Edge ir nustatytumėte prisijungimo eilutę.
+* Jei nenaudojate Raspberry Pi, bet turite Linux kompiuterį, jame galite paleisti IoT Edge vykdymo aplinką. Vadovaukitės [„Microsoft“ dokumentuose pateiktu vadovu, kaip įdiegti Azure IoT Edge Linux sistemoje](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) kad įdiegtumėte IoT Edge ir nustatytumėte ryšio eilutę.
 
-* Jei naudojate Windows, galite įdiegti IoT Edge Runtime Linux virtualioje mašinoje, sekdami [IoT Edge modulio diegimo Windows įrenginyje greitojo starto vadovą Microsoft dokumentacijoje](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Galite sustoti, kai pasieksite *Modulio diegimas* skyrių.
+* Jei naudojate Windows, galite įdiegti IoT Edge vykdymo aplinką Linux virtualiojoje mašinoje, vadovaudamiesi [„Microsoft“ dokumentų trumposios pradžios vadovo „Pirmojo IoT Edge modulio diegimas Windows įrenginyje“ skyriumi „IoT Edge vykdymo aplinkos įdiegimas ir paleidimas“](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Galite sustoti, kai pasieksite *modulio diegimo* skyrių.
 
-* Jei naudojate macOS, galite sukurti virtualią mašiną (VM) debesyje, kurią naudosite kaip savo IoT Edge įrenginį. Tai yra kompi
-1. Atidarykite Custom Vision portalą adresu [CustomVision.ai](https://customvision.ai) ir prisijunkite, jei dar to nepadarėte. Tada atidarykite savo projektą `fruit-quality-detector`.
+* Jei naudojate macOS, galite sukurti virtualiąją mašiną (VM) debesijoje, kurią naudosite kaip IoT Edge įrenginį. Tai kompiuteriai, kuriuos galima sukurti debesijoje ir pasiekti internetu. Galite sukurti Linux VM, kurioje įdiegtas IoT Edge. Vadovaukitės [vadovu, kaip sukurti virtualiąją mašiną, kurioje veikia IoT Edge](vm-iotedge.md) ir sužinosite, kaip tai padaryti.
 
-1. Pasirinkite mygtuką **Settings** (⚙ piktograma).
+## Modelio eksportavimas
 
-1. Sąraše *Domains* pasirinkite *Food (compact)*.
+Norint klasifikatorių vykdyti krašte, jį reikia eksportuoti iš Custom Vision. Custom Vision gali generuoti dviejų tipų modelius – standartinius ir kompaktiškus. Kompaktiškuose modeliuose naudojami įvairūs būdai, padedantys sumažinti modelio dydį, kad jį būtų galima atsisiųsti ir įdiegti IoT įrenginiuose.
 
-1. Skiltyje *Export Capabilities* įsitikinkite, kad pasirinkta *Basic platforms (Tensorflow, CoreML, ONNX, ...)*.
+Kurdami vaizdų klasifikatorių naudojote *Food* domeną – modelio versiją, optimizuotą maisto vaizdams apmokyti. Custom Vision galite pakeisti projekto domeną ir pagal savo mokymo duomenis apmokyti naują modelį su nauju domenu. Visi Custom Vision palaikomi domenai gali būti standartiniai arba kompaktiški.
 
-1. Puslapio apačioje spustelėkite **Save Changes**.
+### Užduotis – apmokyti modelį naudojant Food (kompaktišką) domeną
 
-1. Iš naujo apmokykite modelį naudodami mygtuką **Train**, pasirinkdami *Quick training*.
+1. Atidarykite Custom Vision portalą adresu [CustomVision.ai](https://customvision.ai) ir prisijunkite, jei dar nesate prisijungę. Tada atidarykite savo `fruit-quality-detector` projektą.
 
-### Užduotis - eksportuokite savo modelį
+1. Pasirinkite **„Settings“** mygtuką (⚙ piktogramą)
+
+1. Sąraše *„Domains“* pasirinkite *Food (kompaktišką)*
+
+1. Skiltyje *Eksportavimo galimybės*, įsitikinkite, kad *Pagrindinės platformos (Tensorflow, CoreML, ONNX, ...)* yra pasirinkta.
+
+1. Nustatymų puslapio apačioje pasirinkite **Išsaugoti pakeitimus**.
+
+1. Iš naujo apmokykite modelį naudodami mygtuką **Apmokyti** pasirinkdami *Greitasis apmokymas*.
+
+### Užduotis – eksportuoti modelį
 
 Kai modelis bus apmokytas, jį reikia eksportuoti kaip konteinerį.
 
-1. Pasirinkite skirtuką **Performance** ir suraskite naujausią iteraciją, kuri buvo apmokyta naudojant kompaktišką domeną.
+1. Pasirinkite skirtuką **Našumas** ir raskite naujausią iteraciją, apmokytą naudojant kompaktišką domeną.
 
-1. Paspauskite mygtuką **Export** viršuje.
+1. Pasirinkite **Eksportuoti** mygtuką viršuje.
 
 1. Pasirinkite **DockerFile**, tada pasirinkite versiją, atitinkančią jūsų kraštinį įrenginį:
 
-    * Jei naudojate IoT Edge Linux kompiuteryje, Windows kompiuteryje ar virtualioje mašinoje, pasirinkite *Linux* versiją.
+    * Jei naudojate IoT Edge „Linux“ kompiuteryje, „Windows“ kompiuteryje arba virtualiojoje mašinoje, pasirinkite *Linux* versiją.
     * Jei naudojate IoT Edge Raspberry Pi įrenginyje, pasirinkite *ARM (Raspberry Pi 3)* versiją.
 
-> 🎓 Docker yra vienas populiariausių įrankių konteineriams valdyti, o DockerFile yra instrukcijų rinkinys, kaip sukonfigūruoti konteinerį.
+    > 🎓 Docker yra vienas populiariausių įrankių konteineriams valdyti, o DockerFile yra instrukcijų rinkinys, nurodantis, kaip nustatyti konteinerį.
 
-1. Paspauskite **Export**, kad Custom Vision sukurtų reikalingus failus, tada **Download**, kad atsisiųstumėte juos ZIP faile.
+1. Pasirinkite **Eksportuoti** kad Custom Vision sukurtų reikiamus failus, tada pasirinkite **Atsisiųsti** ir atsisiųskite juos ZIP faile.
 
-1. Išsaugokite failus savo kompiuteryje ir išskleiskite aplanką.
+1. Išsaugokite failus savo kompiuteryje, tada išskleiskite aplanką.
 
-## Paruoškite savo konteinerį diegimui
+## Paruoškite konteinerį diegimui
 
-![Konteineriai yra kuriami, tada įkeliami į konteinerių registrą, o iš registro diegiami į kraštinį įrenginį naudojant IoT Edge](../../../../../translated_images/lt/container-edge-flow.c246050dd60ceefd.webp)
+![Konteineriai sukuriami, tada įkeliami į konteinerių registrą, o iš jo, naudojant IoT Edge, įdiegiami į kraštinį įrenginį](../../../../../translated_images/lt/container-edge-flow.c246050dd60ceefd.webp)
 
-Kai atsisiųsite savo modelį, jį reikia sukurti kaip konteinerį, tada įkelti į konteinerių registrą - internetinę vietą, kurioje galite saugoti konteinerius. IoT Edge gali atsisiųsti konteinerį iš registro ir perkelti jį į jūsų įrenginį.
+Atsisiųstą modelį reikia sukurti kaip konteinerį, tada įkelti į konteinerių registrą – internetinę vietą, kurioje galite saugoti konteinerius. Tuomet IoT Edge gali atsisiųsti konteinerį iš registro ir įkelti jį į jūsų įrenginį.
 
-![Azure Container Registry logotipas](../../../../../translated_images/lt/azure-container-registry-logo.09494206991d4b29.webp)
+![„Azure Container Registry“ logotipas](../../../../../translated_images/lt/azure-container-registry-logo.09494206991d4b29.webp)
 
-Šioje pamokoje naudojamas konteinerių registras yra Azure Container Registry. Tai nėra nemokama paslauga, todėl norėdami sutaupyti pinigų, įsitikinkite, kad [išvalėte savo projektą](../../../clean-up.md), kai baigsite.
+Šioje pamokoje naudosite „Azure Container Registry“. Tai nėra nemokama paslauga, todėl, kad sutaupytumėte, būtinai [išvalykite savo projektą](../../../clean-up.md) kai baigsite.
 
-> 💁 Azure Container Registry naudojimo kainas galite peržiūrėti [Azure Container Registry kainų puslapyje](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+> 💁 „Azure Container Registry“ naudojimo kainas galite peržiūrėti [„Azure Container Registry“ kainų puslapyje](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
-### Užduotis - įdiekite Docker
+### Užduotis – įdiegti Docker
 
-Norėdami sukurti ir diegti klasifikatorių, gali tekti įdiegti [Docker](https://www.docker.com/).
+Norint sukurti ir įdiegti klasifikatorių, gali reikėti įdiegti [Docker](https://www.docker.com/).
 
-Tai reikės padaryti tik tuo atveju, jei planuojate kurti konteinerį kitame įrenginyje nei tas, kuriame įdiegėte IoT Edge - kaip IoT Edge diegimo dalis, Docker jau yra įdiegtas.
+Tai reikės atlikti tik tuo atveju, jei planuojate kurti konteinerį kitame įrenginyje nei tas, kuriame įdiegėte IoT Edge. Diegiant IoT Edge, Docker įdiegiamas automatiškai.
 
-1. Jei kuriate Docker konteinerį kitame įrenginyje nei jūsų IoT Edge įrenginys, sekite Docker diegimo instrukcijas [Docker diegimo puslapyje](https://www.docker.com/products/docker-desktop), kad įdiegtumėte Docker Desktop arba Docker engine. Įsitikinkite, kad jis veikia po diegimo.
+1. Jei Docker konteinerį kuriate kitame įrenginyje nei IoT Edge įrenginys, vadovaukitės Docker diegimo instrukcijomis, pateiktomis [Docker diegimo puslapyje](https://www.docker.com/products/docker-desktop) kad įdiegtumėte Docker Desktop arba Docker variklį. Įsitikinkite, kad po įdiegimo jis veikia.
 
-### Užduotis - sukurkite konteinerių registro resursą
+### Užduotis – sukurti konteinerių registro išteklių
 
-1. Paleiskite šią komandą iš savo terminalo arba komandinės eilutės, kad sukurtumėte Azure Container Registry resursą:
+1. Terminale arba komandų eilutėje paleiskite šią komandą, kad sukurtumėte „Azure Container Registry“ išteklių:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -215,26 +224,26 @@ Tai reikės padaryti tik tuo atveju, jei planuojate kurti konteinerį kitame įr
                   --name <Container registry name>
     ```
 
-    Pakeiskite `<Container registry name>` į unikalų jūsų konteinerių registro pavadinimą, naudodami tik raides ir skaičius. Pavadinimą pagrįskite `fruitqualitydetector`. Šis pavadinimas taps URL dalimi, skirtu pasiekti konteinerių registrą, todėl jis turi būti globaliai unikalus.
+    Pakeiskite `<Container registry name>` unikaliu konteinerių registro pavadinimu, naudodami tik raides ir skaičius. Pavadinimą sugalvokite pagal `fruitqualitydetector`. Šis pavadinimas tampa konteinerių registro URL dalimi, todėl turi būti unikalus visame pasaulyje.
 
-1. Prisijunkite prie Azure Container Registry naudodami šią komandą:
+1. Prisijunkite prie „Azure Container Registry“ vykdydami šią komandą:
 
     ```sh
     az acr login --name <Container registry name>
     ```
 
-    Pakeiskite `<Container registry name>` į pavadinimą, kurį naudojote savo konteinerių registrui.
+    Pakeiskite `<Container registry name>` konteinerių registro pavadinimu, kurį naudojote.
 
-1. Įjunkite konteinerių registrą administravimo režimu, kad galėtumėte sugeneruoti slaptažodį, naudodami šią komandą:
+1. Įjunkite konteinerių registro administratoriaus režimą, kad galėtumėte sugeneruoti slaptažodį, vykdydami šią komandą:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    Pakeiskite `<Container registry name>` į pavadinimą, kurį naudojote savo konteinerių registrui.
+    Pakeiskite `<Container registry name>` konteinerių registro pavadinimu, kurį naudojote.
 
-1. Sugeneruokite slaptažodžius savo konteinerių registrui naudodami šią komandą:
+1. Sugeneruokite konteinerių registro slaptažodžius vykdydami šią komandą:
 
     ```sh
      az acr credential renew --password-name password \
@@ -242,33 +251,33 @@ Tai reikės padaryti tik tuo atveju, jei planuojate kurti konteinerį kitame įr
                              --name <Container registry name>
     ```
 
-    Pakeiskite `<Container registry name>` į pavadinimą, kurį naudojote savo konteinerių registrui.
+    Pakeiskite `<Container registry name>` konteinerių registro pavadinimu, kurį naudojote.
 
-    Nukopijuokite `PASSWORD` reikšmę, nes jos prireiks vėliau.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Užduotis - sukurkite savo konteinerį
+### Užduotis – sukurti konteinerį
 
-Tai, ką atsisiuntėte iš Custom Vision, buvo DockerFile, kuriame pateiktos instrukcijos, kaip turėtų būti sukurtas konteineris, kartu su programos kodu, kuris bus vykdomas konteineryje, kad būtų galima talpinti jūsų Custom Vision modelį ir REST API, skirtą jį iškviesti. Galite naudoti Docker, kad sukurtumėte pažymėtą konteinerį iš DockerFile, tada įkelti jį į savo konteinerių registrą.
+Iš Custom Vision atsisiuntėte DockerFile failą su instrukcijomis, kaip sukurti konteinerį, ir programos kodu, kuris bus vykdomas konteineryje, kad jame veiktų jūsų „Custom Vision“ modelis, taip pat REST API, skirta jam iškviesti. Naudodami Docker galite iš DockerFile sukurti pažymėtą konteinerį, tada įkelti jį į savo konteinerių registrą.
 
-> 🎓 Konteineriai gauna žymą, kuri apibrėžia jų pavadinimą ir versiją. Kai reikia atnaujinti konteinerį, galite jį sukurti su ta pačia žyma, bet naujesne versija.
+> 🎓 Konteineriams priskiriama žyma, kurioje nurodomas jų pavadinimas ir versija. Kai reikia atnaujinti konteinerį, galite sukurti jį su ta pačia žyma, bet naujesne versija.
 
-1. Atidarykite savo terminalą arba komandinę eilutę ir pereikite į išskleistą modelio aplanką, kurį atsisiuntėte iš Custom Vision.
+1. Atidarykite terminalą arba komandų eilutę ir pereikite į išskleistą modelio aplanką, kurį atsisiuntėte iš Custom Vision.
 
-1. Paleiskite šią komandą, kad sukurtumėte ir pažymėtumėte vaizdą:
+1. Vykdykite šią komandą, kad sukurtumėte ir pažymėtumėte atvaizdą:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Pakeiskite `<platform>` į platformą, kurioje šis konteineris bus vykdomas. Jei naudojate IoT Edge Raspberry Pi įrenginyje, nustatykite tai kaip `linux/armhf`, kitu atveju nustatykite kaip `linux/amd64`.
+    Pakeiskite `<platform>` platforma, kurioje veiks šis konteineris. Jei IoT Edge naudojate Raspberry Pi įrenginyje, nustatykite reikšmę `linux/armhf`, kitu atveju nustatykite reikšmę `linux/amd64`.
 
-    > 💁 Jei vykdote šią komandą iš įrenginio, kuriame vykdote IoT Edge, pvz., iš Raspberry Pi, galite praleisti `--platform <platform>` dalį, nes ji pagal numatymą nustatoma kaip dabartinė platforma.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Pakeiskite `<Container registry name>` į pavadinimą, kurį naudojote savo konteinerių registrui.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Jei naudojate Linux arba Raspberry Pi OS, gali tekti naudoti `sudo`, kad paleistumėte šią komandą.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker sukurs vaizdą, sukonfigūruodamas visą reikalingą programinę įrangą. Vaizdas bus pažymėtas kaip `classifier:v1`.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -306,19 +315,19 @@ Tai, ką atsisiuntėte iš Custom Vision, buvo DockerFile, kuriame pateiktos ins
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Užduotis - įkelkite savo konteinerį į konteinerių registrą
+### Užduotis – įkelti konteinerį į konteinerių registrą
 
-1. Naudokite šią komandą, kad įkeltumėte savo konteinerį į konteinerių registrą:
+1. Naudokite šią komandą, kad įkeltumėte konteinerį į konteinerių registrą:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    Pakeiskite `<Container registry name>` į pavadinimą, kurį naudojote savo konteinerių registrui.
+    Pakeiskite `<Container registry name>` konteinerių registro pavadinimu, kurį naudojote.
 
-    > 💁 Jei naudojate Linux, gali tekti naudoti `sudo`, kad paleistumėte šią komandą.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    Konteineris bus įkeltas į konteinerių registrą.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -336,14 +345,14 @@ Tai, ką atsisiuntėte iš Custom Vision, buvo DockerFile, kuriame pateiktos ins
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. Norėdami patikrinti įkėlimą, galite išvardyti konteinerius savo registre naudodami šią komandą:
+1. Norėdami patikrinti, ar įkėlimas pavyko, vykdykite šią komandą ir pateikite registre esančių konteinerių sąrašą:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    Pakeiskite `<Container registry name>` į pavadinimą, kurį naudojote savo konteinerių registrui.
+    Pakeiskite `<Container registry name>` konteinerių registro pavadinimu, kurį naudojote.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -352,17 +361,17 @@ Tai, ką atsisiuntėte iš Custom Vision, buvo DockerFile, kuriame pateiktos ins
     classifier
     ```
 
-    Matysite savo klasifikatorių išvestyje.
+    Išvestyje matysite pateiktą klasifikatorių.
 
-## Diekite savo konteinerį
+## Įdiekite konteinerį
 
-Dabar jūsų konteinerį galima diegti į IoT Edge įrenginį. Norėdami diegti, turite apibrėžti diegimo manifestą - JSON dokumentą, kuriame išvardyti moduliai, kurie bus diegiami į kraštinį įrenginį.
+Dabar jūsų konteinerį galima įdiegti į IoT Edge įrenginį. Tam reikia apibrėžti diegimo aprašą – JSON dokumentą, kuriame išvardyti į kraštinį įrenginį diegiami moduliai.
 
-### Užduotis - sukurkite diegimo manifestą
+### Užduotis – sukurti diegimo aprašą
 
-1. Sukurkite naują failą pavadinimu `deployment.json` kažkur savo kompiuteryje.
+1. Sukurkite naują failą pavadinimu `deployment.json` bet kurioje kompiuterio vietoje.
 
-1. Pridėkite šį turinį į failą:
+1. Į šį failą įtraukite:
 
     ```json
     {
@@ -433,13 +442,13 @@ Dabar jūsų konteinerį galima diegti į IoT Edge įrenginį. Norėdami diegti,
     }
     ```
 
-    > 💁 Šį failą galite rasti [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) aplanke.
+    > 💁 Šį failą rasite aplanke [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) .
 
-    Pakeiskite tris `<Container registry name>` atvejus į pavadinimą, kurį naudojote savo konteinerių registrui. Vienas yra `ImageClassifier` modulio skiltyje, kiti du yra `registryCredentials` skiltyje.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Pakeiskite `<Container registry password>` `registryCredentials` skiltyje į savo konteinerių registro slaptažodį.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. Iš aplanko, kuriame yra jūsų diegimo manifestas, paleiskite šią komandą:
+1. Aplanke, kuriame yra diegimo aprašas, vykdykite šią komandą:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -447,17 +456,17 @@ Dabar jūsų konteinerį galima diegti į IoT Edge įrenginį. Norėdami diegti,
                             --hub-name <hub_name>
     ```
 
-    Pakeiskite `<hub_name>` į savo IoT Hub pavadinimą.
+    Pakeiskite `<hub_name>` savo IoT Hub pavadinimu.
 
-    Vaizdo klasifikatoriaus modulis bus diegiamas į jūsų kraštinį įrenginį.
+    The image classifier module will be deployed to your edge device.
 
-### Užduotis - patikrinkite, ar klasifikatorius veikia
+### Užduotis – patikrinti, ar klasifikatorius veikia
 
 1. Prisijunkite prie IoT Edge įrenginio:
 
-    * Jei naudojate Raspberry Pi, kad vykdytumėte IoT Edge, prisijunkite naudodami ssh iš savo terminalo arba per nuotolinę SSH sesiją VS Code.
-    * Jei vykdote IoT Edge Linux konteineryje Windows sistemoje, sekite [sėkmingos konfigūracijos patikrinimo vadovą](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration), kad prisijungtumėte prie IoT Edge įrenginio.
-    * Jei vykdote IoT Edge virtualioje mašinoje, galite prisijungti prie mašinos naudodami `adminUsername` ir `password`, kuriuos nustatėte kurdami VM, ir naudodami IP adresą arba DNS pavadinimą:
+    * Jei IoT Edge naudojate Raspberry Pi įrenginyje, prisijunkite per SSH terminale arba naudodami nuotolinę SSH sesiją VS Code
+    * Jei IoT Edge naudojate „Linux“ konteineryje sistemoje „Windows“, atlikite nurodytus veiksmus vadove [sėkmingos konfigūracijos patikra](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) ir prisijunkite prie IoT Edge įrenginio.
+    * Jei IoT Edge naudojate virtualiojoje mašinoje, prie jos galite prisijungti per SSH naudodami `adminUsername` ir `password` nustatytus kuriant VM, taip pat naudodami IP adresą arba DNS vardą:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -469,17 +478,17 @@ Dabar jūsų konteinerį galima diegti į IoT Edge įrenginį. Norėdami diegti,
         ssh <adminUsername>@<DNS Name>
         ```
 
-        Įveskite savo slaptažodį, kai būsite paprašyti.
+        Kai būsite paraginti, įveskite slaptažodį
 
-1. Kai prisijungsite, paleiskite šią komandą, kad gautumėte IoT Edge modulių sąrašą:
+1. Prisijungę vykdykite šią komandą, kad gautumėte IoT Edge modulių sąrašą:
 
     ```sh
     iotedge list
     ```
 
-    > 💁 Gali tekti paleisti šią komandą su `sudo`.
+    > 💁 Gali reikėti šią komandą vykdyti naudojant `sudo`.
 
-    Matysite veikiančius modulius:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -489,13 +498,13 @@ Dabar jūsų konteinerį galima diegti į IoT Edge įrenginį. Norėdami diegti,
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Patikrinkite vaizdo klasifikatoriaus modulio žurnalus naudodami šią komandą:
+1. Patikrinkite „Image classifier“ modulio žurnalus vykdydami šią komandą:
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 Gali tekti paleisti šią komandą su `sudo`.
+    > 💁 Gali reikėti šią komandą vykdyti naudojant `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -513,18 +522,18 @@ Dabar jūsų konteinerį galima diegti į IoT Edge įrenginį. Norėdami diegti,
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Užduotis - išbandykite vaizdo klasifikatorių
+### Užduotis – išbandyti vaizdų klasifikatorių
 
-1. Galite naudoti CURL, kad išbandytumėte vaizdo klasifikatorių, naudodami kompiuterio, kuriame veikia IoT Edge agentas, IP adresą arba pavadinimą. Suraskite IP adresą:
+1. Galite išbandyti vaizdų klasifikatorių naudodami CURL ir IoT Edge agentą vykdančio kompiuterio IP adresą arba pagrindinio kompiuterio vardą. Raskite IP adresą:
 
-    * Jei esate tame pačiame įrenginyje, kuriame veikia IoT Edge, galite naudoti `localhost` kaip pavadinimą.
-    * Jei naudojate VM, galite naudoti IP adresą arba DNS pavadinimą.
-    * Kitu atveju galite gauti įrenginio, kuriame veikia IoT Edge, IP adresą:
-      * Windows 10 sistemoje sekite [IP adreso paieškos vadovą](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * macOS sistemoje sekite [kaip rasti IP adresą Mac įrenginyje vadovą](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Linux sistemoje sekite skyrių apie privataus IP adreso paiešką [kaip rasti IP adresą Linux vadove](https://opensource.com/article/18/5/how-find-ip-address-linux).
+    * Jei naudojate tą patį kompiuterį, kuriame veikia IoT Edge, kaip pagrindinio kompiuterio vardą galite naudoti `localhost` .
+    * Jei naudojate VM, galite naudoti VM IP adresą arba DNS vardą
+    * Kitu atveju galite sužinoti IoT Edge vykdančio kompiuterio IP adresą:
+      * Jei naudojate Windows 10, vadovaukitės instrukcijomis [kaip rasti IP adresą](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * Jei naudojate macOS, vadovaukitės instrukcijomis [kaip rasti IP adresą Mac kompiuteryje](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * Jei naudojate Linux, vadove raskite skyrių apie privataus IP adreso paiešką [kaip rasti IP adresą Linux sistemoje](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Galite išbandyti konteinerį su vietiniu failu, paleisdami šią CURL komandą:
+1. Galite išbandyti konteinerį naudodami vietinį failą ir vykdydami šią curl komandą:
 
     ```sh
     curl --location \
@@ -533,9 +542,9 @@ Dabar jūsų konteinerį galima diegti į IoT Edge įrenginį. Norėdami diegti,
          --data-binary '@<file_Name>' 
     ```
 
-    Pakeiskite `<IP address or name>` į kompiuterio, kuriame veikia IoT Edge, IP adresą arba pavadinimą. Pakeiskite `<file_Name>` į failo, kurį norite išbandyti, pavadinimą.
+    Pakeiskite `<IP address or name>` IoT Edge vykdančio kompiuterio IP adresu arba pagrindinio kompiuterio vardu. Pakeiskite `<file_Name>` bandomo failo pavadinimu.
 
-    Matysite prognozės rezultatus išvestyje:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -560,50 +569,52 @@ Dabar jūsų konteinerį galima diegti į IoT Edge įrenginį. Norėdami diegti,
     }
     ```
 
-    > 💁 Čia nereikia pateikti prognozės rakto, nes tai nenaudoja Azure resurso. Vietoj to, saugumas būtų konfigūruojamas vidiniame tinkle, remiantis vidiniais saugumo poreikiais, o ne viešu galiniu tašku ir API raktu.
+    > 💁 Čia nereikia pateikti prognozavimo rakto, nes nenaudojamas „Azure“ išteklius. Vietoj to sauga būtų konfigūruojama vidiniame tinkle pagal jo saugos reikalavimus, o ne pasikliaujant viešu galiniu punktu ir API raktu.
 
 ## Naudokite savo IoT Edge įrenginį
 
-Dabar, kai jūsų vaizdo klasifikatorius buvo įdiegtas IoT Edge įrenginyje, galite jį naudoti iš savo IoT įrenginio.
+Dabar, kai vaizdų klasifikatorius įdiegtas IoT Edge įrenginyje, galite jį naudoti iš savo IoT įrenginio.
 
-### Užduotis - naudokite savo IoT Edge įrenginį
+### Užduotis – naudoti IoT Edge įrenginį
 
-Sekite atitinkamą vadovą, kad klasifikuotumėte vaizdus naudodami IoT Edge klasifikatorių:
+Vadovaudamiesi atitinkamu vadovu, klasifikuokite vaizdus naudodami IoT Edge klasifikatorių:
 
-* [Arduino - Wio Terminal](wio-terminal.md)
-* [Vieno plokštės kompiuteris - Raspberry Pi/Virtualus IoT įrenginys](single-board-computer.md)
+* [Arduino – Wio Terminal](wio-terminal.md)
+* [Vieno plokštės kompiuteris – Raspberry Pi/Virtualusis IoT įrenginys](single-board-computer.md)
 
-### Modelio perkvalifikavimas
+### Modelio permokymas
 
-Vienas iš trūkumų, naudojant vaizdo klasifikatorius IoT Edge, yra tas, kad jie nėra prijungti prie jūsų Custom Vision projekto. Jei peržiūrėsite **Predictions** skirtuką Custom Vision, nematysite vaizdų, kurie buvo klasifikuoti naudojant Edge pagrįstą klasifikatorių.
+Vienas iš vaizdų klasifikatorių naudojimo IoT Edge trūkumų yra tas, kad jie nėra susieti su jūsų Custom Vision projektu. Jei peržiūrėsite Custom Vision skirtuką **Prognozės** , jame nematysite vaizdų, klasifikuotų naudojant kraštinį klasifikatorių.
 
-Tai yra numatytas elgesys - vaizdai nėra siunčiami į debesį klasifikavimui, todėl jie nebus pasiekiami debesyje. Vienas iš privalumų, naudojant IoT Edge, yra privatumas, užtikrinantis, kad vaizdai nepalieka jūsų tinklo, kitas - galimybė dirbti neprisijungus, todėl nereikia pasikliauti vaizdų įkėlimu, kai įrenginys neturi interneto ryšio. Trūkumas yra modelio tobulinimas - jums reikėtų įgyvendinti kitą būdą, kaip saugoti vaizdus, kuriuos galima rankiniu būdu perkvalifikuoti, kad būtų galima patobulinti ir iš naujo apmokyti vaizdo klasifikatorių.
+Taip ir turi būti – vaizdai klasifikuoti nesiunčiami į debesį, todėl debesyje jų nebus. Vienas iš IoT Edge naudojimo privalumų yra privatumas: vaizdai nepalieka jūsų tinklo. Kitas privalumas – galimybė dirbti neprisijungus, todėl nereikia įkelti vaizdų, kai įrenginys neturi interneto ryšio. Trūkumas – modelio tobulinimas: reikėtų įdiegti kitą būdą vaizdams saugoti, kad juos būtų galima rankiniu būdu iš naujo klasifikuoti ir taip tobulinti bei iš naujo apmokyti vaizdų klasifikatorių.
 
-✅ Pagalvokite apie būdus, kaip įkelti vaizdus, kad perkvalifikuotumėte klasifikatorių.
+✅ Pagalvokite, kaip būtų galima įkelti vaizdus klasifikatoriui permokyti.
 
 ---
 
 ## 🚀 Iššūkis
 
-AI modelių vykdymas kraštiniuose įrenginiuose gali būti greitesnis nei debesyje - tinklo perėjimas yra trumpesnis. Jie taip pat gali būti lėtesni, nes įrenginio, kuriame vykdomas modelis, aparatinė įranga gali būti ne tokia galinga kaip debesyje.
+Dirbtinio intelekto modeliai kraštiniuose įrenginiuose gali veikti greičiau nei debesyje, nes tinklo kelias trumpesnis. Tačiau jie gali veikti ir lėčiau, nes modelį vykdanti aparatinė įranga gali būti ne tokia galinga kaip debesijos infrastruktūra.
 
-Atlikite laiko matavimus ir palyginkite, ar skambutis į jūsų kraštinį įrenginį yra greitesnis ar lėtesnis nei skambutis į debesį? Pagalvokite apie priežastis, paaiškinančias skirtumą arba jo nebuvimą. Tyrinėkite būdus, kaip greičiau vykdyti AI modelius krašte, naudojant specializuotą aparatinę įrangą.
+Išmatuokite veikimo laiką ir palyginkite, ar užklausa jūsų kraštiniam įrenginiui įvykdoma greičiau ar lėčiau nei užklausa debesijai. Pagalvokite, kokios priežastys galėtų paaiškinti skirtumą arba jo nebuvimą. Išsiaiškinkite, kaip paspartinti dirbtinio intelekto modelių veikimą kraštiniuose įrenginiuose naudojant specializuotą aparatinę įrangą.
 
-## Po paskaitos testas
+## Paskaitos pabaigos testas
 
-[Po paskaitos testas](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
+[Paskaitos pabaigos testas](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-* Skaitykite daugiau apie konteinerius [OS lygio virtualizacijos puslapyje Wikipedia](https://wikipedia.org/wiki/OS-level_virtualization).
-* Sužinokite daugiau apie „edge“ kompiuteriją, ypatingą dėmesį skiriant tam, kaip 5G gali padėti išplėsti „edge“ kompiuteriją, skaitydami [kas yra „edge“ kompiuterija ir kodėl ji svarbi? straipsnį NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Sužinokite daugiau apie AI paslaugų vykdymą IoT Edge žiūrėdami [kaip naudoti Azure IoT Edge su iš anksto paruošta AI paslauga „Edge“ kalbos atpažinimui epizodą iš Learn Live Microsoft Channel9](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+* Daugiau apie konteinerius skaitykite [„Wikipedia“ puslapyje apie operacinės sistemos lygmens virtualizaciją](https://wikipedia.org/wiki/OS-level_virtualization)
+* Daugiau apie kraštinę kompiuteriją ir tai, kaip 5G gali padėti ją plėtoti, skaitykite straipsnyje [„Kas yra kraštinė kompiuterija ir kodėl ji svarbi?“ „NetworkWorld“ svetainėje](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Daugiau apie dirbtinio intelekto paslaugų vykdymą IoT Edge sužinokite žiūrėdami [„Learn Live“ epizodą Microsoft Channel9 kanale apie tai, kaip naudoti Azure IoT Edge su iš anksto paruošta dirbtinio intelekto paslauga kraštiniame įrenginyje kalbai aptikti](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## Užduotis
 
-[Naudokite kitas paslaugas „edge“](assignment.md)
+[Paleiskite kitas paslaugas kraštiniame įrenginyje](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

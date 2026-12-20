@@ -1,72 +1,78 @@
-# Relay ကိုထိန်းချုပ်ခြင်း - Wio Terminal
+# ရီလေးကို ထိန်းချုပ်ခြင်း - Wio Terminal
 
-ဒီသင်ခန်းပိုင်းမှာ သင့် Wio Terminal မှာ relay ကို soil moisture sensor နဲ့အတူထပ်ထည့်ပြီး၊ relay ကို soil moisture အဆင့်အတိုင်း ထိန်းချုပ်ပါမယ်။
+ဤသင်ခန်းစာအပိုင်းတွင် မြေဆီလွှာစိုထိုင်းဆ အာရုံခံကိရိယာအပြင် Wio Terminal တွင် ရီလေးတစ်ခု ထပ်ထည့်ပြီး မြေဆီလွှာစိုထိုင်းဆအပေါ် မူတည်၍ ၎င်းကို ထိန်းချုပ်မည်ဖြစ်သည်။
 
-## Hardware
+## ဟာ့ဒ်ဝဲ
 
-Wio Terminal အတွက် relay တစ်ခုလိုအပ်ပါတယ်။
+Wio Terminal အတွက် ရီလေးတစ်ခု လိုအပ်သည်။
 
-သင်အသုံးပြုမယ့် relay က [Grove relay](https://www.seeedstudio.com/Grove-Relay.html) ဖြစ်ပြီး၊ relay ကို signal မပို့တဲ့အချိန် output circuit က disconnect ဖြစ်နေတဲ့ normally-open relay ဖြစ်ပါတယ်။ ဒီ relay က 250V နဲ့ 10A အထိ output circuit ကို handle လုပ်နိုင်ပါတယ်။
+သင်အသုံးပြုမည့် ရီလေးမှာ [Grove relay](https://www.seeedstudio.com/Grove-Relay.html)ဖြစ်ပြီး ပုံမှန်အားဖြင့် ဖွင့်ထားသော ရီလေးဖြစ်သည် (ဆိုလိုသည်မှာ ရီလေးသို့ အချက်ပြမှုမပို့သည့်အခါ အထွက်ဆားကစ်သည် ဖွင့်နေခြင်း သို့မဟုတ် ချိတ်ဆက်မှုပြတ်နေခြင်း ဖြစ်သည်) ၎င်းသည် 250V နှင့် 10A အထိရှိသော အထွက်ဆားကစ်များကို ကိုင်တွယ်နိုင်သည်။
 
-ဒီဟာက digital actuator ဖြစ်တဲ့အတွက် Wio Terminal ရဲ့ digital pins တွေကို ချိတ်ဆက်ပါတယ်။ Analog/digital port ကို soil moisture sensor နဲ့အသုံးပြုပြီးသားဖြစ်တဲ့အတွက် relay ကို အခြား port (combined I²C/digital port) မှာ ချိတ်ဆက်ပါမယ်။
+၎င်းသည် ဒစ်ဂျစ်တယ် actuator ဖြစ်သောကြောင့် Wio Terminal ၏ ဒစ်ဂျစ်တယ် pin များသို့ ချိတ်ဆက်သည်။ ပေါင်းစပ် analog/နှင့် digital port ကို မြေဆီလွှာစိုထိုင်းဆ အာရုံခံကိရိယာက အသုံးပြုထားပြီး၊ ထို့ကြောင့် အခြား port ဖြစ်သည့် ပေါင်းစပ် I<sub>2</sub>C နှင့် digital port သို့ ချိတ်ဆက်ပါ။
 
-### Relay ကိုချိတ်ဆက်ခြင်း
+### ရီလေးကို ချိတ်ဆက်ခြင်း
 
-Grove relay ကို Wio Terminal ရဲ့ digital port မှာ ချိတ်ဆက်နိုင်ပါတယ်။
+Grove relay ကို Wio Terminal ၏ ဒစ်ဂျစ်တယ် port သို့ ချိတ်ဆက်နိုင်သည်။
 
-#### Task
+#### လုပ်ဆောင်ရန်
 
-Relay ကိုချိတ်ဆက်ပါ။
+ရီလေးကို ချိတ်ဆက်ပါ။
 
-![A grove relay](../../../../../translated_images/my/grove-relay.d426958ca210fbd0.webp)
+![Grove relay တစ်ခု](../../../../../translated_images/my/grove-relay.d426958ca210fbd0.webp)
 
-1. Grove cable ရဲ့ တစ်ဖက်အဆုံးကို relay ရဲ့ socket မှာ ထည့်ပါ။ ဒီ cable ကို တစ်ဖက်ဘက်သာ ထည့်နိုင်ပါတယ်။
+1. Grove cable ၏ အဆုံးတစ်ဖက်ကို ရီလေးရှိ socket ထဲသို့ ထည့်ပါ။ ၎င်းကို တစ်ဖက်တည်းသာ ထည့်နိုင်သည်။
 
-1. Wio Terminal ကို computer သို့မဟုတ် အခြား power supply မှာ ချိတ်ဆက်ထားမရှိတဲ့အချိန်မှာ Grove cable ရဲ့ အခြားဖက်အဆုံးကို Wio Terminal ရဲ့ screen ကိုကြည့်တဲ့အခါ ဘယ်ဘက် Grove socket မှာ ချိတ်ဆက်ပါ။ Soil moisture sensor ကိုညာဘက် socket မှာ ချိတ်ဆက်ထားပါ။
+1. Wio Terminal ကို ကွန်ပျူတာ သို့မဟုတ် အခြားပါဝါရင်းမြစ်မှ ဖြုတ်ထားပြီး၊ Grove cable ၏ အခြားတစ်ဖက်ကို မျက်နှာပြင်ကိုကြည့်သည့်အခါ Wio Terminal ၏ ဘယ်ဘက်ခြမ်းရှိ Grove socket သို့ ချိတ်ဆက်ပါ။ မြေဆီလွှာစိုထိုင်းဆ အာရုံခံကိရိယာကို ညာဘက် socket တွင် ဆက်လက်ချိတ်ဆက်ထားပါ။
 
-![The grove relay connected to the left-hand socket, and the soil moisture sensor connected to the right hand socket](../../../../../translated_images/my/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
+![ဘယ်ဘက် socket တွင် ချိတ်ဆက်ထားသော Grove relay နှင့် ညာဘက် socket တွင် ချိတ်ဆက်ထားသော မြေဆီလွှာစိုထိုင်းဆ အာရုံခံကိရိယာ](../../../../../translated_images/my/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
 
-1. Soil moisture sensor ကို မြေထဲမှာ ထည့်ပါ၊ အရင်သင်ခန်းမှာ ထည့်ထားပြီးသားမဟုတ်ရင်။
+1. ယခင်သင်ခန်းစာမှ မြေဆီလွှာထဲတွင် မထည့်ရသေးပါက မြေဆီလွှာစိုထိုင်းဆ အာရုံခံကိရိယာကို မြေဆီလွှာထဲသို့ ထည့်ပါ။
 
-## Relay ကို programming လုပ်ခြင်း
+## ရီလေးကို ပရိုဂရမ်ရေးခြင်း
 
-Wio Terminal ကို relay ကိုအသုံးပြုဖို့ programming လုပ်နိုင်ပါပြီ။
+ယခုအခါ ချိတ်ဆက်ထားသော ရီလေးကို အသုံးပြုရန် Wio Terminal ကို ပရိုဂရမ်ရေးနိုင်ပြီဖြစ်သည်။
 
-### Task
+### လုပ်ဆောင်ရန်
 
-Device ကို programming လုပ်ပါ။
+စက်ကို ပရိုဂရမ်ရေးပါ။
 
-1. VS Code မှာ အရင်သင်ခန်းရဲ့ `soil-moisture-sensor` project ကို ဖွင့်ပါ၊ project ကို ဖွင့်ထားမရှိရင်။ ဒီ project ကို ဆက်လက်ပြင်ဆင်ပါမယ်။
+1. ဖွင့်ပါ `soil-moisture-sensor` VS Code တွင် ယခင်သင်ခန်းစာမှ project ကို ဖွင့်ထားပြီးသားမဟုတ်ပါက ဖွင့်ပါ။ ဤ project တွင် ထပ်မံဖြည့်စွက်မည်ဖြစ်သည်။
 
-2. ဒီ actuator အတွက် library မရှိပါဘူး - relay က high signal သို့မဟုတ် low signal နဲ့ ထိန်းချုပ်နိုင်တဲ့ digital actuator ဖြစ်ပါတယ်။ Relay ကိုဖွင့်ဖို့ pin ကို high signal (3.3V) ပို့ရမယ်၊ ပိတ်ဖို့ low signal (0V) ပို့ရမယ်။ Arduino ရဲ့ [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) function ကို အသုံးပြုနိုင်ပါတယ်။ `setup` function ရဲ့ အောက်ဆုံးမှာ ```cpp
+2. ဤ actuator အတွက် library မရှိပါ။ ၎င်းသည် high သို့မဟုတ် low signal ဖြင့် ထိန်းချုပ်သော ဒစ်ဂျစ်တယ် actuator ဖြစ်သည်။ ၎င်းကို ဖွင့်ရန် pin သို့ high signal ပို့ပါ (3.3V)၊ ပိတ်ရန် low signal ပို့ပါ (0V)။ ၎င်းကို Arduino တွင် အသင့်ပါဝင်သော [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) function ကို အသုံးပြု၍ လုပ်ဆောင်နိုင်သည်။ ပေါင်းစပ် I `setup` function ၏ အောက်ခြေတွင် အောက်ပါအတိုင်း ထည့်ခြင်းဖြင့် စတင်ပါ။<sub>2</sub>C/နှင့် digital port ကို ရီလေးသို့ ဗို့အားပို့ရန် output pin အဖြစ် သတ်မှတ်ရန်:
+
+    ```cpp
     pinMode(PIN_WIRE_SCL, OUTPUT);
-    ``` ကို ထည့်ပြီး combined I²C/digital port ကို output pin အဖြစ် setup လုပ်ပါ။
+    ```
 
-    `PIN_WIRE_SCL` က combined I²C/digital port ရဲ့ port number ဖြစ်ပါတယ်။
+    `PIN_WIRE_SCL` သည် ပေါင်းစပ် I<sub>2</sub>C/နှင့် digital port အတွက် port နံပါတ်ဖြစ်သည်။
 
-1. Relay က အလုပ်လုပ်နေမလား စမ်းဖို့ `loop` function ရဲ့ နောက်ဆုံး `delay` အောက်မှာ ```cpp
+1. ရီလေး အလုပ်လုပ်ကြောင်း စမ်းသပ်ရန်၊ အောက်ပါအတိုင်း `loop` function တွင် နောက်ဆုံး `delay`:
+
+    ```cpp
     digitalWrite(PIN_WIRE_SCL, HIGH);
     delay(500);
     digitalWrite(PIN_WIRE_SCL, LOW);
-    ``` ကို ထည့်ပါ။
+    ```
 
-    ဒီ code က relay ချိတ်ဆက်ထားတဲ့ pin ကို high signal ပို့ပြီး relay ကိုဖွင့်ပါတယ်၊ 500ms (တစ်ဝက်စက္ကန့်) စောင့်ပြီး relay ကိုပိတ်ဖို့ low signal ပို့ပါတယ်။
+    ကုဒ်သည် ရီလေးကို ဖွင့်ရန် ၎င်းနှင့် ချိတ်ဆက်ထားသော pin သို့ high signal ရေးပို့ပြီး 500ms စောင့်သည် (တစ်စက္ကန့်ဝက်)ထို့နောက် ရီလေးကို ပိတ်ရန် low signal ရေးပို့သည်။
 
-1. Code ကို build လုပ်ပြီး Wio Terminal မှာ upload လုပ်ပါ။
+1. ကုဒ်ကို build လုပ်ပြီး Wio Terminal သို့ upload လုပ်ပါ။
 
-1. Upload လုပ်ပြီးရင် relay က 10 စက္ကန့်တိုင်း ဖွင့်ပြီး ပိတ်ပါမယ်၊ ဖွင့်ပြီး ပိတ်တဲ့အချိန်မှာ တစ်ဝက်စက္ကန့် delay ရှိပါမယ်။ Relay က click ဖွင့်ပြီး click ပိတ်သံကို ကြားရပါမယ်။ Relay ဖွင့်တဲ့အချိန် Grove board ရဲ့ LED ကလင်းပြီး ပိတ်တဲ့အချိန်မှာ LED ကပျောက်ပါမယ်။
+1. upload လုပ်ပြီးသည်နှင့် ရီလေးသည် 10 စက္ကန့်တိုင်း အဖွင့်အပိတ်ဖြစ်မည်ဖြစ်ပြီး ဖွင့်ခြင်းနှင့် ပိတ်ခြင်းကြားတွင် တစ်စက္ကန့်ဝက် ကြာမည်။ ရီလေး ဖွင့်သည့်အခါ၊ ထို့နောက် ပိတ်သည့်အခါ ကလစ်သံကြားရမည်။ ရီလေးဖွင့်နေချိန်တွင် Grove board ပေါ်ရှိ LED လင်းလာပြီး ရီလေးပိတ်သည့်အခါ ငြိမ်းသွားမည်။
 
-    ![The relay turning on and off](../../../../../images/relay-turn-on-off.gif)
+    ![ရီလေး အဖွင့်အပိတ်ဖြစ်နေခြင်း](../../../../../images/relay-turn-on-off.gif)
 
-## Soil moisture sensor နဲ့ relay ကိုထိန်းချုပ်ခြင်း
+## မြေဆီလွှာစိုထိုင်းဆမှတစ်ဆင့် ရီလေးကို ထိန်းချုပ်ခြင်း
 
-Relay က အလုပ်လုပ်နေပြီးသားဖြစ်တဲ့အတွက် relay ကို soil moisture readings အတိုင်း ထိန်းချုပ်နိုင်ပါပြီ။
+ယခုအခါ ရီလေး အလုပ်လုပ်နေပြီဖြစ်သောကြောင့် မြေဆီလွှာစိုထိုင်းဆ ဖတ်ရှုချက်များအပေါ် တုံ့ပြန်၍ ၎င်းကို ထိန်းချုပ်နိုင်သည်။
 
-### Task
+### လုပ်ဆောင်ရန်
 
-Relay ကိုထိန်းချုပ်ပါ။
+ရီလေးကို ထိန်းချုပ်ပါ။
 
-1. Relay ကိုစမ်းဖို့ထည့်ထားတဲ့ code 3 လိုင်းကို ဖျက်ပါ။ အဲဒီနေရာမှာ ```cpp
+1. ရီလေးကို စမ်းသပ်ရန် ထည့်ခဲ့သော ကုဒ် ၃ ကြောင်းကို ဖျက်ပါ။ ၎င်းတို့အစား အောက်ပါကုဒ်ကို ထည့်ပါ။
+
+    ```cpp
     if (soil_moisture > 450)
     {
         Serial.println("Soil Moisture is too low, turning relay on.");
@@ -77,15 +83,15 @@ Relay ကိုထိန်းချုပ်ပါ။
         Serial.println("Soil Moisture is ok, turning relay off.");
         digitalWrite(PIN_WIRE_SCL, LOW);
     }
-    ``` ကို ထည့်ပါ။
+    ```
 
-    ဒီ code က soil moisture sensor ရဲ့ soil moisture level ကိုစစ်ပါတယ်။ 450 အထက်ရှိရင် relay ကိုဖွင့်ပြီး 450 အောက်ရှိရင် relay ကိုပိတ်ပါတယ်။
+    ဤကုဒ်သည် မြေဆီလွှာစိုထိုင်းဆ အာရုံခံကိရိယာမှ မြေဆီလွှာစိုထိုင်းဆအဆင့်ကို စစ်ဆေးသည်။ ၎င်းသည် 450 ထက်မြင့်ပါက ရီလေးကို ဖွင့်ပြီး 450 အောက်ရောက်သည့်အခါ ပိတ်သည်။
 
-    > 💁 Capacitive soil moisture sensor က မြေထဲမှာ ရေများလျှင် soil moisture level က နည်းပြီး၊ ရေနည်းလျှင် level ကများတယ်ဆိုတာကို သတိထားပါ။
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Code ကို build လုပ်ပြီး Wio Terminal မှာ upload လုပ်ပါ။
+1. ကုဒ်ကို build လုပ်ပြီး Wio Terminal သို့ upload လုပ်ပါ။
 
-1. Serial monitor မှာ device ကိုကြည့်ပါ။ Relay က soil moisture level အတိုင်း ဖွင့်သို့မဟုတ် ပိတ်ပါမယ်။ မြေခြောက်တဲ့နေရာမှာစမ်းပြီး ရေထည့်ပါ။
+1. Serial Monitor မှတစ်ဆင့် စက်ကို စောင့်ကြည့်ပါ။ မြေဆီလွှာစိုထိုင်းဆအဆင့်အပေါ် မူတည်၍ ရီလေး အဖွင့်အပိတ်ဖြစ်သည်ကို တွေ့ရမည်။ ခြောက်သွေ့သော မြေဆီလွှာတွင် စမ်းကြည့်ပြီးနောက် ရေထည့်ကြည့်ပါ။
 
     ```output
     Soil Moisture: 638
@@ -96,11 +102,13 @@ Relay ကိုထိန်းချုပ်ပါ။
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 ဒီ code ကို [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) folder မှာ ရှာနိုင်ပါတယ်။
+> 💁 ဤကုဒ်ကို [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) ဖိုလ်ဒါတွင် ရှာတွေ့နိုင်သည်။
 
-😀 သင့်ရဲ့ soil moisture sensor နဲ့ relay ကိုထိန်းချုပ်တဲ့ program အောင်မြင်ပါပြီ!
+😀 မြေဆီလွှာစိုထိုင်းဆ အာရုံခံကိရိယာက ရီလေးကို ထိန်းချုပ်သည့် ပရိုဂရမ်ကို အောင်မြင်စွာ ပြုလုပ်နိုင်ခဲ့သည်!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွဲအချော်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

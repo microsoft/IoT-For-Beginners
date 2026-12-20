@@ -1,34 +1,34 @@
-# Pridėkite jutiklį - Wio Terminal
+# Pridėkite jutiklį – Wio Terminal
 
-Šioje pamokos dalyje naudosite šviesos jutiklį, esantį jūsų Wio Terminal įrenginyje.
+Šioje pamokos dalyje naudosite Wio Terminal šviesos jutiklį.
 
 ## Aparatinė įranga
 
-Šios pamokos jutiklis yra **šviesos jutiklis**, kuris naudoja [fotodiodą](https://wikipedia.org/wiki/Photodiode), kad šviesą paverstų elektriniu signalu. Tai yra analoginis jutiklis, kuris siunčia sveikojo skaičiaus reikšmę nuo 0 iki 1 023, nurodydamas santykinį šviesos kiekį, kuris nėra susietas su jokiu standartiniu matavimo vienetu, pavyzdžiui, [liuksais](https://wikipedia.org/wiki/Lux).
+Šios pamokos jutiklis yra **šviesos jutiklis** kuris naudoja [fotodiodą](https://wikipedia.org/wiki/Photodiode) šviesai paversti elektriniu signalu. Tai analoginis jutiklis, siunčiantis sveikąjį skaičių nuo 0 iki 1 023, rodantį santykinį šviesos kiekį, kuris neatitinka jokio standartinio matavimo vieneto, pavyzdžiui, [liuksų](https://wikipedia.org/wiki/Lux).
 
-Šviesos jutiklis yra integruotas į Wio Terminal ir matomas per skaidrų plastikinį langelį įrenginio gale.
+Šviesos jutiklis įmontuotas Wio Terminal ir matomas pro permatomą plastikinį langelį galinėje pusėje.
 
-![Šviesos jutiklis Wio Terminal gale](../../../../../translated_images/lt/wio-light-sensor.b1f529f3c95f5165.webp)
+![Šviesos jutiklis Wio Terminal galinėje pusėje](../../../../../translated_images/lt/wio-light-sensor.b1f529f3c95f5165.webp)
 
 ## Užprogramuokite šviesos jutiklį
 
-Dabar įrenginį galima užprogramuoti naudoti integruotą šviesos jutiklį.
+Dabar įrenginį galima užprogramuoti naudoti įmontuotą šviesos jutiklį.
 
 ### Užduotis
 
 Užprogramuokite įrenginį.
 
-1. Atidarykite naktinės lemputės projektą VS Code programoje, kurį sukūrėte ankstesnėje šios užduoties dalyje.
+1. VS Code atidarykite naktinės lemputės projektą, kurį sukūrėte ankstesnėje šios užduoties dalyje
 
-1. Pridėkite šią eilutę į `setup` funkcijos apačią:
+1. Pridėkite šią eilutę pačioje `setup` funkcijos apačioje:
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
     ```
 
-    Ši eilutė konfigūruoja kaiščius, naudojamus bendrauti su jutiklio aparatine įranga.
+    Ši eilutė sukonfigūruoja kontaktus, naudojamus ryšiui su jutiklio aparatine įranga.
 
-    `WIO_LIGHT` kaištis yra GPIO kaiščio numeris, prijungtas prie integruoto šviesos jutiklio. Šis kaištis nustatytas kaip `INPUT`, tai reiškia, kad jis jungiasi prie jutiklio ir duomenys bus skaitomi iš šio kaiščio.
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
 1. Ištrinkite `loop` funkcijos turinį.
 
@@ -40,17 +40,17 @@ Užprogramuokite įrenginį.
     Serial.println(light);
     ```
 
-    Šis kodas nuskaito analoginę reikšmę iš `WIO_LIGHT` kaiščio. Tai nuskaito reikšmę nuo 0 iki 1 023 iš integruoto šviesos jutiklio. Ši reikšmė tada siunčiama į serijinį prievadą, kad galėtumėte ją matyti Serijiniame monitoriuje, kai šis kodas veikia. `Serial.print` rašo tekstą be naujos eilutės pabaigoje, todėl kiekviena eilutė prasidės su `Light value:` ir baigsis faktine šviesos reikšme.
+    Šis kodas nuskaito analoginę reikšmę iš `WIO_LIGHT` kaiščio. Taip iš įmontuoto šviesos jutiklio nuskaitoma reikšmė nuo 0 iki 1 023. Ši reikšmė siunčiama į nuoseklųjį prievadą, kad vykdant šį kodą galėtumėte ją matyti Serial Monitor. `Serial.print` užrašo tekstą be naujos eilutės pabaigoje, todėl kiekviena eilutė prasidės `Light value:` ir baigsis tikrąja šviesos reikšme.
 
-1. Pridėkite nedidelį vienos sekundės (1 000 ms) uždelsimą `loop` pabaigoje, nes šviesos lygiai neturi būti tikrinami nuolat. Uždelsimas sumažina įrenginio energijos suvartojimą.
+1. Pridėkite trumpą vienos sekundės delsą ((1 000 ms)) pabaigoje `loop` nes šviesos lygio nereikia tikrinti nuolat. Delsa sumažina įrenginio energijos sąnaudas.
 
     ```cpp
     delay(1000);
     ```
 
-1. Prijunkite Wio Terminal prie savo kompiuterio ir įkelkite naują kodą, kaip darėte anksčiau.
+1. Vėl prijunkite Wio Terminal prie kompiuterio ir, kaip darėte anksčiau, įkelkite naują kodą.
 
-1. Prijunkite Serijinį monitorių. Šviesos reikšmės bus išvedamos į terminalą. Uždenkite ir atidenkite šviesos jutiklį Wio Terminal gale, ir reikšmės keisis.
+1. Prisijunkite prie Serial Monitor. Šviesos reikšmės bus išvedamos į terminalą. Uždenkite ir atidenkite šviesos jutiklį Wio Terminal galinėje pusėje – reikšmės keisis.
 
     ```output
     > Executing task: platformio device monitor <
@@ -68,11 +68,13 @@ Užprogramuokite įrenginį.
     Light value: 344
     ```
 
-> 💁 Šį kodą galite rasti [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) aplanke.
+> 💁 Šį kodą rasite aplanke [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) aplanke.
 
-😀 Jutiklio pridėjimas prie jūsų naktinės lemputės programos buvo sėkmingas!
+😀 Sėkmingai pridėjote jutiklį prie naktinės lemputės programos!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

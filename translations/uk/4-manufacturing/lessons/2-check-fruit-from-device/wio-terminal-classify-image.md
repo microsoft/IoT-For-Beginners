@@ -1,20 +1,20 @@
-# Класифікація зображення - Wio Terminal
+# Класифікація зображення — Wio Terminal
 
-У цій частині уроку ви відправите зображення, захоплене камерою, до служби Custom Vision для його класифікації.
+У цій частині уроку ви надішлете зображення, зроблене камерою, до служби Custom Vision для класифікації.
 
 ## Класифікація зображення
 
-Служба Custom Vision має REST API, яке можна викликати з Wio Terminal для класифікації зображень. Це REST API доступне через HTTPS-з'єднання — захищене HTTP-з'єднання.
+Служба Custom Vision має REST API, який можна викликати з Wio Terminal для класифікації зображень. Доступ до цього REST API здійснюється через HTTPS-з’єднання — захищене HTTP-з’єднання.
 
-Під час взаємодії з HTTPS-ендпоінтами клієнтський код повинен запитати сертифікат відкритого ключа у сервера, до якого здійснюється доступ, і використовувати його для шифрування переданого трафіку. Ваш веб-браузер робить це автоматично, але мікроконтролери — ні. Вам потрібно буде вручну запросити цей сертифікат і використовувати його для створення захищеного з'єднання з REST API. Ці сертифікати не змінюються, тому після отримання сертифіката його можна жорстко закодувати у вашому додатку.
+Під час взаємодії з кінцевими точками HTTPS клієнтський код має запросити сертифікат відкритого ключа в сервера, до якого здійснюється доступ, і використовувати його для шифрування трафіку, який надсилається. Ваш веббраузер робить це автоматично, але мікроконтролери — ні. Вам потрібно буде вручну запросити цей сертифікат і використати його для створення захищеного з’єднання з REST API. Ці сертифікати не змінюються, тож після отримання сертифіката його можна жорстко прописати у вашому застосунку.
 
-Ці сертифікати містять відкриті ключі і не потребують захисту. Ви можете використовувати їх у вихідному коді та ділитися ними публічно, наприклад, на GitHub.
+Ці сертифікати містять відкриті ключі, які не потрібно захищати. Ви можете використовувати їх у вихідному коді та публікувати у відкритому доступі, наприклад на GitHub.
 
-### Завдання - налаштування SSL-клієнта
+### Завдання — налаштувати SSL-клієнт
 
-1. Відкрийте проект додатку `fruit-quality-detector`, якщо він ще не відкритий.
+1. Відкрийте `fruit-quality-detector` проєкт app, якщо його ще не відкрито.
 
-1. Відкрийте заголовковий файл `config.h` і додайте наступне:
+1. Відкрийте `config.h` файл заголовка й додайте таке:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,17 +54,17 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Це *Microsoft Azure DigiCert Global Root G2 сертифікат* — один із сертифікатів, які використовуються багатьма службами Azure у всьому світі.
+    Це *сертифікат Microsoft Azure DigiCert Global Root G2* — один із сертифікатів, які використовують багато служб Azure у всьому світі.
 
-    > 💁 Щоб переконатися, що це сертифікат, який потрібно використовувати, виконайте наступну команду на macOS або Linux. Якщо ви використовуєте Windows, ви можете виконати цю команду за допомогою [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > Вивід покаже сертифікат DigiCert Global Root G2.
+    > У виведених даних буде зазначено сертифікат DigiCert Global Root G2.
 
-1. Відкрийте `main.cpp` і додайте наступну директиву включення:
+1. Відкрийте `main.cpp` і додайте таку директиву включення:
 
     ```cpp
     #include <WiFiClientSecure.h>
@@ -76,40 +76,40 @@
     WiFiClientSecure client;
     ```
 
-    Цей клас містить код для взаємодії з веб-ендпоінтами через HTTPS.
+    Цей клас містить код для взаємодії з вебкінцевими точками через HTTPS.
 
-1. У методі `connectWiFi` налаштуйте `WiFiClientSecure` для використання сертифіката DigiCert Global Root G2:
+1. У методі `connectWiFi` налаштуйте WiFiClientSecure так, щоб він використовував сертифікат DigiCert Global Root G2:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Завдання - класифікація зображення
+### Завдання — класифікувати зображення
 
-1. Додайте наступний рядок до списку `lib_deps` у файлі `platformio.ini`:
+1. Додайте такий рядок до списку `lib_deps` у файлі `platformio.ini` :
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Це імпортує [ArduinoJson](https://arduinojson.org), бібліотеку JSON для Arduino, яка буде використовуватися для декодування JSON-відповіді від REST API.
+    Це імпортує [ArduinoJson](https://arduinojson.org)— бібліотеку JSON для Arduino, яка використовуватиметься для декодування відповіді REST API у форматі JSON.
 
-1. У `config.h` додайте константи для URL прогнозу та ключа від служби Custom Vision:
+1. У `config.h`додайте константи для URL-адреси прогнозування та ключа зі служби Custom Vision:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    Замініть `<PREDICTION_URL>` на URL прогнозу з Custom Vision. Замініть `<PREDICTION_KEY>` на ключ прогнозу.
+    Замініть `<PREDICTION_URL>` на URL-адресу прогнозування з Custom Vision. Замініть `<PREDICTION_KEY>` на ключ прогнозування.
 
-1. У `main.cpp` додайте директиву включення для бібліотеки ArduinoJson:
+1. У `main.cpp`додайте директиву включення бібліотеки ArduinoJson:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Додайте наступну функцію до `main.cpp`, над функцією `buttonPressed`.
+1. Додайте таку функцію до `main.cpp`, вище функції `buttonPressed` .
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@
     }
     ```
 
-    Цей код починається з оголошення `HTTPClient` — класу, який містить методи для взаємодії з REST API. Потім він підключає клієнт до URL прогнозу, використовуючи екземпляр `WiFiClientSecure`, налаштований з відкритим ключем Azure.
+    Спочатку цей код оголошує `HTTPClient` — клас із методами для взаємодії з REST API. Потім він підключає клієнт до URL-адреси прогнозування, використовуючи екземпляр `WiFiClientSecure` , налаштований із відкритим ключем Azure.
 
-    Після підключення він надсилає заголовки — інформацію про майбутній запит до REST API. Заголовок `Content-Type` вказує, що API-запит буде надсилати необроблені двійкові дані, а заголовок `Prediction-Key` передає ключ прогнозу Custom Vision.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Далі виконується POST-запит до HTTP-клієнта, завантажуючи масив байтів. Він міститиме зображення JPEG, захоплене камерою, коли викликається ця функція.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST-запити призначені для надсилання даних і отримання відповіді. Існують інші типи запитів, такі як GET-запити, які отримують дані. GET-запити використовуються вашим веб-браузером для завантаження веб-сторінок.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST-запит повертає код статусу відповіді. Це добре визначені значення, де 200 означає **OK** — POST-запит був успішним.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Ви можете переглянути всі коди статусу відповіді на [сторінці Список кодів статусу HTTP у Вікіпедії](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Якщо повертається 200, результат зчитується з HTTP-клієнта. Це текстова відповідь від REST API з результатами прогнозу у вигляді JSON-документа. JSON має наступний формат:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@
     }
     ```
 
-    Важлива частина тут — масив `predictions`. Він містить прогнози, де кожен запис для кожного тегу містить назву тегу та ймовірність. Ймовірності, що повертаються, є числами з плаваючою точкою від 0 до 1, де 0 означає 0% ймовірності відповідності тегу, а 1 — 100% ймовірності.
+    Важлива частина тут — масив `predictions` . Він містить прогнози: по одному елементу для кожної позначки, з назвою позначки та ймовірністю. Повернуті ймовірності — це числа з рухомою комою від 0 до 1, де 0 означає 0% імовірності відповідності зображення позначці, а 1 — 100%.
 
-    > 💁 Класифікатори зображень повертають відсотки для всіх тегів, які були використані. Кожен тег матиме ймовірність того, що зображення відповідає цьому тегу.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    Цей JSON декодується, і ймовірності для кожного тегу надсилаються до серійного монітора.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. У функції `buttonPressed` замініть код, який зберігає дані на SD-карті, викликом `classifyImage`, або додайте його після запису зображення, але **перед** видаленням буфера:
+1. У функції `buttonPressed` або замініть код збереження даних на SD-карту викликом `classifyImage`, або додайте цей виклик після запису зображення, але **до того, як** буфер буде видалено:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Якщо ви заміните код, який зберігає дані на SD-карті, ви можете очистити свій код, видаливши функції `setupSDCard` та `saveToSDCard`.
+    > 💁 Якщо ви заміните код збереження даних на SD-карту, то зможете спростити код, видаливши функції `setupSDCard` і `saveToSDCard` .
 
-1. Завантажте та запустіть ваш код. Наведіть камеру на фрукт і натисніть кнопку C. Ви побачите результат у серійному моніторі:
+1. Завантажте та запустіть код. Наведіть камеру на фрукти й натисніть кнопку C. Результат з’явиться в послідовному моніторі:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@
     unripe: 43.16%
     ```
 
-    Ви зможете побачити зображення, яке було зроблено, і ці значення у вкладці **Predictions** у Custom Vision.
+    Зображення, яке було зроблено, і ці значення можна буде побачити на вкладці **Predictions** у Custom Vision.
 
-    ![Банан у Custom Vision, передбачений як стиглий на 56.8% і нестиглий на 43.1%](../../../../../translated_images/uk/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/uk/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Ви можете знайти цей код у папці [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal).
+> 💁 Цей код можна знайти в папці [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
-😀 Ваш додаток для класифікації якості фруктів був успішним!
+😀 Ваша програма класифікації якості фруктів успішно запрацювала!
 
 ---
 
-**Відмова від відповідальності**:  
-Цей документ був перекладений за допомогою сервісу автоматичного перекладу [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, будь ласка, майте на увазі, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ на його рідній мові слід вважати авторитетним джерелом. Для критичної інформації рекомендується професійний людський переклад. Ми не несемо відповідальності за будь-які непорозуміння або неправильні тлумачення, що виникають внаслідок використання цього перекладу.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Відмова від відповідальності**:
+Цей документ було перекладено за допомогою сервісу штучного інтелекту для перекладу [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, будь ласка, майте на увазі, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ рідною мовою слід вважати авторитетним джерелом. Для критично важливої інформації рекомендується професійний людський переклад. Ми не несемо відповідальності за будь-які непорозуміння або неправильні тлумачення, що виникли внаслідок використання цього перекладу.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,12 +1,12 @@
-# IoT Edge အတွက် Virtual Machine တစ်ခု ဖန်တီးခြင်း
+# IoT Edge အသုံးပြုထားသော virtual machine တစ်ခု ဖန်တီးခြင်း
 
-Azure တွင် သင့်အလိုက် ပြင်ဆင်နိုင်ပြီး သင့်ရဲ့ software ကို run လို့ရတဲ့ cloud-based computer တစ်ခုဖြစ်တဲ့ virtual machine တစ်ခုကို ဖန်တီးနိုင်ပါတယ်။
+Azure တွင် virtual machine တစ်ခုကို ဖန်တီးနိုင်သည်။ ၎င်းသည် cloud ပေါ်ရှိ ကွန်ပျူတာတစ်လုံးဖြစ်ပြီး၊ မိမိဆန္ဒရှိသလို ပြင်ဆင်သတ်မှတ်ကာ ကိုယ်ပိုင်ဆော့ဖ်ဝဲများကို အသုံးပြုနိုင်သည်။
 
-> 💁 Virtual machine များအကြောင်းပိုမိုသိရှိလိုပါက [Wikipedia ရှိ Virtual Machine စာမျက်နှာ](https://wikipedia.org/wiki/Virtual_machine) ကို ဖတ်ရှုနိုင်ပါတယ်။
+> 💁 virtual machine များအကြောင်းကို ပိုမိုဖတ်ရှုနိုင်သည့် [Wikipedia ရှိ Virtual Machine စာမျက်နှာ](https://wikipedia.org/wiki/Virtual_machine).
 
-## Task - IoT Edge Virtual Machine တစ်ခုကို Set up လုပ်ခြင်း
+## လုပ်ငန်းတာဝန် - IoT Edge virtual machine တစ်ခု စနစ်ထည့်သွင်းခြင်း
 
-1. Azure IoT Edge ကို အလိုအလျောက် ထည့်သွင်းပြီးသား VM တစ်ခု ဖန်တီးရန် အောက်ပါ command ကို run လုပ်ပါ။
+1. Azure IoT Edge ကို ကြိုတင်ထည့်သွင်းထားသော VM တစ်ခု ဖန်တီးရန် အောက်ပါ command ကို လုပ်ဆောင်ပါ-
 
     ```sh
     az deployment group create \
@@ -19,19 +19,19 @@ Azure တွင် သင့်အလိုက် ပြင်ဆင်နို
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    `<vm_name>` ကို သင့် VM အတွက် နာမည်တစ်ခုဖြင့် အစားထိုးပါ။ ဤနာမည်သည် တစ်ကမ္ဘာလုံးတွင် ထူးခြားရမည်ဖြစ်သောကြောင့် `fruit-quality-detector-vm-` နောက်တွင် သင့်နာမည် သို့မဟုတ် အခြားတန်ဖိုးတစ်ခု ထည့်သွင်းပါ။
+    အစားထိုးပါ `<vm_name>` ဤ virtual machine အတွက် အမည်တစ်ခုဖြင့်။ ဤအမည်သည် တစ်ကမ္ဘာလုံးတွင် သီးသန့်ဖြစ်ရမည်၊ ထို့ကြောင့် ဥပမာအားဖြင့် `fruit-quality-detector-vm-` ၏နောက်တွင် သင့်အမည် သို့မဟုတ် အခြားတန်ဖိုးတစ်ခုကို ထည့်သုံးပါ။
 
-    `<username>` နှင့် `<password>` ကို VM သို့ log in ဝင်ရန် အသုံးပြုမည့် username နှင့် password ဖြင့် အစားထိုးပါ။ ဤအချက်များသည် လုံခြုံမှုရှိရမည်ဖြစ်သောကြောင့် admin/password ကဲ့သို့သော အချက်များကို အသုံးမပြုရပါ။
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    `<connection_string>` ကို သင့် `fruit-quality-detector-edge` IoT Edge device ၏ connection string ဖြင့် အစားထိုးပါ။
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    ဤ command သည် `DS1 v2` virtual machine အဖြစ် ဖန်တီးမည်ဖြစ်သည်။ ဤ category များသည် machine ၏ စွမ်းဆောင်ရည်နှင့် ကုန်ကျစရိတ်ကို ဖော်ပြသည်။ ဤ VM တွင် 1 CPU နှင့် 3.5GB RAM ပါဝင်သည်။
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 ဤ VM များ၏ လက်ရှိစျေးနှုန်းကို [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn) တွင် ကြည့်ရှုနိုင်ပါသည်။
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    VM ဖန်တီးပြီးပါက IoT Edge runtime ကို အလိုအလျောက် ထည့်သွင်းပြီး သင့် IoT Hub သို့ `fruit-quality-detector-edge` device အဖြစ် ချိတ်ဆက်ထားမည်ဖြစ်သည်။
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. Image classifier ကို VM မှ ခေါ်ရန် သင့်တွင် VM ၏ IP address သို့မဟုတ် DNS name တစ်ခု လိုအပ်ပါမည်။ ဤအတွက် အောက်ပါ command ကို run လုပ်ပါ။
+1. ထိုနေရာမှ image classifier ကို ခေါ်ဆိုရန် VM ၏ IP address သို့မဟုတ် DNS name လိုအပ်ပါမည်။ ၎င်းကို ရယူရန် အောက်ပါ command ကို လုပ်ဆောင်ပါ-
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@ Azure တွင် သင့်အလိုက် ပြင်ဆင်နို
                --show-details
     ```
 
-    `PublicIps` field သို့မဟုတ် `Fqdns` field ၏ တန်ဖိုးကို ကူးယူပါ။
+    အောက်ပါအနက် တစ်ခုခု၏ တန်ဖိုးကို ကူးယူပါ- `PublicIps` အကွက်၊ သို့မဟုတ် `Fqdns` အကွက်။
 
-1. VM များသည် ကုန်ကျစရိတ်ရှိသည်။ ယခုစာရေးချိန်တွင် DS1 VM တစ်ခုသည် တစ်နာရီလျှင် $0.06 ခန့် ကုန်ကျသည်။ ကုန်ကျစရိတ်ကို လျှော့ချရန် သင်အသုံးမပြုသောအခါ VM ကို shutdown လုပ်ပြီး သင့် project ပြီးဆုံးပါက delete လုပ်သင့်သည်။
+1. VM များကို အသုံးပြုခအလိုက် ပေးချေရသည်။ ဤစာကို ရေးသားနေချိန်တွင် DS1 VM တစ်လုံးသည် တစ်နာရီလျှင် $0.06 ကျသင့်ပါသည်။ ကုန်ကျစရိတ်ကို လျှော့ချရန်၊ VM ကို အသုံးမပြုချိန်တွင် ပိတ်ထားပြီး ဤပရောဂျက်ကို ပြီးဆုံးသည့်အခါ ဖျက်ပစ်သင့်သည်။
 
-    VM ကို နေ့စဉ် အချိန်တစ်ခုတွင် အလိုအလျောက် shutdown လုပ်ရန် ပြင်ဆင်နိုင်သည်။ ဤအတွက် အောက်ပါ command ကို အသုံးပြုပါ။
+    VM ကို နေ့စဉ် သတ်မှတ်ထားသောအချိန်တစ်ခုတွင် အလိုအလျောက်ပိတ်ရန် စီစဉ်နိုင်သည်။ ထို့ကြောင့် ပိတ်ရန် မေ့သွားပါက အလိုအလျောက်ပိတ်သည့်အချိန်အထိသာ ကုန်ကျစရိတ်ကျသင့်မည်ဖြစ်သည်။ ၎င်းကို သတ်မှတ်ရန် အောက်ပါ command ကို အသုံးပြုပါ-
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -51,20 +51,20 @@ Azure တွင် သင့်အလိုက် ပြင်ဆင်နို
                         --time <shutdown_time_utc>
     ```
 
-    `<vm_name>` ကို သင့် VM ၏ နာမည်ဖြင့် အစားထိုးပါ။
+    အစားထိုးပါ `<vm_name>` သင့် virtual machine ၏ အမည်ဖြင့်။
 
-    `<shutdown_time_utc>` ကို UTC အချိန်ဖြင့် HHMM အဖြစ် သတ်မှတ်ပါ။ ဥပမာ - UTC အချိန် 12:00AM တွင် shutdown လုပ်လိုပါက `0000` သတ်မှတ်ပါ။ အမေရိကန် အနောက်ဘက်ကမ်းရိုးတန်းအချိန် 7:30PM (UTC 2:30AM) တွင် shutdown လုပ်လိုပါက `0230` သတ်မှတ်ပါ။
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. သင့် image classifier သည် edge device တွင် port 80 (HTTP port) တွင် run လုပ်နေမည်ဖြစ်သည်။ ပုံမှန်အားဖြင့် VM များတွင် inbound ports မဖွင့်ထားသောကြောင့် port 80 ကို ဖွင့်ရန် လိုအပ်ပါမည်။ Ports များကို network security groups တွင် ဖွင့်ထားရမည်ဖြစ်သောကြောင့် အရင်ဆုံး သင့် VM ၏ network security group နာမည်ကို သိရန် အောက်ပါ command ကို အသုံးပြုပါ။
+1. သင့် image classifier သည် ဤ edge device ပေါ်တွင် အလုပ်လုပ်နေပြီး port 80 ကို နားထောင်နေမည် (ပုံမှန် HTTP port)ဖြစ်သည်။ မူလသတ်မှတ်ချက်အရ virtual machine များတွင် အဝင် port များကို ပိတ်ထားသောကြောင့် port 80 ကို ဖွင့်ပေးရန် လိုအပ်မည်။ Port များကို network security group များတွင် ဖွင့်ပေးရသည်။ ထို့ကြောင့် ဦးစွာ သင့် VM အတွက် network security group ၏ အမည်ကို သိရန်လိုအပ်ပြီး၊ ၎င်းကို အောက်ပါ command ဖြင့် ရှာနိုင်သည်-
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
                         --output table
     ```
 
-    `Name` field ၏ တန်ဖိုးကို ကူးယူပါ။
+    ၏ တန်ဖိုးကို ကူးယူပါ `Name` အကွက်။
 
-1. Port 80 ကို ဖွင့်ရန် rule တစ်ခု ထည့်ရန် အောက်ပါ command ကို run လုပ်ပါ။
+1. Network security group တွင် port 80 ကို ဖွင့်ရန် စည်းမျဉ်းတစ်ခု ထည့်သွင်းသည့် အောက်ပါ command ကို လုပ်ဆောင်ပါ-
 
     ```sh
     az network nsg rule create \
@@ -76,31 +76,33 @@ Azure တွင် သင့်အလိုက် ပြင်ဆင်နို
                         --nsg-name <nsg name>
     ```
 
-    `<nsg name>` ကို ယခင်အဆင့်တွင် ရရှိသော network security group နာမည်ဖြင့် အစားထိုးပါ။
+    အစားထိုးပါ `<nsg name>` ယခင်အဆင့်မှ network security group အမည်ဖြင့်။
 
-### Task - VM ကို စီမံခန့်ခွဲပြီး ကုန်ကျစရိတ်ကို လျှော့ချခြင်း
+### လုပ်ငန်းတာဝန် - ကုန်ကျစရိတ်လျှော့ချရန် သင့် VM ကို စီမံခန့်ခွဲခြင်း
 
-1. သင့် VM ကို အသုံးမပြုသောအခါ shutdown လုပ်သင့်သည်။ VM ကို shutdown လုပ်ရန် အောက်ပါ command ကို အသုံးပြုပါ။
+1. သင့် VM ကို အသုံးမပြုချိန်တွင် ပိတ်ထားသင့်သည်။ VM ကို ပိတ်ရန် အောက်ပါ command ကို အသုံးပြုပါ-
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
                      --name <vm_name>
     ```
 
-    `<vm_name>` ကို သင့် VM ၏ နာမည်ဖြင့် အစားထိုးပါ။
+    အစားထိုးပါ `<vm_name>` သင့် virtual machine ၏ အမည်ဖြင့်။
 
-    > 💁 `az vm stop` command တစ်ခုလည်း ရှိပါသည်။ သို့သော် ဤ command သည် VM ကို ရပ်တန့်ပေမည့် computer ကို သင့်အတွက် ထိန်းထားမည်ဖြစ်သောကြောင့် run လျှက်ရှိသကဲ့သို့ ကုန်ကျစရိတ်ရှိပါမည်။
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. VM ကို ပြန်လည်စတင်ရန် အောက်ပါ command ကို အသုံးပြုပါ။
+1. VM ကို ပြန်လည်စတင်ရန် အောက်ပါ command ကို အသုံးပြုပါ-
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
                 --name <vm_name>
     ```
 
-    `<vm_name>` ကို သင့် VM ၏ နာမည်ဖြင့် အစားထိုးပါ။
+    အစားထိုးပါ `<vm_name>` သင့် virtual machine ၏ အမည်ဖြင့်။
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာရှိသော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

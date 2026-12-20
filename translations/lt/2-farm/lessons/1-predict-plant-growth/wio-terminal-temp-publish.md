@@ -1,37 +1,37 @@
-# Publikuoti temperatūrą - Wio Terminal
+# Temperatūros publikavimas – Wio Terminal
 
-Šioje pamokos dalyje publikuosite Wio Terminal aptiktas temperatūros reikšmes per MQTT, kad vėliau jos galėtų būti naudojamos GDD skaičiavimui.
+Šioje pamokos dalyje publikuosite Wio Terminal aptiktas temperatūros reikšmes per MQTT, kad vėliau jas būtų galima naudoti GDD apskaičiuoti.
 
-## Publikuoti temperatūrą
+## Temperatūros publikavimas
 
-Kai temperatūra yra nuskaityta, ją galima publikuoti per MQTT į tam tikrą „serverio“ kodą, kuris nuskaito reikšmes ir saugo jas, kad vėliau būtų galima naudoti GDD skaičiavimui. Mikrovaldikliai iš karto neskaito laiko iš interneto ir neturi realaus laiko laikrodžio, todėl įrenginį reikia užprogramuoti, jei jis turi reikiamą aparatinę įrangą.
+Nuskaičius temperatūrą, ją galima publikuoti per MQTT tam tikram „serverio“ kodui, kuris nuskaitys reikšmes ir išsaugos jas, kad vėliau būtų galima panaudoti GDD apskaičiuoti. Mikrovaldikliai pagal numatytuosius nustatymus nenuskaito laiko iš interneto ir nestebi jo naudodami realaus laiko laikrodį – įrenginį reikia užprogramuoti, kad jis tai darytų, jei tik turi reikiamą aparatinę įrangą.
 
-Kad pamoka būtų paprastesnė, laikas nebus siunčiamas kartu su jutiklio duomenimis – vietoj to jis gali būti pridėtas serverio kode, kai gaunami pranešimai.
+Kad ši pamoka būtų paprastesnė, laikas nebus siunčiamas kartu su jutiklio duomenimis. Vietoj to serverio kodas galės jį pridėti vėliau, kai gaus pranešimus.
 
 ### Užduotis
 
-Užprogramuokite įrenginį publikuoti temperatūros duomenis.
+Užprogramuokite įrenginį, kad jis publikuotų temperatūros duomenis.
 
-1. Atidarykite `temperature-sensor` Wio Terminal projektą.
+1. Atidarykite `temperature-sensor` Wio Terminal projektą
 
-1. Pakartokite veiksmus, kuriuos atlikote 4 pamokoje, kad prisijungtumėte prie MQTT ir siųstumėte telemetriją. Naudosite tą patį viešą Mosquitto brokerį.
+1. Pakartokite 4 pamokoje atliktus veiksmus, kad prisijungtumėte prie MQTT ir siųstumėte telemetrijos duomenis. Naudosite tą patį viešąjį Mosquitto tarpininką.
 
-    Veiksmai yra tokie:
+    Veiksmai:
 
     - Pridėkite Seeed WiFi ir MQTT bibliotekas į `.ini` failą
-    - Pridėkite konfigūracijos failą ir kodą prisijungti prie WiFi
-    - Pridėkite kodą prisijungti prie MQTT brokerio
-    - Pridėkite kodą publikuoti telemetriją
+    - Pridėkite konfigūracijos failą ir kodą, skirtą prisijungti prie WiFi
+    - Pridėkite kodą, skirtą prisijungti prie MQTT tarpininko
+    - Pridėkite kodą telemetrijos duomenims publikuoti
 
-    > ⚠️ Žr. [instrukcijas, kaip prisijungti prie MQTT](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) ir [instrukcijas, kaip siųsti telemetriją](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) iš 4 pamokos, jei reikia.
+    > ⚠️ Jei reikia, žr. [prisijungimo prie MQTT instrukcijas](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) ir [telemetrijos siuntimo instrukcijas](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) iš 4 pamokos.
 
-1. Įsitikinkite, kad `CLIENT_NAME` faile `config.h` atspindi šį projektą:
+1. Įsitikinkite, kad `CLIENT_NAME` faile `config.h` antraštės faile pateikti duomenys atitinka šį projektą:
 
     ```cpp
     const string CLIENT_NAME = ID + "temperature_sensor_client";
     ```
 
-1. Telemetrijai, vietoj šviesos reikšmės siųskite temperatūros reikšmę, nuskaitytą iš DHT jutiklio, JSON dokumento savybėje, pavadintoje `temperature`, pakeisdami `loop` funkciją faile `main.cpp`:
+1. Telemetrijos duomenyse vietoj šviesos reikšmės siųskite DHT jutiklio nuskaitytą temperatūros reikšmę JSON dokumento savybėje, pavadintoje `temperature` pakeisdami `loop` funkciją faile `main.cpp`:
 
     ```cpp
     float temp_hum_val[2] = {0};
@@ -41,15 +41,15 @@ Užprogramuokite įrenginį publikuoti temperatūros duomenis.
     doc["temperature"] = temp_hum_val[1];
     ```
 
-1. Temperatūros reikšmės nereikia skaityti labai dažnai – ji per trumpą laiką daug nesikeis, todėl nustatykite `delay` funkciją `loop` funkcijoje 10 minučių:
+1. Temperatūros reikšmės nereikia nuskaityti dažnai – per trumpą laiką ji beveik nesikeis, todėl nustatykite `delay` funkcijoje `loop` 10 minučių intervalą:
 
     ```cpp
     delay(10 * 60 * 1000);
     ```
 
-    > 💁 `delay` funkcija naudoja laiką milisekundėmis, todėl, kad būtų lengviau suprasti, reikšmė perduodama kaip skaičiavimo rezultatas. 1,000ms per sekundę, 60s per minutę, todėl 10 x (60s per minutę) x (1000ms per sekundę) suteikia 10 minučių vėlavimą.
+    > 💁 Funkcija `delay` priima laiką milisekundėmis, todėl, kad reikšmę būtų lengviau suprasti, ji perduodama kaip skaičiavimo rezultatas. Sekundę sudaro 1 000 ms, minutę – 60 s, taigi 10 x (60 s per minutę) x (1 000 ms per sekundę) sudaro 10 minučių delsą.
 
-1. Įkelkite tai į savo Wio Terminal ir naudokite serijinį monitorių, kad pamatytumėte, kaip temperatūra siunčiama į MQTT brokerį.
+1. Įkelkite tai į Wio Terminal ir naudodami nuosekliojo prievado monitorių stebėkite, kaip temperatūra siunčiama MQTT tarpininkui.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -63,11 +63,13 @@ Užprogramuokite įrenginį publikuoti temperatūros duomenis.
     Sending telemetry {"temperature":25}
     ```
 
-> 💁 Šį kodą galite rasti [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) aplanke.
+> 💁 Šį kodą rasite [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) aplanke.
 
-😀 Jūs sėkmingai publikavote temperatūrą kaip telemetriją iš savo įrenginio.
+😀 Sėkmingai publikavote temperatūrą kaip telemetrijos duomenis iš savo įrenginio.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

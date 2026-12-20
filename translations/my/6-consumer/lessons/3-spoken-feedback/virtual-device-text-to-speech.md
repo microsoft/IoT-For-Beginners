@@ -1,24 +1,24 @@
-# Text to speech - အတု IoT စက်ပစ္စည်း
+# စာသားမှ စကားသံသို့ - Virtual IoT စက်
 
-ဒီသင်ခန်းစာအပိုင်းမှာ သင်သည် စကားကို အသံအဖြစ် ပြောင်းလဲရန် speech service ကို အသုံးပြု၍ ကုဒ်ရေးမည်။
+ဤသင်ခန်းစာအပိုင်းတွင် speech service ကို အသုံးပြုပြီး စာသားကို စကားသံအဖြစ် ပြောင်းလဲရန် ကုဒ်ရေးသားပါမည်။
 
-## စကားကို အသံအဖြစ် ပြောင်းလဲခြင်း
+## စာသားကို စကားသံအဖြစ် ပြောင်းလဲခြင်း
 
-မကြာသေးမီ သင်ခန်းစာတွင် စကားကို အသံအဖြစ် ပြောင်းလဲရန် အသုံးပြုခဲ့သော speech services SDK ကို အသံကို ပြန်လည် စကားအဖြစ် ပြောင်းလဲရန် အသုံးပြုနိုင်သည်။ အသံတောင်းဆိုရာတွင် အသံဖန်တီးရန် အသုံးပြုမည့် အသံကို သတ်မှတ်ပေးရန် လိုအပ်သည်။
+ပြီးခဲ့သည့်သင်ခန်းစာတွင် စကားသံကို စာသားအဖြစ် ပြောင်းလဲရန် သင်အသုံးပြုခဲ့သော speech services SDK ကို စာသားကို စကားသံအဖြစ် ပြန်လည်ပြောင်းလဲရန်လည်း အသုံးပြုနိုင်သည်။ စကားသံကို တောင်းဆိုသည့်အခါ အသုံးပြုမည့် voice ကို သတ်မှတ်ပေးရန် လိုအပ်သည်၊ အကြောင်းမှာ စကားသံကို မတူညီသော voice အမျိုးမျိုးဖြင့် ထုတ်လုပ်နိုင်သောကြောင့်ဖြစ်သည်။
 
-အသံဖန်တီးနိုင်သော အသံများသည် ဘာသာစကားတစ်ခုစီအတွက် မတူကွဲပြားပြီး speech services SDK မှ ဘာသာစကားတစ်ခုစီအတွက် ထောက်ပံ့ထားသော အသံများစာရင်းကို ရယူနိုင်သည်။
+ဘာသာစကားတစ်ခုစီတွင် မတူညီသော voice အမျိုးမျိုး ရှိပြီး၊ ဘာသာစကားတစ်ခုစီအတွက် ပံ့ပိုးထားသော voice များစာရင်းကို speech services SDK မှ ရယူနိုင်သည်။
 
-### လုပ်ငန်း - စကားကို အသံအဖြစ် ပြောင်းလဲခြင်း
+### လုပ်ဆောင်ရန် - စာသားကို စကားသံအဖြစ် ပြောင်းလဲခြင်း
 
-1. `smart-timer` project ကို VS Code တွင် ဖွင့်ပြီး terminal တွင် virtual environment ကို load လုပ်ထားပါ။
+1. ဖွင့်ပါ `smart-timer` ပရောဂျက်ကို VS Code တွင် ဖွင့်ပြီး terminal တွင် virtual environment ကို အသက်ဝင်နေကြောင်း သေချာစေပါ။
 
-1. `azure.cognitiveservices.speech` package မှ `SpeechSynthesizer` ကို ရှိပြီးသား imports တွင် ထည့်သွင်းပါ။
+1. ထည့်သွင်းပါ `SpeechSynthesizer` မှ `azure.cognitiveservices.speech` package ကို ရှိပြီးသား imports များထဲသို့ ထည့်ခြင်းဖြင့် ထည့်သွင်းပါ -
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. `say` function အပေါ်တွင် speech synthesizer အတွက် အသုံးပြုမည့် speech configuration ကို ဖန်တီးပါ။
+1. ၏ အပေါ်တွင် `say` function အတွက် speech synthesizer နှင့် အသုံးပြုမည့် speech configuration တစ်ခု ဖန်တီးပါ -
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,9 +27,9 @@
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    ဒါဟာ recognizer မှ အသုံးပြုခဲ့သော API key, location နှင့် language တူညီသည်။
+    ဤနေရာတွင် recognizer အတွက် အသုံးပြုခဲ့သော API key၊ တည်နေရာနှင့် ဘာသာစကားတို့ကိုပင် အသုံးပြုထားသည်။
 
-1. ဒီအောက်တွင် အသံတစ်ခုကို ရယူပြီး speech config တွင် သတ်မှတ်ရန် အောက်ပါကုဒ်ကို ထည့်ပါ။
+1. ၎င်းအောက်တွင် voice တစ်ခုရယူပြီး speech config တွင် သတ်မှတ်ရန် အောက်ပါကုဒ်ကို ထည့်ပါ -
 
     ```python
     voices = speech_synthesizer.get_voices_async().get().voices
@@ -37,15 +37,15 @@
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    ဒါဟာ ရရှိနိုင်သော အသံများစာရင်းအားလုံးကို ရယူပြီး အသုံးပြုနေသော ဘာသာစကားနှင့် ကိုက်ညီသော ပထမဆုံးအသံကို ရှာဖွေသည်။
+    ဤလုပ်ဆောင်ချက်သည် ရရှိနိုင်သော voice အားလုံးစာရင်းကို ရယူပြီး၊ အသုံးပြုနေသော ဘာသာစကားနှင့် ကိုက်ညီသည့် ပထမဆုံး voice ကို ရှာဖွေသည်။
 
-    > 💁 Microsoft Docs တွင် [Language and voice support documentation](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech) မှ ထောက်ပံ့ထားသော အသံများစာရင်းအားလုံးကို ရယူနိုင်သည်။ သင်တစ်ခုခုကို သတ်မှတ်ထားသော အသံကို အသုံးပြုလိုပါက ဒီ function ကို ဖယ်ရှားပြီး documentation မှ voice name ကို hard code လုပ်နိုင်သည်။ ဥပမာ:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
     > ```
 
-1. `say` function ၏ အကြောင်းအရာများကို SSML ဖန်တီးရန် update လုပ်ပါ။
+1. အကြောင်းအရာကို အပ်ဒိတ်လုပ်ပါ `say` တုံ့ပြန်ချက်အတွက် SSML ဖန်တီးရန် function ကို ပြင်ဆင်ပါ -
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -55,7 +55,7 @@
     ssml += '</speak>'
     ```
 
-1. ဒီအောက်တွင် speech recognition ကို ရပ်ထားပြီး SSML ကို ပြောဆိုပါ၊ ပြီးလျှင် recognition ကို ပြန်စတင်ပါ။
+1. ၎င်းအောက်တွင် speech recognition ကို ရပ်ပါ၊ SSML ကို အသံထွက်ဖတ်ပါ၊ ထို့နောက် recognition ကို ပြန်စပါ -
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,17 +63,19 @@
     recognizer.start_continuous_recognition()
     ```
 
-    စကားပြောနေစဉ် timer စတင်ခြင်းကို အသံထွက်မပြုရန် recognition ကို ရပ်ထားသည်။ ဒါဟာ LUIS သို့ ပို့ပေးပြီး အသစ်သော timer တစ်ခုကို သတ်မှတ်ရန် တောင်းဆိုမှုအဖြစ် အလွဲသတ်မှတ်ခြင်းကို ရှောင်ရှားရန်ဖြစ်သည်။
+    စာသားကို အသံထွက်ဖတ်နေစဉ် recognition ကို ရပ်ထားခြင်းဖြင့် timer စတင်ကြောင်း ကြေညာသည့်အသံကို ဖမ်းယူမိခြင်း၊ LUIS သို့ ပို့ခြင်းနှင့် timer အသစ်သတ်မှတ်ရန် တောင်းဆိုချက်အဖြစ် အဓိပ္ပာယ်ကောက်ယူမိခြင်းတို့ကို ကာကွယ်သည်။
 
-    > 💁 recognition ရပ်ထားခြင်းနှင့် ပြန်စတင်ခြင်းကို comment ထည့်ပြီး စမ်းသပ်နိုင်သည်။ timer တစ်ခုကို သတ်မှတ်ပြီး သင်တွေ့ရမည်မှာ timer စတင်ခြင်းကို အသံထွက်ပြောဆိုပြီး အသစ်သော timer တစ်ခုကို သတ်မှတ်ခြင်းဖြစ်သည်။ ဒါဟာ အသံထွက်ပြောဆိုမှုများနှင့် timer အသစ်များကို အဆုံးမရှိအတိုင်း ဆက်လက်လုပ်ဆောင်သွားမည်။
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. app ကို run လုပ်ပြီး function app ကိုလည်း run လုပ်ထားပါ။ timer များကို သတ်မှတ်ပြီး သင်၏ timer သတ်မှတ်ပြီးကြောင်း အသံထွက်ပြောဆိုမှုကို ကြားရမည်။ timer ပြီးဆုံးသောအခါ အသံထွက်ပြောဆိုမှုတစ်ခုကိုလည်း ကြားရမည်။
+1. အက်ပ်ကို လုပ်ဆောင်ပြီး function app ကိုလည်း လုပ်ဆောင်နေကြောင်း သေချာစေပါ။ timer အချို့ သတ်မှတ်ပါ။ timer သတ်မှတ်ပြီးကြောင်း ပြောသည့် အသံတုံ့ပြန်ချက်ကို ကြားရမည်ဖြစ်ပြီး၊ timer ပြီးဆုံးသည့်အခါ နောက်ထပ် အသံတုံ့ပြန်ချက်ကို ကြားရပါမည်။
 
-> 💁 ဒီကုဒ်ကို [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) folder တွင် ရှာနိုင်သည်။
+> ဤကုဒ်ကို [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) ဖိုလ်ဒါတွင် ရှာတွေ့နိုင်သည်။
 
-😀 သင်၏ timer program အောင်မြင်ခဲ့ပါပြီ!
+😀 သင့် timer ပရိုဂရမ် အောင်မြင်သွားပါပြီ!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် ရှုလေ့လာသင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှု ဝန်ဆောင်မှုကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားယူမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

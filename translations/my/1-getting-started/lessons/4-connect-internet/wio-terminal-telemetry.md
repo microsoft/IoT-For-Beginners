@@ -1,50 +1,50 @@
-# အင်တာနက်မှ သင့်ညဉ့်မီးကို ထိန်းချုပ်ပါ - Wio Terminal
+# အင်တာနက်မှတစ်ဆင့် သင့်ညမီးကို ထိန်းချုပ်ပါ - Wio Terminal
 
-ဒီသင်ခန်းစာအပိုင်းမှာ သင့် Wio Terminal မှ အလင်းအဆင့်များနှင့် telemetry ကို MQTT broker သို့ ပို့မည်ဖြစ်သည်။
+ဤသင်ခန်းစာ၏ အပိုင်းတွင် Wio Terminal မှ အလင်းအဆင့်ဆိုင်ရာ telemetry ကို MQTT broker သို့ ပို့မည်ဖြစ်သည်။
 
-## JSON Arduino libraries ကို ထည့်သွင်းပါ
+## JSON Arduino libraries များကို ထည့်သွင်းပါ
 
-MQTT မှတဆင့် မက်ဆေ့ချ်များကို ပို့ရန် နည်းလမ်းများထဲမှာ JSON ကို အသုံးပြုခြင်းသည် လူကြိုက်များသော နည်းလမ်းတစ်ခုဖြစ်သည်။ JSON ကို ဖတ်ခြင်းနှင့် ရေးခြင်းကို ပိုမိုလွယ်ကူစေသော Arduino library တစ်ခုလည်း ရှိသည်။
+MQTT မှတစ်ဆင့် မက်ဆေ့ချ်များ ပို့ရန် လူကြိုက်များသောနည်းလမ်းတစ်ခုမှာ JSON ကို အသုံးပြုခြင်းဖြစ်သည်။ JSON စာရွက်စာတမ်းများကို ဖတ်ရှုခြင်းနှင့် ရေးသားခြင်း ပိုမိုလွယ်ကူစေသည့် Arduino library တစ်ခု ရှိသည်။
 
-### အလုပ်ပေးချက်
+### လုပ်ဆောင်ရန်
 
 Arduino JSON library ကို ထည့်သွင်းပါ။
 
-1. VS Code မှာ nightlight project ကို ဖွင့်ပါ။
+1. VS Code တွင် nightlight project ကို ဖွင့်ပါ။
 
-1. `platformio.ini` ဖိုင်ရဲ့ `lib_deps` စာရင်းမှာ အောက်ပါလိုင်းကို ထည့်ပါ။
+1. အောက်ပါတို့ကို `lib_deps` စာရင်းထဲရှိ `platformio.ini` ဖိုင်တွင် ထပ်ဆောင်းစာကြောင်းအဖြစ် ထည့်ပါ။
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    ဒါက [ArduinoJson](https://arduinojson.org) ကို ထည့်သွင်းပေးပြီး Arduino JSON library တစ်ခုဖြစ်သည်။
+    ဤသည် [ArduinoJson](https://arduinojson.org)ကို import လုပ်သည်၊ ၎င်းသည် Arduino JSON library တစ်ခုဖြစ်သည်။
 
-## Telemetry ကို ပို့ပါ
+## Telemetry ကို ထုတ်လွှင့်ပါ
 
-နောက်တစ်ဆင့်မှာ JSON document တစ်ခုကို telemetry ဖြင့် ဖန်တီးပြီး MQTT broker သို့ ပို့ရမည်ဖြစ်သည်။
+နောက်တစ်ဆင့်မှာ telemetry ပါဝင်သော JSON စာရွက်စာတမ်းတစ်ခု ဖန်တီးပြီး MQTT broker သို့ ပို့ခြင်းဖြစ်သည်။
 
-### အလုပ်ပေးချက် - telemetry ကို ပို့ပါ
+### လုပ်ဆောင်ရန် - telemetry ထုတ်လွှင့်ခြင်း
 
-Telemetry ကို MQTT broker သို့ ပို့ပါ။
+Telemetry ကို MQTT broker သို့ ထုတ်လွှင့်ပါ။
 
-1. MQTT broker အတွက် telemetry topic name ကို သတ်မှတ်ရန် `config.h` ဖိုင်ရဲ့ အောက်ဆုံးမှာ အောက်ပါ code ကို ထည့်ပါ။
+1. အောက်ပါကုဒ်ကို `config.h` ဖိုင်၏အောက်ဆုံးတွင် ထည့်ပြီး MQTT broker အတွက် telemetry topic အမည်ကို သတ်မှတ်ပါ။
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    `CLIENT_TELEMETRY_TOPIC` သည် အလင်းအဆင့်များကို ပို့မည့် topic ဖြစ်သည်။
+    ဆိုသည်မှာ `CLIENT_TELEMETRY_TOPIC` စက်ပစ္စည်းက အလင်းအဆင့်များကို ထုတ်လွှင့်မည့် topic ဖြစ်သည်။
 
-1. `main.cpp` ဖိုင်ကို ဖွင့်ပါ။
+1. ဖွင့်ရန် `main.cpp` ဖိုင်ကို
 
-1. ဖိုင်ရဲ့ အပေါ်ဆုံးမှာ အောက်ပါ `#include` directive ကို ထည့်ပါ။
+1. အောက်ပါ `#include` ညွှန်ကြားချက်ကို ဖိုင်၏အစတွင် ထည့်ပါ။
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. `loop` function ရဲ့ `delay` မတိုင်မီ အောက်ပါ code ကို ထည့်ပါ။
+1. အောက်ပါကုဒ်ကို `loop` လုပ်ဆောင်ချက်အတွင်း၊ `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@ Telemetry ကို MQTT broker သို့ ပို့ပါ။
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    ဒီ code က အလင်းအဆင့်ကို ဖတ်ပြီး ArduinoJson ကို အသုံးပြု၍ JSON document တစ်ခုကို ဖန်တီးသည်။ ထို့နောက် string အဖြစ် serialize လုပ်ပြီး telemetry MQTT topic မှတဆင့် MQTT client က publish လုပ်သည်။
+    ဤကုဒ်သည် အလင်းအဆင့်ကို ဖတ်ရှုပြီး ArduinoJson ကို အသုံးပြုကာ ထိုအဆင့်ပါဝင်သည့် JSON စာရွက်စာတမ်းတစ်ခုကို ဖန်တီးသည်။ ထို့နောက် ၎င်းကို string တစ်ခုအဖြစ် serialize လုပ်ပြီး MQTT client က telemetry MQTT topic ပေါ်တွင် ထုတ်လွှင့်သည်။
 
-1. Code ကို သင့် Wio Terminal သို့ upload လုပ်ပြီး Serial Monitor ကို အသုံးပြု၍ အလင်းအဆင့်များကို MQTT broker သို့ ပို့နေသည်ကို ကြည့်ပါ။
+1. ကုဒ်ကို Wio Terminal သို့ တင်ပြီး အလင်းအဆင့်များကို MQTT broker သို့ ပို့နေသည်ကို Serial Monitor တွင် ကြည့်ရှုပါ။
 
     ```output
     Connecting to WiFi..
@@ -74,11 +74,13 @@ Telemetry ကို MQTT broker သို့ ပို့ပါ။
     Sending telemetry {"light":583}
     ```
 
-> 💁 ဒီ code ကို [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) folder မှာ ရှာနိုင်ပါတယ်။
+> 💁 ဤကုဒ်ကို [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) ဖိုင်တွဲတွင် တွေ့နိုင်သည်။
 
-😀 သင့် device မှ telemetry ကို အောင်မြင်စွာ ပို့ပြီးပါပြီ!
+😀 သင့်စက်ပစ္စည်းမှ telemetry ကို အောင်မြင်စွာ ပို့ပြီးပါပြီ။
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းစာရွက်စာတမ်းကို ၎င်း၏ မူရင်းဘာသာစကားဖြင့် အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှုကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားယူမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

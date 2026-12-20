@@ -1,60 +1,60 @@
-# Skaitykite GPS duomenis - Wio Terminal
+# GPS duomenų nuskaitymas – Wio Terminal
 
-Šioje pamokos dalyje pridėsite GPS jutiklį prie savo Wio Terminal ir nuskaitysite jo duomenis.
+Šioje pamokos dalyje prie Wio Terminal prijungsite GPS jutiklį ir nuskaitysite jo reikšmes.
 
 ## Aparatinė įranga
 
-Wio Terminal reikalingas GPS jutiklis.
+Wio Terminal reikia GPS jutiklio.
 
-Jutiklis, kurį naudosite, yra [Grove GPS Air530 jutiklis](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Šis jutiklis gali prisijungti prie kelių GPS sistemų, kad greitai ir tiksliai nustatytų vietą. Jutiklis sudarytas iš dviejų dalių – pagrindinės elektronikos ir išorinės antenos, prijungtos plonu laidu, kad galėtų priimti radijo bangas iš palydovų.
+Naudosite [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Šis jutiklis gali prisijungti prie kelių GPS sistemų, kad greitai ir tiksliai nustatytų padėtį. Jutiklį sudaro 2 dalys – pagrindinė jutiklio elektronika ir išorinė antena, plonu laidu prijungta palydovų radijo bangoms priimti.
 
-Tai yra UART jutiklis, todėl GPS duomenis perduoda per UART.
+Tai UART jutiklis, todėl GPS duomenys siunčiami per UART.
 
 ### Prijunkite GPS jutiklį
 
-Grove GPS jutiklis gali būti prijungtas prie Wio Terminal.
+Grove GPS jutiklį galima prijungti prie Wio Terminal.
 
-#### Užduotis - prijunkite GPS jutiklį
+#### Užduotis – prijunkite GPS jutiklį
 
 Prijunkite GPS jutiklį.
 
 ![Grove GPS jutiklis](../../../../../translated_images/lt/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Įstatykite vieną Grove kabelio galą į GPS jutiklio lizdą. Kabelis įsistatys tik viena kryptimi.
+1. Įkiškite vieną Grove kabelio galą į GPS jutiklio lizdą. Jį galima įkišti tik viena kryptimi.
 
-1. Kai Wio Terminal atjungtas nuo kompiuterio ar kito maitinimo šaltinio, prijunkite kitą Grove kabelio galą prie kairiojo Grove lizdo Wio Terminal, žiūrint į ekraną. Tai yra lizdas, esantis arčiausiai maitinimo mygtuko.
+1. Atjungę Wio Terminal nuo kompiuterio ar kito maitinimo šaltinio, prijunkite kitą Grove kabelio galą prie kairėje esančio Wio Terminal Grove lizdo, žiūrėdami į ekraną. Tai lizdas, esantis arčiausiai maitinimo mygtuko.
 
-    ![Grove GPS jutiklis prijungtas prie kairiojo lizdo](../../../../../translated_images/lt/wio-gps-sensor.19fd52b81ce58095.webp)
+    ![Grove GPS jutiklis, prijungtas prie kairiojo lizdo](../../../../../translated_images/lt/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. Padėkite GPS jutiklį taip, kad prijungta antena turėtų matomumą į dangų – idealiai šalia atviro lango arba lauke. Antenai lengviau gauti aiškų signalą, kai nėra kliūčių.
+1. Padėkite GPS jutiklį taip, kad prijungta antena būtų atviroje vietoje po atviru dangumi – geriausia prie atviro lango arba lauke. Aiškesnį signalą lengviau priimti, kai antenai niekas netrukdo.
 
-1. Dabar galite prijungti Wio Terminal prie savo kompiuterio.
+1. Dabar galite prijungti Wio Terminal prie kompiuterio.
 
-1. GPS jutiklis turi 2 LED lemputes – mėlyną LED, kuris mirksi, kai perduodami duomenys, ir žalią LED, kuris mirksi kas sekundę, kai gaunami duomenys iš palydovų. Įsitikinkite, kad mėlyna LED mirksi, kai įjungiate Wio Terminal. Po kelių minučių žalia LED turėtų pradėti mirksėti – jei ne, gali tekti perkelti anteną.
+1. GPS jutiklyje yra 2 šviesos diodai – mėlynas, kuris mirksi perduodant duomenis, ir žalias, kuris mirksi kas sekundę, kai priimami duomenys iš palydovų. Įsitikinkite, kad įjungus Wio Terminal mirksi mėlynas šviesos diodas. Po kelių minučių pradės mirksėti žalias šviesos diodas; jei taip nenutinka, gali tekti pakeisti antenos padėtį.
 
-## Programuokite GPS jutiklį
+## GPS jutiklio programavimas
 
-Dabar Wio Terminal galima programuoti, kad naudotų prijungtą GPS jutiklį.
+Dabar galima užprogramuoti Wio Terminal naudoti prijungtą GPS jutiklį.
 
-### Užduotis - programuokite GPS jutiklį
+### Užduotis – užprogramuokite GPS jutiklį
 
-Programuokite įrenginį.
+Užprogramuokite įrenginį.
 
-1. Sukurkite visiškai naują Wio Terminal projektą naudodami PlatformIO. Pavadinkite šį projektą `gps-sensor`. Pridėkite kodą į `setup` funkciją, kad sukonfigūruotumėte nuoseklųjį prievadą.
+1. Sukurkite naują Wio Terminal projektą naudodami PlatformIO. Pavadinkite šį projektą `gps-sensor`. `setup` funkcijoje sukonfigūruokite nuoseklųjį prievadą.
 
-1. Pridėkite šį `include` direktyvą failo `main.cpp` viršuje. Tai įtraukia antraštės failą su funkcijomis, skirtomis konfigūruoti kairįjį Grove prievadą UART.
+1. Failo pradžioje pridėkite šią įtraukimo direktyvą `main.cpp` faile. Ji įtraukia antraštės failą su funkcijomis, skirtomis kairiajam Grove prievadui sukonfigūruoti UART režimu.
 
     ```cpp
     #include <wiring_private.h>
     ```
 
-1. Po to pridėkite šią kodo eilutę, kad deklaruotumėte nuosekliojo prievado ryšį su UART prievadu:
+1. Po ja pridėkite šią kodo eilutę, kad deklaruotumėte nuosekliojo prievado ryšį su UART prievadu:
 
     ```cpp
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. Jums reikia pridėti šiek tiek kodo, kad nukreiptumėte kai kuriuos vidinius signalų apdorojimo įrenginius į šį nuoseklųjį prievadą. Pridėkite šį kodą po `Serial3` deklaracijos:
+1. Reikia pridėti kodą, kuris nukreiptų kai kurias vidines signalų apdorojimo funkcijas į šį nuoseklųjį prievadą. Po deklaracijos pridėkite šį kodą `Serial3` :
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Programuokite įrenginį.
     }
     ```
 
-1. `setup` funkcijoje, po to, kai sukonfigūruotas `Serial` prievadas, sukonfigūruokite UART nuoseklųjį prievadą naudodami šį kodą:
+1. Toliau, `setup` funkcijoje, po vieta, kurioje sukonfigūruojamas `Serial` prievadas, sukonfigūruokite UART nuoseklųjį prievadą naudodami šį kodą:
 
     ```cpp
     Serial3.begin(9600);
@@ -89,13 +89,13 @@ Programuokite įrenginį.
     delay(1000);
     ```
 
-1. Po šio kodo `setup` funkcijoje pridėkite šį kodą, kad prijungtumėte Grove piną prie nuosekliojo prievado:
+1. Po šiuo kodu, `setup` funkcijoje, pridėkite šį kodą Grove kontaktui prijungti prie nuosekliojo prievado:
 
     ```cpp
     pinPeripheral(PIN_WIRE_SCL, PIO_SERCOM_ALT);
     ```
 
-1. Pridėkite šią funkciją prieš `loop` funkciją, kad išsiųstumėte GPS duomenis į nuosekliojo monitorių:
+1. Prieš `loop` funkciją pridėkite šią funkciją, kuri siunčia GPS duomenis į nuosekliojo prievado monitorių:
 
     ```cpp
     void printGPSData()
@@ -104,7 +104,7 @@ Programuokite įrenginį.
     }
     ```
 
-1. `loop` funkcijoje pridėkite šį kodą, kad nuskaitytumėte iš UART nuosekliojo prievado ir išvestumėte duomenis į nuosekliojo monitorių:
+1. Funkcijoje `loop` pridėkite šį kodą, kad nuskaitytumėte duomenis iš UART nuosekliojo prievado ir išvestumėte juos į nuosekliojo prievado monitorių:
 
     ```cpp
     while (Serial3.available() > 0)
@@ -115,11 +115,11 @@ Programuokite įrenginį.
     delay(1000);
     ```
 
-    Šis kodas nuskaito iš UART nuosekliojo prievado. Funkcija `readStringUntil` nuskaito iki terminatoriaus simbolio, šiuo atveju naujos eilutės. Tai nuskaito visą NMEA sakinį (NMEA sakiniai baigiasi naujos eilutės simboliu). Kol galima nuskaityti duomenis iš UART nuosekliojo prievado, jie nuskaitomi ir siunčiami į nuosekliojo monitorių per funkciją `printGPSData`. Kai daugiau duomenų nuskaityti neįmanoma, `loop` funkcija uždelsia 1 sekundę (1,000ms).
+    Šis kodas nuskaito duomenis iš UART nuosekliojo prievado. Funkcija `readStringUntil` nuskaito duomenis iki pabaigos ženklo, šiuo atveju – naujos eilutės simbolio. Taip nuskaitomas visas NMEA sakinys (NMEA sakiniai baigiami naujos eilutės simboliu). Kol iš UART nuosekliojo prievado galima skaityti duomenis, jie nuskaitomi ir siunčiami į nuosekliojo prievado monitorių naudojant funkciją `printGPSData` . Kai daugiau duomenų nuskaityti nebegalima, funkcija `loop` daro 1 sekundės pauzę (1 000 ms).
 
-1. Sukurkite ir įkelkite kodą į Wio Terminal.
+1. Sukompiliuokite kodą ir įkelkite jį į Wio Terminal.
 
-1. Įkėlus kodą, galite stebėti GPS duomenis naudodami nuosekliojo monitorių.
+1. Įkėlę kodą, GPS duomenis galite stebėti naudodami nuosekliojo prievado monitorių.
 
     ```output
     > Executing task: platformio device monitor <
@@ -135,11 +135,13 @@ Programuokite įrenginį.
     $BDGSV,1,1,00*68
     ```
 
-> 💁 Šį kodą galite rasti [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) aplanke.
+> 💁 Šį kodą rasite aplanke [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) .
 
-😀 Jūsų GPS jutiklio programa buvo sėkminga!
+😀 GPS jutiklio programa veikia sėkmingai!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

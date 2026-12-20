@@ -1,260 +1,273 @@
-# Gilesnis IoT pažinimas
+# Gilesnis žvilgsnis į daiktų internetą
 
-![Šios pamokos apžvalga piešinyje](../../../../../translated_images/lt/lesson-2.324b0580d620c25e.webp)
+![Šios pamokos apžvalga eskizu](../../../../../translated_images/lt/lesson-2.324b0580d620c25e.webp)
 
-> Piešinys sukurtas [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Eskizą sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite vaizdą, kad pamatytumėte didesnę versiją.
 
-Ši pamoka buvo dėstoma kaip [Hello IoT serijos](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) dalis, organizuota [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Pamoka buvo suskirstyta į dvi dalis: 1 valandos trukmės pamoką ir 1 valandos konsultaciją, kurioje gilintasi į pamokos temas bei atsakyta į klausimus.
+Ši pamoka buvo dėstoma kaip [Hello IoT serijos dalis](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) iš [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Pamoka buvo pateikta dviejuose vaizdo įrašuose: vienos valandos pamokoje ir vienos valandos konsultacijoje, kurioje išsamiau aptartos kai kurios pamokos dalys ir atsakyta į klausimus.
 
-[![2 pamoka: Gilesnis IoT pažinimas](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
+[![2 pamoka: Gilesnis žvilgsnis į daiktų internetą](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
 
-[![2 pamoka: Gilesnis IoT pažinimas - Konsultacija](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
+[![2 pamoka: Gilesnis žvilgsnis į daiktų internetą – konsultacija](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
 
-> 🎥 Spustelėkite paveikslėlius aukščiau, kad peržiūrėtumėte vaizdo įrašus
+> 🎥 Spustelėkite viršuje esančius vaizdus, kad peržiūrėtumėte vaizdo įrašus
 
-## Klausimynas prieš pamoką
+## Pasiruošimo pamokai testas
 
-[Klausimynas prieš pamoką](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/3)
+[Pasiruošimo pamokai testas](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/3)
 
 ## Įvadas
 
-Šioje pamokoje gilinamės į kai kurias temas, aptartas ankstesnėje pamokoje.
+Šioje pamokoje išsamiau aptarsime kai kurias praėjusioje pamokoje nagrinėtas sąvokas.
 
 Šioje pamokoje aptarsime:
 
-* [IoT programos komponentai](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Gilesnis mikrovaldiklių pažinimas](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Gilesnis vienos plokštės kompiuterių pažinimas](../../../../../1-getting-started/lessons/2-deeper-dive)
+* [Daiktų interneto programos komponentus](#components-of-an-iot-application)
+* [Išsamiau apie mikrovaldiklius](#deeper-dive-into-microcontrollers)
+* [Išsamiau apie vienos plokštės kompiuterius](#deeper-dive-into-single-board-computers)
 
-## IoT programos komponentai
+## Daiktų interneto programos komponentai
 
-IoT programą sudaro du pagrindiniai komponentai: *Internetas* ir *daiktas*. Pažvelkime į šiuos komponentus detaliau.
+Du daiktų interneto programos komponentai yra *internetas* ir *daiktas*. Pažvelkime į šiuos du komponentus šiek tiek išsamiau.
 
 ### Daiktas
 
 ![Raspberry Pi 4](../../../../../translated_images/lt/raspberry-pi-4.fd4590d308c3d456.webp)
 
-**Daikto** dalis IoT reiškia įrenginį, kuris gali sąveikauti su fiziniu pasauliu. Šie įrenginiai paprastai yra maži, nebrangūs kompiuteriai, veikiantys lėtu greičiu ir naudojantys mažai energijos – pavyzdžiui, paprasti mikrovaldikliai su keliais kilobaitais RAM (palyginimui, asmeniniuose kompiuteriuose RAM matuojama gigabaitais), veikiantys tik kelių šimtų megahercų dažniu (palyginimui, asmeniniuose kompiuteriuose dažnis matuojamas gigahercais), tačiau sunaudojantys tiek mažai energijos, kad gali veikti savaites, mėnesius ar net metus su baterijomis.
+„ **daikto“** dalis IoT programoje reiškia įrenginį, galintį sąveikauti su fiziniu pasauliu. Šie įrenginiai paprastai yra maži, nebrangūs kompiuteriai, veikiantys nedideliu greičiu ir naudojantys mažai energijos, pavyzdžiui, paprasti mikrovaldikliai, turintys kilobaitus RAM (o ne gigabaitus, kaip kompiuteris) veikiantys vos kelių šimtų megahercų dažniu (o ne gigahercų dažniu, kaip kompiuteris), tačiau kartais naudojantys tiek mažai energijos, kad gali veikti baterijomis savaites, mėnesius ar net metus.
 
-Šie įrenginiai sąveikauja su fiziniu pasauliu, naudodami jutiklius duomenų rinkimui iš aplinkos arba valdiklius ir aktuatorius fiziniams pokyčiams atlikti. Tipiškas pavyzdys – išmanusis termostatas, turintis temperatūros jutiklį, priemonę norimai temperatūrai nustatyti, pvz., ratuką ar jutiklinį ekraną, ir jungtį su šildymo ar vėsinimo sistema, kurią galima įjungti, kai aptikta temperatūra yra už norimo diapazono ribų. Temperatūros jutiklis aptinka, kad kambarys yra per šaltas, ir aktuatorius įjungia šildymą.
+Šie įrenginiai sąveikauja su fiziniu pasauliu: renka duomenis iš aplinkos naudodami jutiklius arba valdo išvestis ar vykdiklius, kad atliktų fizinius pakeitimus. Tipinis pavyzdys – išmanusis termostatas: įrenginys, turintis temperatūros jutiklį, priemonę norimai temperatūrai nustatyti, pavyzdžiui, ratuką ar jutiklinį ekraną, ir jungtį su šildymo arba vėsinimo sistema, kurią galima įjungti, kai nustatyta temperatūra neatitinka norimos. Temperatūros jutiklis aptinka, kad kambaryje per šalta, o vykdiklis įjungia šildymą.
 
-![Diagrama, rodanti temperatūrą ir ratuką kaip IoT įrenginio įvestis, o šildytuvo valdymą kaip išvestį](../../../../../translated_images/lt/basic-thermostat.a923217fd1f37e5a.webp)
+![Diagrama, kurioje temperatūros jutiklis ir ratukas yra IoT įrenginio įvestys, o šildytuvo valdymas – išvestis](../../../../../translated_images/lt/basic-thermostat.a923217fd1f37e5a.webp)
 
-Yra daugybė įvairių daiktų, kurie gali veikti kaip IoT įrenginiai – nuo specializuotos įrangos, kuri aptinka vieną dalyką, iki universalių įrenginių, net jūsų išmaniojo telefono! Išmanusis telefonas gali naudoti jutiklius, kad aptiktų aplinką, ir aktuatorius, kad sąveikautų su pasauliu – pavyzdžiui, naudodamas GPS jutiklį jūsų buvimo vietai nustatyti ir garsiakalbį navigacijos instrukcijoms pateikti.
+IoT įrenginiais gali būti labai įvairūs daiktai – nuo specializuotos įrangos, kuri matuoja vieną dalyką, iki universalių įrenginių, netgi jūsų išmaniojo telefono! Išmanusis telefonas gali naudoti jutiklius aplinkiniam pasauliui aptikti, o vykdiklius – sąveikauti su juo. Pavyzdžiui, GPS jutikliu nustatyti jūsų buvimo vietą, o garsiakalbiu pateikti navigacijos nurodymus, kaip pasiekti kelionės tikslą.
 
-✅ Pagalvokite apie kitus įrenginius aplink jus, kurie renka duomenis iš jutiklių ir naudoja juos sprendimams priimti. Vienas pavyzdys galėtų būti orkaitės termostatas. Ar galite rasti daugiau?
+✅ Pagalvokite apie kitas aplink esančias sistemas, kurios nuskaito jutiklio duomenis ir pagal juos priima sprendimus. Pavyzdžiui, orkaitės termostatas. Ar galite sugalvoti daugiau pavyzdžių?
 
 ### Internetas
 
-**Interneto** dalis IoT programoje apima programas, prie kurių IoT įrenginys gali prisijungti, kad siųstų ir gautų duomenis, taip pat kitas programas, kurios gali apdoroti duomenis iš IoT įrenginio ir padėti priimti sprendimus, kokias užklausas siųsti IoT įrenginio aktuatoriams.
+„ **interneto“** pusę sudaro programos, prie kurių IoT įrenginys gali prisijungti, kad siųstų ir gautų duomenis, taip pat kitos programos, galinčios apdoroti IoT įrenginio duomenis ir padėti nuspręsti, kokias užklausas siųsti į IoT įrenginių vykdiklius.
 
-Tipiška konfigūracija būtų debesų paslauga, prie kurios jungiasi IoT įrenginys. Ši paslauga tvarko tokius dalykus kaip saugumas, taip pat gauna pranešimus iš IoT įrenginio ir siunčia pranešimus atgal į įrenginį. Ši debesų paslauga jungiasi su kitomis programomis, kurios gali apdoroti ar saugoti jutiklių duomenis arba naudoti šiuos duomenis kartu su kitų sistemų duomenimis sprendimams priimti.
+Tipinė sąranka galėtų būti tokia: IoT įrenginys prisijungia prie kokios nors debesijos paslaugos, kuri rūpinasi tokiais dalykais kaip saugumas, priima pranešimus iš IoT įrenginio ir siunčia jam pranešimus. Tada ši debesijos paslauga prisijungia prie kitų programų, kurios gali apdoroti arba saugoti jutiklių duomenis ar naudoti juos kartu su duomenimis iš kitų sistemų, kad priimtų sprendimus.
 
-Įrenginiai ne visada jungiasi tiesiogiai prie interneto per WiFi ar laidinius ryšius. Kai kurie įrenginiai naudoja tinklo tinklą (mesh networking), kad bendrautų tarpusavyje per tokias technologijas kaip „Bluetooth“, jungdamiesi per centrinį įrenginį, turintį interneto ryšį.
+Įrenginiai taip pat ne visada tiesiogiai prisijungia prie interneto per Wi-Fi ar laidinį ryšį. Kai kurie įrenginiai naudoja tinklinį ryšį, kad galėtų bendrauti tarpusavyje tokiomis technologijomis kaip Bluetooth, o prie interneto jungiasi per šakotuvą.
 
-Pavyzdžiui, išmanusis termostatas jungiasi prie debesų paslaugos per namų WiFi. Jis siunčia temperatūros duomenis į šią paslaugą, o iš ten jie įrašomi į duomenų bazę, leidžiančią namų savininkui peržiūrėti dabartinę ir praeities temperatūrą naudojant telefono programėlę. Kita debesų paslauga žino, kokios temperatūros nori savininkas, ir siunčia pranešimus atgal į IoT įrenginį per debesų paslaugą, kad įjungtų arba išjungtų šildymo sistemą.
+Išmaniojo termostato pavyzdžiu: termostatas per namų Wi-Fi prisijungtų prie debesijoje veikiančios paslaugos. Jis siųstų temperatūros duomenis šiai debesijos paslaugai, o ši įrašytų juos į kokią nors duomenų bazę, kad būsto savininkas galėtų telefono programėlėje peržiūrėti esamą ir ankstesnę temperatūrą. Kita debesijos paslauga žinotų, kokios temperatūros pageidauja būsto savininkas, ir per debesijos paslaugą siųstų pranešimus IoT įrenginiui, nurodydama įjungti arba išjungti šildymo sistemą.
 
-![Diagrama, rodanti temperatūrą ir ratuką kaip IoT įrenginio įvestis, IoT įrenginį su dvikrypčiu ryšiu su debesimi, kuris savo ruožtu turi dvikryptį ryšį su telefonu, ir šildytuvo valdymą kaip išvestį iš IoT įrenginio](../../../../../translated_images/lt/mobile-controlled-thermostat.4a994010473d8d6a.webp)
+![Diagrama, kurioje temperatūros jutiklis ir ratukas yra IoT įrenginio įvestys; IoT įrenginys abipusiu ryšiu susietas su debesija, o ši – su telefonu; IoT įrenginio išvestis yra šildytuvo valdymas](../../../../../translated_images/lt/mobile-controlled-thermostat.4a994010473d8d6a.webp)
 
-Dar išmanesnė versija galėtų naudoti dirbtinį intelektą debesyje, kartu su duomenimis iš kitų jutiklių, prijungtų prie kitų IoT įrenginių, pvz., judesio jutiklių, aptinkančių, kurie kambariai naudojami, taip pat duomenis apie orą ar net jūsų kalendorių, kad išmaniai nustatytų temperatūrą. Pavyzdžiui, ji galėtų išjungti šildymą, jei iš jūsų kalendoriaus matyti, kad esate atostogose, arba išjungti šildymą atskiruose kambariuose, priklausomai nuo to, kuriuos kambarius naudojate, mokydamasi iš duomenų, kad laikui bėgant taptų vis tikslesnė.
+Dar išmanesnė sistema galėtų naudoti debesijoje veikiantį DI ir duomenis iš kitų jutiklių, prijungtų prie kitų IoT įrenginių, pavyzdžiui, užimtumo jutiklių, nustatančių, kurie kambariai naudojami. Ji taip pat galėtų atsižvelgti į orų duomenis ir net jūsų kalendorių, kad išmaniai nustatytų temperatūrą. Pavyzdžiui, jei kalendoriuje matytų, kad atostogaujate, ji galėtų išjungti šildymą arba išmokti, kuriuos kambarius naudojate, ir pagal tai kiekviename kambaryje šildymą valdyti atskirai, laikui bėgant vis tiksliau.
 
-![Diagrama, rodanti kelis temperatūros jutiklius ir ratuką kaip IoT įrenginio įvestis, IoT įrenginį su dvikrypčiu ryšiu su debesimi, kuris savo ruožtu turi dvikryptį ryšį su telefonu, kalendoriumi ir orų paslauga, ir šildytuvo valdymą kaip išvestį iš IoT įrenginio](../../../../../translated_images/lt/smarter-thermostat.a75855f15d2d9e63.webp)
+![Diagrama, kurioje keli temperatūros jutikliai ir ratukas yra IoT įrenginio įvestys; IoT įrenginys abipusiu ryšiu susietas su debesija, o ši – su telefonu, kalendoriumi ir orų paslauga; IoT įrenginio išvestis yra šildytuvo valdymas](../../../../../translated_images/lt/smarter-thermostat.a75855f15d2d9e63.webp)
 
-✅ Kokie kiti duomenys galėtų padėti padaryti interneto prijungtą termostatą išmanesnį?
+✅ Kokie kiti duomenys galėtų padėti išmaniau valdyti prie interneto prijungtą termostatą?
 
-### IoT krašte
+### IoT įrenginiai tinklo paribyje
 
-Nors IoT reiškia „daiktų internetas“, šie įrenginiai nebūtinai turi jungtis prie interneto. Kai kuriais atvejais įrenginiai gali jungtis prie „krašto“ įrenginių – vartų įrenginių, veikiančių jūsų vietiniame tinkle, leidžiančių apdoroti duomenis be interneto ryšio. Tai gali būti greičiau, kai turite daug duomenų arba lėtą interneto ryšį, leidžia veikti neprisijungus, kai interneto ryšys neįmanomas, pvz., laive ar humanitarinės krizės metu, ir leidžia išlaikyti duomenų privatumą. Kai kurie įrenginiai turės apdorojimo kodą, sukurtą naudojant debesų įrankius, ir vykdys jį vietoje, kad surinktų ir reaguotų į duomenis be interneto ryšio.
+Nors IoT raidė I reiškia internetą, šie įrenginiai neprivalo prie jo jungtis. Kai kuriais atvejais įrenginiai gali jungtis prie „paribio“ įrenginių – šliuzų, veikiančių jūsų vietiniame tinkle, todėl duomenis galima apdoroti nesiunčiant užklausos internetu. Tai gali būti greičiau, kai turite daug duomenų arba lėtą interneto ryšį; taip pat galima dirbti neprisijungus, kai interneto ryšys neįmanomas, pavyzdžiui, laive arba nelaimės vietoje teikiant humanitarinę pagalbą, ir užtikrinti duomenų privatumą. Kai kuriuose įrenginiuose yra apdorojimo kodas, sukurtas naudojant debesijos įrankius, bet vykdomas vietoje, kad duomenys būtų renkami ir į juos reaguojama nepriimant sprendimų per interneto ryšį.
 
-Vienas pavyzdys – išmanieji namų įrenginiai, tokie kaip „Apple HomePod“, „Amazon Alexa“ ar „Google Home“, kurie klausosi jūsų balso naudodami debesyje apmokytus AI modelius, tačiau veikia vietoje įrenginyje. Šie įrenginiai „atsibunda“, kai ištariamas tam tikras žodis ar frazė, ir tik tada siunčia jūsų kalbą internetu apdorojimui. Įrenginys nustoja siųsti kalbą tinkamu momentu, pvz., kai aptinka pauzę jūsų kalboje. Viskas, ką sakote prieš pažadinant įrenginį su pažadinimo žodžiu, ir viskas, ką sakote po to, kai įrenginys nustoja klausytis, nebus siunčiama internetu paslaugos teikėjui, todėl išliks privatu.
+Vienas iš pavyzdžių – išmaniųjų namų įrenginys, pavyzdžiui, Apple HomePod, Amazon Alexa ar Google Home. Jis klausosi jūsų balso naudodamas debesijoje apmokytus DI modelius, bet veikia vietoje, pačiame įrenginyje. Tokie įrenginiai „pabunda“, kai ištariamas tam tikras žodis ar frazė, ir tik tada siunčia jūsų kalbą internetu apdoroti. Įrenginys nustoja siųsti kalbą tinkamu metu, pavyzdžiui, aptikęs pauzę. Viskas, ką pasakote prieš pažadindami įrenginį pažadinimo žodžiu, ir viskas, ką pasakote įrenginiui nustojus klausytis, jo tiekėjui internetu nesiunčiama, todėl lieka privatu.
 
-✅ Pagalvokite apie kitus scenarijus, kur privatumas yra svarbus, todėl duomenų apdorojimas būtų geriau atliekamas krašte, o ne debesyje. Užuomina – pagalvokite apie IoT įrenginius su kameromis ar kitais vaizdo įrenginiais.
+✅ Pagalvokite apie kitas situacijas, kuriose svarbus privatumas ir duomenis geriau apdoroti tinklo paribyje, o ne debesijoje. Užuomina: pagalvokite apie IoT įrenginius su kameromis ar kitais vaizdo fiksavimo įrenginiais.
 
 ### IoT saugumas
 
-Bet koks interneto ryšys reikalauja rimto dėmesio saugumui. Yra senas pokštas, kad „S IoT reiškia saugumą“ – tačiau IoT neturi „S“, kas reiškia, kad jis nėra saugus.
+Naudojant bet kokį interneto ryšį svarbu atsižvelgti į saugumą. Yra senas juokelis, kad S raidė IoT santrumpoje reiškia saugumą (angl. security) – bet IoT santrumpoje raidės S nėra, vadinasi, tai nesaugu.
 
-IoT įrenginiai jungiasi prie debesų paslaugos, todėl jų saugumas priklauso nuo šios paslaugos saugumo – jei jūsų debesų paslauga leidžia prisijungti bet kokiam įrenginiui, gali būti siunčiami kenkėjiški duomenys arba vykdomos virusų atakos. Tai gali turėti labai realių pasekmių, nes IoT įrenginiai sąveikauja ir valdo kitus įrenginius. Pavyzdžiui, [Stuxnet kirminas](https://wikipedia.org/wiki/Stuxnet) manipuliavo centrifugų vožtuvais, kad juos sugadintų. Taip pat įsilaužėliai pasinaudojo [prastu saugumu, kad pasiektų kūdikių stebėjimo įrenginius](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) ir kitus namų stebėjimo įrenginius.
+IoT įrenginiai jungiasi prie debesijos paslaugos, todėl jų saugumas priklauso nuo šios paslaugos saugumo. Jei prie debesijos paslaugos gali jungtis bet kuris įrenginys, gali būti siunčiami kenkėjiški duomenys arba vykdomos virusų atakos. Tai gali turėti labai realių pasekmių, nes IoT įrenginiai sąveikauja su kitais įrenginiais ir juos valdo. Pavyzdžiui, [Stuxnet kirminas](https://wikipedia.org/wiki/Stuxnet) manipuliavo centrifugų vožtuvais ir jas sugadino. Įsilaužėliai taip pat pasinaudojo [silpna apsauga, kad pasiektų kūdikių stebėjimo kameras](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) ir kitus namų stebėjimo įrenginius.
 
-> 💁 Kartais IoT įrenginiai ir krašto įrenginiai veikia tinkle, visiškai izoliuotame nuo interneto, kad duomenys išliktų privatūs ir saugūs. Tai vadinama [oro tarpu](https://wikipedia.org/wiki/Air_gap_(networking)).
+> 💁 Kartais IoT įrenginiai ir tinklo paribio įrenginiai veikia tinkle, visiškai atskirtame nuo interneto, kad duomenys išliktų privatūs ir saugūs. Tai vadinama [fiziniu tinklo atskyrimu](https://wikipedia.org/wiki/Air_gap_(networking)).
 
-## Gilesnis mikrovaldiklių pažinimas
+## Išsamiau apie mikrovaldiklius
 
-Ankstesnėje pamokoje pristatėme mikrovaldiklius. Dabar pažvelkime į juos giliau.
+Praėjusioje pamokoje pristatėme mikrovaldiklius. Dabar panagrinėkime juos išsamiau.
 
 ### CPU
 
-CPU yra mikrovaldiklio „smegenys“. Tai procesorius, kuris vykdo jūsų kodą ir gali siųsti bei gauti duomenis iš prijungtų įrenginių. CPU gali turėti vieną ar daugiau branduolių – iš esmės vieną ar daugiau procesorių, kurie gali dirbti kartu vykdant jūsų kodą.
+CPU yra mikrovaldiklio „smegenys“. Tai procesorius, kuris vykdo jūsų kodą ir gali siųsti duomenis į bet kurį prijungtą įrenginį bei gauti iš jo duomenis. CPU gali turėti vieną ar daugiau branduolių – iš esmės vieną ar daugiau CPU, galinčių kartu vykdyti jūsų kodą.
 
-CPU remiasi laikrodžiu, kuris tiksėdamas milijonus ar milijardus kartų per sekundę sinchronizuoja veiksmus, kuriuos CPU gali atlikti. Kiekvieno tiksėjimo metu CPU gali vykdyti programos instrukciją, pvz., gauti duomenis iš išorinio įrenginio arba atlikti matematinį skaičiavimą. Šis reguliarus ciklas leidžia užbaigti visus veiksmus prieš apdorojant kitą instrukciją.
+CPU veikimą sinchronizuoja laikrodis, tiksintis milijonus ar milijardus kartų per sekundę. Kiekvienas tiktelėjimas, arba ciklas, sinchronizuoja CPU veiksmus. Per kiekvieną tiktelėjimą CPU gali įvykdyti programos komandą, pavyzdžiui, gauti duomenis iš išorinio įrenginio arba atlikti matematinį skaičiavimą. Šis reguliarus ciklas leidžia atlikti visus veiksmus prieš apdorojant kitą komandą.
 
-Kuo greitesnis laikrodžio ciklas, tuo daugiau instrukcijų galima apdoroti per sekundę, todėl CPU veikia greičiau. CPU greitis matuojamas [hercais (Hz)](https://wikipedia.org/wiki/Hertz), standartiniu vienetu, kur 1 Hz reiškia vieną ciklą arba laikrodžio tiksėjimą per sekundę.
+Kuo greitesnis laikrodžio ciklas, tuo daugiau komandų galima apdoroti per sekundę, taigi tuo greitesnis CPU. CPU greitis matuojamas [hercais (Hz)](https://wikipedia.org/wiki/Hertz), standartiniu vienetu, kur 1 Hz reiškia vieną ciklą arba laikrodžio tiktelėjimą per sekundę.
 
-> 🎓 CPU greitis dažnai nurodomas MHz arba GHz. 1 MHz yra 1 milijonas Hz, 1 GHz yra 1 milijardas Hz.
+> 🎓 CPU greitis dažnai nurodomas MHz arba GHz. 1 MHz yra 1 milijonas Hz, o 1 GHz – 1 milijardas Hz.
 
-> 💁 CPU vykdo programas naudodamas [gavimo-dekodavimo-vykdymo ciklą](https://wikipedia.org/wiki/Instruction_cycle). Kiekvieno laikrodžio tiksėjimo metu CPU gauna kitą instrukciją iš atminties, ją dekoduoja ir vykdo, pvz., naudodamas aritmetinį loginį įrenginį (ALU), kad sudėtų du skaičius. Kai kurios vykdymo operacijos užtrunka kelis tiksėjimus, todėl kitas ciklas prasidės tik po to, kai instrukcija bus užbaigta.
+> 💁 CPU programos vykdomos naudojant [komandų išrinkimo, dekodavimo ir vykdymo ciklą](https://wikipedia.org/wiki/Instruction_cycle). Per kiekvieną laikrodžio tiktelėjimą CPU iš atminties išrenka kitą komandą, ją dekoduoja ir įvykdo, pavyzdžiui, naudodamas aritmetinį loginį įtaisą (ALU) dviem skaičiams sudėti. Kai kurioms komandoms įvykdyti reikia kelių tiktelėjimų, todėl kitas ciklas prasidės tik po to tiktelėjimo, kuriuo komanda bus užbaigta.
 
-![Gavimo-dekodavimo-vykdymo ciklai, rodantys, kaip instrukcija gaunama iš RAM, dekoduojama ir vykdoma CPU](../../../../../translated_images/lt/fetch-decode-execute.2fd6f150f6280392.webp)
+![Komandų išrinkimo, dekodavimo ir vykdymo ciklai: komanda išrenkama iš RAM saugomos programos, tada CPU ją dekoduoja ir įvykdo](../../../../../translated_images/lt/fetch-decode-execute.2fd6f150f6280392.webp)
 
-Mikrovaldikliai turi daug mažesnį laikrodžio greitį nei stalinių ar nešiojamųjų kompiuterių procesoriai ar net dauguma išmaniųjų telefonų. Pavyzdžiui, Wio Terminal CPU veikia 120 MHz arba 120 000 000 ciklų per sekundę greičiu.
+Mikrovaldiklių laikrodžio dažnis daug mažesnis nei stalinių ar nešiojamųjų kompiuterių ir net daugumos išmaniųjų telefonų. Pavyzdžiui, Wio Terminal CPU veikia 120 MHz dažniu, tai yra 120 000 000 ciklų per sekundę.
 
-✅ Vidutinis asmeninis kompiuteris ar „Mac“ turi CPU su keliais branduoliais, veikiančiais kelių gigahercų greičiu, o tai reiškia, kad laikrodis tiksėja milijardus kartų per sekundę. Ištirkite savo kompiuterio laikrodžio greitį ir palyginkite, kiek kartų jis greitesnis už Wio Terminal.
+✅ Vidutinis PC arba Mac turi kelių branduolių CPU, veikiantį kelių gigahercų dažniu, todėl laikrodis tiksi milijardus kartų per sekundę. Išsiaiškinkite savo kompiuterio laikrodžio dažnį ir palyginkite, kiek kartų jis didesnis nei Wio Terminal.
 
-Kiekvienas laikrodžio ciklas sunaudoja energiją ir generuoja šilumą. Kuo greitesni tiksėjimai, tuo daugiau energijos sunaudojama ir daugiau šilumos generuojama. Kompiuteriai turi aušinimo sistemas ir ventiliatorius šilumai pašalinti, be kurių jie per kelias sekundes perkaistų ir išsijungtų. Mikrovaldikliai dažnai neturi nei vieno, nei kito, nes jie veikia daug vėsiau ir todėl daug lėčiau. Kompiuteriai veikia iš elektros tinklo arba didelių baterijų kelias valandas, o mikrovaldikliai gali veikti dienas, mėnesius ar net metus su mažomis baterijomis. Mikrovaldikliai taip pat gali turėti branduolius, veikiančius skirtingais greičiais, pereinant prie lėtesnių mažos galios branduolių, kai CPU apkrova yra maža, kad sumažintų energijos suvartojimą.
+Kiekvienas laikrodžio ciklas naudoja energiją ir išskiria šilumą. Kuo dažniau tiksi laikrodis, tuo daugiau energijos sunaudojama ir tuo daugiau šilumos išsiskiria. PC turi radiatorius ir ventiliatorius šilumai pašalinti, kitaip jie perkaistų ir išsijungtų per kelias sekundes. Mikrovaldikliai dažnai neturi nei radiatorių, nei ventiliatorių, nes jie veikia daug vėsiau, taigi ir lėčiau. PC maitinami iš elektros tinklo arba didelių baterijų, kurios veikia kelias valandas, o mikrovaldikliai gali veikti dienas, mėnesius ar net metus naudodami mažas baterijas. Mikrovaldikliai taip pat gali turėti skirtingu greičiu veikiančius branduolius: esant mažai CPU apkrovai, jie persijungia į lėtesnius, mažai energijos naudojančius branduolius, kad sumažintų energijos sąnaudas.
 
-> 💁 Kai kurie kompiuteriai ir „Mac“ taip pat pradeda naudoti tą patį greitų didelės galios branduolių ir lėtesnių mažos galios branduolių derinį, kad optimizuotų baterijos veikimo laiką arba greitį, priklausomai nuo vykdomos užduoties. Pavyzdžiui, naujausias „Apple“ M1 lustas gali perjungti 4 našumo branduolius ir 4 efektyvumo branduolius, kad optimizuotų baterijos veikimo laiką arba greitį.
+> 💁 Kai kuriuose PC ir Mac kompiuteriuose taip pat naudojami ir galingi, greiti, ir lėtesni, mažiau energijos naudojantys branduoliai, tarp kurių persijungiama siekiant taupyti bateriją. Pavyzdžiui, naujausiuose Apple nešiojamuosiuose kompiuteriuose esantis M1 lustas gali persijungti tarp 4 našumo branduolių ir 4 efektyviųjų branduolių, kad pagal vykdomą užduotį optimizuotų baterijos veikimo trukmę arba greitį.
 
-✅ Šiek tiek pasidomėkite: Perskaitykite apie CPU [Wikipedia CPU straipsnyje](https://wikipedia.org/wiki/Central_processing_unit).
+✅ Šiek tiek pasidomėkite: paskaitykite apie CPU [Wikipedia straipsnyje apie CPU](https://wikipedia.org/wiki/Central_processing_unit)
 
 #### Užduotis
 
-Ištirkite Wio Terminal.
+Išnagrinėkite Wio Terminal.
 
-Jei naudojate Wio Terminal šiose pamokose, pabandykite rasti CPU. Suraskite *Aparatinės į
-🎓 Programos atmintis saugo jūsų kodą ir išlieka net tada, kai nėra elektros.
-> 🎓 RAM naudojama programoms vykdyti ir išvaloma, kai nėra elektros tiekimo
+Jei šiose pamokose naudojate Wio Terminal, pabandykite surasti CPU. Raskite *aparatinės įrangos apžvalgos* skiltį [Wio Terminal produkto puslapyje](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) , kurioje pateikta vidinių komponentų nuotrauka, ir pabandykite pro permatomą galinį dangtelį surasti CPU.
 
-Kaip ir su CPU, mikrovaldiklio atmintis yra daug mažesnė nei PC ar Mac kompiuteryje. Tipinis PC gali turėti 8 gigabaitus (GB) RAM, arba 8,000,000,000 baitų, kur kiekvienas baitas gali saugoti vieną raidę arba skaičių nuo 0 iki 255. Mikrovaldiklis paprastai turi tik kilobaitus (KB) RAM, kur kilobaitas yra 1,000 baitų. Aukščiau minėtas Wio terminalas turi 192KB RAM, arba 192,000 baitų – daugiau nei 40,000 kartų mažiau nei vidutinis PC!
+### Atmintis
 
-Žemiau pateikta diagrama parodo santykinį dydžio skirtumą tarp 192KB ir 8GB – mažas taškas centre atspindi 192KB.
+Mikrovaldikliai paprastai turi dviejų tipų atmintį: programų atmintį ir tiesioginės kreipties atmintį (RAM).
 
-![Palyginimas tarp 192KB ir 8GB – daugiau nei 40,000 kartų didesnis](../../../../../translated_images/lt/ram-comparison.6beb73541b42ac6f.webp)
+Programų atmintis yra nekintamoji, o tai reiškia, kad joje įrašyti duomenys išlieka net tada, kai įrenginys negauna maitinimo. Šioje atmintyje saugomas jūsų programos kodas.
 
-Programų saugykla taip pat yra mažesnė nei PC. Tipinis PC gali turėti 500GB kietąjį diską programų saugojimui, tuo tarpu mikrovaldiklis gali turėti tik kelis kilobaitus arba galbūt kelis megabaitus (MB) saugyklos (1MB yra 1,000KB, arba 1,000,000 baitų). Wio terminalas turi 4MB programų saugyklos.
+RAM – tai atmintis, kurią programa naudoja veikdama. Joje saugomi jūsų programos paskirti kintamieji ir iš periferinių įrenginių surinkti duomenys. RAM yra kintamoji: nutrūkus maitinimui jos turinys prarandamas, todėl programa iš esmės nustatoma iš naujo.
 
-✅ Atlikite nedidelį tyrimą: Kiek RAM ir saugyklos turi kompiuteris, kurį naudojate šiam tekstui skaityti? Kaip tai palyginama su mikrovaldikliu?
+> 🎓 Programų atmintyje saugomas jūsų kodas, kuris išlieka ir nutrūkus maitinimui.
+
+> 🎓 RAM naudojama programai vykdyti ir nutrūkus maitinimui išvaloma.
+
+Kaip ir procesorius, mikrovaldiklio atmintis yra keliais dydžio laipsniais mažesnė nei asmeninio kompiuterio ar „Mac“. Įprastame asmeniniame kompiuteryje gali būti 8 gigabaitai (GB) operatyviosios atminties arba 8 000 000 000 baitų; kiekviename baite telpa viena raidė arba skaičius nuo 0 iki 255. Mikrovaldiklyje gali būti tik keli kilobaitai (KB) operatyviosios atminties, o kilobaitą sudaro 1 000 baitų. Anksčiau minėtame „Wio Terminal“ yra 192 KB operatyviosios atminties, arba 192 000 baitų – daugiau nei 40 000 kartų mažiau nei vidutiniame asmeniniame kompiuteryje!
+
+Toliau pateiktoje diagramoje parodytas santykinis 192 KB ir 8 GB dydžių skirtumas – mažas taškas centre žymi 192 KB.
+
+![192 KB ir 8 GB palyginimas – pastarasis daugiau nei 40 000 kartų didesnis](../../../../../translated_images/lt/ram-comparison.6beb73541b42ac6f.webp)
+
+Programoms skirta atmintis taip pat mažesnė nei asmeniniame kompiuteryje. Įprastame asmeniniame kompiuteryje programoms saugoti gali būti 500 GB standusis diskas, o mikrovaldiklyje gali būti tik keli kilobaitai ar galbūt keli megabaitai (MB) atminties (1 MB yra 1 000 KB arba 1 000 000 baitų). „Wio Terminal“ turi 4 MB programų atminties.
+
+✅ Šiek tiek pasidomėkite: kiek operatyviosios atminties ir saugyklos vietos turi kompiuteris, kuriuo skaitote šį tekstą? Kaip tai palyginama su mikrovaldikliu?
 
 ### Įvestis/Išvestis
 
-Mikrovaldikliams reikia įvesties ir išvesties (I/O) jungčių, kad galėtų skaityti duomenis iš jutiklių ir siųsti valdymo signalus į aktuatorius. Jie paprastai turi keletą universalių įvesties/išvesties (GPIO) pinų. Šiuos pinus galima sukonfigūruoti programinėje įrangoje kaip įvestį (jie gauna signalą) arba išvestį (jie siunčia signalą).
+Mikrovaldikliams reikia įvesties ir išvesties (Į/Iš) jungčių, kad būtų galima nuskaityti duomenis iš jutiklių ir siųsti valdymo signalus vykdikliams. Paprastai juose yra keletas bendrosios paskirties įvesties/išvesties (GPIO) kontaktų. Programiškai šiuos kontaktus galima sukonfigūruoti kaip įvesties (tai yra, jie priima signalą), arba išvesties (jie siunčia signalą).
 
-🧠⬅️ Įvesties pinai naudojami reikšmėms skaityti iš jutiklių
+🧠⬅️ Įvesties kontaktai naudojami jutiklių reikšmėms nuskaityti
 
-🧠➡️ Išvesties pinai siunčia instrukcijas aktuatoriams
+🧠➡️ Išvesties kontaktai siunčia komandas vykdikliams
 
-✅ Apie tai sužinosite daugiau kitoje pamokoje.
+✅ Daugiau apie tai sužinosite kitoje pamokoje.
 
 #### Užduotis
 
-Ištirkite Wio Terminalą.
+Išsamiau susipažinkite su „Wio Terminal“.
 
-Jei naudojate Wio Terminalą šioms pamokoms, suraskite GPIO pinus. Suraskite *Pinout diagramą* [Wio Terminal produkto puslapyje](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), kad sužinotumėte, kurie pinai yra kurie. Wio Terminal komplekte yra lipdukas, kurį galite pritvirtinti ant nugarėlės su pinų numeriais, todėl pridėkite jį dabar, jei dar to nepadarėte.
+Jei šioms pamokoms naudojate „Wio Terminal“, suraskite GPIO kontaktus. Peržiūrėkite *kontaktų išdėstymo diagramą* „ [Wio Terminal“ produkto puslapio](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) skyriuje ir sužinokite, kurie yra kurie kontaktai. „Wio Terminal“ komplekte yra lipdukas, kurį galima priklijuoti galinėje pusėje ir kuriame nurodyti kontaktų numeriai, tad priklijuokite jį dabar, jei dar to nepadarėte.
 
 ### Fizinis dydis
 
-Mikrovaldikliai paprastai yra maži, o mažiausias, [Freescale Kinetis KL03 MCU, yra pakankamai mažas, kad tilptų golfo kamuoliuko įdubime](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Vien tik PC CPU gali būti 40mm x 40mm dydžio, ir tai neįskaitant aušintuvų ir ventiliatorių, reikalingų, kad CPU veiktų ilgiau nei kelias sekundes neperkaistant – tai yra žymiai didesnis nei visas mikrovaldiklis. Wio terminalo kūrėjų rinkinys su mikrovaldikliu, korpusu, ekranu ir įvairiomis jungtimis bei komponentais nėra daug didesnis nei plikas Intel i9 CPU, ir žymiai mažesnis nei CPU su aušintuvu ir ventiliatoriumi!
+Mikrovaldikliai paprastai yra maži; mažiausias iš jų, [„Freescale Kinetis KL03“ mikrovaldiklis, telpa golfo kamuoliuko įduboje](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Vien procesorius asmeniniame kompiuteryje gali būti 40 mm x 40 mm dydžio, neskaitant radiatorių ir ventiliatorių, reikalingų tam, kad procesorius galėtų veikti ilgiau nei kelias sekundes neperkaistamas. Taigi jis yra gerokai didesnis už visą mikrovaldiklį. „Wio Terminal“ kūrimo rinkinys su mikrovaldikliu, korpusu, ekranu ir įvairiomis jungtimis bei komponentais nėra daug didesnis už pliką „Intel i9“ procesorių ir yra gerokai mažesnis už procesorių su radiatoriumi ir ventiliatoriumi!
 
-| Įrenginys                       | Dydis                 |
+| Įrenginys                          | Dydis                  |
 | ------------------------------- | --------------------- |
-| Freescale Kinetis KL03          | 1.6mm x 2mm x 1mm     |
-| Wio terminalas                  | 72mm x 57mm x 12mm    |
-| Intel i9 CPU, aušintuvas ir ventiliatorius | 136mm x 145mm x 103mm |
+| „Freescale Kinetis KL03“          | 1,6 mm x 2 mm x 1 mm     |
+| „Wio Terminal“                    | 72 mm x 57 mm x 12 mm    |
+| „Intel i9“ procesorius, radiatorius ir ventiliatorius | 136 mm x 145 mm x 103 mm |
 
-### Karkasai ir operacinės sistemos
+### Programinės įrangos karkasai ir operacinės sistemos
 
-Dėl mažo greičio ir atminties dydžio mikrovaldikliai neveikia su operacine sistema (OS) tradicine prasme. Operacinė sistema, kuri leidžia veikti jūsų kompiuteriui (Windows, Linux ar macOS), reikalauja daug atminties ir apdorojimo galios, kad galėtų vykdyti užduotis, kurios mikrovaldikliui visiškai nereikalingos. Atminkite, kad mikrovaldikliai paprastai yra programuojami atlikti vieną ar kelias labai specifines užduotis, skirtingai nei bendros paskirties kompiuteris, kaip PC ar Mac, kuris turi palaikyti vartotojo sąsają, leisti muziką ar filmus, suteikti įrankius dokumentams ar kodui rašyti, žaisti žaidimus ar naršyti internete.
+Dėl mažo greičio ir nedidelės atminties mikrovaldikliuose neveikia operacinė sistema (OS) įprasta šio termino prasme, kaip asmeniniuose kompiuteriuose. Operacinei sistemai, kuri leidžia veikti jūsų kompiuteriui („Windows“, „Linux“ arba „macOS“) reikia daug atminties ir skaičiavimo galios, kad būtų vykdomos užduotys, kurios mikrovaldikliui visiškai nereikalingos. Atminkite, kad mikrovaldikliai paprastai programuojami vienai ar kelioms labai konkrečioms užduotims atlikti, kitaip nei bendrosios paskirties kompiuteriai, pavyzdžiui, asmeniniai kompiuteriai ar „Mac“, kuriuose turi veikti naudotojo sąsaja, būti galima klausytis muzikos ar žiūrėti filmus, naudotis dokumentų ar kodo rašymo įrankiais, žaisti žaidimus ar naršyti internete.
 
-Norint programuoti mikrovaldiklį be OS, jums reikia tam tikrų įrankių, leidžiančių sukurti kodą taip, kad mikrovaldiklis galėtų jį vykdyti, naudojant API, kurie gali bendrauti su bet kokiais periferiniais įrenginiais. Kiekvienas mikrovaldiklis yra skirtingas, todėl gamintojai paprastai palaiko standartinius karkasus, kurie leidžia laikytis standartinio „recepto“, kad sukurtumėte savo kodą ir jis veiktų bet kuriame mikrovaldiklyje, palaikančiame tą karkasą.
+Norint programuoti mikrovaldiklį be operacinės sistemos, reikia tam tikrų įrankių, kurie leistų parengti kodą taip, kad mikrovaldiklis galėtų jį vykdyti, naudojant API, galinčias sąveikauti su įvairiais išoriniais įrenginiais. Kiekvienas mikrovaldiklis yra skirtingas, todėl gamintojai paprastai palaiko standartinius programinės įrangos karkasus. Jie leidžia vadovautis standartiniu „receptu“, kad sukurtumėte kodą ir paleistumėte jį bet kuriame tą karkasą palaikančiame mikrovaldiklyje.
 
-Mikrovaldiklius galima programuoti naudojant OS – dažnai vadinamą realaus laiko operacine sistema (RTOS), nes jos yra sukurtos duomenų siuntimui į periferinius įrenginius ir gavimui iš jų realiuoju laiku. Šios operacinės sistemos yra labai lengvos ir suteikia tokias funkcijas kaip:
+Mikrovaldiklius galima programuoti ir naudojant operacinę sistemą – dažnai vadinamą realaus laiko operacine sistema (RTOS), nes tokios sistemos sukurtos duomenims į išorinius įrenginius ir iš jų perduoti realiuoju laiku. Šios operacinės sistemos yra labai lengvos ir turi tokių funkcijų kaip:
 
-* Daugiasriegis veikimas, leidžiantis jūsų kodui vykdyti daugiau nei vieną kodo bloką vienu metu, arba keliuose branduoliuose, arba paeiliui viename branduolyje
+* Daugiagijis apdorojimas, leidžiantis kodui vienu metu vykdyti daugiau nei vieną kodo bloką – keliuose branduoliuose arba paeiliui viename branduolyje
 * Tinklo funkcijos, leidžiančios saugiai bendrauti internetu
-* Grafinės vartotojo sąsajos (GUI) komponentai, skirti kurti vartotojo sąsajas (UI) įrenginiuose su ekranais.
+* Grafinės naudotojo sąsajos (GUI) komponentai, skirti naudotojo sąsajoms kurti (UI) įrenginiuose su ekranais.
 
-✅ Pasidomėkite skirtingomis RTOS: [Azure RTOS](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [FreeRTOS](https://www.freertos.org), [Zephyr](https://www.zephyrproject.org)
+✅ Pasidomėkite keliomis RTOS: [„Azure RTOS“](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [„FreeRTOS“](https://www.freertos.org), [„Zephyr“](https://www.zephyrproject.org)
 
-#### Arduino
+#### „Arduino“
 
-![Arduino logotipas](../../../../../images/arduino-logo.svg)
+![„Arduino“ logotipas](../../../../../images/arduino-logo.svg)
 
-[Arduino](https://www.arduino.cc) tikriausiai yra populiariausias mikrovaldiklių karkasas, ypač tarp studentų, entuziastų ir kūrėjų. Arduino yra atvirojo kodo elektronikos platforma, apjungianti programinę ir techninę įrangą. Galite įsigyti Arduino suderinamas plokštes iš pačių Arduino arba kitų gamintojų, tada programuoti naudodami Arduino karkasą.
+[„Arduino“](https://www.arduino.cc) tikriausiai yra populiariausias mikrovaldiklių programinės įrangos karkasas, ypač tarp mokinių, mėgėjų ir kūrėjų. „Arduino“ yra atvirojo kodo elektronikos platforma, apjungianti programinę ir aparatinę įrangą. Galite įsigyti „Arduino“ suderinamų plokščių iš pačios „Arduino“ arba kitų gamintojų, o tada programuoti naudodami „Arduino“ karkasą.
 
-Arduino plokštės programuojamos C arba C++ kalbomis. Naudojant C/C++ jūsų kodas gali būti kompiliuojamas labai mažas ir veikti greitai, kas yra būtina ribotų išteklių įrenginyje, kaip mikrovaldiklis. Arduino programos pagrindas vadinamas eskizu ir yra C/C++ kodas su 2 funkcijomis – `setup` ir `loop`. Kai plokštė įsijungia, Arduino karkaso kodas vieną kartą vykdo `setup` funkciją, o tada nuolat vykdo `loop` funkciją, kol įrenginys išjungiamas.
+„Arduino“ plokštės programuojamos C arba C++ kalbomis. Naudojant C/C++ kalba kodą galima sukompiliuoti į labai mažą programą, kuri veikia greitai – tai būtina ribotų išteklių įrenginyje, pavyzdžiui, mikrovaldiklyje. Pagrindinė „Arduino“ programos dalis vadinama eskizu ir yra C/C++ kodas su 2 funkcijomis – `setup` ir `loop`. Paleidus plokštę, „Arduino“ karkaso kodas vieną kartą vykdys `setup` funkciją, o tada vėl ir vėl vykdys `loop` funkciją, kartodamas ją tol, kol bus išjungtas maitinimas.
 
-`Setup` funkcijoje rašytumėte pradinį kodą, pvz., prisijungimą prie WiFi ir debesų paslaugų arba pinų inicializavimą įvesties ir išvesties funkcijoms. `Loop` funkcijoje būtų apdorojimo kodas, pvz., jutiklio reikšmės skaitymas ir siuntimas į debesį. Paprastai pridėtumėte uždelsimą kiekvieno ciklo pabaigoje, pavyzdžiui, jei norite, kad jutiklio duomenys būtų siunčiami kas 10 sekundžių, pridėtumėte 10 sekundžių uždelsimą ciklo pabaigoje, kad mikrovaldiklis galėtų miegoti, taupydamas energiją, ir vėl vykdytų ciklą po 10 sekundžių.
+Sąrankos kodą rašytumėte `setup` funkcijoje, pavyzdžiui, prisijungimo prie „Wi-Fi“ ir debesijos paslaugų arba įvesties ir išvesties kontaktų inicializavimo kodą. Ciklo kode būtų apdorojimo kodas, pavyzdžiui, jutiklio duomenų nuskaitymas ir reikšmės siuntimas į debesiją. Paprastai kiekviename cikle įterpiama pauzė. Pavyzdžiui, jei jutiklio duomenis norite siųsti tik kas 10 sekundžių, ciklo pabaigoje pridėtumėte 10 sekundžių pauzę, kad mikrovaldiklis galėtų užmigti ir taupyti energiją, o po 10 sekundžių vėl vykdytų ciklą.
 
-![Arduino eskizas, pirmiausia vykdantis setup, tada nuolat vykdantis loop](../../../../../translated_images/lt/arduino-sketch.79590cb837ff7a7c.webp)
+![„Arduino“ eskizas: pirmiausia vykdoma setup, tada loop vykdoma pakartotinai](../../../../../translated_images/lt/arduino-sketch.79590cb837ff7a7c.webp)
 
-✅ Ši programos architektūra vadinama *įvykių ciklu* arba *pranešimų ciklu*. Daugelis programų naudoja šį modelį, ir tai yra standartas daugumai darbalaukio programų, veikiančių OS, kaip Windows, macOS ar Linux. `Loop` stebi pranešimus iš vartotojo sąsajos komponentų, pvz., mygtukų, arba įrenginių, kaip klaviatūra, ir į juos reaguoja. Daugiau galite perskaityti šiame [straipsnyje apie įvykių ciklą](https://wikipedia.org/wiki/Event_loop).
+✅ Ši programos architektūra vadinama *įvykių ciklu* arba *pranešimų ciklu*. Daugelis programų tai naudoja viduje; tai įprastas daugumos darbalaukio programų, veikiančių tokiose operacinėse sistemose kaip „Windows“, „macOS“ ar „Linux“, veikimo principas. Jis `loop` klausosi pranešimų iš naudotojo sąsajos komponentų, pavyzdžiui, mygtukų, arba įrenginių, pavyzdžiui, klaviatūros, ir į juos reaguoja. Daugiau apie tai galite paskaityti šiame [straipsnyje apie įvykių ciklą](https://wikipedia.org/wiki/Event_loop).
 
-Arduino teikia standartines bibliotekas mikrovaldiklių ir I/O pinų valdymui, su skirtingomis įgyvendinimo detalėmis, kad veiktų skirtinguose mikrovaldikliuose. Pavyzdžiui, [`delay` funkcija](https://www.arduino.cc/reference/en/language/functions/time/delay/) sustabdys programą tam tikram laikotarpiui, [`digitalRead` funkcija](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) skaitys `HIGH` arba `LOW` reikšmę iš nurodyto pino, nepriklausomai nuo to, kurioje plokštėje kodas vykdomas. Šios standartinės bibliotekos reiškia, kad Arduino kodas, parašytas vienai plokštei, gali būti perkompiliuotas kitai Arduino plokštei ir veiks, jei pinai yra tie patys ir plokštės palaiko tas pačias funkcijas.
+„Arduino“ turi standartines bibliotekas, skirtas sąveikai su mikrovaldikliais ir Į/Iš kontaktais; jų įgyvendinimas viduje skiriasi, kad jos veiktų su įvairiais mikrovaldikliais. Pavyzdžiui, [`delay` funkcija](https://www.arduino.cc/reference/en/language/functions/time/delay/) pristabdo programą nurodytam laikotarpiui, o [`digitalRead` funkcija](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) nuskaito nurodyto kontakto reikšmę `HIGH` arba `LOW` išvestį, nepriklausomai nuo to, kurioje plokštėje vykdomas kodas. Šios standartinės bibliotekos leidžia vienai plokštei parašytą „Arduino“ kodą iš naujo sukompiliuoti ir paleisti bet kurioje kitoje „Arduino“ plokštėje, jei tik kontaktai sutampa ir plokštės palaiko tas pačias funkcijas.
 
-Yra didelė trečiųjų šalių Arduino bibliotekų ekosistema, leidžianti pridėti papildomų funkcijų prie jūsų Arduino projektų, pvz., naudoti jutiklius ir aktuatorius arba prisijungti prie debesų IoT paslaugų.
+Egzistuoja didelė trečiųjų šalių „Arduino“ bibliotekų ekosistema, leidžianti „Arduino“ projektuose pridėti papildomų funkcijų, pavyzdžiui, naudoti jutiklius ir vykdiklius arba prisijungti prie debesijos daiktų interneto paslaugų.
 
 ##### Užduotis
 
-Ištirkite Wio Terminalą.
+Išsamiau susipažinkite su „Wio Terminal“.
 
-Jei naudojate Wio Terminalą šioms pamokoms, perskaitykite kodą, kurį parašėte paskutinėje pamokoje. Suraskite `setup` ir `loop` funkcijas. Stebėkite serijinį išvestį, kad pamatytumėte, kaip `loop` funkcija yra nuolat kviečiama. Pabandykite pridėti kodą į `setup` funkciją, kad rašytumėte į serijinį prievadą, ir stebėkite, kad šis kodas yra kviečiamas tik vieną kartą kiekvieną kartą, kai įrenginys paleidžiamas iš naujo. Pabandykite iš naujo paleisti įrenginį naudodami šoninį maitinimo jungiklį, kad parodytumėte, jog šis kodas kviečiamas kiekvieną kartą, kai įrenginys paleidžiamas iš naujo.
+Jei šioms pamokoms naudojate „Wio Terminal“, dar kartą peržiūrėkite praėjusioje pamokoje parašytą kodą. Suraskite `setup` ir `loop` funkciją. Stebėkite nuosekliojo prievado išvestį ir patikrinkite, ar ciklo funkcija kviečiama pakartotinai. Pabandykite pridėti kodą į `setup` funkciją, kad būtų rašoma į nuoseklųjį prievadą, ir įsitikinkite, kad šis kodas iškviečiamas tik vieną kartą kiekvieną kartą paleidus įrenginį iš naujo. Iš naujo paleiskite įrenginį šone esančiu maitinimo jungikliu ir įsitikinkite, kad kodas iškviečiamas kaskart įrenginiui paleidžiant iš naujo.
 
-## Gilesnis žvilgsnis į vienos plokštės kompiuterius
+## Išsamiau apie vienplokščius kompiuterius
 
-Paskutinėje pamokoje pristatėme vienos plokštės kompiuterius. Dabar pažvelkime į juos giliau.
+Praėjusioje pamokoje pristatėme vienplokščius kompiuterius. Dabar panagrinėkime juos išsamiau.
 
-### Raspberry Pi
+### „Raspberry Pi“
 
-![Raspberry Pi logotipas](../../../../../translated_images/lt/raspberry-pi-logo.4efaa16605cee054.webp)
+![„Raspberry Pi“ logotipas](../../../../../translated_images/lt/raspberry-pi-logo.4efaa16605cee054.webp)
 
-[Raspberry Pi Foundation](https://www.raspberrypi.org) yra JK labdaros organizacija, įkurta 2009 m., siekiant skatinti kompiuterių mokslo studijas, ypač mokyklose. Kaip šios misijos dalį, jie sukūrė vienos plokštės kompiuterį, vadinamą Raspberry Pi. Raspberry Pi šiuo metu yra prieinami 3 variantais – pilno dydžio versija, mažesnė Pi Zero ir kompiuterio modulis, kurį galima integruoti į galutinį IoT įrenginį.
+„ [Raspberry Pi Foundation](https://www.raspberrypi.org) yra 2009 m. Jungtinėje Karalystėje įsteigta labdaros organizacija, kurios tikslas – skatinti informatikos mokymąsi, ypač mokyklose. Vykdydama šią misiją, ji sukūrė vienplokštį kompiuterį, pavadintą „Raspberry Pi“. Šiuo metu siūlomi 3 variantai: standartinio dydžio modelis, mažesnis „Pi Zero“ ir skaičiavimo modulis, kurį galima integruoti į galutinį daiktų interneto įrenginį.
 
-![Raspberry Pi 4](../../../../../translated_images/lt/raspberry-pi-4.fd4590d308c3d456.webp)
+![„Raspberry Pi 4“](../../../../../translated_images/lt/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Naujausia pilno dydžio Raspberry Pi versija yra Raspberry Pi 4B. Ji turi keturių branduolių (4 branduoliai) CPU, veikiantį 1.5GHz dažniu, 2, 4 arba 8GB RAM, gigabitinį Ethernet, WiFi, 2 HDMI prievadus, palaikančius 4k ekranus, garso ir kompozitinio vaizdo išvesties prievadą, USB prievadus (2 USB 2.0, 2 USB 3.0), 40 GPIO pinų, kameros jungtį Raspberry Pi kameros moduliui ir SD kortelės lizdą. Visa tai ant plokštės, kurios dydis yra 88mm x 58mm x 19.5mm, ir kurią maitina 3A USB-C maitinimo šaltinis. Šios plokštės kainuoja nuo 35 JAV dolerių, žymiai pigiau nei PC ar Mac.
+Naujausias standartinio dydžio „Raspberry Pi“ modelis yra „Raspberry Pi 4B“. Jame yra keturių branduolių (4 branduolių) 1,5 GHz dažniu veikiantis procesorius, 2, 4 arba 8 GB operatyviosios atminties, gigabitinis eternetas, „Wi-Fi“, 2 HDMI prievadai, palaikantys 4K ekranus, garso ir sudėtinio vaizdo išvesties prievadas, USB prievadai (2 USB 2.0, 2 USB 3.0), 40 GPIO kontaktų, kameros jungtis, skirta „Raspberry Pi“ kameros moduliui, ir SD kortelės lizdas. Visa tai telpa 88 mm x 58 mm x 19,5 mm plokštėje, maitinamoje 3 A USB-C maitinimo šaltiniu. Kaina prasideda nuo US$35 – tai gerokai pigiau nei asmeninis kompiuteris ar „Mac“.
 
-> 💁 Taip pat yra Pi400 – viskas viename kompiuteris su Pi4, integruotu į klaviatūrą.
+> 💁 Taip pat yra „Pi400“ – universalus kompiuteris su „Pi4“, įtaisytu klaviatūroje.
 
-![Raspberry Pi Zero](../../../../../translated_images/lt/raspberry-pi-zero.f7a4133e1e7d54bb.webp)
+![„Raspberry Pi Zero“](../../../../../translated_images/lt/raspberry-pi-zero.f7a4133e1e7d54bb.webp)
 
-Pi Zero yra daug mažesnis ir mažiau galingas. Jis turi vieno branduolio 1GHz CPU, 512MB RAM, WiFi (Zero W modelyje), vieną HDMI prievadą, mikro-USB prievadą, 40 GPIO pinų, kameros jungtį Raspberry Pi kameros moduliui ir SD kortelės lizdą. Jo matmenys yra 65mm x 30mm x 5mm, ir jis sunaudoja labai mažai energijos. Zero kainuoja 5 JAV dolerius, o W versija su WiFi – 10 JAV dolerių.
+„Pi Zero“ yra gerokai mažesnis ir naudoja mažiau energijos. Jame yra vieno branduolio 1 GHz procesorius, 512 MB operatyviosios atminties, „Wi-Fi“ („Zero W“ modelyje), vienas HDMI prievadas, „micro-USB“ prievadas, 40 GPIO kontaktų, kameros jungtis, skirta „Raspberry Pi“ kameros moduliui, ir SD kortelės lizdas. Jo matmenys – 65 mm x 30 mm x 5 mm, o energijos jis naudoja labai mažai. „Zero“ kainuoja US$5, o „Wi-Fi“ turintis W modelis – US$10.
 
-> 🎓 Abiejų šių įrenginių CPU yra ARM procesoriai, skirtingai nei Intel/AMD x86 ar x64 procesoriai, kuriuos rasite daugumoje PC ir Mac kompiuterių. Jie yra panašūs į procesorius, kuriuos rasite kai kuriuose mikrovaldikliuose, taip pat beveik visuose mobiliuosiuose telefonuose, Microsoft Surface X ir naujuose Apple Silicon pagrindu veikiančiuose Apple Mac kompiuteriuose.
+> 🎓 Abiejų šių įrenginių procesoriai yra ARM, o ne „Intel“/ar AMD x86 arba x64 procesoriai, kuriuos rasite daugumoje asmeninių kompiuterių ir „Mac“. Jie panašūs į procesorius, naudojamus kai kuriuose mikrovaldikliuose ir beveik visuose mobiliuosiuose telefonuose, „Microsoft Surface X“ bei naujuose „Apple Mac“ kompiuteriuose su „Apple Silicon“ procesoriais.
 
-Visi Raspberry Pi variantai veikia su Debian Linux versija, vadinama Raspberry Pi OS. Ji yra prieinama kaip lengvoji versija be darbalaukio, kuri puikiai tinka „be galvos“ projektams, kur nereikia ekrano, arba pilna versija su pilna darbalaukio aplinka, įskaitant interneto naršyklę, biuro programas, kodavimo įrankius ir žaidimus. Kadangi OS yra Debian Linux versija, galite įdiegti bet kokią programą ar įrankį, kuris veikia Debian ir yra sukurtas ARM procesoriui, esančiam Pi.
+Visuose „Raspberry Pi“ variantuose veikia „Debian Linux“ pagrindu sukurta operacinė sistema „Raspberry Pi OS“. Galima rinktis supaprastintą versiją be darbalaukio aplinkos, idealiai tinkančią „headless“ projektams, kuriems nereikia ekrano, arba pilną versiją su darbalaukio aplinka, žiniatinklio naršykle, biuro programomis, programavimo įrankiais ir žaidimais. Kadangi ši OS yra „Debian Linux“ versija, galite įdiegti bet kurią „Debian“ veikiančią programą ar įrankį, sukurtą „Pi“ viduje esančiam ARM procesoriui.
 
 #### Užduotis
 
-Ištirkite Raspberry Pi.
+Išsamiau susipažinkite su „Raspberry Pi“.
 
-Jei naudojate Raspberry Pi šioms pamokoms, perskaitykite apie skirtingus plokštės komponentus.
+Jei šioms pamokoms naudojate „Raspberry Pi“, pasidomėkite įvairiais plokštės aparatinės įrangos komponentais.
 
-* Galite rasti informacijos apie procesorius [Raspberry Pi techninės įrangos dokumentacijos puslapyje](https://www.raspberrypi.org/documentation/hardware/raspberrypi/). Perskaitykite apie procesorių, naudojamą jūsų Pi.
-* Suraskite GPIO pinus. Daugiau apie juos skaitykite [Raspberry Pi GPIO dokumentacijoje](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md). Naudokite [GPIO Pin Usage guide](https://www.raspberrypi.org/documentation/usage/gpio/README.md), kad identifikuotumėte skirtingus savo Pi pinus.
+* Informacijos apie naudojamus procesorius rasite [„Raspberry Pi“ aparatinės įrangos dokumentacijos puslapyje](https://www.raspberrypi.org/documentation/hardware/raspberrypi/). Pasidomėkite, koks procesorius naudojamas jūsų „Pi“.
+* Suraskite GPIO kontaktus. Daugiau apie juos skaitykite [„Raspberry Pi“ GPIO dokumentacijoje](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md). Naudodamiesi [GPIO kontaktų naudojimo vadovu](https://www.raspberrypi.org/documentation/usage/gpio/README.md) nustatykite, kokie yra skirtingi jūsų „Pi“ kontaktai.
 
-### Vienos plokštės kompiuterių programavimas
+### Vienplokščių kompiuterių programavimas
 
-Vienos plokštės kompiuteriai yra pilnaverčiai kompiuteriai, veikiantys su pilna OS. Tai reiškia, kad yra platus programavimo kalbų, karkasų ir įrankių pasirinkimas, kuriuos galite naudoti jiems programuoti, skirtingai nei mikrovaldikliai, kurie priklauso nuo plokštės palaikymo tokiuose karkasuose kaip Arduino. Dauguma programavimo kalbų turi bibliotekas, leidžiančias pasiekti GPIO pinus, kad būtų galima siųsti ir gauti duomenis iš jutiklių ir aktuatorių.
+Vienplokščiai kompiuteriai yra visaverčiai kompiuteriai su pilna operacine sistema. Todėl juos galima programuoti įvairiomis kalbomis, naudojant daugybę karkasų ir įrankių, kitaip nei mikrovaldiklius, kuriems reikia tokių karkasų kaip „Arduino“ palaikymo konkrečiai plokštei. Dauguma programavimo kalbų turi bibliotekas, leidžiančias pasiekti GPIO kontaktus ir siųsti duomenis iš jutiklių bei vykdiklių arba juos gauti.
 
-✅ Kokias programavimo kalbas mokate? Ar jos palaikomos Linux?
+✅ Kokias programavimo kalbas mokate? Ar jos palaikomos „Linux“ sistemoje?
 
-Dažniausia programavimo kalba, naudojama IoT programoms kurti Raspberry Pi, yra Python. Yra didžiulė aparatūros ekosistema, sukurta Pi, ir beveik visa ši aparatūra turi atitinkamą kodą, reikalingą jai naudoti kaip Python bibliotekoms.
-### Vieno plokštės kompiuterių naudojimas profesionaliuose IoT diegimuose
+Dažniausiai „Raspberry Pi“ skirtos daiktų interneto programos kuriamos „Python“ kalba. Egzistuoja didžiulė „Pi“ skirtos aparatinės įrangos ekosistema, ir beveik visa ši įranga turi reikiamą kodą, kad ją būtų galima naudoti kaip „Python“ bibliotekas. Kai kurios ekosistemos pagrįstos vadinamosiomis „hat“ plokštėmis – jos taip pavadintos todėl, kad uždedamos ant „Pi“ tarsi skrybėlė ir didele jungtimi jungiamos prie 40 GPIO kontaktų. Šios plokštės suteikia papildomų galimybių, pavyzdžiui, prijungti ekranus, jutiklius, nuotoliniu būdu valdomus automobilius arba adapterius, prie kurių galima jungti jutiklius standartizuotais kabeliais
 
-Vieno plokštės kompiuteriai naudojami ne tik kaip kūrėjų rinkiniai, bet ir profesionaliuose IoT diegimuose. Jie gali būti galinga priemonė aparatūrai valdyti ir sudėtingoms užduotims, tokioms kaip mašininio mokymosi modelių vykdymas, atlikti. Pavyzdžiui, yra [Raspberry Pi 4 Compute Module](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/), kuris suteikia visą Raspberry Pi 4 galią, tačiau kompaktiškesnėje ir pigesnėje formoje, be daugumos jungčių, skirtas montuoti į pritaikytą aparatūrą.
+### Vienplokščių kompiuterių naudojimas profesionaliuose daiktų interneto projektuose
+
+Vienplokščiai kompiuteriai naudojami profesionaliems daiktų interneto diegimams, ne vien kaip kūrėjų rinkiniai. Jie gali būti galinga priemonė aparatinei įrangai valdyti ir sudėtingoms užduotims, pavyzdžiui, mašininio mokymosi modeliams vykdyti. Pavyzdžiui, yra [Raspberry Pi 4 skaičiavimo modulis](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/) kuris suteikia visą Raspberry Pi 4 galią, tačiau yra kompaktiškesnio ir pigesnio formato, be daugumos jungčių, ir skirtas įmontuoti į specialiai pritaikytą aparatinę įrangą.
 
 ---
 
 ## 🚀 Iššūkis
 
-Paskutinės pamokos iššūkis buvo išvardinti kuo daugiau IoT įrenginių, esančių jūsų namuose, mokykloje ar darbo vietoje. Kiekvienam įrenginiui iš šio sąrašo pagalvokite, ar jie sukurti naudojant mikrovaldiklius, vieno plokštės kompiuterius, ar net abiejų derinį?
+Praėjusios pamokos iššūkis buvo išvardyti kuo daugiau daiktų interneto įrenginių, esančių jūsų namuose, mokykloje ar darbovietėje. Ar manote, kad visi šie įrenginiai sukurti mikrovaldiklių ar vienplokščių kompiuterių pagrindu, o gal juose naudojamas abiejų derinys?
 
-## Klausimynas po paskaitos
+## Paskaitos pabaigos viktorina
 
-[Klausimynas po paskaitos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/4)
+[Paskaitos pabaigos viktorina](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/4)
 
-## Peržiūra ir savarankiškas mokymasis
+## Apžvalga ir savarankiškas mokymasis
 
-* Perskaitykite [Arduino pradžios vadovą](https://www.arduino.cc/en/Guide/Introduction), kad geriau suprastumėte Arduino platformą.
-* Perskaitykite [įvadą į Raspberry Pi 4](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/), kad sužinotumėte daugiau apie Raspberry Pi.
-* Sužinokite daugiau apie kai kurias sąvokas ir akronimus straipsnyje [Kas yra CPU, MPU, MCU ir GPU?](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/) Elektroninės inžinerijos žurnale.
+* Perskaitykite [„Arduino“ darbo pradžios vadovą](https://www.arduino.cc/en/Guide/Introduction) kad daugiau sužinotumėte apie „Arduino“ platformą.
+* Perskaitykite [įvadą į „Raspberry Pi 4“](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) kad daugiau sužinotumėte apie „Raspberry Pi“.
+* Sužinokite daugiau apie kai kurias sąvokas ir santrumpas, aptariamas straipsnyje [„Kas per CPU, MPU, MCU ir GPU?“ žurnale „Electrical Engineering Journal“](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/).
 
-✅ Naudokitės šiais vadovais kartu su kainomis, pateiktomis sekant nuorodas [aparatinės įrangos vadove](../../../hardware.md), kad nuspręstumėte, kokią aparatinės įrangos platformą norite naudoti, arba ar verčiau naudotumėte virtualų įrenginį.
+✅ Naudokitės šiais vadovais ir kainomis, kurias rasite sekdami nuorodomis, pateiktomis [aparatūros vadove](../../../hardware.md) kad nuspręstumėte, kurią aparatinės įrangos platformą norite naudoti arba gal verčiau naudotumėte virtualų įrenginį.
 
 ## Užduotis
 
-[Palyginkite ir kontrastuokite mikrovaldiklius ir vieno plokštės kompiuterius](assignment.md)
+[Palyginkite mikrovaldiklius ir vienplokščius kompiuterius](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

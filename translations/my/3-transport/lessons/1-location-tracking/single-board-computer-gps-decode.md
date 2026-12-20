@@ -1,30 +1,30 @@
-# GPS ဒေတာကို ဖော်ထုတ်ခြင်း - Virtual IoT Hardware နှင့် Raspberry Pi
+# GPS ဒေတာကို ကုဒ်ဖော်ခြင်း - Virtual IoT Hardware နှင့် Raspberry Pi
 
-ဒီသင်ခန်းစာပိုင်းမှာတော့ Raspberry Pi သို့မဟုတ် Virtual IoT Device ကနေ GPS ဆင်ဆာမှ ဖတ်ရရှိတဲ့ NMEA မက်ဆေ့ဂျ်တွေကို ဖော်ထုတ်ပြီး latitude နဲ့ longitude ကို ထုတ်ယူပါမယ်။
+ဤသင်ခန်းစာအပိုင်းတွင် Raspberry Pi သို့မဟုတ် Virtual IoT Device က GPS အာရုံခံကိရိယာမှ ဖတ်ယူထားသော NMEA မက်ဆေ့ချ်များကို ကုဒ်ဖော်ပြီး လတ္တီတွဒ်နှင့် လောင်ဂျီတွဒ်ကို ထုတ်ယူပါမည်။
 
-## GPS ဒေတာကို ဖော်ထုတ်ခြင်း
+## GPS ဒေတာကို ကုဒ်ဖော်ခြင်း
 
-Raw NMEA ဒေတာကို serial port ကနေ ဖတ်ပြီးတာနဲ့ open source NMEA library ကို အသုံးပြုပြီး ဖော်ထုတ်နိုင်ပါတယ်။
+အကြမ်းထည် NMEA ဒေတာကို serial port မှ ဖတ်ယူပြီးသည်နှင့် open source NMEA စာကြည့်တိုက်ကို အသုံးပြု၍ ကုဒ်ဖော်နိုင်သည်။
 
-### တာဝန် - GPS ဒေတာကို ဖော်ထုတ်ပါ
+### လုပ်ငန်းတာဝန် - GPS ဒေတာကို ကုဒ်ဖော်ခြင်း
 
-ဒီဗိုင်းစကို GPS ဒေတာကို ဖော်ထုတ်နိုင်အောင် အစီအစဉ်ရေးပါ။
+GPS ဒေတာကို ကုဒ်ဖော်ရန် စက်ကို ပရိုဂရမ်ရေးပါ။
 
-1. `gps-sensor` app project ကို ဖွင့်ထားမဟုတ်ရင် ဖွင့်ပါ။
+1. ဖွင့်ပါ `gps-sensor` မဖွင့်ရသေးပါက app ပရောဂျက်ကို
 
-1. `pynmea2` Pip package ကို install လုပ်ပါ။ ဒီ package မှာ NMEA မက်ဆေ့ဂျ်တွေကို ဖော်ထုတ်ဖို့အတွက် code ပါပါတယ်။
+1. ထည့်သွင်းပါ `pynmea2` Pip ပက်ကေ့ချ်ကို။ ဤပက်ကေ့ချ်တွင် NMEA မက်ဆေ့ချ်များကို ကုဒ်ဖော်ရန် ကုဒ်ပါရှိသည်။
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. `app.py` ဖိုင်ထဲမှာ `pynmea2` module ကို import လုပ်ဖို့အတွက် အောက်ပါ code ကို imports မှာ ထည့်ပါ။
+1. အောက်ပါကုဒ်ကို `app.py` ရှိ imports ထဲသို့ ထည့်၍ `pynmea2` မော်ဂျူးကို တင်သွင်းပါ-
 
     ```python
     import pynmea2
     ```
 
-1. `print_gps_data` function ရဲ့ အကြောင်းအရာကို အောက်ပါ code နဲ့ အစားထိုးပါ။
+1. ရှိ အကြောင်းအရာများကို အစားထိုးပါ `print_gps_data` လုပ်ဆောင်ချက်တွင် အောက်ပါအတိုင်း ထည့်ပါ-
 
     ```python
     msg = pynmea2.parse(line)
@@ -41,26 +41,28 @@ Raw NMEA ဒေတာကို serial port ကနေ ဖတ်ပြီးတာ
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    ဒီ code က `pynmea2` library ကို အသုံးပြုပြီး UART serial port ကနေ ဖတ်ရရှိတဲ့ line ကို parse လုပ်ပါမယ်။
+    ဤကုဒ်သည် `pynmea2` စာကြည့်တိုက်ကို အသုံးပြု၍ UART serial port မှ ဖတ်ယူထားသော စာကြောင်းကို ခွဲခြမ်းစိတ်ဖြာမည်။
 
-    မက်ဆေ့ဂျ်ရဲ့ sentence type က `GGA` ဖြစ်ရင်၊ ဒါဟာ position fix မက်ဆေ့ဂျ်ဖြစ်ပြီး process လုပ်ပါမယ်။ Latitude နဲ့ longitude တန်ဖိုးတွေကို မက်ဆေ့ဂျ်ထဲကနေ ဖတ်ပြီး NMEA `(d)ddmm.mmmm` format ကနေ decimal degrees ကို ပြောင်းပါမယ်။ ဒီ conversion ကို `dm_to_sd` function က လုပ်ဆောင်ပါမယ်။
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    Latitude ရဲ့ direction ကို စစ်ဆေးပြီး latitude က south ဖြစ်ရင် တန်ဖိုးကို အနုတ်ဂဏန်းအဖြစ် ပြောင်းပါမယ်။ Longitude က west ဖြစ်ရင်လည်း အနုတ်ဂဏန်းအဖြစ် ပြောင်းပါမယ်။
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    နောက်ဆုံးမှာ coordinates တွေကို console မှာ print လုပ်ပြီး၊ location ရဖို့ အသုံးပြုထားတဲ့ satellites အရေအတွက်ကိုလည်း ပြပါမယ်။
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. Code ကို run လုပ်ပါ။ Virtual IoT device ကို အသုံးပြုနေတယ်ဆိုရင် CounterFit app ကို run လုပ်ထားပြီး GPS ဒေတာကို ပေးပို့နေတဲ့အချိန်ဖြစ်ရမယ်။
+1. ကုဒ်ကို လုပ်ဆောင်ပါ။ Virtual IoT device ကို အသုံးပြုနေပါက CounterFit app အလုပ်လုပ်နေပြီး GPS ဒေတာကို ပို့နေကြောင်း သေချာပါစေ။
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 ဒီ code ကို [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) folder မှာ သို့မဟုတ် [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) folder မှာ ရှာနိုင်ပါတယ်။
+> 💁 ဤကုဒ်ကို အောက်ပါနေရာတွင် ရှာနိုင်သည်- [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) ဖိုလ်ဒါ၊ သို့မဟုတ် [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) ဖိုလ်ဒါတွင်။
 
-😀 သင့်ရဲ့ GPS ဆင်ဆာအစီအစဉ်ဟာ ဒေတာဖော်ထုတ်မှုအောင်မြင်ခဲ့ပါပြီ!
+😀 ဒေတာကုဒ်ဖော်ခြင်းပါဝင်သော သင်၏ GPS အာရုံခံကိရိယာ ပရိုဂရမ် အောင်မြင်သွားပါပြီ။!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါရှိနိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာရှိသော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,22 @@
-# Skaičiuokite atsargas iš savo IoT įrenginio - Virtuali IoT aparatinė įranga ir Raspberry Pi
+# Atsargų skaičiavimas iš jūsų IoT įrenginio – virtualioji IoT aparatinė įranga ir Raspberry Pi
 
-Prognozių ir jų ribinių dėžių derinys gali būti naudojamas atsargoms paveikslėlyje suskaičiuoti.
+Prognozes ir jų aprėžiamuosius langelius galima naudoti atsargoms paveikslėlyje suskaičiuoti
 
-## Rodykite ribines dėžes
+## Rodyti aprėžiamuosius langelius
 
-Kaip naudingą derinimo žingsnį, galite ne tik atspausdinti ribines dėžes, bet ir nupiešti jas ant paveikslėlio, kuris buvo išsaugotas diske, kai buvo užfiksuotas vaizdas.
+Kaip naudingą derinimo veiksmą galite ne tik išspausdinti aprėžiamuosius langelius, bet ir nubrėžti juos diske išsaugotame paveikslėlyje, kuris buvo sukurtas užfiksavus vaizdą.
 
-### Užduotis - atspausdinkite ribines dėžes
+### Užduotis – išspausdinti aprėžiamuosius langelius
 
-1. Įsitikinkite, kad projektas `stock-counter` yra atidarytas VS Code, ir virtuali aplinka yra aktyvuota, jei naudojate virtualų IoT įrenginį.
+1. Įsitikinkite, kad `stock-counter` projektas atidarytas VS Code, o virtualioji aplinka aktyvinta, jei naudojate virtualų IoT įrenginį.
 
-1. Pakeiskite `print` sakinį `for` cikle į šį, kad ribinės dėžės būtų atspausdintos konsolėje:
+1. Pakeiskite `print` instrukciją cikle `for` taip, kad aprėžiamieji langeliai būtų išspausdinti į konsolę:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Paleiskite programą, nukreipdami kamerą į lentynoje esančias atsargas. Ribinės dėžės bus atspausdintos konsolėje su kairės, viršaus, pločio ir aukščio reikšmėmis nuo 0 iki 1.
+1. Paleiskite programą, nukreipę kamerą į lentynoje esančias atsargas. Aprėžiamieji langeliai bus išspausdinti į konsolę, o kairės, viršaus, pločio ir aukščio reikšmės bus nuo 0 iki 1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,25 +26,25 @@ Kaip naudingą derinimo žingsnį, galite ne tik atspausdinti ribines dėžes, b
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Užduotis - nupieškite ribines dėžes ant paveikslėlio
+### Užduotis – nubrėžti aprėžiamuosius langelius paveikslėlyje
 
-1. Pip paketas [Pillow](https://pypi.org/project/Pillow/) gali būti naudojamas piešti ant paveikslėlių. Įdiekite jį naudodami šią komandą:
+1. Pip paketą [Pillow](https://pypi.org/project/Pillow/) galima naudoti piešiant paveikslėliuose. Įdiekite jį šia komanda:
 
     ```sh
     pip3 install pillow
     ```
 
-    Jei naudojate virtualų IoT įrenginį, įsitikinkite, kad tai vykdote aktyvuotoje virtualioje aplinkoje.
+    Jei naudojate virtualų IoT įrenginį, būtinai vykdykite šią komandą aktyvintoje virtualiojoje aplinkoje.
 
-1. Pridėkite šį importavimo sakinį į `app.py` failo viršų:
+1. Failo viršuje pridėkite šią importavimo instrukciją `app.py` :
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    Tai importuoja kodą, reikalingą paveikslėliui redaguoti.
+    Taip importuojamas kodas, reikalingas paveikslėliui redaguoti.
 
-1. Pridėkite šį kodą į `app.py` failo pabaigą:
+1. Failo pabaigoje pridėkite šį kodą `app.py` :
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,51 +66,51 @@ Kaip naudingą derinimo žingsnį, galite ne tik atspausdinti ribines dėžes, b
         im.save('image.jpg')
     ```
 
-    Šis kodas atidaro anksčiau išsaugotą paveikslėlį redagavimui. Tada jis pereina per prognozes, gaudamas ribines dėžes, ir apskaičiuoja apatinį dešinįjį koordinatą, naudodamas ribinių dėžių reikšmes nuo 0 iki 1. Šios reikšmės konvertuojamos į paveikslėlio koordinates, padauginant iš atitinkamo paveikslėlio matmens. Pavyzdžiui, jei kairės reikšmė yra 0.5 paveikslėlyje, kurio plotis yra 600 pikselių, tai būtų konvertuojama į 300 (0.5 x 600 = 300).
+    Šis kodas atidaro anksčiau išsaugotą paveikslėlį ir paruošia jį redaguoti. Tada jis pereina per prognozes, gauna aprėžiamuosius langelius ir pagal jų reikšmes nuo 0 iki 1 apskaičiuoja apatinio dešiniojo kampo koordinates. Tada jos paverčiamos paveikslėlio koordinatėmis, padauginus iš atitinkamo paveikslėlio matmens. Pavyzdžiui, jei kairės pusės reikšmė būtų 0,5, o paveikslėlio plotis – 600 pikselių, ji būtų paversta į 300 (0,5 × 600 = 300).
 
-    Kiekviena ribinė dėžė nupiešiama ant paveikslėlio naudojant raudoną liniją. Galiausiai redaguotas paveikslėlis išsaugomas, perrašant originalų paveikslėlį.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Paleiskite programą, nukreipdami kamerą į lentynoje esančias atsargas. VS Code naršyklėje pamatysite failą `image.jpg`, ir galėsite jį pasirinkti, kad pamatytumėte ribines dėžes.
+1. Paleiskite programą, nukreipę kamerą į lentynoje esančias atsargas. Pamatysite `image.jpg` failą VS Code naršyklėje ir galėsite jį pasirinkti, kad pamatytumėte aprėžiamuosius langelius.
 
-    ![4 pomidorų pastos skardinės su ribinėmis dėžėmis aplink kiekvieną skardinę](../../../../../translated_images/lt/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 pomidorų pastos skardinės su aplink kiekvieną nubrėžtais aprėžiamaisiais langeliais](../../../../../translated_images/lt/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-## Skaičiuokite atsargas
+## Atsargų skaičiavimas
 
-Paveikslėlyje, parodytame aukščiau, ribinės dėžės šiek tiek persidengia. Jei šis persidengimas būtų daug didesnis, ribinės dėžės galėtų nurodyti tą patį objektą. Norint teisingai suskaičiuoti objektus, reikia ignoruoti dėžes su reikšmingu persidengimu.
+Aukščiau pateiktame paveikslėlyje aprėžiamieji langeliai šiek tiek persidengia. Jei šis persidengimas būtų gerokai didesnis, aprėžiamieji langeliai galėtų žymėti tą patį objektą. Norėdami teisingai suskaičiuoti objektus, turite nepaisyti langelių, kurie labai persidengia.
 
-### Užduotis - skaičiuokite atsargas ignoruodami persidengimą
+### Užduotis – skaičiuoti atsargas neįtraukiant persidengimų
 
-1. Pip paketas [Shapely](https://pypi.org/project/Shapely/) gali būti naudojamas sankirtai apskaičiuoti. Jei naudojate Raspberry Pi, pirmiausia turėsite įdiegti bibliotekos priklausomybę:
+1. Pip paketą [Shapely](https://pypi.org/project/Shapely/) galima naudoti sankirtai apskaičiuoti. Jei naudojate Raspberry Pi, pirmiausia turėsite įdiegti bibliotekos priklausomybę:
 
     ```sh
     sudo apt install libgeos-dev
     ```
 
-1. Įdiekite Shapely Pip paketą:
+1. Įdiekite Pip paketą Shapely:
 
     ```sh
     pip3 install shapely
     ```
 
-    Jei naudojate virtualų IoT įrenginį, įsitikinkite, kad tai vykdote aktyvuotoje virtualioje aplinkoje.
+    Jei naudojate virtualų IoT įrenginį, būtinai vykdykite šią komandą aktyvintoje virtualiojoje aplinkoje.
 
-1. Pridėkite šį importavimo sakinį į `app.py` failo viršų:
+1. Failo viršuje pridėkite šią importavimo instrukciją `app.py` :
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Tai importuoja kodą, reikalingą sukurti daugiakampius persidengimui apskaičiuoti.
+    Taip importuojamas kodas, reikalingas persidengimui apskaičiuoti skirtų daugiakampių kūrimui.
 
-1. Virš kodo, kuris piešia ribines dėžes, pridėkite šį kodą:
+1. Virš aprėžiamuosius langelius piešiančio kodo pridėkite šį kodą:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Tai apibrėžia leistiną persidengimo procentą, po kurio ribinės dėžės laikomos tuo pačiu objektu. 0.20 reiškia 20% persidengimą.
+    Taip apibrėžiama leidžiama persidengimo procentinė dalis, kurią viršijus aprėžiamieji langeliai laikomi žyminčiais tą patį objektą. 0.20 reiškia 20 % persidengimą.
 
-1. Norint apskaičiuoti persidengimą naudojant Shapely, ribinės dėžės turi būti konvertuotos į Shapely daugiakampius. Pridėkite šią funkciją, kad tai atliktumėte:
+1. Norint apskaičiuoti persidengimą naudojant Shapely, aprėžiamuosius langelius reikia paversti Shapely daugiakampiais. Pridėkite šią funkciją:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ Paveikslėlyje, parodytame aukščiau, ribinės dėžės šiek tiek persidengia.
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Tai sukuria daugiakampį, naudodamas prognozės ribinę dėžę.
+    Taip sukuriamas daugiakampis pagal prognozės aprėžiamąjį langelį.
 
-1. Logika, skirta pašalinti persidengiančius objektus, apima visų ribinių dėžių palyginimą. Jei bet kuri pora prognozių turi ribines dėžes, kurios persidengia daugiau nei nustatyta riba, viena iš prognozių pašalinama. Norint palyginti visas prognozes, reikia palyginti prognozę 1 su 2, 3, 4 ir t. t., tada 2 su 3, 4 ir t. t. Šis kodas tai atlieka:
+1. Persidengiančių objektų pašalinimo logika apima visų aprėžiamųjų langelių palyginimą. Jei kurios nors prognozių poros aprėžiamieji langeliai persidengia daugiau nei nustatyta riba, viena prognozė pašalinama. Norėdami palyginti visas prognozes, palyginkite 1-ąją prognozę su 2-ąja, 3-iąja, 4-ąja ir t. t., tada 2-ąją su 3-iąja, 4-ąja ir t. t. Šis kodas tai atlieka:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ Paveikslėlyje, parodytame aukščiau, ribinės dėžės šiek tiek persidengia.
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Persidengimas apskaičiuojamas naudojant Shapely metodą `Polygon.intersection`, kuris grąžina daugiakampį su persidengimu. Plotas apskaičiuojamas iš šio daugiakampio. Ši persidengimo riba nėra absoliuti reikšmė, bet turi būti procentas ribinės dėžės, todėl randama mažiausia ribinė dėžė, ir persidengimo riba naudojama apskaičiuoti, koks plotas gali būti, kad neviršytų mažiausios ribinės dėžės persidengimo procento. Jei persidengimas viršija šią ribą, prognozė pažymima ištrynimui.
+    Persidengimas apskaičiuojamas naudojant Shapely `Polygon.intersection` metodą, kuris grąžina persidengimą žymintį daugiakampį. Tada pagal šį daugiakampį apskaičiuojamas plotas. Ši persidengimo riba nėra absoliuti reikšmė – ji turi būti nurodyta kaip aprėžiamojo langelio procentinė dalis. Todėl randamas mažiausias aprėžiamasis langelis, o persidengimo riba naudojama apskaičiuoti, kokį plotą gali užimti persidengimas, kad nebūtų viršyta mažiausio aprėžiamojo langelio persidengimo procentinė riba. Jei persidengimas ją viršija, prognozė pažymima kaip šalintina.
 
-    Kai prognozė pažymėta ištrynimui, jos nebereikia tikrinti, todėl vidinis ciklas nutraukiamas, kad būtų tikrinama kita prognozė. Negalite ištrinti elementų iš sąrašo, kol per jį iteruojate, todėl ribinės dėžės, kurios persidengia daugiau nei nustatyta riba, pridedamos prie sąrašo `to_delete`, o tada ištrinamos pabaigoje.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Galiausiai atsargų skaičius atspausdinamas konsolėje. Tai galėtų būti siunčiama į IoT paslaugą, kad būtų pranešta, jei atsargų lygis yra žemas. Visa ši logika yra prieš ribinių dėžių piešimą, todėl sugeneruotuose paveikslėliuose matysite prognozes be persidengimų.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Tai labai paprastas būdas pašalinti persidengimus, tiesiog pašalinant pirmąjį iš persidengiančios poros. Produkciniame kode norėtumėte pridėti daugiau logikos, pavyzdžiui, atsižvelgti į persidengimus tarp kelių objektų arba jei viena ribinė dėžė yra kitoje.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Paleiskite programą, nukreipdami kamerą į lentynoje esančias atsargas. Rezultatas parodys ribinių dėžių, kurios neviršija persidengimo ribos, skaičių. Pabandykite pakeisti `overlap_threshold` reikšmę, kad pamatytumėte, kaip prognozės ignoruojamos.
+1. Paleiskite programą, nukreipę kamerą į lentynoje esančias atsargas. Rezultatuose bus nurodytas aprėžiamųjų langelių, kurių persidengimas neviršija nustatytos ribos, skaičius. Pabandykite pakeisti `overlap_threshold` reikšmę ir pažiūrėkite, kurios prognozės ignoruojamos.
 
-> 💁 Šį kodą galite rasti aplanke [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) arba [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 Šį kodą rasite aplanke [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) arba [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
-😀 Jūsų atsargų skaičiavimo programa buvo sėkminga!
+😀 Jūsų atsargų skaičiavimo programa veikia sėkmingai!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

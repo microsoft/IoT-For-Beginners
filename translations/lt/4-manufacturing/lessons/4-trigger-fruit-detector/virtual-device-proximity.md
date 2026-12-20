@@ -1,56 +1,56 @@
-# Aptikti artumą - Virtuali IoT įranga
+# Aptikimas pagal artumą – virtualioji IoT aparatinė įranga
 
-Šioje pamokos dalyje pridėsite artumo jutiklį prie savo virtualaus IoT įrenginio ir nuskaitysite atstumą iš jo.
+Šioje pamokos dalyje prie virtualiojo IoT įrenginio pridėsite artumo jutiklį ir nuskaitysite atstumą nuo jo.
 
-## Įranga
+## Aparatinė įranga
 
-Virtualus IoT įrenginys naudos simuliuotą atstumo jutiklį.
+Virtualusis IoT įrenginys naudos imituojamą atstumo jutiklį.
 
-Fiziniame IoT įrenginyje naudotumėte jutiklį su lazeriniu atstumo matavimo moduliu, kad aptiktumėte atstumą.
+Fiziniame IoT įrenginyje atstumui aptikti naudotumėte jutiklį su lazeriniu nuotolio matavimo moduliu.
 
-### Pridėti atstumo jutiklį į CounterFit
+### Pridėkite atstumo jutiklį prie CounterFit
 
-Norėdami naudoti virtualų atstumo jutiklį, turite jį pridėti prie CounterFit programos.
+Norėdami naudoti virtualųjį atstumo jutiklį, turite jį pridėti prie CounterFit programos
 
-#### Užduotis - pridėti atstumo jutiklį į CounterFit
+#### Užduotis – pridėti atstumo jutiklį prie CounterFit
 
-Pridėkite atstumo jutiklį į CounterFit programą.
+Pridėkite atstumo jutiklį prie CounterFit programos.
 
-1. Atidarykite `fruit-quality-detector` kodą VS Code ir įsitikinkite, kad virtuali aplinka yra aktyvuota.
+1. Atidarykite `fruit-quality-detector` kodą VS Code aplinkoje ir įsitikinkite, kad virtualioji aplinka aktyvinta.
 
-1. Įdiekite papildomą Pip paketą, kad įdiegtumėte CounterFit shim, kuris gali bendrauti su atstumo jutikliais, simuliuodamas [rpi-vl53l0x Pip paketą](https://pypi.org/project/rpi-vl53l0x/), Python paketą, kuris sąveikauja su [VL53L0X laiko skrydžio atstumo jutikliu](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/). Įsitikinkite, kad tai įdiegiate terminale su aktyvuota virtualia aplinka.
+1. Įdiekite papildomą Pip paketą, kad įdiegtumėte CounterFit tarpinį sluoksnį, galintį sąveikauti su atstumo jutikliais, imituodamas [rpi-vl53l0x Pip paketą](https://pypi.org/project/rpi-vl53l0x/), Python paketą, kuris sąveikauja su [VL53L0X skrydžio trukmės atstumo jutikliu](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/). Įsitikinkite, kad diegiate jį terminale, kuriame aktyvinta virtualioji aplinka.
 
     ```sh
     pip install counterfit-shims-rpi-vl53l0x
     ```
 
-1. Įsitikinkite, kad CounterFit internetinė programa veikia.
+1. Įsitikinkite, kad CounterFit žiniatinklio programa veikia
 
 1. Sukurkite atstumo jutiklį:
 
-    1. *Create sensor* laukelyje *Sensors* skydelyje, išskleidžiamajame *Sensor type* laukelyje pasirinkite *Distance*.
+    1. Laukelyje *Sukurti jutiklį* srityje *Jutikliai* išskleidžiamajame sąraše *Jutiklio tipas* ir pasirinkite *Atstumas*.
 
-    1. Palikite *Units* kaip `Millimeter`.
+    1. Palikite *Vienetus* kaip `Millimeter`
 
-    1. Šis jutiklis yra I²C jutiklis, todėl nustatykite adresą kaip `0x29`. Jei naudotumėte fizinį VL53L0X jutiklį, jis būtų užkoduotas šiuo adresu.
+    1. Šis jutiklis yra I<sup>2</sup>C jutiklis, todėl nustatykite adresą į `0x29`. Jei naudotumėte fizinį VL53L0X jutiklį, šis adresas būtų užprogramuotas jame.
 
-    1. Pasirinkite **Add** mygtuką, kad sukurtumėte atstumo jutiklį.
+    1. Pasirinkite **Pridėti** mygtuką, kad sukurtumėte atstumo jutiklį
 
     ![Atstumo jutiklio nustatymai](../../../../../translated_images/lt/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
 
-    Atstumo jutiklis bus sukurtas ir pasirodys jutiklių sąraše.
+    Atstumo jutiklis bus sukurtas ir rodomas jutiklių sąraše.
 
     ![Sukurtas atstumo jutiklis](../../../../../translated_images/lt/counterfit-distance-sensor.079eefeeea0b68af.webp)
 
-## Programuoti atstumo jutiklį
+## Programuokite atstumo jutiklį
 
-Dabar virtualus IoT įrenginys gali būti užprogramuotas naudoti simuliuotą atstumo jutiklį.
+Dabar virtualųjį IoT įrenginį galima programuoti taip, kad jis naudotų imituojamą atstumo jutiklį.
 
-### Užduotis - programuoti laiko skrydžio jutiklį
+### Užduotis – programuoti skrydžio trukmės jutiklį
 
-1. Sukurkite naują failą `fruit-quality-detector` projekte, pavadintą `distance-sensor.py`.
+1. Sukurkite naują failą `fruit-quality-detector` projekte pavadinimu `distance-sensor.py`.
 
-    > 💁 Paprastas būdas simuliuoti kelis IoT įrenginius yra kiekvieną jų programuoti atskirame Python faile, tada paleisti juos vienu metu.
+    > 💁 Paprastas būdas imituoti kelis IoT įrenginius – kiekvieną kurti atskirame Python faile, tada paleisti juos tuo pačiu metu.
 
 1. Pradėkite ryšį su CounterFit naudodami šį kodą:
 
@@ -59,7 +59,7 @@ Dabar virtualus IoT įrenginys gali būti užprogramuotas naudoti simuliuotą at
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Pridėkite šį kodą žemiau:
+1. Po šiuo kodu pridėkite:
 
     ```python
     import time
@@ -67,18 +67,18 @@ Dabar virtualus IoT įrenginys gali būti užprogramuotas naudoti simuliuotą at
     from counterfit_shims_rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Tai importuoja jutiklio bibliotekos shim VL53L0X laiko skrydžio jutikliui.
+    Taip importuojamas VL53L0X skrydžio trukmės jutiklio bibliotekos tarpinis sluoksnis.
 
-1. Žemiau pridėkite šį kodą, kad pasiektumėte jutiklį:
+1. Po juo pridėkite šį kodą, kad pasiektumėte jutiklį:
 
     ```python
     distance_sensor = VL53L0X()
     distance_sensor.begin()
     ```
 
-    Šis kodas deklaruoja atstumo jutiklį, tada paleidžia jutiklį.
+    Šis kodas deklaruoja atstumo jutiklį, tada jį paleidžia.
 
-1. Galiausiai pridėkite begalinę kilpą, kad nuskaitytumėte atstumus:
+1. Galiausiai pridėkite begalinį ciklą atstumams nuskaityti:
 
     ```python
     while True:
@@ -87,13 +87,13 @@ Dabar virtualus IoT įrenginys gali būti užprogramuotas naudoti simuliuotą at
         time.sleep(1)
     ```
 
-    Šis kodas laukia, kol jutiklis bus pasiruošęs nuskaityti vertę, tada išveda ją į konsolę.
+    Šis kodas laukia, kol jutiklio reikšmė bus paruošta nuskaityti, tada išveda ją į konsolę.
 
 1. Paleiskite šį kodą.
 
-    > 💁 Nepamirškite, kad šis failas vadinasi `distance-sensor.py`! Įsitikinkite, kad paleidžiate jį per Python, o ne `app.py`.
+    > 💁 Nepamirškite, kad šis failas vadinasi `distance-sensor.py`! Būtinai paleiskite jį naudodami Python, o ne `app.py`.
 
-1. Konsolėje pamatysite atstumo matavimus. Pakeiskite vertę CounterFit programoje, kad pamatytumėte, kaip ji keičiasi, arba naudokite atsitiktines vertes.
+1. Konsolėje matysite atstumo matavimus. Pakeiskite reikšmę CounterFit aplinkoje, kad pamatytumėte, kaip ji keičiasi, arba naudokite atsitiktines reikšmes.
 
     ```output
     (.venv) ➜  fruit-quality-detector python distance-sensor.py 
@@ -102,11 +102,13 @@ Dabar virtualus IoT įrenginys gali būti užprogramuotas naudoti simuliuotą at
     Distance = 29 mm
     ```
 
-> 💁 Šį kodą galite rasti [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device) aplanke.
+> 💁 Šį kodą rasite aplanke [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device) aplanke.
 
-😀 Jūsų artumo jutiklio programa buvo sėkminga!
+😀 Jūsų artumo jutiklio programa veikė sėkmingai!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,40 +1,40 @@
-# Garso įrašymas - Raspberry Pi
+# Garso įrašymas – Raspberry Pi
 
-Šioje pamokos dalyje rašysite kodą, skirtą garso įrašymui naudojant Raspberry Pi. Garso įrašymas bus valdomas mygtuku.
+Šioje pamokos dalyje parašysite kodą garsui įrašyti Raspberry Pi. Garso įrašymą valdys mygtukas.
 
 ## Aparatinė įranga
 
-Raspberry Pi reikalingas mygtukas, kad būtų galima valdyti garso įrašymą.
+Raspberry Pi reikia mygtuko garso įrašymui valdyti.
 
-Naudojamas mygtukas yra Grove mygtukas. Tai skaitmeninis jutiklis, kuris įjungia arba išjungia signalą. Šiuos mygtukus galima sukonfigūruoti taip, kad jie siųstų aukštą signalą, kai mygtukas paspaustas, ir žemą, kai nepaspaustas, arba žemą, kai paspaustas, ir aukštą, kai nepaspaustas.
+Naudosite Grove mygtuką. Tai skaitmeninis jutiklis, kuris įjungia arba išjungia signalą. Šiuos mygtukus galima sukonfigūruoti taip, kad paspaudus būtų siunčiamas aukštas signalas, o nepaspaudus – žemas, arba paspaudus – žemas, o nepaspaudus – aukštas.
 
-Jei kaip mikrofoną naudojate ReSpeaker 2-Mics Pi HAT, tuomet nereikia prijungti mygtuko, nes šis HAT jau turi integruotą mygtuką. Pereikite prie kitos skilties.
+Jei kaip mikrofoną naudojate ReSpeaker 2-Mics Pi HAT, mygtuko prijungti nereikia, nes šiame HAT jau yra įmontuotas mygtukas. Pereikite prie kito skyriaus.
 
 ### Prijunkite mygtuką
 
-Mygtukas gali būti prijungtas prie Grove bazinio HAT.
+Mygtuką galima prijungti prie Grove pagrindo HAT.
 
-#### Užduotis - prijunkite mygtuką
+#### Užduotis – prijunkite mygtuką
 
 ![Grove mygtukas](../../../../../translated_images/lt/grove-button.a70cfbb809a85636.webp)
 
-1. Įstatykite vieną Grove kabelio galą į lizdą ant mygtuko modulio. Kabelis įsistatys tik viena kryptimi.
+1. Vieną Grove kabelio galą įkiškite į mygtuko modulio lizdą. Jį galima įkišti tik viena kryptimi.
 
-1. Kai Raspberry Pi yra išjungtas, prijunkite kitą Grove kabelio galą prie skaitmeninio lizdo, pažymėto **D5**, ant Grove bazinio HAT, prijungto prie Pi. Šis lizdas yra antras iš kairės, eilėje šalia GPIO pinų.
+1. Išjungę Raspberry Pi, kitą Grove kabelio galą prijunkite prie skaitmeninio lizdo, pažymėto **D5** Grove Base HAT, prijungto prie Pi. Šis lizdas yra antras iš kairės, lizdų eilėje šalia GPIO kontaktų.
 
-![Grove mygtukas prijungtas prie lizdo D5](../../../../../translated_images/lt/pi-button.c7a1a4f55943341c.webp)
+![Grove mygtukas, prijungtas prie D5 lizdo](../../../../../translated_images/lt/pi-button.c7a1a4f55943341c.webp)
 
 ## Garso įrašymas
 
-Garso įrašymą iš mikrofono galite atlikti naudodami Python kodą.
+Garsą iš mikrofono galite įrašyti Python kodu.
 
-### Užduotis - įrašykite garsą
+### Užduotis – įrašykite garsą
 
-1. Įjunkite Pi ir palaukite, kol jis užsikraus.
+1. Įjunkite Pi ir palaukite, kol jis pasileis
 
-1. Paleiskite VS Code tiesiogiai ant Pi arba prisijunkite per Remote SSH plėtinį.
+1. Paleiskite VS Code tiesiogiai Pi arba prisijunkite naudodami Remote SSH plėtinį.
 
-1. PyAudio Pip paketas turi funkcijas garso įrašymui ir atkūrimui. Šis paketas priklauso nuo tam tikrų garso bibliotekų, kurias reikia įdiegti pirmiausia. Paleiskite šias komandas terminale, kad jas įdiegtumėte:
+1. PyAudio Pip pakete yra garso įrašymo ir atkūrimo funkcijų. Šis paketas priklauso nuo kelių garso bibliotekų, kurias pirmiausia reikia įdiegti. Paleiskite terminale šias komandas, kad jas įdiegtumėte:
 
     ```sh
     sudo apt update
@@ -47,9 +47,9 @@ Garso įrašymą iš mikrofono galite atlikti naudodami Python kodą.
     pip3 install pyaudio
     ```
 
-1. Sukurkite naują aplanką pavadinimu `smart-timer` ir pridėkite failą pavadinimu `app.py` į šį aplanką.
+1. Sukurkite naują aplanką pavadinimu `smart-timer` ir į šį aplanką įtraukite failą pavadinimu `app.py` .
 
-1. Pridėkite šiuos importus failo viršuje:
+1. Šio failo viršuje pridėkite šias importavimo eilutes:
 
     ```python
     import io
@@ -60,9 +60,9 @@ Garso įrašymą iš mikrofono galite atlikti naudodami Python kodą.
     from grove.factory import Factory
     ```
 
-    Tai importuoja `pyaudio` modulį, kai kuriuos standartinius Python modulius, skirtus WAV failų apdorojimui, ir `grove.factory` modulį, kad būtų galima importuoti `Factory` klasę mygtuko kūrimui.
+    Tai importuoja `pyaudio` modulį, kelis standartinius Python modulius WAV failams tvarkyti ir `grove.factory` modulį, kad būtų galima importuoti `Factory` ir sukurti mygtuko klasę.
 
-1. Po to pridėkite kodą Grove mygtuko sukūrimui.
+1. Po juo pridėkite kodą Grove mygtukui sukurti.
 
     Jei naudojate ReSpeaker 2-Mics Pi HAT, naudokite šį kodą:
 
@@ -71,48 +71,48 @@ Garso įrašymą iš mikrofono galite atlikti naudodami Python kodą.
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    Tai sukuria mygtuką porte **D17**, kuris yra prijungtas prie ReSpeaker 2-Mics Pi HAT mygtuko. Šis mygtukas nustatytas siųsti žemą signalą, kai paspaustas.
+    Taip sukuriamas mygtukas prievade **D17**, prie kurio prijungtas ReSpeaker 2-Mics Pi HAT mygtukas. Šis mygtukas sukonfigūruotas siųsti žemą signalą, kai paspaudžiamas.
 
-    Jei nenaudojate ReSpeaker 2-Mics Pi HAT, o naudojate Grove mygtuką, prijungtą prie bazinio HAT, naudokite šį kodą:
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    Tai sukuria mygtuką porte **D5**, kuris nustatytas siųsti aukštą signalą, kai paspaustas.
+    Taip sukuriamas mygtukas prievade **D5** sukonfigūruotas siųsti aukštą signalą, kai paspaudžiamas.
 
-1. Po to sukurkite PyAudio klasės instanciją, skirtą garso apdorojimui:
+1. Po juo sukurkite PyAudio klasės egzempliorių garsui apdoroti:
 
     ```python
     audio = pyaudio.PyAudio()
     ```
 
-1. Nurodykite mikrofono ir garsiakalbio aparatūros kortelės numerį. Tai bus numeris, kurį radote paleidę `arecord -l` ir `aplay -l` anksčiau šioje pamokoje.
+1. Nurodykite mikrofono ir garsiakalbio aparatinės įrangos plokštės numerį. Tai bus numeris plokštės, kurį anksčiau šioje pamokoje radote paleidę `arecord -l` ir `aplay -l` anksčiau šioje pamokoje.
 
     ```python
     microphone_card_number = <microphone card number>
     speaker_card_number = <speaker card number>
     ```
 
-    Pakeiskite `<microphone card number>` į savo mikrofono kortelės numerį.
+    Pakeiskite `<microphone card number>` mikrofono plokštės numeriu.
 
-    Pakeiskite `<speaker card number>` į savo garsiakalbio kortelės numerį, tą patį numerį, kurį nustatėte `alsa.conf` faile.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. Po to nurodykite garso įrašymo ir atkūrimo pavyzdžių dažnį. Jums gali tekti pakeisti šią reikšmę, priklausomai nuo naudojamos aparatūros.
+1. Po juo nurodykite garso įrašymo ir atkūrimo diskretizavimo dažnį. Jį gali reikėti pakeisti, atsižvelgiant į naudojamą aparatinę įrangą.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    Jei vėliau paleidžiant kodą gausite pavyzdžių dažnio klaidų, pakeiskite šią reikšmę į `44100` arba `16000`. Kuo didesnė reikšmė, tuo geresnė garso kokybė.
+    Jei vėliau paleidę šį kodą gausite diskretizavimo dažnio klaidų, pakeiskite šią reikšmę į `44100` arba `16000`. Kuo didesnė reikšmė, tuo geresnė garso kokybė.
 
-1. Po to sukurkite naują funkciją pavadinimu `capture_audio`. Ji bus naudojama garso įrašymui iš mikrofono:
+1. Po juo sukurkite naują funkciją, pavadintą `capture_audio`. Ji bus iškviesta garsui iš mikrofono įrašyti:
 
     ```python
     def capture_audio():
     ```
 
-1. Šios funkcijos viduje pridėkite šį kodą garso įrašymui:
+1. Šios funkcijos viduje pridėkite toliau pateiktą kodą garsui įrašyti:
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,15 +131,15 @@ Garso įrašymą iš mikrofono galite atlikti naudodami Python kodą.
     stream.close()
     ```
 
-    Šis kodas atidaro garso įvesties srautą naudojant PyAudio objektą. Šis srautas įrašo garsą iš mikrofono 16KHz dažniu, įrašydamas jį į 4096 baitų dydžio buferius.
+    Šis kodas naudodamas PyAudio objektą atidaro garso įvesties srautą. Šis srautas įrašys garsą iš mikrofono 16 kHz dažniu, įrašydamas jį į 4096 baitų dydžio buferius.
 
-    Kodas tada kartojasi, kol Grove mygtukas yra paspaustas, kiekvieną kartą skaitydamas šiuos 4096 baitų buferius į masyvą.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 Daugiau apie `open` metodo parametrus galite perskaityti [PyAudio dokumentacijoje](https://people.csail.mit.edu/hubert/pyaudio/docs/).
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    Kai mygtukas atleidžiamas, srautas sustabdomas ir uždaromas.
+    Once the button is released, the stream is stopped and closed.
 
-1. Pridėkite šį kodą funkcijos pabaigoje:
+1. Šios funkcijos pabaigoje pridėkite:
 
     ```python
     wav_buffer = io.BytesIO()
@@ -153,9 +153,9 @@ Garso įrašymą iš mikrofono galite atlikti naudodami Python kodą.
     return wav_buffer
     ```
 
-    Šis kodas sukuria dvejetainį buferį ir įrašo visą įrašytą garsą į jį kaip [WAV failą](https://wikipedia.org/wiki/WAV). Tai standartinis būdas įrašyti nesuspaustą garsą į failą. Šis buferis tada grąžinamas.
+    Šis kodas sukuria dvejetainį buferį ir įrašo į jį visą užfiksuotą garsą kaip [WAV failą](https://wikipedia.org/wiki/WAV). Tai įprastas būdas įrašyti nesuspaustą garsą į failą. Tada šis buferis grąžinamas.
 
-1. Pridėkite šią `play_audio` funkciją, skirtą garso buferio atkūrimui:
+1. Pridėkite toliau pateiktą `play_audio` funkciją, kad būtų atkuriamas garso buferis:
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ Garso įrašymą iš mikrofono galite atlikti naudodami Python kodą.
             stream.close()
     ```
 
-    Ši funkcija atidaro kitą garso srautą, šį kartą išvesties - garso atkūrimui. Ji naudoja tuos pačius nustatymus kaip ir įvesties srautas. Buferis tada atidaromas kaip WAV failas ir įrašomas į išvesties srautą 4096 baitų dalimis, atkuriant garsą. Srautas tada uždaromas.
+    Ši funkcija atidaro kitą garso srautą – šįkart išvesties, kad būtų galima atkurti garsą. Ji naudoja tuos pačius nustatymus kaip ir įvesties srautas. Tada buferis atidaromas kaip WAV failas ir įrašomas į išvesties srautą 4096 baitų dalimis, atkuriant garsą. Tada srautas uždaromas.
 
-1. Pridėkite šį kodą po `capture_audio` funkcijos, kad ciklas kartotųsi, kol mygtukas bus paspaustas. Kai mygtukas paspaustas, garsas įrašomas, o tada atkuriamas.
+1. Po `capture_audio` funkcija pridėkite toliau pateiktą kodą, kad būtų kartojama tol, kol paspaudžiamas mygtukas. Paspaudus mygtuką, garsas įrašomas ir tada atkuriamas.
 
     ```python
     while True:
@@ -188,9 +188,9 @@ Garso įrašymą iš mikrofono galite atlikti naudodami Python kodą.
         play_audio(buffer)
     ```
 
-1. Paleiskite kodą. Paspauskite mygtuką ir kalbėkite į mikrofoną. Atleiskite mygtuką, kai baigsite, ir išgirsite įrašą.
+1. Paleiskite kodą. Paspauskite mygtuką ir kalbėkite į mikrofoną. Baigę atleiskite mygtuką ir išgirsite įrašą.
 
-    Jūs galite gauti keletą ALSA klaidų, kai sukuriamas PyAudio instancija. Tai yra dėl Pi konfigūracijos garso įrenginiams, kurių neturite. Šias klaidas galite ignoruoti.
+    Kuriant PyAudio egzempliorių gali būti pateikta ALSA klaidų. Taip nutinka dėl Pi garso įrenginių konfigūracijos, nors šių įrenginių neturite. Šių klaidų galite nepaisyti.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -208,11 +208,13 @@ Garso įrašymą iš mikrofono galite atlikti naudodami Python kodą.
 
     pakeiskite `rate` į 44100 arba 16000.
 
-> 💁 Šį kodą galite rasti [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) aplanke.
+> 💁 Šį kodą rasite [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) aplanke.
 
-😀 Jūsų garso įrašymo programa buvo sėkminga!
+😀 Garso įrašymo programa sėkmingai parengta!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

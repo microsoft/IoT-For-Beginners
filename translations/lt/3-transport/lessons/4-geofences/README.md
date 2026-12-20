@@ -1,58 +1,58 @@
 # Geotvoros
 
-![Šios pamokos apžvalga piešiniu](../../../../../translated_images/lt/lesson-14.63980c5150ae3c15.webp)
+![Šios pamokos apžvalga, pateikta eskizais](../../../../../translated_images/lt/lesson-14.63980c5150ae3c15.webp)
 
-> Piešinys sukurtas [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Eskizą sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
 
-Šiame vaizdo įraše pateikiama geotvorų apžvalga ir kaip jas naudoti Azure Maps. Tai temos, kurios bus aptartos šioje pamokoje:
+Šiame vaizdo įraše apžvelgiamos geotvoros ir jų naudojimas „Azure Maps“ – temos, kurias aptarsime šioje pamokoje:
 
-[![Geotvoros su Azure Maps iš Microsoft Developer IoT laidos](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
+[![Geotvorų naudojimas su „Azure Maps“ laidoje „Microsoft Developer IoT“](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
 
 > 🎥 Spustelėkite aukščiau esantį paveikslėlį, kad peržiūrėtumėte vaizdo įrašą
 
-## Klausimynas prieš paskaitą
+## Testas prieš paskaitą
 
-[Klausimynas prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
+[Testas prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
 
 ## Įvadas
 
-Per paskutines tris pamokas naudojote IoT technologijas, kad nustatytumėte sunkvežimių, gabenančių jūsų produkciją iš ūkio į perdirbimo centrą, buvimo vietą. Jūs rinkote GPS duomenis, siuntėte juos į debesį saugojimui ir vizualizavote juos žemėlapyje. Kitas žingsnis, siekiant padidinti tiekimo grandinės efektyvumą, yra gauti pranešimą, kai sunkvežimis artėja prie perdirbimo centro, kad darbuotojai būtų pasiruošę iškrauti naudodami krautuvus ir kitą įrangą vos tik transporto priemonė atvyks. Tokiu būdu iškrovimas vyksta greičiau, ir jums nereikia mokėti už sunkvežimio ir vairuotojo laukimą.
+Per pastarąsias 3 pamokas naudojote daiktų internetą, kad nustatytumėte sunkvežimių, vežančių jūsų ūkyje užaugintą produkciją į perdirbimo centrą, vietą. Užfiksavote GPS duomenis, nusiuntėte juos į debesį saugoti ir vizualizavote žemėlapyje. Kitas žingsnis, padėsiantis padidinti tiekimo grandinės efektyvumą, – gauti įspėjimą, kai sunkvežimis netrukus atvyks į perdirbimo centrą, kad iškrovimo komanda galėtų iš anksto pasiruošti krautuvus ir kitą įrangą. Taip jie galės greitai iškrauti krovinį, o jums nereikės mokėti už sunkvežimio ir vairuotojo laukimą.
 
-Šioje pamokoje sužinosite apie geotvoras – apibrėžtas geografinio ploto ribas, tokias kaip 2 km spindulio zona aplink perdirbimo centrą, ir kaip patikrinti, ar GPS koordinatės yra geotvoroje ar už jos ribų, kad galėtumėte nustatyti, ar jūsų GPS jutiklis atvyko į tam tikrą vietą ar ją paliko.
+Šioje pamokoje sužinosite apie geotvoras – apibrėžtas geografines sritis, pavyzdžiui, teritoriją, esančią per 2 minučių kelio automobiliu nuo perdirbimo centro, ir kaip patikrinti, ar GPS koordinatės yra geotvoros viduje, ar už jos ribų, kad galėtumėte nustatyti, ar jūsų GPS jutiklis atvyko į teritoriją, ar ją paliko.
 
 Šioje pamokoje aptarsime:
 
-* [Kas yra geotvoros](../../../../../3-transport/lessons/4-geofences)
-* [Kaip apibrėžti geotvorą](../../../../../3-transport/lessons/4-geofences)
-* [Kaip patikrinti taškus geotvoroje](../../../../../3-transport/lessons/4-geofences)
-* [Kaip naudoti geotvoras serverless kode](../../../../../3-transport/lessons/4-geofences)
+* [Kas yra geotvoros](#what-are-geofences)
+* [Geotvoros apibrėžimas](#defining-a-geofence)
+* [Taškų tikrinimas pagal geotvorą](#testing-points-against-a-geofence)
+* [Geotvorų naudojimas serverless kode](#use-geofences-from-serverless-code)
 
-> 🗑 Tai paskutinė šio projekto pamoka, todėl baigę šią pamoką ir užduotį nepamirškite išvalyti savo debesų paslaugų. Jums reikės šių paslaugų užduočiai atlikti, todėl pirmiausia įsitikinkite, kad ją užbaigėte.
+> 🗑 Tai paskutinė šio projekto pamoka, todėl baigę ją ir užduotį nepamirškite išvalyti debesijos paslaugų. Paslaugų reikės užduočiai atlikti, todėl pirmiausia būtinai ją atlikite.
 >
-> Jei reikia, vadovaukitės [projekto išvalymo vadovu](../../../clean-up.md), kad gautumėte instrukcijas, kaip tai padaryti.
+> Jei reikia nurodymų, kaip tai padaryti, žr. [projekto išvalymo vadovą](../../../clean-up.md) .
 
 ## Kas yra geotvoros
 
-Geotvora yra virtuali realaus pasaulio geografinio regiono perimetro riba. Geotvoros gali būti apskritimai, apibrėžti kaip taškas ir spindulys (pavyzdžiui, 100 m pločio apskritimas aplink pastatą), arba daugiakampiai, apimantys tokias zonas kaip mokyklos teritorija, miesto ribos ar universiteto ar biuro kompleksas.
+Geotvora yra virtuali realios geografinės srities riba. Geotvoros gali būti apskritimai, apibrėžiami tašku ir spinduliu (pavyzdžiui, 100 m pločio apskritimas aplink pastatą), arba daugiakampiai, apimantys tokią teritoriją kaip mokyklos zona, miesto ribos ar universiteto arba biurų miestelio teritorija.
 
-![Geotvorų pavyzdžiai, rodantys apskritiminę geotvorą aplink Microsoft parduotuvę ir daugiakampę geotvorą aplink Microsoft vakarų kampusą](../../../../../translated_images/lt/geofence-examples.172fbc534665769f.webp)
+![Geotvorų pavyzdžiai: apskritimo formos geotvora aplink „Microsoft“ įmonės parduotuvę ir daugiakampio formos geotvora aplink „Microsoft“ vakarinį miestelį](../../../../../translated_images/lt/geofence-examples.172fbc534665769f.webp)
 
-> 💁 Galbūt jau naudojote geotvoras, to nežinodami. Jei naudojote iOS priminimų programėlę ar Google Keep, kad nustatytumėte priminimą pagal vietą, jūs naudojote geotvorą. Šios programėlės nustato geotvorą pagal nurodytą vietą ir praneša, kai jūsų telefonas patenka į geotvorą.
+> 💁 Gali būti, kad geotvoras jau naudojote to nežinodami. Jei „iOS“ priminimų programėlėje arba „Google Keep“ nustatėte priminimą pagal vietą, vadinasi, naudojote geotvorą. Šios programėlės pagal nurodytą vietą nustato geotvorą ir praneša, kai telefonas į ją patenka.
 
-Yra daug priežasčių, kodėl norėtumėte žinoti, ar transporto priemonė yra geotvoroje ar už jos ribų:
+Yra daug priežasčių, kodėl norėtumėte žinoti, ar transporto priemonė yra geotvoros viduje, ar už jos ribų:
 
-* Iškrovimo pasiruošimas – gavus pranešimą, kad transporto priemonė atvyko į vietą, komanda gali pasiruošti ją iškrauti, taip sumažinant laukimo laiką. Tai leidžia vairuotojui atlikti daugiau pristatymų per dieną su mažesniu laukimo laiku.
-* Mokesčių atitikimas – kai kurios šalys, tokios kaip Naujoji Zelandija, taiko kelių mokesčius dyzeliniams automobiliams pagal jų svorį, kai jie važiuoja tik viešaisiais keliais. Naudojant geotvoras galima stebėti, kiek kilometrų nuvažiuota viešaisiais keliais, o kiek privačiais, pavyzdžiui, ūkio ar miško teritorijose.
-* Vagysčių stebėjimas – jei transporto priemonė turėtų likti tam tikroje teritorijoje, pavyzdžiui, ūkyje, ir ji palieka geotvorą, tai gali reikšti, kad ji buvo pavogta.
-* Vietos atitikimas – kai kurios darbo vietos, ūkio ar gamyklos dalys gali būti uždraustos tam tikroms transporto priemonėms, pavyzdžiui, neleisti transporto priemonėms, vežančioms dirbtines trąšas ir pesticidus, patekti į laukus, kuriuose auginama ekologiška produkcija. Jei geotvora yra pažeista, transporto priemonė yra už atitikties ribų, ir vairuotojas gali būti apie tai informuotas.
+* Pasiruošimas iškrovimui – pranešimas, kad transporto priemonė atvyko į vietą, leidžia komandai pasiruošti ją iškrauti ir sutrumpina transporto priemonės laukimo laiką. Taip vairuotojas per dieną gali pristatyti daugiau krovinių, mažiau laiko laukdamas.
+* Mokesčių laikymasis – kai kurios šalys, pavyzdžiui, Naujoji Zelandija, dyzelinėms transporto priemonėms taiko kelių mokesčius, apskaičiuojamus pagal transporto priemonės svorį važiuojant viešaisiais keliais. Naudodami geotvoras galite stebėti viešaisiais keliais, o ne privačiais keliais, pavyzdžiui, ūkiuose ar miško kirtimo teritorijose, nuvažiuotą atstumą.
+* Apsauga nuo vagysčių – jei transporto priemonė turėtų likti tam tikroje teritorijoje, pavyzdžiui, ūkyje, o iš jos išvažiuoja, ji galėjo būti pavogta.
+* Vietos reikalavimų laikymasis – kai kurios darbo aikštelės, ūkio ar gamyklos dalys gali būti neprieinamos tam tikroms transporto priemonėms, pavyzdžiui, transporto priemonėms, vežančioms dirbtines trąšas ir pesticidus, gali būti draudžiama įvažiuoti į laukus, kuriuose auginama ekologiška produkcija. Jei transporto priemonė įvažiuoja į geotvorą, ji neatitinka reikalavimų, todėl apie tai galima pranešti vairuotojui.
 
 ✅ Ar galite sugalvoti kitų geotvorų naudojimo būdų?
 
-Azure Maps, paslauga, kurią naudojote ankstesnėje pamokoje GPS duomenims vizualizuoti, leidžia apibrėžti geotvoras ir patikrinti, ar taškas yra geotvoroje ar už jos ribų.
+„Azure Maps“ – paslauga, kurią praėjusioje pamokoje naudojote GPS duomenims vizualizuoti, – leidžia apibrėžti geotvoras ir patikrinti, ar taškas yra geotvoros viduje, ar už jos ribų.
 
-## Kaip apibrėžti geotvorą
+## Geotvoros apibrėžimas
 
-Geotvoros apibrėžiamos naudojant GeoJSON, taip pat kaip ir taškai, kurie buvo pridėti prie žemėlapio ankstesnėje pamokoje. Šiuo atveju, vietoj `FeatureCollection` su `Point` reikšmėmis, tai yra `FeatureCollection`, kuriame yra `Polygon`.
+Geotvoros apibrėžiamos naudojant GeoJSON, kaip ir taškai, pridėti prie žemėlapio praėjusioje pamokoje. Šiuo atveju vietoj `FeatureCollection` masyvo `Point` reikšmių, naudojamas `FeatureCollection` objektas, kuriame yra `Polygon`.
 
 ```json
 {
@@ -95,39 +95,39 @@ Geotvoros apibrėžiamos naudojant GeoJSON, taip pat kaip ir taškai, kurie buvo
 }
 ```
 
-Kiekvienas daugiakampio taškas apibrėžiamas kaip ilgumos ir platumos pora masyve, o šie taškai yra masyve, kuris nustatomas kaip `coordinates`. Ankstesnėje pamokoje `Point` turėjo `coordinates` masyvą su 2 reikšmėmis – platuma ir ilguma, o `Polygon` turi masyvą masyvų, kuriuose yra 2 reikšmės – ilguma ir platuma.
+Kiekvienas daugiakampio taškas apibrėžiamas kaip ilgumos ir platumos pora masyve, o šie taškai sudėti į masyvą, kuris nustatomas kaip `coordinates`Jei `Point` praėjusioje pamokoje, `coordinates` buvo masyvas su 2 reikšmėmis – platuma ir ilguma – skirtas `Polygon` tai yra masyvų masyvas, kuriame yra 2 reikšmės: ilguma ir platuma.
 
-> 💁 Atminkite, GeoJSON naudoja `ilguma, platuma` taškams, o ne `platuma, ilguma`.
+> 💁 Atminkite, GeoJSON taškams naudoja `longitude, latitude` , o ne `latitude, longitude`
 
-Daugiakampio koordinatės masyvas visada turi 1 įrašą daugiau nei daugiakampio taškų skaičius, nes paskutinis įrašas yra toks pat kaip pirmasis, uždarant daugiakampį. Pavyzdžiui, stačiakampiui būtų 5 taškai.
+Daugiakampio koordinačių masyve visada yra 1 elementu daugiau nei daugiakampyje esančių taškų skaičius. Paskutinis elementas sutampa su pirmuoju ir uždaro daugiakampį. Pavyzdžiui, stačiakampis turėtų 5 taškus.
 
 ![Stačiakampis su koordinatėmis](../../../../../translated_images/lt/polygon-points.302193da381cb415.webp)
 
-Aukščiau esančiame paveikslėlyje yra stačiakampis. Daugiakampio koordinatės prasideda viršutiniame kairiajame kampe 47,-122, tada juda į dešinę iki 47,-121, tada žemyn iki 46,-121, tada į kairę iki 46,-122, tada grįžta į pradinį tašką 47,-122. Tai suteikia daugiakampiui 5 taškus – viršutinis kairysis, viršutinis dešinysis, apatinis dešinysis, apatinis kairysis ir viršutinis kairysis, kad uždarytų daugiakampį.
+Aukščiau esančiame paveikslėlyje pavaizduotas stačiakampis. Daugiakampio koordinatės prasideda viršutiniame kairiajame kampe ties 47,-122, tada eina į dešinę iki 47,-121, žemyn iki 46,-121, į dešinę iki 46,-122, o tada atgal aukštyn iki pradinio taško 47,-122. Taip gaunami 5 daugiakampio taškai: viršutinis kairysis, viršutinis dešinysis, apatinis dešinysis, apatinis kairysis ir viršutinis kairysis, uždarantis daugiakampį.
 
-✅ Pabandykite sukurti GeoJSON daugiakampį aplink savo namus ar mokyklą. Naudokite tokią priemonę kaip [GeoJSON.io](https://geojson.io/).
+✅ Pabandykite sukurti GeoJSON daugiakampį aplink savo namus arba mokyklą. Naudokite tokį įrankį kaip [GeoJSON.io](https://geojson.io/).
 
-### Užduotis – apibrėžkite geotvorą
+### Užduotis – apibrėžti geotvorą
 
-Norint naudoti geotvorą Azure Maps, pirmiausia ją reikia įkelti į jūsų Azure Maps paskyrą. Kai ji bus įkelta, gausite unikalų ID, kurį galėsite naudoti taškui patikrinti geotvoroje. Norėdami įkelti geotvoras į Azure Maps, turite naudoti žemėlapių žiniatinklio API. Galite naudoti įrankį, pavyzdžiui, [curl](https://curl.se), kad iškviestumėte Azure Maps žiniatinklio API.
+Norint naudoti geotvorą „Azure Maps“, pirmiausia ją reikia įkelti į „Azure Maps“ paskyrą. Įkėlę gausite unikalų ID, kurį galėsite naudoti taškui pagal geotvorą patikrinti. Norėdami įkelti geotvoras į „Azure Maps“, turite naudoti žiniatinklio žemėlapių API. „Azure Maps“ žiniatinklio API galite iškviesti naudodami įrankį, vadinamą [curl](https://curl.se).
 
-> 🎓 Curl yra komandų eilutės įrankis, skirtas užklausoms į žiniatinklio galinius taškus atlikti.
+> 🎓 „Curl“ yra komandų eilutės įrankis, skirtas užklausoms žiniatinklio galiniams taškams siųsti
 
-1. Jei naudojate Linux, macOS arba naujesnę Windows 10 versiją, tikriausiai jau turite įdiegtą curl. Paleiskite šią komandą savo terminale arba komandų eilutėje, kad patikrintumėte:
+1. Jei naudojate „Linux“, „macOS“ arba naujesnę „Windows 10“ versiją, tikriausiai „curl“ jau yra įdiegtas. Norėdami patikrinti, terminale arba komandų eilutėje paleiskite:
 
     ```sh
     curl --version
     ```
 
-    Jei nematote curl versijos informacijos, turėsite ją įdiegti iš [curl atsisiuntimų puslapio](https://curl.se/download.html).
+    Jei nematote „curl“ versijos informacijos, turėsite jį įdiegti iš [curl atsisiuntimų puslapio](https://curl.se/download.html).
 
-    > 💁 Jei esate patyręs Postman naudotojas, galite naudoti jį vietoj curl, jei norite.
+    > 💁 If you are experienced with Postman, then you can use that instead if you prefer.
 
-1. Sukurkite GeoJSON failą, kuriame yra daugiakampis. Jūs testuosite tai naudodami savo GPS jutiklį, todėl sukurkite daugiakampį aplink savo dabartinę vietą. Galite sukurti jį rankiniu būdu, redaguodami aukščiau pateiktą GeoJSON pavyzdį, arba naudodami tokią priemonę kaip [GeoJSON.io](https://geojson.io/).
+1. Sukurkite GeoJSON failą su daugiakampiu. Jį tikrinsite naudodami GPS jutiklį, todėl sukurkite daugiakampį aplink dabartinę savo vietą. Galite jį sukurti rankiniu būdu, redaguodami anksčiau pateiktą GeoJSON pavyzdį, arba naudoti tokį įrankį kaip [GeoJSON.io](https://geojson.io/).
 
-    GeoJSON turi turėti `FeatureCollection`, kuriame yra `Feature` su `geometry` tipo `Polygon`.
+    GeoJSON faile turi būti `FeatureCollection`, kuriame yra `Feature` su `geometry` tipo `Polygon`.
 
-    Taip pat **PRIVALOTE** pridėti `properties` elementą tame pačiame lygyje kaip `geometry` elementas, ir jis turi turėti `geometryId`:
+    Taip pat **PRIVALOTE** pridėti elementą `properties` elemento lygmeniu, kuriame yra `geometry` elementas, ir jame turi būti `geometryId`:
 
     ```json
     "properties": {
@@ -135,11 +135,11 @@ Norint naudoti geotvorą Azure Maps, pirmiausia ją reikia įkelti į jūsų Azu
     }
     ```
 
-    Jei naudojate [GeoJSON.io](https://geojson.io/), turėsite rankiniu būdu pridėti šį elementą prie tuščio `properties` elemento, arba atsisiuntę JSON failą, arba JSON redaktoriuje programėlėje.
+    Jei naudojate [GeoJSON.io](https://geojson.io/), šį elementą turėsite rankiniu būdu pridėti prie tuščio `properties` elemento – atsisiuntę JSON failą arba programėlės JSON rengyklėje.
 
-    Šis `geometryId` turi būti unikalus šiame faile. Galite įkelti kelias geotvoras kaip kelis `Features` `FeatureCollection` faile, jei kiekviena turi skirtingą `geometryId`. Daugiakampiai gali turėti tą patį `geometryId`, jei jie įkeliami iš skirtingų failų skirtingu laiku.
+    This `geometryId` must be unique in this file. You can upload multiple geofences as multiple `Features` in the `FeatureCollection` in the same GeoJSON file, as long as each one has a different `geometryId`. Polygons can have the same `geometryId` if they are uploaded from a different file at a different time.
 
-1. Išsaugokite šį failą kaip `geofence.json` ir terminale arba konsolėje pereikite į vietą, kur jis išsaugotas.
+1. Įrašykite šį failą pavadinimu `geofence.json`ir terminale arba konsolėje pereikite į vietą, kurioje jis įrašytas.
 
 1. Paleiskite šią curl komandą, kad sukurtumėte geotvorą:
 
@@ -150,11 +150,11 @@ Norint naudoti geotvorą Azure Maps, pirmiausia ją reikia įkelti į jūsų Azu
          --data @geofence.json
     ```
 
-    Pakeiskite `<subscription_key>` URL adresu savo Azure Maps paskyros API raktu.
+    URL adrese pakeiskite `<subscription_key>` į savo „Azure Maps“ paskyros API raktą.
 
-    URL naudojamas žemėlapių duomenims įkelti per `https://atlas.microsoft.com/mapData/upload` API. Užklausa apima `api-version` parametrą, nurodantį, kurią Azure Maps API versiją naudoti. Tai leidžia API keistis laikui bėgant, išlaikant atgalinį suderinamumą. Įkeliami duomenys nustatomi kaip `geojson`.
+    The URL is used to upload map data via the `https://atlas.microsoft.com/mapData/upload` API. The call includes an `api-version` parameter to specify which Azure Maps API to use, this is to allow the API to change over time but maintain backwards compatibility. The data format that is uploaded is set to `geojson`.
 
-    Tai atliks POST užklausą į įkėlimo API ir grąžins atsakymo antraščių sąrašą, įskaitant antraštę `location`.
+    This will run the POST request to the upload API and return a list of response headers which includes a header called `location`
 
     ```output
     content-type: application/json
@@ -167,19 +167,19 @@ Norint naudoti geotvorą Azure Maps, pirmiausia ją reikia įkelti į jūsų Azu
     content-length: 0
     ```
 
-    > 🎓 Kai kviečiate žiniatinklio galinį tašką, galite perduoti parametrus užklausai, pridėdami `?`, po kurio eina raktų ir reikšmių poros kaip `raktas=reikšmė`, atskiriant poras `&`.
+    > 🎓 Kai siunčiate užklausą žiniatinklio galiniam taškui, galite perduoti jai parametrus, pridėdami `?` ir po jo rakto bei reikšmės poras, atskirtas `key=value`, `&`.
 
-1. Azure Maps neapdoroja šios užklausos iš karto, todėl turėsite patikrinti, ar įkėlimo užklausa baigta, naudodami URL, pateiktą `location` antraštėje. Atlikite GET užklausą šiuo adresu, kad pamatytumėte būseną. Turėsite pridėti savo prenumeratos raktą prie `location` URL pabaigos, pridėdami `&subscription-key=<subscription_key>`, pakeisdami `<subscription_key>` savo Azure Maps paskyros API raktu. Paleiskite šią komandą:
+1. „Azure Maps“ to neapdoroja iš karto, todėl turėsite patikrinti, ar įkėlimo užklausa baigta, naudodami URL, pateiktą `location` antraštėje. Norėdami patikrinti būseną, šiuo adresu pateikite GET užklausą. Prenumeratos raktą turėsite pridėti prie `location` URL adreso pabaigos, pridėdami `&subscription-key=<subscription_key>` pabaigoje ir pakeisdami `<subscription_key>` savo „Azure Maps“ paskyros API raktu. Paleiskite šią komandą:
 
     ```sh
     curl --request GET '<location>&subscription-key=<subscription_key>'
     ```
 
-    Pakeiskite `<location>` `location` antraštės reikšme ir `<subscription_key>` savo Azure Maps paskyros API raktu.
+    Pakeiskite `<location>` reikšme iš `location` antraštės, o `<subscription_key>` – savo „Azure Maps“ paskyros API raktu.
 
-1. Patikrinkite atsakymo `status` reikšmę. Jei ji nėra `Succeeded`, palaukite minutę ir bandykite dar kartą.
+1. Patikrinkite atsakymo reikšmę `status` . Jei ji nėra `Succeeded`, palaukite minutę ir bandykite dar kartą.
 
-1. Kai būsena bus `Succeeded`, peržiūrėkite atsakymo `resourceLocation`. Jame yra informacija apie unikalų ID (vadinamą UDID) GeoJSON objektui. UDID yra reikšmė po `metadata/`, neįskaitant `api-version`. Pavyzdžiui, jei `resourceLocation` buvo:
+1. Kai būsena tampa `Succeeded`, patikrinkite atsakymo `resourceLocation` . Jame pateikiama išsami informacija apie unikalų ID (vadinamą UDID) GeoJSON objektui. UDID yra reikšmė po `metadata/`, neįskaitant `api-version`. Pavyzdžiui, jei `resourceLocation` būtų:
 
     ```json
     {
@@ -187,39 +187,40 @@ Norint naudoti geotvorą Azure Maps, pirmiausia ją reikia įkelti į jūsų Azu
     }
     ```
 
-    Tada UDID būtų `7c3776eb-da87-4c52-ae83-caadf980323a`.
+    tuomet UDID būtų `7c3776eb-da87-4c52-ae83-caadf980323a`.
 
-    Išsaugokite šį UDID, nes jums jo prireiks geotvorai testuoti.
+    Keep a copy of this UDID as you will need it to test the geofence.
 
-## Kaip patikrinti taškus geotvoroje
+## Taškų tikrinimas pagal geotvorą
 
-Kai daugiakampis įkeltas į Azure Maps, galite patikrinti tašką, ar jis yra geotvoroje, ar už jos ribų. Tai atliekama naudojant žiniatinklio API užklausą, perduodant geotvoros UDID ir taško platumą bei ilgumą.
+Įkėlę daugiakampį į „Azure Maps“, galite patikrinti tašką ir nustatyti, ar jis yra geotvoros viduje, ar už jos ribų. Tam reikia pateikti žiniatinklio API užklausą, nurodant geotvoros UDID ir tikrinamo taško platumą bei ilgumą.
 
-Kai atliekate šią užklausą, taip pat galite perduoti reikšmę, vadinamą `searchBuffer`. Ji nurodo Maps API, kokio tikslumo reikia grąžinant rezultatus. Taip yra todėl, kad GPS nėra visiškai tikslus, ir kartais vietos gali būti netikslios keliais metrais ar daugiau. Numatytoji `searchBuffer` reikšmė yra 50 m, tačiau galite nustatyti reikšmes nuo 0 m iki 500 m.
+Pateikdami šią užklausą taip pat galite perduoti reikšmę, vadinamą `searchBuffer`. Ji nurodo „Maps“ API, kokiu tikslumu pateikti rezultatus. Taip yra todėl, kad GPS nėra visiškai tikslus, o vietos duomenys kartais gali klysti keliais ar net daugiau metrų. Numatytoji paieškos buferio reikšmė yra 50 m, tačiau galite nustatyti reikšmę nuo 0 m iki 500 m.
 
-Kai API užklausa grąžina rezultatus, viena iš rezultatų dalių yra `distance`, matuojamas iki artimiausio taško geotvoros krašte. Jei taškas yra už geotvoros, reikšmė bus teigiama, jei viduje – neigiama. Jei ši reikšmė yra mažesnė už `searchBuffer`, grąžinama tikroji reikšmė metrais, kitaip reikšmė bus 999 arba -999. 999 reiškia, kad taškas yra už geotvoros daugiau nei `searchBuffer`, -999 reiškia, kad jis yra geotvoroje daugiau nei `searchBuffer`.
+Kai pateikiami API iškvietimo rezultatai, viena iš jų dalių yra `distance` atstumas iki artimiausio geotvoros ribos taško: jei taškas yra už geotvoros ribų, reikšmė teigiama, o jei jos viduje – neigiama. Jei šis atstumas mažesnis už paieškos buferį, pateikiamas tikrasis atstumas metrais, kitu atveju reikšmė yra 999 arba -999. 999 reiškia, kad taškas yra už geotvoros ribų daugiau nei per paieškos buferio atstumą, o -999 – kad jis yra geotvoros viduje daugiau nei per paieškos buferio atstumą.
 
-![Geotvora su 50 m paieškos buferiu](../../../../../translated_images/lt/search-buffer-and-distance.e6a79af3898183c7.webp)
+![Geotvora su 50 m paieškos buferiu aplink ją](../../../../../translated_images/lt/search-buffer-and-distance.e6a79af3898183c7.webp)
 
-Aukščiau esančiame paveikslėlyje geotvora turi 50 m paieškos buferį.
+Aukščiau esančiame paveikslėlyje geotvoros paieškos buferis yra 50 m.
 
-* Taškas geotvoros centre, gerokai viduje paieškos buferio, turi atstumą **-999**
-* Taškas gerokai už paieškos buferio ribų turi atstumą **999**
-* Taškas geotvoroje ir paieškos buferyje, 6 m nuo geotvoros, turi atstumą **6 m**
-* Taškas už geotvoros ir paieškos buferyje, 39 m nuo geotvoros, turi atstumą **39 m**
+* Geotvoros centre esantis taškas, gerokai nutolęs nuo paieškos buferio ribos, yra tokiu atstumu: **-999**
+* Taškas, esantis gerokai už paieškos buferio ribų, yra tokiu atstumu: **999**
+* Geotvoros viduje ir paieškos buferyje esantis taškas, nutolęs 6 m nuo geotvoros, yra tokiu atstumu: **6 m**
+* Už geotvoros ribų, bet paieškos buferyje esantis taškas, nutolęs 39 m nuo geotvoros, yra tokiu atstumu: **39 m**
 
-Svarbu žinoti atstumą iki geotvoros krašto ir derinti šią informaciją su kitais duomenimis, tokiais kaip kiti GPS rodmenys, greitis ir kelių duomenys, priimant sprendimus pagal transporto priemonės buvimo vietą.
+Priimant sprendimus pagal transporto priemonės vietą, svarbu žinoti atstumą iki geotvoros ribos ir įvertinti jį kartu su kita informacija, pavyzdžiui, kitais GPS rodmenimis, greičiu ir kelio duomenimis.
 
-Pavyzdžiui, įsivaizduokite GPS rodmenis, rodančius, kad transporto priemonė važiuoja keliu, kuris eina šalia geotvoros. Jei vienas GPS rodmuo yra netikslus ir rodo, kad transporto priemonė yra geotvoroje, nors ten nėra jokio kelio, šį rodmenį galima ignoruoti.
+Pavyzdžiui, įsivaizduokite, kad GPS rodmenys rodo, jog transporto priemonė važiavo keliu, kuris eina palei geotvorą. Jei vienas GPS rodmuo yra netikslus ir rodo, kad transporto priemonė yra geotvoros viduje, nors į ją neįmanoma įvažiuoti, šį rodmenį galima ignoruoti.
 
-![GPS trajektorija, rodanti transporto priemonę, važiuojančią šalia Microsoft kampuso 520 keliu, su GPS rodmenimis palei kelią, išskyrus vieną kampuso viduje, geotvoroje](../../../images/geofence-crossing-inaccur
-Aukščiau pateiktame paveikslėlyje matoma geotvora, apimanti dalį „Microsoft“ miestelio. Raudona linija rodo sunkvežimį, važiuojantį 520 keliu, o apskritimai žymi GPS nuskaitymus. Dauguma jų yra tikslūs ir atitinka 520 kelią, tačiau vienas netikslus nuskaitymas yra geotvoros viduje. Akivaizdu, kad šis nuskaitymas negali būti teisingas – nėra kelių, kuriais sunkvežimis galėtų staiga nukrypti nuo 520 kelio į miestelį ir vėl grįžti į 520 kelią. Kodas, tikrinantis šią geotvorą, turės atsižvelgti į ankstesnius nuskaitymus prieš priimdamas sprendimus pagal geotvoros testo rezultatus.
+![GPS maršrutas, kuriame matyti, kaip transporto priemonė važiuoja pro „Microsoft“ miestelį 520 keliu: GPS rodmenys užfiksuoti palei kelią, išskyrus vieną, kuris pateko į geotvoros vidų](../../../../../translated_images/lt/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
 
-✅ Kokius papildomus duomenis reikėtų patikrinti, kad nustatytumėte, ar GPS nuskaitymas gali būti laikomas teisingu?
+Aukščiau pateiktame paveikslėlyje geotvora apima dalį „Microsoft“ miestelio. Raudona linija žymi sunkvežimio maršrutą 520 keliu, o apskritimai – GPS rodmenis. Dauguma jų yra tikslūs ir užfiksuoti palei 520 kelią, tačiau vienas netikslus rodmuo pateko į geotvoros vidų. Šis rodmuo negali būti teisingas – sunkvežimis negali staiga nuvažiuoti nuo 520 kelio į miestelį ir vėl grįžti į 520 kelią, nes ten nėra kelių. Prieš imantis veiksmų pagal geotvoros testo rezultatus, kodas turės atsižvelgti į ankstesnius rodmenis.
 
-### Užduotis – testuoti taškus pagal geotvorą
+✅ Kokius papildomus duomenis reikėtų patikrinti, kad nustatytumėte, ar GPS rodmenį galima laikyti teisingu?
 
-1. Pradėkite nuo URL kūrimo žiniatinklio API užklausai. Formatą rasite čia:
+### Užduotis – patikrinti taškus pagal geotvorą
+
+1. Pirmiausia sukurkite žiniatinklio API užklausos URL. Jo formatas:
 
     ```output
     https://atlas.microsoft.com/spatial/geofence/json?api-version=1.0&deviceId=gps-sensor&subscription-key=<subscription-key>&udid=<UDID>&lat=<lat>&lon=<lon>
@@ -227,29 +228,29 @@ Aukščiau pateiktame paveikslėlyje matoma geotvora, apimanti dalį „Microsof
 
     Pakeiskite `<subscription_key>` savo „Azure Maps“ paskyros API raktu.
 
-    Pakeiskite `<UDID>` geotvoros UDID, gautu iš ankstesnės užduoties.
+    Replace `<UDID>` with the UDID of the geofence from the previous task.
 
-    Pakeiskite `<lat>` ir `<lon>` norima patikrinti platuma ir ilguma.
+    Replace `<lat>` and `<lon>` with the latitude and longitude that you want to test.
 
-    Šis URL naudoja `https://atlas.microsoft.com/spatial/geofence/json` API, kad užklaustų geotvorą, apibrėžtą naudojant GeoJSON. Jis naudoja `1.0` API versiją. Parametras `deviceId` yra privalomas ir turėtų būti įrenginio, iš kurio gaunami platumos ir ilgumos duomenys, pavadinimas.
+    This URL uses the `https://atlas.microsoft.com/spatial/geofence/json` API to query a geofence defined using GeoJSON. It targets the `1.0` api version. The `deviceId` parameter is required and should be the name of the device the latitude and longitude comes from.
 
-    Numatytasis paieškos buferis yra 50 m, tačiau jį galite pakeisti, pridėdami papildomą parametrą `searchBuffer=<distance>`, kur `<distance>` yra paieškos buferio atstumas metrais (nuo 0 iki 500).
+    The default search buffer is 50m, and you can change this by passing an additional parameter of `searchBuffer=<distance>`, setting `<distance>` to the search buffer distance in meters, form 0 to 500.
 
-1. Naudokite `curl`, kad atliktumėte GET užklausą šiam URL:
+1. Naudodami curl, išsiųskite GET užklausą šiuo URL:
 
     ```sh
     curl --request GET '<URL>'
     ```
 
-    > 💁 Jei gaunate atsakymo kodą `BadRequest` su klaida:
+    > 💁 Jei gaunate atsakymo kodą `BadRequest`, su šia klaida:
     >
     > ```output
     > Invalid GeoJSON: All feature properties should contain a geometryId, which is used for identifying the geofence.
     > ```
     >
-    > tuomet jūsų GeoJSON trūksta `properties` skyriaus su `geometryId`. Turėsite pataisyti savo GeoJSON, tada pakartoti aukščiau nurodytus veiksmus, kad iš naujo įkeltumėte ir gautumėte naują UDID.
+    > tuomet jūsų GeoJSON trūksta `properties` skyriaus su `geometryId`. Turėsite pataisyti GeoJSON, tada pakartoti anksčiau nurodytus veiksmus, kad vėl jį įkeltumėte ir gautumėte naują UDID.
 
-1. Atsakyme bus pateiktas `geometries` sąrašas, kuriame yra kiekvienas GeoJSON apibrėžtas poligonas, naudojamas geotvorai sukurti. Kiekvienas poligonas turi 3 svarbius laukus: `distance`, `nearestLat` ir `nearestLon`.
+1. Atsakyme bus pateiktas `geometries`sąrašas – po vieną kiekvienam daugiakampiui, apibrėžtam geotvorai sukurti naudotame GeoJSON. Kiekviena geometrija turi 3 svarbius laukus: `distance`, `nearestLat` ir `nearestLon`.
 
     ```output
     {
@@ -268,55 +269,55 @@ Aukščiau pateiktame paveikslėlyje matoma geotvora, apimanti dalį „Microsof
     }
     ```
 
-    * `nearestLat` ir `nearestLon` yra geotvoros krašto taško, esančio arčiausiai tikrinamos vietos, platuma ir ilguma.
+    * `nearestLat` ir `nearestLon` yra arčiausiai tikrinamos vietos esančio taško ant geotvoros krašto platuma ir ilguma.
 
-    * `distance` yra atstumas nuo tikrinamos vietos iki artimiausio geotvoros krašto taško. Neigiami skaičiai reiškia, kad taškas yra geotvoros viduje, o teigiami – išorėje. Ši reikšmė bus mažesnė nei 50 (numatytasis paieškos buferis) arba 999.
+    * `distance` is the distance from the location being tested to the closest point on the edge of the geofence. Negative numbers mean inside the geofence, positive outside. This value will be less than 50 (the default search buffer), or 999.
 
-1. Pakartokite šį procesą kelis kartus su vietomis, esančiomis tiek geotvoros viduje, tiek išorėje.
+1. Pakartokite tai kelis kartus su vietomis geotvoros viduje ir išorėje.
 
-## Naudokite geotvoras iš serverio be serverio kodo
+## Geotvorių naudojimas serverless kode
 
-Dabar galite pridėti naują trigerį prie savo „Functions“ programos, kad patikrintumėte IoT Hub GPS įvykių duomenis pagal geotvorą.
+Dabar savo Functions programoje galite pridėti naują aktyviklį, kuris tikrins IoT Hub GPS įvykių duomenis pagal geotvorą.
 
 ### Vartotojų grupės
 
-Kaip prisimenate iš ankstesnių pamokų, IoT Hub leidžia atkurti įvykius, kurie buvo gauti, bet dar neapdoroti. Tačiau kas nutiktų, jei prisijungtų keli trigeriai? Kaip jis žinotų, kurie įvykiai jau buvo apdoroti?
+Kaip prisimenate iš ankstesnių pamokų, IoT Hub leidžia pakartotinai atkurti įvykius, kuriuos centras gavo, bet dar neapdorojo. Tačiau kas nutiktų, jei prisijungtų keli aktyvikliai? Kaip jis žinos, kuris aktyviklis apdorojo kuriuos įvykius?
 
-Atsakymas – jis negali! Vietoj to galite apibrėžti kelis atskirus ryšius, kad skaitytumėte įvykius, ir kiekvienas iš jų gali valdyti neperskaitytų pranešimų atkūrimą. Tai vadinama *vartotojų grupėmis*. Kai prisijungiate prie galinio taško, galite nurodyti, prie kurios vartotojų grupės norite prisijungti. Kiekvienas jūsų programos komponentas prisijungs prie skirtingos vartotojų grupės.
+Atsakymas – jis to negali žinoti! Vietoj to galite apibrėžti kelis atskirus ryšius įvykiams skaityti, ir kiekvienas jų gali atskirai tvarkyti neskaitytų pranešimų atkūrimą. Jie vadinami *vartotojų grupėmis*. Prisijungdami prie galinio punkto galite nurodyti, prie kurios vartotojų grupės norite prisijungti. Kiekvienas jūsų programos komponentas prisijungs prie skirtingos vartotojų grupės
 
-![Vienas IoT Hub su 3 vartotojų grupėmis, paskirstančiomis tuos pačius pranešimus 3 skirtingoms funkcijų programoms](../../../../../translated_images/lt/consumer-groups.a3262e26fc27ba20.webp)
+![Vienas IoT Hub su 3 vartotojų grupėmis, kurios tuos pačius pranešimus paskirsto 3 skirtingoms Functions programoms](../../../../../translated_images/lt/consumer-groups.a3262e26fc27ba20.webp)
 
-Teoriškai prie kiekvienos vartotojų grupės gali prisijungti iki 5 programų, ir jos visos gaus pranešimus, kai jie atvyks. Geriausia praktika yra leisti tik vienai programai pasiekti kiekvieną vartotojų grupę, kad būtų išvengta pranešimų dubliavimo ir užtikrinta, kad paleidus iš naujo visi eilėje esantys pranešimai būtų tinkamai apdoroti. Pavyzdžiui, jei paleistumėte savo „Functions“ programą vietoje ir debesyje vienu metu, abi apdorotų pranešimus, todėl saugykloje būtų saugomi dubliuoti blobai.
+Teoriškai prie kiekvienos vartotojų grupės gali prisijungti iki 5 programų ir visos jos gaus gautus pranešimus. Geriausia praktika – leisti kiekvieną vartotojų grupę pasiekti tik vienai programai, kad pranešimai nebūtų apdorojami pakartotinai ir paleidus programą iš naujo būtų tinkamai apdoroti visi eilėje esantys pranešimai. Pavyzdžiui, jei paleistumėte savo Functions programą vietoje ir kartu vykdytumėte ją debesyje, abi apdorotų pranešimus, todėl saugyklos paskyroje būtų įrašyti besidubliuojantys blob objektai.
 
-Jei peržiūrėsite `function.json` failą, susijusį su IoT Hub trigeriu, kurį sukūrėte ankstesnėje pamokoje, pamatysite vartotojų grupę įvykių centro trigerio susiejimo skyriuje:
+Jei peržiūrėsite `function.json` failą, skirtą ankstesnėje pamokoje sukurtam IoT Hub aktyvikliui, įvykių telkinio aktyviklio susiejimo skyriuje matysite vartotojų grupę:
 
 ```json
 "consumerGroup": "$Default"
 ```
 
-Kai sukuriate IoT Hub, pagal numatytuosius nustatymus sukuriama `$Default` vartotojų grupė. Jei norite pridėti papildomą trigerį, galite tai padaryti naudodami naują vartotojų grupę.
+Sukūrus IoT Hub, pagal numatytuosius nustatymus sukuriama `$Default` vartotojų grupė. Jei norite pridėti papildomą aktyviklį, galite tai padaryti naudodami naują vartotojų grupę.
 
-> 💁 Šioje pamokoje naudosite kitą funkciją geotvorai testuoti nei tą, kuri naudojama GPS duomenims saugoti. Tai parodo, kaip naudoti vartotojų grupes ir atskirti kodą, kad būtų lengviau jį skaityti ir suprasti. Produkcijos programoje yra daug būdų, kaip tai sukurti – abi funkcijas galima įdėti į vieną funkciją, naudoti trigerį saugyklos paskyroje, kad paleistumėte funkciją geotvorai tikrinti, arba naudoti kelias funkcijas. Nėra „teisingo būdo“, viskas priklauso nuo jūsų programos ir poreikių.
+> 💁 Šioje pamokoje geotvorai tikrinti naudosite kitą funkciją nei ta, kuri naudojama GPS duomenims saugoti. Taip parodoma, kaip naudoti vartotojų grupes ir atskirti kodą, kad jį būtų lengviau skaityti ir suprasti. Gamybinėje programoje tai galima suprojektuoti įvairiai – abi funkcijas įdėti į vieną funkciją, naudoti saugyklos paskyros aktyviklį funkcijai, kuri tikrina geotvorą, paleisti arba naudoti kelias funkcijas. Vieno „teisingo būdo“ nėra – tai priklauso nuo likusios programos dalies ir jūsų poreikių.
 
 ### Užduotis – sukurti naują vartotojų grupę
 
-1. Paleiskite šią komandą, kad sukurtumėte naują vartotojų grupę, pavadintą `geofence`, savo IoT Hub:
+1. Vykdykite šią komandą, kad sukurtumėte naują vartotojų grupę pavadinimu `geofence` savo IoT Hub:
 
     ```sh
     az iot hub consumer-group create --name geofence \
                                      --hub-name <hub_name>
     ```
 
-    Pakeiskite `<hub_name>` savo IoT Hub pavadinimu.
+    Pakeiskite `<hub_name>` pavadinimu, kurį suteikėte savo IoT Hub.
 
-1. Jei norite pamatyti visas IoT Hub vartotojų grupes, paleiskite šią komandą:
+1. Jei norite peržiūrėti visas IoT Hub vartotojų grupes, vykdykite šią komandą:
 
     ```sh
     az iot hub consumer-group list --output table \
                                    --hub-name <hub_name>
     ```
 
-    Pakeiskite `<hub_name>` savo IoT Hub pavadinimu. Tai parodys visas vartotojų grupes.
+    Pakeiskite `<hub_name>` pavadinimu, kurį suteikėte savo IoT Hub. Bus pateiktas visų vartotojų grupių sąrašas.
 
     ```output
     Name      ResourceGroup
@@ -325,53 +326,53 @@ Kai sukuriate IoT Hub, pagal numatytuosius nustatymus sukuriama `$Default` varto
     geofence  gps-sensor
     ```
 
-> 💁 Kai ankstesnėje pamokoje paleidote IoT Hub įvykių monitorių, jis prisijungė prie `$Default` vartotojų grupės. Dėl to negalėjote paleisti įvykių monitoriaus ir įvykių trigerio vienu metu. Jei norite paleisti abu, galite naudoti kitas vartotojų grupes visoms savo funkcijų programoms ir palikti `$Default` įvykių monitoriui.
+> 💁 Ankstesnėje pamokoje paleidę IoT Hub įvykių stebėjimo įrankį, jis prisijungė prie `$Default` vartotojų grupės. Todėl negalite vienu metu paleisti įvykių stebėjimo įrankio ir įvykių aktyviklio. Jei norite paleisti abu, visoms savo Functions programoms galite naudoti kitas vartotojų grupes, o `$Default` palikti įvykių stebėjimo įrankiui.
 
-### Užduotis – sukurti naują IoT Hub trigerį
+### Užduotis – sukurti naują IoT Hub aktyviklį
 
-1. Pridėkite naują IoT Hub įvykių trigerį prie savo `gps-trigger` funkcijų programos, kurią sukūrėte ankstesnėje pamokoje. Pavadinkite šią funkciją `geofence-trigger`.
+1. Pridėkite naują IoT Hub įvykių aktyviklį prie `gps-trigger` Functions programos, kurią sukūrėte ankstesnėje pamokoje. Pavadinkite šią funkciją `geofence-trigger`.
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip sukurti IoT Hub įvykių trigerį iš 2 projekto, 5 pamokos](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+    > ⚠️ Jei reikia, galite peržiūrėti [IoT Hub įvykių aktyviklio kūrimo instrukcijas iš 2 projekto 5 pamokos](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
 
-1. Sujunkite IoT Hub ryšio eilutę `function.json` faile. `local.settings.json` yra bendra visiems funkcijų programos trigeriams.
+1. Sukonfigūruokite IoT Hub ryšio eilutę faile `function.json` . `local.settings.json` bendra visiems Function App aktyvikliams.
 
-1. Atnaujinkite `consumerGroup` reikšmę `function.json` faile, kad ji nurodytų naują `geofence` vartotojų grupę:
+1. Atnaujinkite reikšmę `consumerGroup` faile `function.json` taip, kad būtų naudojama nauja `geofence` vartotojų grupė:
 
     ```json
     "consumerGroup": "geofence"
     ```
 
-1. Šiame trigerio faile jums reikės „Azure Maps“ paskyros prenumeratos rakto, todėl pridėkite naują įrašą į `local.settings.json` failą, pavadintą `MAPS_KEY`.
+1. Šiame aktyviklyje turėsite naudoti „Azure Maps“ paskyros prenumeratos raktą, todėl į failą įtraukite naują įrašą `local.settings.json` pavadinimu `MAPS_KEY`.
 
-1. Paleiskite „Functions“ programą, kad įsitikintumėte, jog ji jungiasi ir apdoroja pranešimus. Ankstesnėje pamokoje sukurtas `iot-hub-trigger` taip pat veiks ir įkels blobus į saugyklą.
+1. Paleiskite Functions programą ir patikrinkite, ar ji prisijungia bei apdoroja pranešimus. Taip pat veiks ankstesnėje pamokoje naudotas `iot-hub-trigger` ir į saugyklą įkels blob objektus.
 
-    > Kad išvengtumėte dubliuotų GPS nuskaitymų blobų saugykloje, galite sustabdyti debesyje veikiančią „Functions“ programą. Norėdami tai padaryti, naudokite šią komandą:
+    > Kad saugykloje nesidubliuotų GPS rodmenys, galite sustabdyti debesyje veikiančią Functions programą. Tam vykdykite šią komandą:
     >
     > ```sh
     > az functionapp stop --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Pakeiskite `<functions_app_name>` savo „Functions“ programos pavadinimu.
+    > Pakeiskite `<functions_app_name>` pavadinimu, kurį suteikėte savo Functions programai.
     >
-    > Vėliau galite ją paleisti iš naujo naudodami šią komandą:
+    > Vėliau galite ją paleisti iš naujo šia komanda:
     >
     > ```sh
     > az functionapp start --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Pakeiskite `<functions_app_name>` savo „Functions“ programos pavadinimu.
+    > Pakeiskite `<functions_app_name>` pavadinimu, kurį suteikėte savo Functions programai.
 
-### Užduotis – testuoti geotvorą iš trigerio
+### Užduotis – išbandyti geotvorą iš aktyviklio
 
-Ankstesnėje pamokoje naudojote `curl`, kad užklaustumėte geotvorą ir nustatytumėte, ar taškas yra viduje, ar išorėje. Panašią užklausą galite atlikti iš savo trigerio.
+Anksčiau šioje pamokoje naudojote curl geotvorai pateikti užklausą ir patikrinti, ar taškas yra jos viduje, ar išorėje. Panašią žiniatinklio užklausą galite pateikti ir iš savo aktyviklio.
 
-1. Norėdami užklausti geotvorą, jums reikės jos UDID. Pridėkite naują įrašą į `local.settings.json` failą, pavadintą `GEOFENCE_UDID`, su šia reikšme.
+1. Norint pateikti geotvoros užklausą, reikia jos UDID. Į failą įtraukite naują įrašą `local.settings.json` pavadinimu `GEOFENCE_UDID` ir nustatykite šią reikšmę.
 
-1. Atidarykite `__init__.py` failą iš naujo `geofence-trigger` trigerio.
+1. Atidarykite `__init__.py` failą iš naujo `geofence-trigger` aktyviklio.
 
-1. Pridėkite šį importą failo viršuje:
+1. Failo viršuje pridėkite šią importavimo eilutę:
 
     ```python
     import json
@@ -379,16 +380,16 @@ Ankstesnėje pamokoje naudojote `curl`, kad užklaustumėte geotvorą ir nustaty
     import requests
     ```
 
-    `requests` paketas leidžia atlikti žiniatinklio API užklausas. „Azure Maps“ neturi Python SDK, todėl norėdami jį naudoti iš Python kodo, turite atlikti žiniatinklio API užklausas.
+    Paketas `requests` leidžia siųsti žiniatinklio API užklausas. „Azure Maps“ neturi Python SDK, todėl norėdami jį naudoti Python kode, turite siųsti žiniatinklio API užklausas.
 
-1. Pridėkite šias 2 eilutes į `main` metodo pradžią, kad gautumėte „Maps“ prenumeratos raktą:
+1. Pridėkite šias 2 eilutes į pradžią `main` metodo, kad gautumėte „Maps“ prenumeratos raktą:
 
     ```python
     maps_key = os.environ['MAPS_KEY']
     geofence_udid = os.environ['GEOFENCE_UDID']    
     ```
 
-1. Viduje `for event in events` ciklo pridėkite šį kodą, kad gautumėte platumą ir ilgumą iš kiekvieno įvykio:
+1. Cikle `for event in events` pridėkite šį kodą, kad iš kiekvieno įvykio gautumėte platumą ir ilgumą:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -396,9 +397,9 @@ Ankstesnėje pamokoje naudojote `curl`, kad užklaustumėte geotvorą ir nustaty
     lon = event_body['gps']['lon']
     ```
 
-    Šis kodas konvertuoja JSON iš įvykio kūno į žodyną, tada ištraukia `lat` ir `lon` iš `gps` lauko.
+    Šis kodas įvykio turinyje esantį JSON konvertuoja į žodyną, tada iš jo ištraukia `lat` ir `lon` iš lauko `gps` .
 
-1. Naudodami `requests`, vietoj ilgo URL kūrimo, kaip darėte su `curl`, galite naudoti tik URL dalį ir perduoti parametrus kaip žodyną. Pridėkite šį kodą, kad apibrėžtumėte kviečiamą URL ir sukonfigūruotumėte parametrus:
+1. Naudodami `requests`, užuot kūrę ilgą URL, kaip tai darėte su curl, galite naudoti tik URL dalį ir perduoti parametrus kaip žodyną. Pridėkite šį kodą, kad apibrėžtumėte iškviečiamą URL ir sukonfigūruotumėte parametrus:
 
     ```python
     url = 'https://atlas.microsoft.com/spatial/geofence/json'
@@ -413,18 +414,18 @@ Ankstesnėje pamokoje naudojote `curl`, kad užklaustumėte geotvorą ir nustaty
     }
     ```
 
-    Elementai `params` žodyne atitiks raktų ir reikšmių poras, kurias naudojote kviesdami žiniatinklio API per `curl`.
+    Žodyno `params` elementai atitiks rakto ir reikšmės poras, kurias naudojote siųsdami žiniatinklio API užklausą per curl.
 
-1. Pridėkite šias kodo eilutes, kad atliktumėte žiniatinklio API užklausą:
+1. Pridėkite šias kodo eilutes, kad iškviestumėte žiniatinklio API:
 
     ```python
     response = requests.get(url, params=params)
     response_body = json.loads(response.text)
     ```
 
-    Tai kviečia URL su parametrais ir gauna atsakymo objektą.
+    Taip iškviečiamas URL su parametrais ir gaunamas atsakymo objektas.
 
-1. Pridėkite šį kodą žemiau:
+1. Po juo pridėkite šį kodą:
 
     ```python
     distance = response_body['geometries'][0]['distance']
@@ -439,41 +440,43 @@ Ankstesnėje pamokoje naudojote `curl`, kad užklaustumėte geotvorą ir nustaty
         logging.info(f'Point is just inside geofence by a distance of {distance}m')
     ```
 
-    Šis kodas daro prielaidą, kad yra 1 geometrija, ir ištraukia atstumą iš tos vienintelės geometrijos. Tada jis registruoja skirtingas žinutes, atsižvelgiant į atstumą.
+    Šiame kode daroma prielaida, kad yra 1 geometrija, ir iš jos išgaunamas atstumas. Tada, atsižvelgiant į atstumą, įrašomi skirtingi pranešimai.
 
-1. Paleiskite šį kodą. Žurnalo išvestyje matysite, ar GPS koordinatės yra geotvoros viduje, ar išorėje, su atstumu, jei taškas yra 50 m ribose. Išbandykite šį kodą su skirtingomis geotvoromis, atsižvelgdami į savo GPS jutiklio vietą, pabandykite perkelti jutiklį (pvz., prijungtą prie mobiliojo telefono „WiFi“ arba su skirtingomis koordinatėmis virtualiame IoT įrenginyje), kad pamatytumėte pokyčius.
+1. Paleiskite šį kodą. Žurnalo išvestyje matysite, ar GPS koordinatės yra geotvoros viduje, ar išorėje; jei taškas yra ne toliau kaip 50 m, bus rodomas ir atstumas. Išbandykite šį kodą su skirtingomis geotvoromis, parinktomis pagal GPS jutiklio vietą, pamėginkite perkelti jutiklį (pavyzdžiui, prijungtą prie mobiliojo telefono per „Wi-Fi“ interneto bendrinimo funkciją, arba pakeisti virtualaus IoT įrenginio koordinates) ir pažiūrėkite, kaip tai keičiasi.
 
-1. Kai būsite pasiruošę, įkelkite šį kodą į savo „Functions“ programą debesyje. Nepamirškite įkelti naujų programos nustatymų.
+1. Kai būsite pasirengę, įdiekite šį kodą į debesyje veikiančią Functions programą. Nepamirškite įdiegti naujų programos parametrų.
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip įkelti programos nustatymus iš 2 projekto, 5 pamokos](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ Jei reikia, galite peržiūrėti [programos parametrų įkėlimo instrukcijas iš 2 projekto 5 pamokos](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip įkelti savo „Functions“ programą iš 2 projekto, 5 pamokos](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
+    > ⚠️ Jei reikia, galite peržiūrėti [Functions programos diegimo instrukcijas iš 2 projekto 5 pamokos](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
 
-> 💁 Šį kodą galite rasti [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions) aplanke.
+> 💁 Šį kodą rasite aplanke [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions) .
 
 ---
 
 ## 🚀 Iššūkis
 
-Šioje pamokoje pridėjote vieną geotvorą naudodami GeoJSON failą su vienu poligonu. Galite įkelti kelis poligonus vienu metu, jei jie turi skirtingas `geometryId` reikšmes `properties` skyriuje.
+Šioje pamokoje pridėjote vieną geotvorą naudodami GeoJSON failą su vienu daugiakampiu. Vienu metu galite įkelti kelis daugiakampius, jei jų `geometryId` reikšmės `properties` skyriuje skiriasi.
 
-Pabandykite įkelti GeoJSON failą su keliais poligonais ir pritaikykite savo kodą, kad nustatytumėte, kuris poligonas yra arčiausiai GPS koordinatės arba kuriame jis yra.
+Pabandykite įkelti GeoJSON failą su keliais daugiakampiais ir pakoreguoti kodą, kad būtų nustatyta, kuriam daugiakampiui GPS koordinatės yra arčiausiai arba kurio viduje jos yra.
 
-## Po paskaitos testas
+## Testas po paskaitos
 
-[Po paskaitos testas](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
+[Testas po paskaitos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
 
-## Peržiūra ir savarankiškas mokymasis
+## Apžvalga ir savarankiškas mokymasis
 
-* Skaitykite daugiau apie geotvoras ir jų naudojimo atvejus [Geotvorų puslapyje Vikipedijoje](https://en.wikipedia.org/wiki/Geo-fence).
-* Skaitykite daugiau apie „Azure Maps“ geotvorų API [Microsoft Azure Maps Spatial - Get Geofence dokumentacijoje](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
-* Skaitykite daugiau apie vartotojų grupes [„Azure Event Hubs“ funkcijų ir terminų dokumentacijoje](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers).
+* Daugiau apie geotvoras ir kai kuriuos jų naudojimo atvejus skaitykite [Vikipedijos puslapyje apie geotvoras](https://en.wikipedia.org/wiki/Geo-fence).
+* Daugiau apie „Azure Maps“ geotvorų API skaitykite [„Microsoft Azure Maps Spatial“ dokumentacijoje „Get Geofence“](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
+* Daugiau apie vartotojų grupes skaitykite [„Microsoft“ dokumentacijoje „Azure Event Hubs“ funkcijos ir terminija – įvykių vartotojai](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers)
 
 ## Užduotis
 
-[Siųsti pranešimus naudojant Twilio](assignment.md)
+[Siųsti pranešimus naudojant „Twilio“](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

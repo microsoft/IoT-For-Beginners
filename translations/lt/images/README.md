@@ -1,8 +1,8 @@
 # Vaizdai
 
-Kai kuriose diagramose naudojamos piktogramos iš [Noun Project](https://thenounproject.com). Jų kūrėjai ir autorystės nurodymai pateikti skiltyje [Vaizdų autorystės nurodymai](../attributions.md). Atskiro `icons` aplanko šioje saugykloje nėra; nuosekliems vaizdams naudokite esamą [Diagrams.sketch](../../../images/Diagrams.sketch) dokumentą kaip atspirties tašką ir pakartotinai naudodami piktogramą išsaugokite privalomus autorystės nurodymus.
+Kai kuriose diagramose naudojamos piktogramos iš [Noun Project](https://thenounproject.com). Jų kūrėjai ir autorystės informacija nurodyta skiltyje [Vaizdų autorystės informacija](../attributions.md). Šioje saugykloje nėra atskiro `icons` aplanko; nuosekliems vaizdams kurti naudokite esamą [Diagrams.sketch](../../../images/Diagrams.sketch) dokumentą kaip atspirties tašką ir pakartotinai naudodami piktogramą nurodykite reikiamus autorius.
 
-Šis [Diagrams.sketch](../../../images/Diagrams.sketch) failas yra [Sketch](https://www.sketch.com) dokumentas, kuriame yra visos pamokose ir projektuose naudojamos diagramos. Jei verčiate, išverskite ir jas: nukopijuokite dokumentą ir atnaujinkite jį arba pateikite GitHub issue sąrašą žodžių, kuriuos reikia išversti.
+Failas [Diagrams.sketch](../../../images/Diagrams.sketch) yra [Sketch](https://www.sketch.com) dokumentas, kuriame yra visos pamokose ir projektuose naudojamos diagramos. Jei dalyvaujate verčiant, išverskite ir jas: nukopijuokite ir atnaujinkite dokumentą arba pateikite reikiamų išversti žodžių sąrašą kaip GitHub issue.
 
 Likę vaizdai naudojami pamokose ir projektuose.
 

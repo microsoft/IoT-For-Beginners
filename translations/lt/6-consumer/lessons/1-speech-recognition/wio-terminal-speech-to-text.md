@@ -1,16 +1,16 @@
-# Kalbos pavertimas tekstu - Wio Terminal
+# Kalbos pavertimas tekstu – Wio Terminal
 
-Šioje pamokos dalyje rašysite kodą, kuris užfiksuotą garsą pavers tekstu naudodamas kalbos paslaugą.
+Šioje pamokos dalyje parašysite kodą, kuris naudojant kalbos paslaugą pavers įrašytame garso įraše girdimą kalbą tekstu.
 
-## Siųskite garsą į kalbos paslaugą
+## Siųskite garso įrašą į kalbos paslaugą
 
-Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis kalbos paslauga, pirmiausia reikia gauti prieigos žetoną, o tada naudoti tą žetoną REST API pasiekimui. Šie prieigos žetonai galioja tik 10 minučių, todėl jūsų kodas turėtų reguliariai juos atnaujinti, kad jie visada būtų galiojantys.
+Garso įrašą galima siųsti į kalbos paslaugą naudojant REST API. Norėdami naudotis kalbos paslauga, pirmiausia turite gauti prieigos žetoną, o tada naudoti jį REST API pasiekti. Šie prieigos žetonai nustoja galioti po 10 minučių, todėl jūsų kodas turėtų periodiškai jų prašyti, kad jie visada būtų galiojantys.
 
-### Užduotis - gauti prieigos žetoną
+### Užduotis – gauti prieigos žetoną
 
-1. Atidarykite projektą `smart-timer`, jei jis dar neatidarytas.
+1. Atidarykite `smart-timer` projektą, jei jis dar neatidarytas.
 
-1. Pridėkite šias bibliotekų priklausomybes į `platformio.ini` failą, kad galėtumėte naudotis WiFi ir apdoroti JSON:
+1. Pridėkite šias bibliotekų priklausomybes prie `platformio.ini` failo, kad galėtumėte pasiekti WiFi ir apdoroti JSON:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Pridėkite šį kodą į `config.h` antraštės failą:
+1. Pridėkite šį kodą prie `config.h` antraštės failo:
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Pakeiskite `<SSID>` ir `<PASSWORD>` į atitinkamas jūsų WiFi reikšmes.
+    Pakeiskite `<SSID>` ir `<PASSWORD>` atitinkamomis jūsų WiFi reikšmėmis.
 
-    Pakeiskite `<API_KEY>` į jūsų kalbos paslaugos ištekliaus API raktą. Pakeiskite `<LOCATION>` į vietą, kurią nurodėte kurdami kalbos paslaugos išteklį.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Pakeiskite `<LANGUAGE>` į kalbos, kuria kalbėsite, lokalės pavadinimą, pavyzdžiui, `en-GB` anglų kalbai arba `zn-HK` kantoniečių kalbai. Palaikomų kalbų ir jų lokalės pavadinimų sąrašą galite rasti [Microsoft dokumentacijoje apie kalbų ir balsų palaikymą](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Konstantą `TOKEN_URL` sudaro žetono išdavimo paslaugos URL be vietos. Vėliau tai bus sujungta su vieta, kad būtų gautas pilnas URL.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Kaip ir jungiantis prie Custom Vision, jums reikės naudoti HTTPS ryšį, kad prisijungtumėte prie žetono išdavimo paslaugos. Pridėkite šį kodą į `config.h` failo pabaigą:
+1. Kaip ir jungiantis prie Custom Vision, norint prisijungti prie žetonus išduodančios tarnybos reikia naudoti HTTPS ryšį. Prie `config.h`pabaigos pridėkite šį kodą:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -83,7 +83,7 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
 
     Tai tas pats sertifikatas, kurį naudojote jungdamiesi prie Custom Vision.
 
-1. Pridėkite `WiFi` antraštės failo ir `config` antraštės failo įtraukimą į `main.cpp` failo viršų:
+1. Failo `main.cpp` viršuje pridėkite WiFi antraštės failo ir konfigūracijos antraštės failo įtraukimo direktyvas:
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     #include "config.h"
     ```
 
-1. Pridėkite kodą, kuris prisijungia prie WiFi, į `main.cpp` virš `setup` funkcijos:
+1. Pridėkite WiFi ryšio kodą į `main.cpp` virš `setup` funkcijos:
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     }
     ```
 
-1. Iškvieskite šią funkciją iš `setup` funkcijos po to, kai bus užmegztas serijinis ryšys:
+1. Iškvieskite šią funkciją iš `setup` funkcijos, kai bus užmegztas nuoseklusis ryšys:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Sukurkite naują antraštės failą `src` aplanke, pavadintą `speech_to_text.h`. Šiame antraštės faile pridėkite šį kodą:
+1. Sukurkite naują antraštės failą aplanke `src` pavadinimu `speech_to_text.h`. Šiame antraštės faile pridėkite šį kodą:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     SpeechToText speechToText;
     ```
 
-    Tai apima būtinus antraštės failus HTTP ryšiui, konfigūracijai ir `mic.h` antraštės failą, taip pat apibrėžia klasę `SpeechToText`, prieš paskelbiant šios klasės egzempliorių, kuris bus naudojamas vėliau.
+    Čia įtraukiami keli reikalingi antraštės failai HTTP ryšiui, konfigūracijai ir `mic.h` antraštės failui, taip pat apibrėžiama klasė, pavadinta `SpeechToText`, o tada deklaruojamas tos klasės egzempliorius, kurį vėliau bus galima naudoti.
 
-1. Pridėkite šiuos 2 laukus į šios klasės `private` sekciją:
+1. Pridėkite šiuos 2 laukus prie šios klasės `private` skyriaus:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    `_token_client` yra WiFi klientas, naudojantis HTTPS ir bus naudojamas prieigos žetonui gauti. Šis žetonas bus saugomas `_access_token`.
+    Laukas `_token_client` yra WiFi klientas, naudojantis HTTPS; jis bus naudojamas prieigos žetonui gauti. Tada šis žetonas bus išsaugotas kintamajame `_access_token`.
 
-1. Pridėkite šį metodą į `private` sekciją:
+1. Pridėkite šį metodą prie `private` skyriaus:
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     }
     ```
 
-    Šis kodas sukuria URL žetono išdavimo API, naudodamas kalbos ištekliaus vietą. Tada jis sukuria `HTTPClient`, kad atliktų žiniatinklio užklausą, nustatydamas jį naudoti WiFi klientą, sukonfigūruotą su žetono galinių taškų sertifikatu. Jis nustato API raktą kaip antraštę užklausai. Tada jis atlieka POST užklausą, kad gautų sertifikatą, pakartodamas, jei gauna klaidų. Galiausiai grąžinamas prieigos žetonas.
+    Šis kodas sukuria žetonų išdavimo API URL, naudodamas kalbos ištekliaus vietą. Tada sukuriamas `HTTPClient` žiniatinklio užklausai atlikti ir sukonfigūruojamas naudoti WiFi klientą, kuriam nustatytas žetonų galinių taškų sertifikatas. API raktas nustatomas kaip užklausos antraštė. Tada siunčiama POST užklausa sertifikatui gauti; jei įvyksta klaidų, užklausa bandoma pakartoti. Galiausiai grąžinamas prieigos žetonas.
 
-1. Į `public` sekciją pridėkite metodą, skirtą gauti prieigos žetoną. Jis bus reikalingas vėlesnėse pamokose tekstui paversti į kalbą.
+1. Prie `public` skyriaus pridėkite prieigos žetono gavimo metodą. Jo prireiks vėlesnėse pamokose, kai tekstą versite kalba.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     }
     ```
 
-1. Į `public` sekciją pridėkite `init` metodą, kuris nustato žetono klientą:
+1. Prie `public` skyriaus pridėkite `init` metodą, kuris nustato žetonų klientą:
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     }
     ```
 
-    Tai nustato sertifikatą WiFi klientui, tada gauna prieigos žetoną.
+    Šis kodas nustato sertifikatą WiFi klientui, tada gauna prieigos žetoną.
 
-1. `main.cpp` faile pridėkite šį naują antraštės failą į įtraukimų direktyvas:
+1. Faile `main.cpp`pridėkite šį naują antraštės failą prie įtraukimo direktyvų:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Inicializuokite `SpeechToText` klasę `setup` funkcijos pabaigoje, po `mic.init` iškvietimo, bet prieš `Ready` išvedimą į serijinį monitorių:
+1. Inicijuokite klasės `SpeechToText` egzempliorių funkcijos `setup` pabaigoje, po `mic.init` iškvietimo, bet prieš tai, kai `Ready` įrašoma į nuosekliojo ryšio monitorių:
 
     ```cpp
     speechToText.init();
     ```
 
-### Užduotis - skaityti garsą iš flash atminties
+### Užduotis – skaityti garso įrašą iš „flash“ atminties
 
-1. Ankstesnėje šios pamokos dalyje garsas buvo įrašytas į flash atmintį. Šis garsas turės būti siunčiamas į Kalbos paslaugų REST API, todėl jį reikia perskaityti iš flash atminties. Jo negalima įkelti į atminties buferį, nes jis būtų per didelis. `HTTPClient` klasė, kuri atlieka REST užklausas, gali perduoti duomenis naudodama Arduino Stream - klasę, kuri gali įkelti duomenis mažais gabalėliais, siųsdama juos po vieną kaip užklausos dalį. Kiekvieną kartą, kai iškviečiate `read` ant srauto, jis grąžina kitą duomenų bloką. Arduino srautas gali būti sukurtas, kad galėtų skaityti iš flash atminties. Sukurkite naują failą, pavadintą `flash_stream.h`, `src` aplanke, ir pridėkite šį kodą:
+1. Ankstesnėje šios pamokos dalyje garsas buvo įrašytas į „flash“ atmintį. Šį garsą reikės nusiųsti į Speech Services REST API, todėl jį reikia nuskaityti iš „flash“ atminties. Jo negalima įkelti į atminties buferį, nes jis būtų per didelis. REST užklausas siunčianti klasė `HTTPClient` gali perduoti duomenis srautu naudodama Arduino Stream – klasę, kuri gali įkelti duomenis mažomis dalimis ir siųsti jas po vieną kaip užklausos dalį. Kiekvieną kartą iškvietus srauto `read` gaunamas kitas duomenų blokas. Galima sukurti Arduino srautą, kuris skaitytų iš „flash“ atminties. Sukurkite naują failą pavadinimu `flash_stream.h` aplanke `src` ir pridėkite į jį šį kodą:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     };
     ```
 
-    Tai deklaruoja `FlashStream` klasę, paveldinčią iš Arduino `Stream` klasės. Tai yra abstrakti klasė - paveldinčios klasės turi įgyvendinti kelis metodus, kol klasė gali būti instancijuota, ir šie metodai yra apibrėžti šioje klasėje.
+    Čia deklaruojama klasė `FlashStream` , paveldima iš Arduino `Stream` klasės. Tai abstrakčioji klasė – išvestinės klasės turi įgyvendinti kelis metodus, kad būtų galima sukurti klasės egzempliorių; šie metodai apibrėžiami šioje klasėje.
 
-    ✅ Daugiau apie Arduino srautus skaitykite [Arduino Stream dokumentacijoje](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Pridėkite šiuos laukus į `private` sekciją:
+1. Pridėkite šiuos laukus prie `private` skyriaus:
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Tai apibrėžia laikiną buferį duomenims, skaitomiems iš flash atminties, saugoti, kartu su laukais, skirtais dabartinei pozicijai buferyje ir dabartiniam adresui flash atmintyje saugoti.
+    Čia apibrėžiamas laikinas buferis, kuriame saugomi duomenys, nuskaityti iš „flash“ atminties, taip pat laukai, skirti dabartinei nuskaitymo iš buferio pozicijai, dabartiniam adresui, iš kurio skaitoma „flash“ atmintis, ir „flash“ atminties įrenginiui saugoti.
 
-1. `private` sekcijoje pridėkite šį metodą:
+1. Skiltyje `private` pridėkite šį metodą:
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     }
     ```
 
-    Šis kodas skaito iš flash atminties dabartiniu adresu ir saugo duomenis buferyje. Tada jis padidina adresą, kad kitas iškvietimas skaitytų kitą atminties bloką. Buferio dydis nustatytas pagal didžiausią gabalą, kurį `HTTPClient` siunčia REST API vienu metu.
+    Šis kodas nuskaito duomenis iš „flash“ atminties dabartiniu adresu ir išsaugo juos buferyje. Tada adresas padidinamas, kad kitą kartą iškvietus būtų nuskaitytas kitas atminties blokas. Buferio dydis nustatomas pagal didžiausią duomenų dalį, kurią `HTTPClient` vienu metu siųs į REST API.
 
-    > 💁 Flash atminties trynimas turi būti atliekamas naudojant grūdų dydį, tačiau skaitymas to nereikalauja.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. `public` sekcijoje šios klasės pridėkite konstruktorių:
+1. Šios klasės skiltyje `public` pridėkite konstruktorių:
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     }
     ```
 
-    Šis konstruktorius nustato visus laukus, kad pradėtų skaityti nuo flash atminties bloko pradžios, ir įkelia pirmą duomenų gabalą į buferį.
+    Šis konstruktorius paruošia visus laukus taip, kad būtų pradedama skaityti nuo „flash“ atminties bloko pradžios, ir įkelia į buferį pirmąjį duomenų bloką.
 
-1. Įgyvendinkite `write` metodą. Šis srautas tik skaitys duomenis, todėl šis metodas nieko nedaro ir grąžina 0:
+1. Įgyvendinkite `write` metodą. Šis srautas tik skaitys duomenis, todėl šis metodas gali nieko nedaryti ir grąžinti 0:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     }
     ```
 
-1. Įgyvendinkite `peek` metodą. Šis metodas grąžina duomenis dabartinėje pozicijoje, nejudindamas srauto į priekį. Keli `peek` iškvietimai visada grąžins tuos pačius duomenis, jei iš srauto nebus skaitoma.
+1. Įgyvendinkite `peek` metodą. Jis grąžina duomenis dabartinėje pozicijoje, nepakeisdamas srauto pozicijos. Kelis kartus iškvietus `peek` visada bus grąžinami tie patys duomenys, jei iš srauto nebus nuskaitoma jokių duomenų.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     }
     ```
 
-1. Įgyvendinkite `available` funkciją. Ši funkcija grąžina, kiek baitų galima skaityti iš srauto, arba -1, jei srautas baigtas. Šiai klasei maksimalus galimas dydis neviršys `HTTPClient` gabalo dydžio. Kai šis srautas naudojamas HTTP kliente, jis iškviečia šią funkciją, kad pamatytų, kiek duomenų yra prieinama, tada prašo tiek duomenų siųsti REST API. Nenorime, kad kiekvienas gabalas būtų didesnis nei HTTP kliento gabalo dydis, todėl jei yra daugiau duomenų, grąžinamas gabalo dydis. Jei mažiau, grąžinama, kiek yra prieinama. Kai visi duomenys perduoti, grąžinama -1.
+1. Įgyvendinkite `available` funkciją. Ji grąžina, kiek baitų galima nuskaityti iš srauto, arba -1, jei srautas baigtas. Šios klasės atveju didžiausias galimų nuskaityti baitų skaičius neviršys HTTPClient duomenų dalies dydžio. Kai šis srautas naudojamas HTTP kliente, klientas iškviečia šią funkciją, kad sužinotų, kiek duomenų galima nuskaityti, ir tada paprašo tiek duomenų, kad galėtų juos siųsti į REST API. Nenorime, kad duomenų dalis būtų didesnė už HTTP kliento dalies dydį, todėl, jei duomenų yra daugiau, grąžinamas dalies dydis. Jei jų mažiau, grąžinamas turimų duomenų kiekis. Perdavus visus duomenis srautu, grąžinama -1.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     }
     ```
 
-1. Įgyvendinkite `read` metodą, kad grąžintų kitą baitą iš buferio, padidindamas poziciją. Jei pozicija viršija buferio dydį, jis užpildo buferį kitu bloku iš flash atminties ir atstato poziciją.
+1. Įgyvendinkite `read` metodą, kad būtų grąžintas kitas buferio baitas ir padidinta pozicija. Jei pozicija viršija buferio dydį, buferis užpildomas kitu „flash“ atminties bloku, o pozicija nustatoma iš naujo.
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     }
     ```
 
-1. `speech_to_text.h` antraštės faile pridėkite įtraukimo direktyvą šiam naujam antraštės failui:
+1. Faile `speech_to_text.h` pridėkite šio naujo antraštės failo įtraukimo direktyvą:
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Užduotis - paversti kalbą tekstu
+### Užduotis – paversti kalbą tekstu
 
-1. Kalba gali būti paversta tekstu siunčiant garsą į Kalbos paslaugą per REST API. Šis REST API turi kitą sertifikatą nei žetono išdavėjas, todėl pridėkite šį kodą į `config.h` antraštės failą, kad apibrėžtumėte šį sertifikatą:
+1. Kalbą galima paversti tekstu siunčiant garso įrašą į Speech Service per REST API. Šios REST API sertifikatas skiriasi nuo žetonų išdavėjo sertifikato, todėl pridėkite šį kodą prie `config.h` antraštės failo, kad apibrėžtumėte šį sertifikatą:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Pridėkite konstantą šiame faile kalbos URL be vietos. Tai bus sujungta su vieta ir kalba vėliau, kad būtų gautas pilnas URL.
+1. Pridėkite šiame faile konstantą, kurioje būtų kalbos URL be vietos. Vėliau jis bus sujungtas su vieta ir kalba, kad būtų gautas visas URL.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. `speech_to_text.h` antraštės faile, `private` sekcijoje `SpeechToText` klasės, apibrėžkite lauką WiFi klientui, naudojančiam kalbos sertifikatą:
+1. Faile `speech_to_text.h` antraštės failo `private` skiltyje, esančioje klasės `SpeechToText` viduje, apibrėžkite WiFi klientui skirtą lauką, kuriame naudojamas kalbos sertifikatas:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. `init` metode nustatykite šio WiFi kliento sertifikatą:
+1. Metode `init` nustatykite sertifikatą šiam WiFi klientui:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Pridėkite šį kodą į `public` sekciją `SpeechToText` klasės, kad apibrėžtumėte metodą kalbai paversti tekstu:
+1. Pridėkite šį kodą prie klasės `public` skyriaus `SpeechToText` metodui, kuris pavers kalbą tekstu, apibrėžti:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     }
     ```
 
-1. Pridėkite šį kodą į šį metodą, kad sukurtumėte HTTP klientą, naudojantį WiFi klientą, sukonfigūruotą su kalbos sertifikatu, ir naudodami kalbos URL, nustatytą su vieta ir kalba:
+1. Į šį metodą pridėkite šį kodą: jis sukurs HTTP klientą, naudodamas WiFi klientą, kuriam nustatytas kalbos sertifikatas, ir kalbos URL, papildytą vieta bei kalba:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     httpClient.begin(_speech_client, url);
     ```
 
-1. Kai kurios antraštės turi būti nustatytos ryšiui:
+1. Ryšiui reikia nustatyti kelias antraštes:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Tai nustato antraštes autorizacijai naudojant prieigos žetoną, garso formatui naudojant mėginių ėmimo dažnį ir nustato, kad klientas tikisi rezultato JSON formatu.
+    Čia nustatomos autorizavimo antraštės naudojant prieigos žetoną, garso formato antraštė naudojant diskretizavimo dažnį, taip pat nurodoma, kad klientas tikisi JSON formato rezultato.
 
-1. Po to pridėkite šį kodą, kad atliktumėte REST API užklausą:
+1. Po to pridėkite šį kodą REST API iškvietimui atlikti:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     Serial.println("Speech sent!");
     ```
 
-    Tai sukuria `FlashStream` ir naudoja jį duomenims perduoti REST API.
+    Taip sukuriamas `FlashStream` ir jis naudojamas duomenims srautu siųsti į REST API.
 
-1. Po to pridėkite šį kodą:
+1. Po šiuo kodu pridėkite šį kodą:
 
     ```cpp
     String text = "";
@@ -483,15 +483,15 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     }
     ```
 
-    Šis kodas tikrina atsakymo kodą.
+    Šis kodas patikrina atsakymo kodą.
 
-    Jei jis yra 200, sėkmės kodas, tada rezultatas gaunamas, dekoduojamas iš JSON, ir `DisplayText` savybė nustatoma į `text` kintamąjį. Tai yra savybė, kurioje grąžinamas kalbos tekstinis variantas.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Jei atsakymo kodas yra 401, tada prieigos žetonas pasibaigė (šie žetonai galioja tik 10 minučių). Gaunamas naujas prieigos žetonas ir užklausa atliekama dar kartą.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    Kitu atveju klaida siunčiama į serijinį monitorių, o `text` lieka tuščias.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Pridėkite šį kodą šio metodo pabaigoje, kad uždarytumėte HTTP klientą ir grąžintumėte tekstą:
+1. Pridėkite šį kodą metodo pabaigoje, kad uždarytumėte HTTP klientą ir grąžintumėte tekstą:
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     return text;
     ```
 
-1. `main.cpp` faile iškvieskite šį naują `convertSpeechToText` metodą `processAudio` funkcijoje, tada išveskite kalbą į serijinį monitorių:
+1. Faile `main.cpp` iškvieskite šį naują `convertSpeechToText` metodą funkcijoje `processAudio` ir įrašykite atpažintą kalbą į nuosekliojo ryšio monitorių:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Sukurkite šį kodą, įkelkite jį į savo Wio Terminal ir išbandykite per serijinį monitorių. Kai serijiniame monitore pamatysite `Ready`, paspauskite C mygtuką (kairėje pusėje, arčiausiai maitinimo jungiklio) ir kalbėkite. 4 sekundės garso bus užfiksuotos, tada paverstos tekstu.
+1. Sukurkite šį kodą, įkelkite jį į Wio Terminal ir išbandykite naudodami nuosekliojo ryšio monitorių. Kai nuosekliojo ryšio monitoriuje pamatysite `Ready` paspauskite mygtuką C (kairėje esantį, arčiausiai maitinimo jungiklio)ir kalbėkite. Bus įrašytos 4 sekundės garso, o tada jos bus paverstos tekstu.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norint naudotis ka
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Šį kodą galite rasti [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) aplanke.
+> 💁 Šį kodą rasite aplanke [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) .
 
-😀 Jūsų kalbos pavertimo tekstu programa buvo sėkminga!
+😀 Jūsų kalbos vertimo į tekstą programa veikia sėkmingai!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

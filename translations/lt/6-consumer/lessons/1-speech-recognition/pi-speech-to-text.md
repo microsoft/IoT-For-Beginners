@@ -1,24 +1,24 @@
-# Kalbos pavertimas tekstu - Raspberry Pi
+# Kalba į tekstą – Raspberry Pi
 
-Šioje pamokos dalyje rašysite kodą, kuris pavers užfiksuotą garsą tekstu, naudodamas kalbos paslaugą.
+Šioje pamokos dalyje parašysite kodą, kuris užfiksuotame garso įraše esančią kalbą pavers tekstu naudodamas kalbos paslaugą.
 
-## Siųskite garsą į kalbos paslaugą
+## Siųskite garso įrašą į kalbos paslaugą
 
-Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norėdami naudotis kalbos paslauga, pirmiausia turite gauti prieigos raktą, o tada naudoti tą raktą REST API pasiekti. Šie prieigos raktai galioja tik 10 minučių, todėl jūsų kodas turėtų reguliariai juos atnaujinti, kad jie visada būtų galiojantys.
+Garso įrašą į kalbos paslaugą galima siųsti naudojant REST API. Norėdami naudoti kalbos paslaugą, pirmiausia turite paprašyti prieigos rakto, tada naudoti tą raktą REST API pasiekti. Šie prieigos raktai nustoja galioti po 10 minučių, todėl kodas turėtų jų prašyti reguliariai, kad jie visada būtų atnaujinti.
 
-### Užduotis - gauti prieigos raktą
+### Užduotis – gaukite prieigos raktą
 
 1. Atidarykite `smart-timer` projektą savo Pi.
 
-1. Pašalinkite `play_audio` funkciją. Jos nebereikia, nes nenorite, kad išmanusis laikmatis pakartotų tai, ką pasakėte.
+1. Pašalinkite `play_audio` funkciją. Jos nebereikia, nes nenorite, kad išmanusis laikmatis jums pakartotų tai, ką pasakėte.
 
-1. Pridėkite šį importą failo `app.py` viršuje:
+1. Failo viršuje įtraukite šį importą: `app.py` failą:
 
     ```python
     import requests
     ```
 
-1. Pridėkite šį kodą virš `while True` ciklo, kad nustatytumėte kai kuriuos kalbos paslaugos nustatymus:
+1. Pridėkite šį kodą virš `while True` ciklo, kad nustatytumėte kai kuriuos kalbos paslaugos parametrus:
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norėdami naudotis
     language = '<language>'
     ```
 
-    Pakeiskite `<key>` savo kalbos paslaugos API raktu. Pakeiskite `<location>` vieta, kurią naudojote kurdami kalbos paslaugos išteklių.
+    Pakeiskite `<key>` į kalbos paslaugos ištekliaus API raktą. Pakeiskite `<location>` į vietą, kurią naudojote kurdami kalbos paslaugos išteklių.
 
-    Pakeiskite `<language>` kalbos, kuria kalbėsite, lokalės pavadinimu, pavyzdžiui, `en-GB` anglų kalbai arba `zn-HK` kantoniečių kalbai. Palaikomų kalbų ir jų lokalės pavadinimų sąrašą galite rasti [Microsoft dokumentacijoje apie kalbų ir balsų palaikymą](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. Po šiuo kodu pridėkite šią funkciją, kad gautumėte prieigos raktą:
+1. Žemiau pridėkite šią funkciją prieigos raktui gauti:
 
     ```python
     def get_access_token():
@@ -43,9 +43,9 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norėdami naudotis
         return str(response.text)
     ```
 
-    Ši funkcija kviečia raktų išdavimo galinį tašką, perduodama API raktą kaip antraštę. Šis kvietimas grąžina prieigos raktą, kurį galima naudoti kalbos paslaugoms kviesti.
+    Ši funkcija iškviečia prieigos rakto išdavimo galinį tašką ir perduoda API raktą antraštėje. Iškvietus gaunamas prieigos raktas, kurį galima naudoti kalbos paslaugoms iškviesti.
 
-1. Po šiuo kodu apibrėžkite funkciją, kuri pavers užfiksuotą garsą tekstu naudodama REST API:
+1. Žemiau apibrėžkite funkciją, kuri užfiksuotame garso įraše esančią kalbą paverčia tekstu naudodama REST API:
 
     ```python
     def convert_speech_to_text(buffer):
@@ -67,9 +67,9 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norėdami naudotis
     }
     ```
 
-    Šis kodas sukuria URL, naudodamas kalbos paslaugos ištekliaus vietą. Tada jis užpildo antraštes prieigos raktu iš `get_access_token` funkcijos, taip pat mėginių ėmimo dažniu, naudotu garsui užfiksuoti. Galiausiai jis apibrėžia kai kuriuos parametrus, kurie bus perduoti kartu su URL, nurodant kalbą garse.
+    Taip sukuriamas URL, naudojant kalbos paslaugos ištekliaus vietą. Tada antraštėse įrašomas prieigos raktas iš `get_access_token` funkcijos, taip pat garso įrašui užfiksuoti naudotas diskretizavimo dažnis. Galiausiai apibrėžiami keli URL perduodami parametrai, kuriuose nurodyta garso įrašo kalba.
 
-1. Po šiuo kodu pridėkite šį kodą, kad iškviestumėte REST API ir gautumėte tekstą:
+1. Žemiau pridėkite šį kodą, kad iškviestumėte REST API ir gautumėte tekstą:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norėdami naudotis
         return ''
     ```
 
-    Šis kodas kviečia URL ir dekoduoja JSON reikšmę, kuri grįžta atsakyme. Atsakyme esanti `RecognitionStatus` reikšmė nurodo, ar kvietimas sėkmingai pavertė kalbą tekstu. Jei reikšmė yra `Success`, tekstas grąžinamas iš funkcijos, kitu atveju grąžinamas tuščias tekstas.
+    Šis kodas iškviečia URL ir iškoduoja atsakyme gautą JSON reikšmę. Atsakyme esanti `RecognitionStatus` reikšmė nurodo, ar iškvietus pavyko sėkmingai atpažinti kalbą ir paversti ją tekstu, o jei tai yra `Success` , funkcija grąžina tekstą, kitu atveju – tuščią eilutę.
 
-1. Virš `while True:` ciklo apibrėžkite funkciją, kuri apdoros tekstą, grąžintą iš kalbos į tekstą paslaugos. Šiuo metu ši funkcija tiesiog atspausdins tekstą konsolėje.
+1. Virš `while True:` ciklo apibrėžkite funkciją, kuri apdoros kalbos atpažinimo į tekstą paslaugos grąžintą tekstą. Kol kas ši funkcija tiesiog išspausdins tekstą konsolėje.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Galiausiai, `while True` cikle pakeiskite `play_audio` kvietimą į `convert_speech_to_text` funkcijos kvietimą, perduodant tekstą į `process_text` funkciją:
+1. Galiausiai pakeiskite funkcijos `play_audio` iškvietimą `while True` cikle funkcijos `convert_speech_to_text` iškvietimu, perduodami tekstą funkcijai `process_text` :
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Paleiskite kodą. Paspauskite mygtuką ir kalbėkite į mikrofoną. Atleiskite mygtuką, kai baigsite, ir garsas bus paverstas tekstu bei atspausdintas konsolėje.
+1. Paleiskite kodą. Paspauskite mygtuką ir kalbėkite į mikrofoną. Baigę kalbėti atleiskite mygtuką – garso įrašas bus paverstas tekstu ir išspausdintas konsolėje.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,13 +105,15 @@ Garsą galima siųsti į kalbos paslaugą naudojant REST API. Norėdami naudotis
     Welcome to IoT for beginners.
     ```
 
-    Išbandykite skirtingus sakinius, taip pat sakinius, kuriuose žodžiai skamba vienodai, bet turi skirtingas reikšmes. Pavyzdžiui, jei kalbate angliškai, pasakykite „I want to buy two bananas and an apple too“ ir pastebėkite, kaip sistema teisingai parenka „to“, „two“ ir „too“ pagal žodžio kontekstą, o ne tik pagal jo garsą.
+    Išbandykite įvairius sakinius, taip pat sakinius, kuriuose žodžiai skamba vienodai, bet turi skirtingas reikšmes. Pavyzdžiui, jei kalbate angliškai, pasakykite „I want to buy two bananas and an apple too“ ir atkreipkite dėmesį, kaip pagal žodžio kontekstą, o ne vien jo skambesį, parenkamos tinkamos formos to, two ir too.
 
-> 💁 Šį kodą galite rasti [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) aplanke.
+> Šį kodą rasite aplanke [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) aplanke.
 
-😀 Jūsų kalbos pavertimo tekstu programa buvo sėkminga!
+😀 Jūsų kalbos atpažinimo į tekstą programa veikia sėkmingai!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
