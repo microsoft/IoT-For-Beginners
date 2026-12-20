@@ -1,12 +1,12 @@
-# Skapa en virtuell maskin med IoT Edge
+# Skapa en virtuell dator med IoT Edge
 
-I Azure kan du skapa en virtuell maskin - en dator i molnet som du kan konfigurera precis som du vill och köra din egen mjukvara på.
+I Azure kan du skapa en virtuell dator – en dator i molnet som du kan konfigurera precis som du vill och köra din egen programvara på.
 
-> 💁 Du kan läsa mer om virtuella maskiner på [Wikipedia-sidan om virtuella maskiner](https://wikipedia.org/wiki/Virtual_machine).
+> 💁 Du kan läsa mer om virtuella datorer på [Wikipedias sida om virtuella datorer](https://wikipedia.org/wiki/Virtual_machine).
 
-## Uppgift - Ställ in en IoT Edge virtuell maskin
+## Uppgift – konfigurera en virtuell dator med IoT Edge
 
-1. Kör följande kommando för att skapa en VM som redan har Azure IoT Edge förinstallerat:
+1. Kör följande kommando för att skapa en virtuell dator där Azure IoT Edge redan är förinstallerat:
 
     ```sh
     az deployment group create \
@@ -19,19 +19,19 @@ I Azure kan du skapa en virtuell maskin - en dator i molnet som du kan konfigure
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    Ersätt `<vm_name>` med ett namn för denna virtuella maskin. Namnet måste vara globalt unikt, så använd något som `fruit-quality-detector-vm-` med ditt namn eller ett annat värde i slutet.
+    Ersätt `<vm_name>` med ett namn för den här virtuella datorn. Namnet måste vara unikt globalt, så använd något i stil med `fruit-quality-detector-vm-` med ditt namn eller ett annat värde i slutet.
 
-    Ersätt `<username>` och `<password>` med ett användarnamn och lösenord för att logga in på VM. Dessa måste vara relativt säkra, så du kan inte använda admin/password.
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    Ersätt `<connection_string>` med anslutningssträngen för din `fruit-quality-detector-edge` IoT Edge-enhet.
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    Detta kommer att skapa en VM konfigurerad som en `DS1 v2` virtuell maskin. Dessa kategorier anger hur kraftfull maskinen är, och därmed hur mycket den kostar. Denna VM har 1 CPU och 3,5 GB RAM.
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 Du kan se aktuella priser för dessa VMs på [Azure Virtual Machine prisguide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    När VM har skapats kommer IoT Edge-runtime att installeras automatiskt och konfigureras för att ansluta till din IoT Hub som din `fruit-quality-detector-edge`-enhet.
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. Du kommer att behöva antingen IP-adressen eller DNS-namnet för VM för att kunna anropa bildklassificeraren från den. Kör följande kommando för att få detta:
+1. Du behöver antingen IP-adressen eller DNS-namnet för den virtuella datorn för att anropa bildklassificeraren därifrån. Kör följande kommando för att hämta det:
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@ I Azure kan du skapa en virtuell maskin - en dator i molnet som du kan konfigure
                --show-details
     ```
 
-    Kopiera antingen värdet från fältet `PublicIps` eller fältet `Fqdns`.
+    Kopiera antingen värdet i fältet `PublicIps` eller i fältet `Fqdns` .
 
-1. VMs kostar pengar. Vid tidpunkten för skrivandet kostar en DS1 VM cirka $0,06 per timme. För att hålla kostnaderna nere bör du stänga av VM när du inte använder den och ta bort den när du är klar med projektet.
+1. Virtuella datorer kostar pengar. När detta skrevs kostade en DS1-virtuell dator ungefär $0,06 per timme. För att hålla kostnaderna nere bör du stänga av den virtuella datorn när du inte använder den och ta bort den när du är klar med det här projektet.
 
-    Du kan konfigurera din VM att automatiskt stängas av vid en viss tidpunkt varje dag. Detta innebär att om du glömmer att stänga av den, kommer du inte att debiteras för mer än tiden fram till den automatiska avstängningen. Använd följande kommando för att ställa in detta:
+    Du kan konfigurera den virtuella datorn så att den stängs av automatiskt vid en viss tid varje dag. Det innebär att du inte debiteras för mer än tiden fram till den automatiska avstängningen om du glömmer att stänga av den. Använd följande kommando för att ställa in detta:
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -51,18 +51,18 @@ I Azure kan du skapa en virtuell maskin - en dator i molnet som du kan konfigure
                         --time <shutdown_time_utc>
     ```
 
-    Ersätt `<vm_name>` med namnet på din virtuella maskin.
+    Ersätt `<vm_name>` med namnet på din virtuella dator.
 
-    Ersätt `<shutdown_time_utc>` med UTC-tiden då du vill att VM ska stängas av, med 4 siffror som HHMM. Till exempel, om du vill stänga av vid midnatt UTC, ställer du in detta till `0000`. För 19:30 på USA:s västkust använder du 0230 (19:30 på USA:s västkust är 02:30 UTC).
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. Din bildklassificerare kommer att köras på denna edge-enhet och lyssna på port 80 (den standard HTTP-porten). Som standard har virtuella maskiner blockerade inkommande portar, så du måste aktivera port 80. Portar aktiveras på nätverkssäkerhetsgrupper, så först måste du veta namnet på nätverkssäkerhetsgruppen för din VM, vilket du kan hitta med följande kommando:
+1. Bildklassificeraren körs på den här gränsenheten och lyssnar på port 80 (den vanliga HTTP-porten). Som standard är inkommande portar blockerade på virtuella datorer, så du måste aktivera port 80. Portar aktiveras i nätverkssäkerhetsgrupper, så först behöver du veta namnet på nätverkssäkerhetsgruppen för din virtuella dator. Du hittar det med följande kommando:
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
                         --output table
     ```
 
-    Kopiera värdet från fältet `Name`.
+    Kopiera värdet i fältet `Name` .
 
 1. Kör följande kommando för att lägga till en regel som öppnar port 80 i nätverkssäkerhetsgruppen:
 
@@ -78,29 +78,31 @@ I Azure kan du skapa en virtuell maskin - en dator i molnet som du kan konfigure
 
     Ersätt `<nsg name>` med namnet på nätverkssäkerhetsgruppen från föregående steg.
 
-### Uppgift - hantera din VM för att minska kostnader
+### Uppgift – hantera den virtuella datorn för att minska kostnaderna
 
-1. När du inte använder din VM bör du stänga av den. För att stänga av VM, använd följande kommando:
+1. När du inte använder den virtuella datorn bör du stänga av den. Använd följande kommando för att stänga av den virtuella datorn:
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
                      --name <vm_name>
     ```
 
-    Ersätt `<vm_name>` med namnet på din virtuella maskin.
+    Ersätt `<vm_name>` med namnet på din virtuella dator.
 
-    > 💁 Det finns ett kommando `az vm stop` som stoppar VM, men det håller datorn tilldelad till dig, så du betalar fortfarande som om den fortfarande kördes.
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. För att starta om VM, använd följande kommando:
+1. Använd följande kommando för att starta om den virtuella datorn:
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
                 --name <vm_name>
     ```
 
-    Ersätt `<vm_name>` med namnet på din virtuella maskin.
+    Ersätt `<vm_name>` med namnet på din virtuella dator.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

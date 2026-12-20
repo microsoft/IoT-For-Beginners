@@ -1,76 +1,76 @@
 # Virtuell enkortsdator
 
-Istället för att köpa en IoT-enhet tillsammans med sensorer och ställdon kan du använda din dator för att simulera IoT-hårdvara. [CounterFit-projektet](https://github.com/CounterFit-IoT/CounterFit) låter dig köra en app lokalt som simulerar IoT-hårdvara som sensorer och ställdon, och du kan komma åt dessa från lokal Python-kod som skrivs på samma sätt som om du skulle använda en Raspberry Pi med fysisk hårdvara.
+I stället för att köpa en IoT-enhet tillsammans med sensorer och aktuatorer kan du använda datorn för att simulera IoT-maskinvara. Projektet [CounterFit](https://github.com/CounterFit-IoT/CounterFit) låter dig köra en app lokalt som simulerar IoT-maskinvara, till exempel sensorer och aktuatorer, och komma åt sensorerna och aktuatorerna från lokal Python-kod som skrivs på samma sätt som koden du skulle skriva på en Raspberry Pi med fysisk maskinvara.
 
-## Installation
+## Konfiguration
 
-För att använda CounterFit behöver du installera viss gratis programvara på din dator.
+För att använda CounterFit behöver du installera några kostnadsfria program på datorn.
 
 ### Uppgift
 
-Installera den nödvändiga programvaran.
+Installera den programvara som behövs.
 
 1. Installera Python. Se [Pythons nedladdningssida](https://www.python.org/downloads/) för instruktioner om hur du installerar den senaste versionen av Python.
 
-1. Installera Visual Studio Code (VS Code). Detta är den editor du kommer att använda för att skriva din virtuella enhetskod i Python. Se [VS Code-dokumentationen](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) för instruktioner om hur du installerar VS Code.
+1. Installera Visual Studio Code (VS Code). Det här är redigeraren du kommer att använda för att skriva koden till din virtuella enhet i Python. Se [VS Code-dokumentationen](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) för instruktioner om hur du installerar VS Code.
 
-    > 💁 Du är fri att använda vilken Python-IDE eller editor du föredrar för dessa lektioner, men instruktionerna kommer att baseras på användning av VS Code.
+    > 💁 Du kan använda valfri Python-IDE eller redigerare för de här lektionerna om du föredrar ett visst verktyg, men instruktionerna i lektionerna utgår från att du använder VS Code.
 
-1. Installera VS Code-tillägget Pylance. Detta är ett tillägg för VS Code som ger stöd för Python-språket. Se [Pylance-tilläggets dokumentation](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) för instruktioner om hur du installerar detta tillägg i VS Code.
+1. Installera tillägget Pylance för VS Code. Det här är ett tillägg till VS Code som ger stöd för Python. Se [dokumentationen för Pylance-tillägget](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) för instruktioner om hur du installerar det här tillägget i VS Code.
 
-Instruktionerna för att installera och konfigurera CounterFit-appen kommer att ges vid rätt tidpunkt i uppdragsinstruktionerna, eftersom den installeras per projekt.
+Instruktioner för att installera och konfigurera CounterFit-appen ges vid rätt tillfälle i uppgiftsinstruktionerna, eftersom den installeras separat för varje projekt.
 
 ## Hello world
 
-Det är traditionellt att när man börjar med ett nytt programmeringsspråk eller en ny teknik skapa en "Hello World"-applikation – en liten applikation som skriver ut något som texten `"Hello World"` för att visa att alla verktyg är korrekt konfigurerade.
+När man börjar med ett nytt programmeringsspråk eller en ny teknik är det tradition att skapa ett ”Hello World”-program – ett litet program som skriver ut något, till exempel texten `"Hello World"` för att visa att alla verktyg är korrekt konfigurerade.
 
-Hello World-appen för den virtuella IoT-hårdvaran kommer att säkerställa att du har Python och Visual Studio Code korrekt installerade. Den kommer också att ansluta till CounterFit för de virtuella IoT-sensorerna och ställdonen. Den kommer inte att använda någon hårdvara, utan bara ansluta för att bevisa att allt fungerar.
+Hello World-appen för den virtuella IoT-maskinvaran säkerställer att Python och Visual Studio Code är korrekt installerade. Den ansluter också till CounterFit för de virtuella IoT-sensorerna och aktuatorerna. Den använder ingen maskinvara, utan ansluter bara för att bekräfta att allt fungerar.
 
-Denna app kommer att finnas i en mapp som heter `nightlight`, och den kommer att återanvändas med olika kod i senare delar av detta uppdrag för att bygga nattlampa-applikationen.
+Den här appen kommer att finnas i en mapp som heter `nightlight`, och den kommer att återanvändas med annan kod i senare delar av den här uppgiften för att bygga nattlampan.
 
 ### Konfigurera en virtuell Python-miljö
 
-En av de kraftfulla funktionerna i Python är möjligheten att installera [Pip-paket](https://pypi.org) – dessa är paket med kod skrivna av andra och publicerade på Internet. Du kan installera ett Pip-paket på din dator med ett kommando och sedan använda det paketet i din kod. Du kommer att använda Pip för att installera ett paket för att kommunicera med CounterFit.
+En av Pythons kraftfulla funktioner är möjligheten att installera [Pip-paket](https://pypi.org) – det är kodpaket som skrivits av andra och publicerats på internet. Du kan installera ett Pip-paket på datorn med ett enda kommando och sedan använda paketet i din kod. Du kommer att använda Pip för att installera ett paket som kommunicerar med CounterFit.
 
-Som standard, när du installerar ett paket, är det tillgängligt överallt på din dator, och detta kan leda till problem med paketversioner – till exempel att en applikation är beroende av en version av ett paket som slutar fungera när du installerar en ny version för en annan applikation. För att undvika detta problem kan du använda en [virtuell Python-miljö](https://docs.python.org/3/library/venv.html), i princip en kopia av Python i en dedikerad mapp, och när du installerar Pip-paket installeras de bara i den mappen.
+Som standard är ett paket tillgängligt överallt på datorn när du installerar det, vilket kan leda till problem med paketversioner – till exempel om ett program är beroende av en viss version av ett paket som slutar fungera när du installerar en ny version för ett annat program. För att komma runt det här problemet kan du använda en [virtuell Python-miljö](https://docs.python.org/3/library/venv.html), som i praktiken är en kopia av Python i en särskild mapp. När du installerar Pip-paket installeras de bara i den mappen.
 
-> 💁 Om du använder en Raspberry Pi så konfigurerade du inte en virtuell miljö på den enheten för att hantera Pip-paket, utan du använder globala paket, eftersom Grove-paketen installeras globalt av installationsskriptet.
+> 💁 Om du använder en Raspberry Pi har du inte konfigurerat en virtuell miljö på enheten för att hantera Pip-paket. I stället använder du globala paket, eftersom Grove-paketen installeras globalt av installationsskriptet.
 
 #### Uppgift – konfigurera en virtuell Python-miljö
 
 Konfigurera en virtuell Python-miljö och installera Pip-paketen för CounterFit.
 
-1. Från din terminal eller kommandorad, kör följande på en plats du väljer för att skapa och navigera till en ny katalog:
+1. Kör följande kommando från terminalen eller kommandoraden på en plats du själv väljer för att skapa en ny katalog och gå till den:
 
     ```sh
     mkdir nightlight
     cd nightlight
     ```
 
-1. Kör nu följande för att skapa en virtuell miljö i `.venv`-mappen:
+1. Kör sedan följande för att skapa en virtuell miljö i `.venv` mappen
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Du måste uttryckligen kalla på `python3` för att skapa den virtuella miljön, ifall du har Python 2 installerat utöver Python 3 (den senaste versionen). Om du har Python 2 installerat kommer anropet `python` att använda Python 2 istället för Python 3.
+    > 💁 Du måste uttryckligen anropa `python3` för att skapa den virtuella miljön, ifall du har Python 2 installerat utöver Python 3 (den senaste versionen). Om du har Python 2 installerat innebär det att `python` använder Python 2 i stället för Python 3
 
 1. Aktivera den virtuella miljön:
 
-    * På Windows:
-        * Om du använder Kommandotolken eller Kommandotolken via Windows Terminal, kör:
+    * I Windows:
+        * Om du använder Kommandotolken, eller Kommandotolken via Windows Terminal, kör du:
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * Om du använder PowerShell, kör:
+        * Om du använder PowerShell kör du:
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-            > Om du får ett felmeddelande om att körning av skript är inaktiverad på detta system, måste du aktivera körning av skript genom att ställa in en lämplig exekveringspolicy. Du kan göra detta genom att starta PowerShell som administratör och sedan köra följande kommando:
+            > Om du får ett felmeddelande om att skriptkörning är inaktiverad på systemet måste du aktivera skriptkörning genom att ange en lämplig körningspolicy. Det gör du genom att starta PowerShell som administratör och sedan köra följande kommando:
 
             ```powershell
             Set-ExecutionPolicy -ExecutionPolicy Unrestricted
@@ -78,32 +78,32 @@ Konfigurera en virtuell Python-miljö och installera Pip-paketen för CounterFit
 
             Skriv `Y` när du ombeds bekräfta. Starta sedan om PowerShell och försök igen.
 
-            Du kan återställa denna exekveringspolicy vid ett senare tillfälle om det behövs. Du kan läsa mer om detta på [sidan om exekveringspolicyer på Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
+            You can reset this execution policy at a later date if needed. You can read more on this in the [Execution Policies page on Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
 
-    * På macOS eller Linux, kör:
+    * On macOS or Linux, run:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Dessa kommandon bör köras från samma plats där du körde kommandot för att skapa den virtuella miljön. Du behöver aldrig navigera in i `.venv`-mappen, du bör alltid köra aktiveringskommandot och alla kommandon för att installera paket eller köra kod från mappen du var i när du skapade den virtuella miljön.
+    > 💁 Kör de här kommandona från samma plats som du körde kommandot för att skapa den virtuella miljön. Du behöver aldrig gå in i `.venv` mappen. Kör alltid aktiveringskommandot och eventuella kommandon för att installera paket eller köra kod från den mapp där du skapade den virtuella miljön.
 
-1. När den virtuella miljön har aktiverats kommer standardkommandot `python` att köra den version av Python som användes för att skapa den virtuella miljön. Kör följande för att få versionen:
+1. När den virtuella miljön har aktiverats kör standardkommandot `python` den version av Python som användes för att skapa den virtuella miljön. Kör följande för att visa versionen:
 
     ```sh
     python --version
     ```
 
-    Utdata bör innehålla följande:
+    Utdata ska innehålla följande:
 
     ```output
     (.venv) ➜  nightlight python --version
     Python 3.9.1
     ```
 
-    > 💁 Din Python-version kan vara annorlunda – så länge den är version 3.6 eller högre är det bra. Om inte, ta bort denna mapp, installera en nyare version av Python och försök igen.
+    > 💁 Din Python-version kan skilja sig – så länge det är version 3.6 eller senare går det bra. Om inte, tar du bort mappen, installerar en nyare version av Python och försöker igen.
 
-1. Kör följande kommandon för att installera Pip-paketen för CounterFit. Dessa paket inkluderar huvudappen CounterFit samt shims för Grove-hårdvara. Dessa shims låter dig skriva kod som om du programmerade med fysiska sensorer och ställdon från Grove-ekosystemet men anslutna till virtuella IoT-enheter.
+1. Kör följande kommandon för att installera Pip-paketen för CounterFit. Paketen innehåller både CounterFit-appen och anpassningslager för Grove-maskinvara. Med de här anpassningslagren kan du skriva kod som om du programmerade med fysiska sensorer och aktuatorer från Grove-ekosystemet, men i stället anslutna till virtuella IoT-enheter.
 
     ```sh
     pip install CounterFit
@@ -111,25 +111,25 @@ Konfigurera en virtuell Python-miljö och installera Pip-paketen för CounterFit
     pip install counterfit-shims-grove
     ```
 
-    Dessa Pip-paket kommer endast att installeras i den virtuella miljön och kommer inte att vara tillgängliga utanför denna.
+    De här Pip-paketen installeras bara i den virtuella miljön och är inte tillgängliga utanför den.
 
 ### Skriv koden
 
-När den virtuella Python-miljön är klar kan du skriva koden för "Hello World"-applikationen.
+När den virtuella Python-miljön är klar kan du skriva koden till programmet ”Hello World”.
 
 #### Uppgift – skriv koden
 
-Skapa en Python-applikation som skriver ut `"Hello World"` till konsolen.
+Skapa ett Python-program som skriver ut `"Hello World"` i konsolen.
 
-1. Från din terminal eller kommandorad, kör följande inuti den virtuella miljön för att skapa en Python-fil som heter `app.py`:
+1. Kör följande kommando inifrån den virtuella miljön i terminalen eller på kommandoraden för att skapa en Python-fil som heter `app.py`:
 
-    * På Windows, kör:
+    * Kör följande i Windows:
 
         ```cmd
         type nul > app.py
         ```
 
-    * På macOS eller Linux, kör:
+    * Kör följande i macOS eller Linux:
 
         ```cmd
         touch app.py
@@ -141,96 +141,98 @@ Skapa en Python-applikation som skriver ut `"Hello World"` till konsolen.
     code .
     ```
 
-    > 💁 Om din terminal returnerar `command not found` på macOS betyder det att VS Code inte har lagts till i din PATH. Du kan lägga till VS Code i din PATH genom att följa instruktionerna i [avsnittet om att starta från kommandoraden i VS Code-dokumentationen](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) och köra kommandot därefter. VS Code läggs till i din PATH som standard på Windows och Linux.
+    > 💁 Om terminalen visar `command not found` i macOS betyder det att VS Code inte har lagts till i din PATH. Du kan lägga till VS Code i din PATH genom att följa instruktionerna i avsnittet [Starta från kommandoraden i VS Code-dokumentationen](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) och sedan köra kommandot. I Windows och Linux läggs VS Code till i din PATH som standard.
 
-1. När VS Code startar kommer det att aktivera den virtuella Python-miljön. Den valda virtuella miljön kommer att visas i statusfältet längst ner:
+1. När VS Code startar aktiveras den virtuella Python-miljön. Den valda virtuella miljön visas i statusfältet längst ned:
 
     ![VS Code visar den valda virtuella miljön](../../../../../translated_images/sv/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Om VS Code-terminalen redan körs när VS Code startar kommer den inte att ha den virtuella miljön aktiverad i sig. Det enklaste är att stänga terminalen med knappen **Kill the active terminal instance**:
+1. Om VS Code-terminalen redan körs när VS Code startar är den virtuella miljön inte aktiverad där. Det enklaste är att stänga terminalen med knappen **Avsluta den aktiva terminalinstansen** :
 
-    ![VS Code-knappen Kill the active terminal instance](../../../../../translated_images/sv/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![VS Code-knappen Avsluta den aktiva terminalinstansen](../../../../../translated_images/sv/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-    Du kan se om terminalen har den virtuella miljön aktiverad eftersom namnet på den virtuella miljön kommer att vara ett prefix på terminalprompten. Till exempel kan det vara:
+    Du kan se om den virtuella miljön är aktiverad i terminalen genom att miljöns namn visas som ett prefix i terminalprompten. Det kan till exempel se ut så här:
 
     ```sh
     (.venv) ➜  nightlight
     ```
 
-    Om du inte har `.venv` som ett prefix på prompten är den virtuella miljön inte aktiv i terminalen.
+    Om du inte ser `.venv` som prefix i prompten är den virtuella miljön inte aktiv i terminalen.
 
-1. Starta en ny VS Code-terminal genom att välja *Terminal -> New Terminal*, eller trycka på `` CTRL+` ``. Den nya terminalen kommer att ladda den virtuella miljön, och anropet för att aktivera detta kommer att visas i terminalen. Prompten kommer också att ha namnet på den virtuella miljön (`.venv`):
+1. Öppna en ny VS Code-terminal genom att välja *Terminal –> Ny terminal, eller genom att trycka på `` CTRL+` ``. Den nya terminalen läser in den virtuella miljön, och kommandot för att aktivera den visas i terminalen. Miljöns namn visas också i prompten (`.venv`):
 
     ```output
     ➜  nightlight source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. Öppna filen `app.py` från VS Code Explorer och lägg till följande kod:
+1. Öppna filen `app.py` i VS Code-utforskaren och lägg till följande kod:
 
     ```python
     print('Hello World!')
     ```
 
-    Funktionen `print` skriver ut det som skickas till den till konsolen.
+    Funktionen `print` skriver ut det som skickas till den i konsolen.
 
-1. Från VS Code-terminalen, kör följande för att köra din Python-app:
+1. Kör följande kommando i VS Code-terminalen för att köra Python-appen:
 
     ```sh
     python app.py
     ```
 
-    Följande kommer att visas i utdata:
+    Följande visas i utdata:
 
     ```output
     (.venv) ➜  nightlight python app.py 
     Hello World!
     ```
 
-😀 Ditt "Hello World"-program var en framgång!
+😀 Ditt ”Hello World”-program lyckades!
 
-### Anslut "hårdvaran"
+### Anslut ”maskinvaran”
 
-Som ett andra "Hello World"-steg kommer du att köra CounterFit-appen och ansluta din kod till den. Detta är den virtuella motsvarigheten till att ansluta IoT-hårdvara till en utvecklingssats.
+Som ett andra steg med ”Hello World” kör du CounterFit-appen och ansluter koden till den. Det här motsvarar virtuellt att ansluta IoT-maskinvara till ett utvecklingskort.
 
-#### Uppgift – anslut "hårdvaran"
+#### Uppgift – anslut ”maskinvaran”
 
-1. Från VS Code-terminalen, starta CounterFit-appen med följande kommando:
+1. Starta CounterFit-appen från VS Code-terminalen med följande kommando:
 
     ```sh
     counterfit
     ```
 
-    Appen kommer att börja köras och öppnas i din webbläsare:
+    Appen startar och öppnas i webbläsaren:
 
-    ![CounterFit-appen körs i en webbläsare](../../../../../translated_images/sv/counterfit-first-run.433326358b669b31.webp)
+    ![The Counter Fit app running in a browser](../../../../../translated_images/sv/counterfit-first-run.433326358b669b31.webp)
 
-    Den kommer att markeras som *Disconnected*, med LED-lampan i det övre högra hörnet släckt.
+    It will be marked as *Disconnected*, with the LED in the top-right corner turned off.
 
-1. Lägg till följande kod högst upp i `app.py`:
+1. Lägg till följande kod överst i `app.py`:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-    Denna kod importerar klassen `CounterFitConnection` från modulen `counterfit_connection`, som kommer från Pip-paketet `counterfit-connection` som du installerade tidigare. Den initierar sedan en anslutning till CounterFit-appen som körs på `127.0.0.1`, vilket är en IP-adress du alltid kan använda för att komma åt din lokala dator (ofta kallad *localhost*), på port 5000.
+    Den här koden importerar `CounterFitConnection` klassen från `counterfit_connection` modulen, som kommer från Pip-paketet som du installerade tidigare. Därefter initierar den en anslutning till CounterFit-appen som körs på `counterfit-connection` , vilket är en IP-adress som du alltid kan använda för att komma åt din lokala dator `127.0.0.1`, som ofta (kallas *localhost*), på port 5000.
 
-    > 💁 Om du har andra appar som körs på port 5000 kan du ändra detta genom att uppdatera porten i koden och köra CounterFit med `CounterFit --port <port_number>`, där `<port_number>` ersätts med den port du vill använda.
+    > 💁 If you have other apps running on port 5000, you can change this by updating the port in the code, and running CounterFit using `CounterFit --port <port_number>`, replacing `<port_number>` with the port you want to use.
 
-1. Du behöver starta en ny VS Code-terminal genom att välja knappen **Create a new integrated terminal**. Detta eftersom CounterFit-appen körs i den aktuella terminalen.
+1. Du måste öppna en ny VS Code-terminal genom att välja knappen **Skapa en ny integrerad terminal** . Det beror på att CounterFit-appen körs i den aktuella terminalen.
 
-    ![VS Code-knappen Create a new integrated terminal](../../../../../translated_images/sv/vscode-new-terminal.77db8fc0f9cd3182.webp)
+    ![VS Code-knappen Skapa en ny integrerad terminal](../../../../../translated_images/sv/vscode-new-terminal.77db8fc0f9cd3182.webp)
 
-1. I denna nya terminal, kör filen `app.py` som tidigare. Statusen för CounterFit kommer att ändras till **Connected** och LED-lampan kommer att tändas.
+1. Kör i den nya terminalen filen `app.py` som tidigare. CounterFits status ändras till **Ansluten** och LED-lampan tänds.
 
-    ![CounterFit visar som ansluten](../../../../../translated_images/sv/counterfit-connected.ed30b46d8f79b092.webp)
+    ![CounterFit visas som ansluten](../../../../../translated_images/sv/counterfit-connected.ed30b46d8f79b092.webp)
 
-> 💁 Du kan hitta denna kod i mappen [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device).
+> 💁 Du hittar koden i mappen [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) .
 
-😀 Din anslutning till hårdvaran var en framgång!
+😀 Anslutningen till maskinvaran lyckades!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på sitt originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,18 +1,18 @@
-# Anslut din IoT-enhet till molnet - Wio Terminal
+# Anslut din IoT-enhet till molnet – Wio Terminal
 
-I den här delen av lektionen kommer du att ansluta din Wio Terminal till din IoT Hub för att skicka telemetri och ta emot kommandon.
+I den här delen av lektionen ansluter du din Wio Terminal till din IoT Hub för att skicka telemetri och ta emot kommandon.
 
 ## Anslut din enhet till IoT Hub
 
 Nästa steg är att ansluta din enhet till IoT Hub.
 
-### Uppgift - anslut till IoT Hub
+### Uppgift – anslut till IoT Hub
 
-1. Öppna projektet `soil-moisture-sensor` i VS Code.
+1. Öppna `soil-moisture-sensor` projektet i VS Code
 
-1. Öppna filen `platformio.ini`. Ta bort biblioteket `knolleary/PubSubClient` som används för att ansluta till den publika MQTT-brokern. Detta behövs inte för att ansluta till IoT Hub.
+1. Öppna `platformio.ini` filen. Ta bort `knolleary/PubSubClient` biblioteksberoendet. Det användes för att ansluta till den offentliga MQTT-brokern och behövs inte för att ansluta till IoT Hub.
 
-1. Lägg till följande bibliotek:
+1. Lägg till följande biblioteksberoenden:
 
     ```ini
     seeed-studio/Seeed Arduino RTC @ 2.0.0
@@ -23,18 +23,18 @@ Nästa steg är att ansluta din enhet till IoT Hub.
     azure/AzureIoTSocket_WiFi @ 1.0.2
     ```
 
-    Biblioteket `Seeed Arduino RTC` innehåller kod för att interagera med en realtidsklocka i Wio Terminal, som används för att hålla koll på tiden. De övriga biblioteken gör det möjligt för din IoT-enhet att ansluta till IoT Hub.
+    Biblioteket `Seeed Arduino RTC` innehåller kod för att interagera med en realtidsklocka i Wio Terminal, som används för att hålla reda på tiden. De återstående biblioteken gör att din IoT-enhet kan ansluta till IoT Hub.
 
-1. Lägg till följande längst ner i filen `platformio.ini`:
+1. Lägg till följande längst ned i `platformio.ini` filen:
 
     ```ini
     build_flags =
         -DDONT_USE_UPLOADTOBLOB
     ```
 
-    Detta ställer in en kompilatorflagga som behövs när Arduino IoT Hub-koden kompileras.
+    Detta anger en kompilatorflagga som behövs när Arduino IoT Hub-koden kompileras.
 
-1. Öppna headerfilen `config.h`. Ta bort alla MQTT-inställningar och lägg till följande konstant för enhetens anslutningssträng:
+1. Öppna `config.h` header-filen. Ta bort alla MQTT-inställningar och lägg till följande konstant för enhetens anslutningssträng:
 
     ```cpp
     // IoT Hub settings
@@ -43,7 +43,7 @@ Nästa steg är att ansluta din enhet till IoT Hub.
 
     Ersätt `<connection string>` med anslutningssträngen för din enhet som du kopierade tidigare.
 
-1. Anslutningen till IoT Hub använder en tidsbaserad token. Detta innebär att IoT-enheten behöver veta den aktuella tiden. Till skillnad från operativsystem som Windows, macOS eller Linux synkroniserar mikrokontroller inte automatiskt tiden via Internet. Du måste därför lägga till kod för att hämta den aktuella tiden från en [NTP](https://wikipedia.org/wiki/Network_Time_Protocol)-server. När tiden har hämtats kan den lagras i en realtidsklocka i Wio Terminal, vilket gör det möjligt att begära korrekt tid senare, förutsatt att enheten inte förlorar ström. Skapa en ny fil som heter `ntp.h` med följande kod:
+1. Anslutningen till IoT Hub använder en tidsbaserad token. Det innebär att IoT-enheten måste känna till den aktuella tiden. Till skillnad från operativsystem som Windows, macOS eller Linux synkroniserar mikrokontrollerkort inte automatiskt den aktuella tiden via internet. Därför måste du lägga till kod för att hämta den aktuella tiden från en [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) -server. När tiden har hämtats kan den lagras i en realtidsklocka i Wio Terminal, så att rätt tid kan hämtas senare, förutsatt att enheten inte förlorar strömmen. Lägg till en ny fil med namnet `ntp.h` med följande kod:
 
     ```cpp
     #pragma once
@@ -91,11 +91,11 @@ Nästa steg är att ansluta din enhet till IoT Hub.
     }
     ```
 
-    Detaljerna för denna kod ligger utanför lektionens omfattning. Den definierar en funktion som heter `initTime` som hämtar den aktuella tiden från en NTP-server och använder den för att ställa in klockan på Wio Terminal.
+    Detaljerna i den här koden ligger utanför lektionens omfattning. Den definierar en funktion med namnet `initTime` som hämtar den aktuella tiden från en NTP-server och använder den för att ställa klockan på Wio Terminal.
 
-1. Öppna filen `main.cpp` och ta bort all MQTT-kod, inklusive headerfilen `PubSubClient.h`, deklarationen av variabeln `PubSubClient`, metoderna `reconnectMQTTClient` och `createMQTTClient`, samt alla anrop till dessa variabler och metoder. Denna fil ska endast innehålla kod för att ansluta till WiFi, hämta jordfuktighet och skapa ett JSON-dokument med det.
+1. Öppna `main.cpp` filen och ta bort all MQTT-kod, inklusive `PubSubClient.h` header-filen, deklarationen av `PubSubClient` variabeln, `reconnectMQTTClient` och `createMQTTClient` metoderna samt alla anrop till dessa variabler och metoder. Den här filen ska endast innehålla kod för att ansluta till WiFi, hämta markfuktigheten och skapa ett JSON-dokument med den.
 
-1. Lägg till följande `#include`-direktiv högst upp i filen `main.cpp` för att inkludera headerfiler för IoT Hub-biblioteken och för att ställa in tiden:
+1. Lägg till följande `#include` direktiv högst upp i `main.cpp` filen för att inkludera header-filer för IoT Hub-biblioteken och för att ställa in tiden:
 
     ```cpp
     #include <AzureIoTHub.h>
@@ -104,21 +104,21 @@ Nästa steg är att ansluta din enhet till IoT Hub.
     #include "ntp.h"
     ```
 
-1. Lägg till följande anrop i slutet av funktionen `setup` för att ställa in den aktuella tiden:
+1. Lägg till följande anrop i slutet av `setup` funktionen för att ställa in den aktuella tiden:
 
     ```cpp
     initTime();
     ```
 
-1. Lägg till följande variabeldeklaration högst upp i filen, precis under `include`-direktiven:
+1. Lägg till följande variabeldeklaration högst upp i filen, precis under include-direktiven:
 
     ```cpp
     IOTHUB_DEVICE_CLIENT_LL_HANDLE _device_ll_handle;
     ```
 
-    Detta deklarerar en `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, en hantering för anslutningen till IoT Hub.
+    Detta deklarerar en `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, ett handtag till en anslutning till IoT Hub.
 
-1. Lägg till följande kod under detta:
+1. Lägg till följande kod nedanför:
 
     ```cpp
     static void connectionStatusCallback(IOTHUB_CLIENT_CONNECTION_STATUS result, IOTHUB_CLIENT_CONNECTION_STATUS_REASON reason, void *user_context)
@@ -134,9 +134,9 @@ Nästa steg är att ansluta din enhet till IoT Hub.
     }
     ```
 
-    Detta deklarerar en callback-funktion som anropas när anslutningen till IoT Hub ändrar status, exempelvis vid anslutning eller frånkoppling. Statusen skickas till seriella porten.
+    Detta deklarerar en återanropsfunktion som anropas när anslutningens status till IoT Hub ändras, till exempel när den ansluter eller kopplas från. Statusen skickas till serieporten.
 
-1. Lägg till en funktion för att ansluta till IoT Hub:
+1. Lägg till en funktion för att ansluta till IoT Hub nedanför:
 
     ```cpp
     void connectIoTHub()
@@ -155,21 +155,21 @@ Nästa steg är att ansluta din enhet till IoT Hub.
     }
     ```
 
-    Denna kod initierar IoT Hub-bibliotekskoden och skapar en anslutning med hjälp av anslutningssträngen i headerfilen `config.h`. Anslutningen baseras på MQTT. Om anslutningen misslyckas skickas detta till seriella porten - om du ser detta i utdata, kontrollera anslutningssträngen. Slutligen ställs callback-funktionen för anslutningsstatus in.
+    Den här koden initierar IoT Hub-bibliotekets kod och skapar sedan en anslutning med anslutningssträngen i `config.h` header-filen. Den här anslutningen bygger på MQTT. Om anslutningen misslyckas skickas ett meddelande om det till serieporten – om du ser detta i utdata, kontrollera anslutningssträngen. Till sist konfigureras återanropet för anslutningsstatusen.
 
-1. Anropa denna funktion i `setup`-funktionen under anropet till `initTime`:
+1. Anropa den här funktionen i `setup` funktionen, nedanför anropet till `initTime`:
 
     ```cpp
     connectIoTHub();
     ```
 
-1. Precis som med MQTT-klienten körs denna kod på en enda tråd och behöver tid för att bearbeta meddelanden som skickas av hubben och till hubben. Lägg till följande högst upp i funktionen `loop` för att göra detta:
+1. Precis som med MQTT-klienten körs den här koden i en enda tråd, så den behöver tid för att bearbeta meddelanden som skickas från hubben och till hubben. Lägg till följande högst upp i `loop` funktionen för att göra detta:
 
     ```cpp
     IoTHubDeviceClient_LL_DoWork(_device_ll_handle);
     ```
 
-1. Bygg och ladda upp denna kod. Du kommer att se anslutningen i seriella monitorn:
+1. Bygg och ladda upp den här koden. Du kommer att se anslutningen i den seriella monitorn:
 
     ```output
     Connecting to WiFi..
@@ -179,17 +179,17 @@ Nästa steg är att ansluta din enhet till IoT Hub.
     The device client is connected to iothub
     ```
 
-    I utdata kan du se NTP-tiden hämtas, följt av att enhetsklienten ansluter. Det kan ta några sekunder att ansluta, så du kan se jordfuktigheten i utdata medan enheten ansluter.
+    I utdata kan du se att NTP-tiden hämtas, följt av att enhetsklienten ansluter. Det kan ta några sekunder att ansluta, så du kan se markfuktigheten i utdata medan enheten ansluter.
 
-    > 💁 Du kan konvertera UNIX-tiden från NTP till en mer läsbar version med en webbplats som [unixtimestamp.com](https://www.unixtimestamp.com)
+    > 💁 You can convert the UNIX time for the NTP to a more readable version using a web site like [unixtimestamp.com](https://www.unixtimestamp.com)
 
 ## Skicka telemetri
 
-Nu när din enhet är ansluten kan du skicka telemetri till IoT Hub istället för till MQTT-brokern.
+Nu när enheten är ansluten kan du skicka telemetri till IoT Hub i stället för till MQTT-brokern.
 
-### Uppgift - skicka telemetri
+### Uppgift – skicka telemetri
 
-1. Lägg till följande funktion ovanför `setup`-funktionen:
+1. Lägg till följande funktion ovanför `setup` funktionen:
 
     ```cpp
     void sendTelemetry(const char *telemetry)
@@ -200,9 +200,9 @@ Nu när din enhet är ansluten kan du skicka telemetri till IoT Hub istället f�
     }
     ```
 
-    Denna kod skapar ett IoT Hub-meddelande från en sträng som skickas som parameter, skickar det till hubben och rensar sedan upp meddelandeobjektet.
+    Den här koden skapar ett IoT Hub-meddelande från en sträng som skickas som parameter, skickar det till hubben och rensar sedan upp meddelandeobjektet.
 
-1. Anropa denna kod i `loop`-funktionen, precis efter raden där telemetrin skickas till seriella porten:
+1. Anropa den här koden i `loop` funktionen, precis efter raden där telemetrin skickas till serieporten:
 
     ```cpp
     sendTelemetry(telemetry.c_str());
@@ -210,11 +210,11 @@ Nu när din enhet är ansluten kan du skicka telemetri till IoT Hub istället f�
 
 ## Hantera kommandon
 
-Din enhet behöver hantera ett kommando från serverkoden för att styra reläet. Detta skickas som en direkt metodförfrågan.
+Enheten måste hantera ett kommando från serverkoden för att styra reläet. Detta skickas som en begäran om direktmetod.
 
-## Uppgift - hantera en direkt metodförfrågan
+## Uppgift – hantera en begäran om direktmetod
 
-1. Lägg till följande kod före funktionen `connectIoTHub`:
+1. Lägg till följande kod före `connectIoTHub` funktionen:
 
     ```cpp
     int directMethodCallback(const char *method_name, const unsigned char *payload, size_t size, unsigned char **response, size_t *response_size, void *userContextCallback)
@@ -232,11 +232,11 @@ Din enhet behöver hantera ett kommando från serverkoden för att styra reläet
     }
     ```
 
-    Denna kod definierar en callback-metod som IoT Hub-biblioteket kan anropa när det tar emot en direkt metodförfrågan. Metoden som begärs skickas i parametern `method_name`. Denna funktion skriver ut den anropade metoden till seriella porten och slår på eller av reläet beroende på metodnamnet.
+    Den här koden definierar en återanropsmetod som IoT Hub-biblioteket kan anropa när det tar emot en begäran om direktmetod. Den begärda metoden skickas i parametern `method_name` . Funktionen skriver ut den anropade metoden till serieporten och slår sedan på eller av reläet beroende på metodnamnet.
 
-    > 💁 Detta kan också implementeras i en enda direkt metodförfrågan, där det önskade tillståndet för reläet skickas i en payload som kan skickas med metodförfrågan och är tillgänglig från parametern `payload`.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `payload` parameter.
 
-1. Lägg till följande kod i slutet av funktionen `directMethodCallback`:
+1. Lägg till följande kod i slutet av `directMethodCallback` funktionen:
 
     ```cpp
     char resultBuff[16];
@@ -248,7 +248,7 @@ Din enhet behöver hantera ett kommando från serverkoden för att styra reläet
     return IOTHUB_CLIENT_OK;
     ```
 
-    Direkt metodförfrågningar behöver ett svar, och svaret består av två delar - ett svar som text och en returkod. Denna kod skapar ett resultat som följande JSON-dokument:
+    Begäranden om direktmetod behöver ett svar, och svaret består av två delar – ett svar i textform och en returkod. Den här koden skapar ett resultat som följande JSON-dokument:
 
     ```JSON
     {
@@ -256,15 +256,15 @@ Din enhet behöver hantera ett kommando från serverkoden för att styra reläet
     }
     ```
 
-    Detta kopieras sedan till parametern `response`, och storleken på detta svar ställs in i parametern `response_size`. Denna kod returnerar sedan `IOTHUB_CLIENT_OK` för att visa att metoden hanterades korrekt.
+    Detta kopieras sedan till parametern `response` , och storleken på svaret anges i parametern `response_size` . Den här koden returnerar sedan `IOTHUB_CLIENT_OK` för att visa att metoden hanterades korrekt.
 
-1. Koppla callback-funktionen genom att lägga till följande i slutet av funktionen `connectIoTHub`:
+1. Koppla in återanropet genom att lägga till följande i slutet av `connectIoTHub` funktionen:
 
     ```cpp
     IoTHubClient_LL_SetDeviceMethodCallback(_device_ll_handle, directMethodCallback, NULL);
     ```
 
-1. Funktionen `loop` kommer att anropa funktionen `IoTHubDeviceClient_LL_DoWork` för att bearbeta händelser som skickas av IoT Hub. Detta anropas endast var 10:e sekund på grund av `delay`, vilket innebär att direktmetoder endast bearbetas var 10:e sekund. För att göra detta mer effektivt kan 10 sekunders fördröjning implementeras som många kortare fördröjningar, där `IoTHubDeviceClient_LL_DoWork` anropas varje gång. Lägg till följande kod ovanför funktionen `loop`:
+1. Funktionen `loop` anropar funktionen `IoTHubDeviceClient_LL_DoWork` för att bearbeta händelser som skickas från IoT Hub. Den anropas bara var tionde sekund på grund av `delay`, vilket innebär att direktmetoder bara bearbetas var tionde sekund. För att göra detta effektivare kan fördröjningen på 10 sekunder delas upp i många kortare fördröjningar, med anrop till `IoTHubDeviceClient_LL_DoWork` varje gång. Lägg till följande kod ovanför `loop` funktionen för att göra detta:
 
     ```cpp
     void work_delay(int delay_time)
@@ -279,19 +279,21 @@ Din enhet behöver hantera ett kommando från serverkoden för att styra reläet
     }
     ```
 
-    Denna kod kommer att loopa upprepade gånger, anropa `IoTHubDeviceClient_LL_DoWork` och fördröja med 100 ms varje gång. Den gör detta så många gånger som behövs för att fördröja den tid som anges i parametern `delay_time`. Detta innebär att enheten väntar högst 100 ms för att bearbeta direkt metodförfrågningar.
+    Den här koden kör en loop upprepade gånger och anropar `IoTHubDeviceClient_LL_DoWork` samt väntar 100 ms varje gång. Detta upprepas så många gånger som behövs för att vänta den tid som anges i parametern  `delay_time` . Det innebär att enheten väntar högst 100 ms innan den bearbetar begäranden om direktmetod.
 
-1. I funktionen `loop`, ta bort anropet till `IoTHubDeviceClient_LL_DoWork` och ersätt anropet till `delay(10000)` med följande för att anropa denna nya funktion:
+1. I `loop` funktionen tar du bort anropet till `IoTHubDeviceClient_LL_DoWork`och ersätter anropet `delay(10000)` med följande för att anropa den nya funktionen:
 
     ```cpp
     work_delay(10000);
     ```
 
-> 💁 Du kan hitta denna kod i mappen [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal).
+> 💁 Du hittar den här koden i mappen [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) .
 
-😀 Ditt jordfuktighetssensorprogram är anslutet till din IoT Hub!
+😀 Ditt program för markfuktighetssensorn är anslutet till din IoT Hub!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

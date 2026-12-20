@@ -1,10 +1,10 @@
 # Bilder
 
-Vissa diagram använder ikoner från [Noun Project](https://thenounproject.com). Deras skapare och krediter anges i [Bildkrediter](../attributions.md). Det finns ingen separat `icons` mapp i det här kodförrådet; använd det befintliga [Diagrams.sketch](../../../images/Diagrams.sketch) dokumentet som utgångspunkt för enhetliga bilder, och behåll de obligatoriska krediterna när du återanvänder en ikon.
+Vissa diagram använder ikoner från [Noun Project](https://thenounproject.com). Deras skapare och bildkrediter anges i [Bildkrediter](../attributions.md). Det finns ingen separat `icons` mapp i det här kodförrådet; använd den befintliga [Diagrams.sketch](../../../images/Diagrams.sketch) dokumentet som utgångspunkt för ett enhetligt bildspråk, och behåll de obligatoriska krediterna när du återanvänder en ikon.
 
-Filen [Diagrams.sketch](../../../images/Diagrams.sketch) är ett [Sketch](https://www.sketch.com) -dokument som innehåller alla diagram som används i lektionerna och projekten. Om du deltar i en översättning kan du även översätta dessa genom att kopiera och uppdatera dokumentet eller genom att lägga upp en lista över de ord du vill få översatta i ett GitHub-ärende.
+Dokumentet [Diagrams.sketch](../../../images/Diagrams.sketch) är ett [Sketch](https://www.sketch.com) -dokument som innehåller alla diagram som används i lektionerna och projekten. Om du deltar i en översättning, översätt även dessa genom att antingen kopiera och uppdatera dokumentet eller skapa ett GitHub-ärende med en lista över orden som behöver översättas.
 
-Resten av bilderna används genom hela lektionerna och projekten.
+De övriga bilderna används i lektionerna och projekten.
 
 ---
 

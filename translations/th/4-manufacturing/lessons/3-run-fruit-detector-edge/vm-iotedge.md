@@ -1,12 +1,12 @@
-# สร้างเครื่องเสมือนที่รัน IoT Edge
+# สร้างเครื่องเสมือนที่ใช้งาน IoT Edge
 
-ใน Azure คุณสามารถสร้างเครื่องเสมือน (Virtual Machine) ซึ่งเป็นคอมพิวเตอร์ในระบบคลาวด์ที่คุณสามารถปรับแต่งได้ตามต้องการและติดตั้งซอฟต์แวร์ของคุณเองเพื่อใช้งาน
+ใน Azure คุณสามารถสร้างเครื่องเสมือน ซึ่งเป็นคอมพิวเตอร์บนคลาวด์ที่คุณกำหนดค่าได้ตามต้องการและใช้เรียกใช้ซอฟต์แวร์ของคุณเอง
 
-> 💁 คุณสามารถอ่านข้อมูลเพิ่มเติมเกี่ยวกับเครื่องเสมือนได้ที่ [หน้าวิกิพีเดียเกี่ยวกับเครื่องเสมือน](https://wikipedia.org/wiki/Virtual_machine)
+> 💁 คุณสามารถอ่านเพิ่มเติมเกี่ยวกับเครื่องเสมือนได้ที่ [หน้าของเครื่องเสมือนบน Wikipedia](https://wikipedia.org/wiki/Virtual_machine).
 
 ## งาน - ตั้งค่าเครื่องเสมือน IoT Edge
 
-1. รันคำสั่งต่อไปนี้เพื่อสร้างเครื่องเสมือนที่มี Azure IoT Edge ติดตั้งไว้ล่วงหน้า:
+1. เรียกใช้คำสั่งต่อไปนี้เพื่อสร้าง VM ที่ติดตั้ง Azure IoT Edge ไว้ล่วงหน้าแล้ว:
 
     ```sh
     az deployment group create \
@@ -19,19 +19,19 @@
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    แทนที่ `<vm_name>` ด้วยชื่อสำหรับเครื่องเสมือนนี้ ชื่อนี้ต้องไม่ซ้ำกันทั่วโลก ดังนั้นให้ใช้ชื่อเช่น `fruit-quality-detector-vm-` พร้อมชื่อของคุณหรือค่าที่คุณต้องการต่อท้าย
+    แทนที่ `<vm_name>` ด้วยชื่อสำหรับเครื่องเสมือนนี้ ชื่อนี้ต้องไม่ซ้ำกันทั่วโลก ดังนั้นให้ใช้ชื่ออย่างเช่น `fruit-quality-detector-vm-` ตามด้วยชื่อของคุณหรือค่าอื่น
 
-    แทนที่ `<username>` และ `<password>` ด้วยชื่อผู้ใช้และรหัสผ่านที่ใช้ในการเข้าสู่ระบบเครื่องเสมือน ชื่อผู้ใช้และรหัสผ่านต้องมีความปลอดภัยพอสมควร ดังนั้นคุณไม่สามารถใช้ admin/password ได้
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    แทนที่ `<connection_string>` ด้วย connection string ของอุปกรณ์ IoT Edge `fruit-quality-detector-edge` ของคุณ
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    คำสั่งนี้จะสร้างเครื่องเสมือนที่ถูกกำหนดค่าเป็น `DS1 v2` เครื่องเสมือนประเภทนี้บ่งบอกถึงความสามารถของเครื่องและค่าใช้จ่ายที่เกี่ยวข้อง เครื่องนี้มี CPU 1 ตัวและ RAM 3.5GB
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 คุณสามารถดูราคาปัจจุบันของเครื่องเสมือนเหล่านี้ได้ที่ [คู่มือราคาของ Azure Virtual Machine](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    เมื่อเครื่องเสมือนถูกสร้างขึ้น ระบบ IoT Edge runtime จะถูกติดตั้งโดยอัตโนมัติและกำหนดค่าให้เชื่อมต่อกับ IoT Hub ของคุณในฐานะอุปกรณ์ `fruit-quality-detector-edge`
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. คุณจะต้องใช้ IP address หรือ DNS name ของเครื่องเสมือนเพื่อเรียกใช้งาน image classifier จากเครื่องนี้ รันคำสั่งต่อไปนี้เพื่อรับข้อมูลนี้:
+1. คุณจะต้องใช้ที่อยู่ IP หรือชื่อ DNS ของ VM เพื่อเรียกใช้ตัวจำแนกรูปภาพจาก VM นั้น เรียกใช้คำสั่งต่อไปนี้เพื่อดูข้อมูลนี้:
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@
                --show-details
     ```
 
-    คัดลอกค่าจากฟิลด์ `PublicIps` หรือ `Fqdns`
+    คัดลอกค่าอย่างใดอย่างหนึ่งจากช่อง `PublicIps` หรือช่อง `Fqdns` นี้
 
-1. เครื่องเสมือนมีค่าใช้จ่าย ในขณะที่เขียนนี้ เครื่อง DS1 VM มีค่าใช้จ่ายประมาณ $0.06 ต่อชั่วโมง เพื่อประหยัดค่าใช้จ่าย คุณควรปิดเครื่องเสมือนเมื่อไม่ได้ใช้งาน และลบเครื่องเมื่อคุณเสร็จสิ้นโครงการนี้
+1. VM มีค่าใช้จ่าย ขณะที่เขียนอยู่นี้ VM รุ่น DS1 มีค่าใช้จ่ายประมาณ $0.06 ต่อชั่วโมง เพื่อลดค่าใช้จ่าย คุณควรปิด VM เมื่อไม่ได้ใช้งาน และลบ VM เมื่อทำโปรเจกต์นี้เสร็จแล้ว
 
-    คุณสามารถตั้งค่าให้เครื่องเสมือนปิดโดยอัตโนมัติในเวลาที่กำหนดในแต่ละวัน วิธีนี้จะช่วยลดค่าใช้จ่ายหากคุณลืมปิดเครื่อง ใช้คำสั่งต่อไปนี้เพื่อกำหนดค่า:
+    คุณสามารถตั้งค่าให้ VM ปิดโดยอัตโนมัติในเวลาที่กำหนดของแต่ละวันได้ ซึ่งหมายความว่าหากคุณลืมปิด VM คุณจะไม่ถูกเรียกเก็บเงินเกินกว่าระยะเวลาจนถึงเวลาปิดอัตโนมัติ ใช้คำสั่งต่อไปนี้เพื่อตั้งค่า:
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -51,20 +51,20 @@
                         --time <shutdown_time_utc>
     ```
 
-    แทนที่ `<vm_name>` ด้วยชื่อของเครื่องเสมือนของคุณ
+    แทนที่ `<vm_name>` ด้วยชื่อเครื่องเสมือนของคุณ
 
-    แทนที่ `<shutdown_time_utc>` ด้วยเวลาที่คุณต้องการให้เครื่องเสมือนปิดโดยใช้รูปแบบ 4 หลักเป็น HHMM ตัวอย่างเช่น หากคุณต้องการปิดเครื่องตอนเที่ยงคืน UTC ให้ตั้งค่าเป็น `0000` สำหรับเวลา 19:30 น. ในฝั่งตะวันตกของสหรัฐอเมริกา ให้ใช้ `0230` (19:30 น. ในฝั่งตะวันตกของสหรัฐอเมริกาคือ 2:30 น. UTC)
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. image classifier ของคุณจะรันบนอุปกรณ์ edge นี้ โดยฟังการเชื่อมต่อที่พอร์ต 80 (พอร์ต HTTP มาตรฐาน) โดยค่าเริ่มต้น เครื่องเสมือนจะบล็อกพอร์ตขาเข้า ดังนั้นคุณจะต้องเปิดพอร์ต 80 พอร์ตจะถูกเปิดใน network security groups ดังนั้นคุณต้องทราบชื่อของ network security group สำหรับเครื่องเสมือนของคุณ ซึ่งสามารถหาได้ด้วยคำสั่งต่อไปนี้:
+1. ตัวจำแนกรูปภาพของคุณจะทำงานบนอุปกรณ์ Edge นี้และรับฟังการเชื่อมต่อที่พอร์ต 80 (ซึ่งเป็นพอร์ต HTTP มาตรฐาน)โดยค่าเริ่มต้น VM จะบล็อกพอร์ตขาเข้า ดังนั้นคุณจะต้องเปิดใช้งานพอร์ต 80 โดยจะเปิดใช้งานพอร์ตในกลุ่มความปลอดภัยเครือข่าย ดังนั้นก่อนอื่นคุณต้องทราบชื่อกลุ่มความปลอดภัยเครือข่ายของ VM ซึ่งดูได้ด้วยคำสั่งต่อไปนี้:
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
                         --output table
     ```
 
-    คัดลอกค่าจากฟิลด์ `Name`
+    คัดลอกค่าของช่อง `Name` นี้
 
-1. รันคำสั่งต่อไปนี้เพื่อเพิ่มกฎเปิดพอร์ต 80 ใน network security group:
+1. เรียกใช้คำสั่งต่อไปนี้เพื่อเพิ่มกฎเปิดพอร์ต 80 ให้กับกลุ่มความปลอดภัยเครือข่าย:
 
     ```sh
     az network nsg rule create \
@@ -76,31 +76,33 @@
                         --nsg-name <nsg name>
     ```
 
-    แทนที่ `<nsg name>` ด้วยชื่อ network security group จากขั้นตอนก่อนหน้า
+    แทนที่ `<nsg name>` ด้วยชื่อกลุ่มความปลอดภัยเครือข่ายจากขั้นตอนก่อนหน้า
 
-### งาน - จัดการเครื่องเสมือนของคุณเพื่อลดค่าใช้จ่าย
+### งาน - จัดการ VM เพื่อลดค่าใช้จ่าย
 
-1. เมื่อคุณไม่ได้ใช้งานเครื่องเสมือน คุณควรปิดเครื่อง เพื่อปิดเครื่องเสมือน ใช้คำสั่งต่อไปนี้:
+1. เมื่อไม่ได้ใช้งาน VM คุณควรปิด VM หากต้องการปิด VM ให้ใช้คำสั่งต่อไปนี้:
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
                      --name <vm_name>
     ```
 
-    แทนที่ `<vm_name>` ด้วยชื่อของเครื่องเสมือนของคุณ
+    แทนที่ `<vm_name>` ด้วยชื่อเครื่องเสมือนของคุณ
 
-    > 💁 มีคำสั่ง `az vm stop` ซึ่งจะหยุดเครื่องเสมือน แต่ยังคงจัดสรรคอมพิวเตอร์ให้คุณอยู่ ดังนั้นคุณยังคงต้องจ่ายค่าใช้จ่ายเหมือนกับเครื่องยังทำงานอยู่
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. หากต้องการเริ่มต้นเครื่องเสมือนใหม่ ใช้คำสั่งต่อไปนี้:
+1. หากต้องการเริ่ม VM ใหม่ ให้ใช้คำสั่งต่อไปนี้:
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
                 --name <vm_name>
     ```
 
-    แทนที่ `<vm_name>` ด้วยชื่อของเครื่องเสมือนของคุณ
+    แทนที่ `<vm_name>` ด้วยชื่อเครื่องเสมือนของคุณ
 
 ---
 
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้การแปลมีความถูกต้อง แต่โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาดั้งเดิมควรถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลภาษาจากผู้เชี่ยวชาญ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดซึ่งเกิดจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

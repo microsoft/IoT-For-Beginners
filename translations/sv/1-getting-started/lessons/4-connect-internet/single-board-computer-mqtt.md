@@ -1,12 +1,12 @@
-# Styr din nattlampa via internet – virtuell IoT-maskinvara och Raspberry Pi
+# Styr nattlampan via Internet – virtuell IoT-maskinvara och Raspberry Pi
 
-IoT-enheten måste programmeras för att kommunicera med *test.mosquitto.org* med MQTT för att skicka telemetrivärden med avläsningen från ljussensorn och ta emot kommandon som styr lysdioden.
+IoT-enheten måste programmeras för att kommunicera med *test.mosquitto.org* med MQTT för att skicka telemetrivärden med avläsningen från ljussensorn och ta emot kommandon för att styra lysdioden.
 
-I den här delen av lektionen ansluter du din Raspberry Pi eller virtuella IoT-enhet till en MQTT-mäklare.
+I den här delen av lektionen ansluter du din Raspberry Pi eller virtuella IoT-enhet till en MQTT-broker.
 
 ## Installera MQTT-klientpaketet
 
-För att kommunicera med MQTT-mäklaren behöver du installera ett MQTT-bibliotek som pip-paket antingen på din Pi eller i din virtuella miljö om du använder en virtuell enhet.
+För att kommunicera med MQTT-brokern måste du installera ett MQTT-bibliotek som pip-paket, antingen på din Pi eller i din virtuella miljö om du använder en virtuell enhet.
 
 ### Uppgift
 
@@ -16,7 +16,7 @@ Installera pip-paketet
 
 1. Om du använder en virtuell IoT-enhet ska du se till att terminalen kör den virtuella miljön. Om du använder en Raspberry Pi använder du ingen virtuell miljö.
 
-1. Kör följande kommando för att installera MQTT-paketet med pip:
+1. Kör följande kommando för att installera MQTT-pip-paketet:
 
     ```sh
     pip3 install "paho-mqtt>=2.1,<3"
@@ -36,7 +36,7 @@ Skriv enhetens kod.
     import paho.mqtt.client as mqtt
     ```
 
-    Biblioteket `paho.mqtt.client` gör att appen kan kommunicera via MQTT.
+    Biblioteket `paho.mqtt.client` gör det möjligt för appen att kommunicera via MQTT.
 
 1. Lägg till följande kod efter definitionerna av ljussensorn och lysdioden:
 
@@ -46,13 +46,13 @@ Skriv enhetens kod.
     client_name = id + 'nightlight_client'
     ```
 
-    Ersätt `<ID>` med ett unikt ID som används som namn på den här enhetsklienten och senare för de ämnen som enheten publicerar och prenumererar på. Mäklaren *test.mosquitto.org* är offentlig och används av många, däribland andra elever som arbetar med den här uppgiften. Med ett unikt MQTT-klientnamn och unika ämnesnamn undviker du att din kod krockar med någon annans. Du behöver också det här ID:t när du senare i uppgiften skapar serverkoden.
+    Ersätt `<ID>` med ett unikt ID som används som namn på den här enhetsklienten och senare för de ämnen som enheten publicerar och prenumererar på. Brokern *test.mosquitto.org* är offentlig och används av många, bland annat andra elever som arbetar med den här uppgiften. Med unika namn på MQTT-klienten och ämnena undviker du att koden krockar med någon annans. Du behöver också det här ID:t när du senare i uppgiften skapar serverkoden.
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
     The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Lägg till följande kod under den nya koden för att skapa ett MQTT-klientobjekt och ansluta till MQTT-mäklaren:
+1. Lägg till följande kod nedanför den nya koden för att skapa ett MQTT-klientobjekt och ansluta till MQTT-brokern:
 
     ```python
     mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
@@ -63,9 +63,9 @@ Skriv enhetens kod.
     print("MQTT connected!")
     ```
 
-    Den här koden skapar klientobjektet med Pahos callback-API version 2 och `client_id` inställd på ditt unika klientnamn. Den ansluter till den offentliga MQTT-mäklaren och startar en bearbetningsloop som körs i en bakgrundstråd och lyssnar efter meddelanden på alla ämnen som klienten prenumererar på. Paho 2 kräver Python 3.7 eller senare; använd en Python-version som fortfarande stöds.
+    Den här koden skapar klientobjektet med Pahos återanrops-API version 2, med `client_id` inställt på ditt unika klientnamn. Den ansluter till den offentliga MQTT-brokern och startar en bearbetningsloop som körs i en bakgrundstråd och lyssnar efter meddelanden på alla ämnen som klienten prenumererar på. Paho 2 kräver Python 3.7 eller senare; använd en Python-version som fortfarande stöds.
 
-1. Kör koden på samma sätt som du körde koden i föregående del av uppgiften. Om du använder en virtuell IoT-enhet ska du se till att CounterFit-appen körs och att ljussensorn och lysdioden har skapats på rätt stift.
+1. Kör koden på samma sätt som du körde koden i den föregående delen av uppgiften. Om du använder en virtuell IoT-enhet ska du se till att CounterFit-appen körs och att ljussensorn och lysdioden har skapats på rätt stift.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -76,7 +76,7 @@ Skriv enhetens kod.
 
 > 💁 Du hittar den här koden i mappen [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) eller i mappen [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
 
-😀 Du har anslutit enheten till en MQTT-mäklare.
+😀 Du har anslutit enheten till en MQTT-broker.
 
 ---
 

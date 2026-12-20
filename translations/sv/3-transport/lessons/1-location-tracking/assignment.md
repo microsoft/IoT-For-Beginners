@@ -1,20 +1,22 @@
-# Undersök annan GPS-data
+# Undersök andra GPS-data
 
 ## Instruktioner
 
-NMEA-meddelandena från din GPS-sensor innehåller annan data utöver platsinformation. Undersök den extra datan och använd den i din IoT-enhet.
+NMEA-meningarna från din GPS-sensor innehåller annan information utöver platsdata. Undersök den ytterligare informationen och använd den i din IoT-enhet.
 
-Till exempel - kan du få aktuell datum och tid? Om du använder en mikrokontroller, kan du ställa in klockan med GPS-data på samma sätt som du gjorde med NTP-signaler i det tidigare projektet? Kan du få höjd (din höjd över havet) eller din aktuella hastighet?
+Till exempel – kan du hämta aktuellt datum och klockslag? Om du använder en mikrokontroller, kan du ställa klockan med GPS-data på samma sätt som du gjorde med NTP-signaler i det föregående projektet? Kan du hämta höjd (din höjd över havet), eller din aktuella hastighet?
 
-Om du använder en virtuell IoT-enhet kan du få en del av denna data genom att skicka NMEA-meddelanden som genereras med verktyg från [nmeagen.org](https://www.nmeagen.org).
+Om du använder en virtuell IoT-enhet kan du hämta en del av den här informationen genom att skicka NMEA-meningar som genererats med verktyg [nmeagen.org](https://www.nmeagen.org).
 
-## Bedömningskriterier
+## Bedömningsmatris
 
-| Kriterier | Exemplariskt | Tillräckligt | Behöver förbättras |
-| --------- | ------------ | ------------ | ------------------ |
-| Få mer GPS-data | Kan få och använda mer GPS-data, antingen som telemetri eller för att konfigurera IoT-enheten | Kan få mer GPS-data, men kan inte använda den | Kan inte få mer GPS-data |
+| Kriterier | Utmärkt | Godtagbar | Behöver förbättras |
+| -------- | --------- | -------- | ----------------- |
+| Hämta mer GPS-data | Kan hämta och använda mer GPS-data, antingen som telemetri eller för att konfigurera IoT-enheten | Kan hämta mer GPS-data, men kan inte använda den | Kan inte hämta mer GPS-data |
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiska översättningar kan innehålla fel eller inexaktheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

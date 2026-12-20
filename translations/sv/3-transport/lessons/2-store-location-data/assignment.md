@@ -2,23 +2,25 @@
 
 ## Instruktioner
 
-Funktionsbindningar gör det möjligt för din kod att spara blobbar till bloblagring genom att returnera dem från `main`-funktionen. Azure Storage-kontot, samlingen och andra detaljer konfigureras i filen `function.json`.
+Med funktionsbindningar kan koden spara blobbar i bloblagring genom att returnera dem från `main` funktionen. Azure Storage-kontot, samlingen och andra detaljer konfigureras i `function.json` filen.
 
-När du arbetar med Azure eller andra Microsoft-teknologier är den bästa informationskällan [Microsoft-dokumentationen på docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). I den här uppgiften behöver du läsa dokumentationen om Azure Functions-bindningar för att ta reda på hur du ställer in utdata-bindningen.
+När du arbetar med Azure eller annan Microsoft-teknik är den bästa informationskällan [Microsofts dokumentation på docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). I den här uppgiften behöver du läsa dokumentationen om Azure Functions-bindningar för att ta reda på hur du konfigurerar utdata-bindningen.
 
 Några sidor att börja med är:
 
-* [Azure Functions triggers och bindningskoncept](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
-* [Översikt över Azure Blob-lagringsbindningar för Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
-* [Azure Blob-lagringsutdata-bindning för Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Begrepp för utlösare och bindningar i Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Översikt över Azure Blob Storage-bindningar för Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
+* [Utdata-bindning för Azure Blob Storage i Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
 
-## Bedömningskriterier
+## Bedömningsmatris
 
-| Kriterier | Exemplariskt | Tillräckligt | Behöver förbättras |
-| --------- | ------------ | ------------ | ------------------- |
-| Konfigurera utdata-bindningen för bloblagring | Kunde konfigurera utdata-bindningen, returnera blobben och få den lagrad i bloblagring framgångsrikt | Kunde konfigurera utdata-bindningen eller returnera blobben men kunde inte få den lagrad i bloblagring framgångsrikt | Kunde inte konfigurera utdata-bindningen |
+| Kriterier | Utmärkt | Godtagbart | Behöver förbättras |
+| -------- | --------- | -------- | ----------------- |
+| Konfigurera utdata-bindningen för bloblagring | Kunde konfigurera utdata-bindningen och returnera blobben så att den lagrades i bloblagringen utan problem | Kunde konfigurera utdata-bindningen eller returnera blobben, men kunde inte få den att lagras i bloblagringen |  Kunde inte konfigurera utdata-bindningen |
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

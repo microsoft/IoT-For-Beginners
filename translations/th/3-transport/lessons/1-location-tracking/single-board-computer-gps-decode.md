@@ -1,30 +1,30 @@
 # ถอดรหัสข้อมูล GPS - ฮาร์ดแวร์ IoT เสมือนและ Raspberry Pi
 
-ในส่วนนี้ของบทเรียน คุณจะถอดรหัสข้อความ NMEA ที่อ่านจากเซ็นเซอร์ GPS โดยใช้ Raspberry Pi หรืออุปกรณ์ IoT เสมือน และดึงค่าละติจูดและลองจิจูดออกมา
+ในบทเรียนส่วนนี้ คุณจะถอดรหัสข้อความ NMEA ที่ Raspberry Pi หรืออุปกรณ์ IoT เสมือนอ่านจากเซ็นเซอร์ GPS และดึงค่าละติจูดและลองจิจูดออกมา
 
 ## ถอดรหัสข้อมูล GPS
 
-เมื่อข้อมูล NMEA ดิบถูกอ่านจากพอร์ตอนุกรมแล้ว สามารถถอดรหัสได้โดยใช้ไลบรารี NMEA แบบโอเพ่นซอร์ส
+เมื่ออ่านข้อมูล NMEA ดิบจากพอร์ตอนุกรมแล้ว ก็สามารถถอดรหัสข้อมูลดังกล่าวได้โดยใช้ไลบรารี NMEA แบบโอเพนซอร์ส
 
 ### งาน - ถอดรหัสข้อมูล GPS
 
 เขียนโปรแกรมให้อุปกรณ์ถอดรหัสข้อมูล GPS
 
-1. เปิดโปรเจกต์แอป `gps-sensor` หากยังไม่ได้เปิด
+1. เปิด `gps-sensor` โปรเจ็กต์แอป หากยังไม่ได้เปิด
 
-1. ติดตั้งแพ็กเกจ Pip ชื่อ `pynmea2` แพ็กเกจนี้มีโค้ดสำหรับถอดรหัสข้อความ NMEA
+1. ติดตั้ง `pynmea2` แพ็กเกจ Pip แพ็กเกจนี้มีโค้ดสำหรับถอดรหัสข้อความ NMEA
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. เพิ่มโค้ดต่อไปนี้ในส่วน imports ของไฟล์ `app.py` เพื่อ import โมดูล `pynmea2`:
+1. เพิ่มโค้ดต่อไปนี้ลงในส่วน imports ของไฟล์ `app.py` เพื่อนำเข้า `pynmea2` โมดูล:
 
     ```python
     import pynmea2
     ```
 
-1. แทนที่เนื้อหาของฟังก์ชัน `print_gps_data` ด้วยโค้ดต่อไปนี้:
+1. แทนที่เนื้อหาใน `print_gps_data` ฟังก์ชันด้วยโค้ดต่อไปนี้:
 
     ```python
     msg = pynmea2.parse(line)
@@ -41,26 +41,28 @@
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    โค้ดนี้จะใช้ไลบรารี `pynmea2` เพื่อแปลงข้อความที่อ่านจากพอร์ตอนุกรม UART
+    โค้ดนี้จะใช้ไลบรารี `pynmea2` เพื่อแยกวิเคราะห์บรรทัดที่อ่านจากพอร์ตอนุกรม UART
 
-    หากประเภทของข้อความเป็น `GGA` นั่นหมายถึงข้อความนี้เป็นข้อความระบุตำแหน่ง และจะถูกประมวลผล ค่าละติจูดและลองจิจูดจะถูกอ่านจากข้อความและแปลงเป็นค่าทศนิยมจากรูปแบบ NMEA `(d)ddmm.mmmm` ฟังก์ชัน `dm_to_sd` จะทำการแปลงนี้
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    จากนั้นจะตรวจสอบทิศทางของละติจูด หากละติจูดอยู่ทางใต้ ค่าจะถูกแปลงเป็นค่าลบ เช่นเดียวกับลองจิจูด หากอยู่ทางตะวันตกก็จะถูกแปลงเป็นค่าลบ
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    สุดท้าย พิกัดจะถูกพิมพ์ออกมาบนคอนโซล พร้อมกับจำนวนดาวเทียมที่ใช้ในการระบุตำแหน่ง
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. รันโค้ด หากคุณใช้อุปกรณ์ IoT เสมือน ให้แน่ใจว่าแอป CounterFit กำลังทำงานอยู่และข้อมูล GPS กำลังถูกส่ง
+1. เรียกใช้โค้ด หากคุณใช้อุปกรณ์ IoT เสมือน โปรดตรวจสอบว่าแอป CounterFit กำลังทำงานอยู่ และมีการส่งข้อมูล GPS แล้ว
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 คุณสามารถหาโค้ดนี้ได้ในโฟลเดอร์ [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) หรือ [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi)
+> 💁 คุณสามารถดูโค้ดนี้ได้ในโฟลเดอร์ [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) หรือในโฟลเดอร์ [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) โฟลเดอร์
 
-😀 โปรแกรมเซ็นเซอร์ GPS ของคุณพร้อมการถอดรหัสข้อมูลสำเร็จแล้ว!
+😀 โปรแกรมเซ็นเซอร์ GPS ของคุณถอดรหัสข้อมูลได้สำเร็จ!
 
 ---
 
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้การแปลมีความถูกต้องมากที่สุด แต่โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาดั้งเดิมควรถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลภาษามืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดที่เกิดจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

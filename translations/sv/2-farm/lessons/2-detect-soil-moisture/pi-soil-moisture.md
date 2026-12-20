@@ -1,52 +1,52 @@
-# Mät jordfuktighet - Raspberry Pi
+# Mäta markfuktighet – Raspberry Pi
 
-I den här delen av lektionen kommer du att lägga till en kapacitiv jordfuktighetssensor till din Raspberry Pi och läsa av värden från den.
+I den här delen av lektionen lägger du till en kapacitiv markfuktighetssensor till din Raspberry Pi och läser av värden från den.
 
-## Hårdvara
+## Maskinvara
 
-Raspberry Pi behöver en kapacitiv jordfuktighetssensor.
+Raspberry Pi behöver en kapacitiv markfuktighetssensor.
 
-Sensorn du kommer att använda är en [Kapacitiv jordfuktighetssensor](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), som mäter jordfuktighet genom att detektera jordens kapacitans, en egenskap som förändras när jordens fuktighet ändras. När jordfuktigheten ökar, minskar spänningen.
+Sensorn du ska använda är en [kapacitiv markfuktighetssensor](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), som mäter markfuktigheten genom att känna av jordens kapacitans, en egenskap som förändras när markfuktigheten ändras. När markfuktigheten ökar minskar spänningen.
 
-Detta är en analog sensor, så den använder en analog pin och 10-bitars ADC i Grove Base Hat på Pi för att omvandla spänningen till en digital signal från 1-1 023. Denna signal skickas sedan via I²C via GPIO-pinnarna på Pi.
+Det här är en analog sensor och använder därför en analog pinne samt den 10-bitars ADC:n i Grove Base Hat på Pi för att omvandla spänningen till en digital signal från 1 till 1 023. Signalen skickas sedan via I<sup>2</sup>C genom GPIO-pinnarna på Pi.
 
-### Anslut jordfuktighetssensorn
+### Anslut markfuktighetssensorn
 
-Grove jordfuktighetssensor kan anslutas till Raspberry Pi.
+Grove-markfuktighetssensorn kan anslutas till Raspberry Pi.
 
-#### Uppgift - anslut jordfuktighetssensorn
+#### Uppgift – anslut markfuktighetssensorn
 
-Anslut jordfuktighetssensorn.
+Anslut markfuktighetssensorn.
 
-![En Grove jordfuktighetssensor](../../../../../translated_images/sv/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
+![En Grove-markfuktighetssensor](../../../../../translated_images/sv/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Sätt in ena änden av en Grove-kabel i kontakten på jordfuktighetssensorn. Den går bara att sätta in på ett sätt.
+1. Sätt i ena änden av en Grove-kabel i uttaget på markfuktighetssensorn. Den passar bara åt ett håll.
 
-1. Med Raspberry Pi avstängd, anslut den andra änden av Grove-kabeln till den analoga kontakten märkt **A0** på Grove Base Hat som är ansluten till Pi. Denna kontakt är den andra från höger, på raden av kontakter bredvid GPIO-pinnarna.
+1. Anslut den andra änden av Grove-kabeln till det analoga uttaget märkt **A0** på Grove Base Hat som är ansluten till Pi, medan Raspberry Pi är avstängd. Uttaget är det näst längst till höger i raden med uttag bredvid GPIO-pinnarna.
 
-![Grove jordfuktighetssensor ansluten till A0-kontakten](../../../../../translated_images/sv/pi-soil-moisture-sensor.fdd7eb2393792cf6.webp)
+![Grove-markfuktighetssensorn ansluten till uttaget A0](../../../../../translated_images/sv/pi-soil-moisture-sensor.fdd7eb2393792cf6.webp)
 
-1. Sätt in jordfuktighetssensorn i jorden. Den har en "högsta positionslinje" - en vit linje tvärs över sensorn. Sätt in sensorn upp till, men inte förbi, denna linje.
+1. Stick ner markfuktighetssensorn i jorden. Den har en ”högsta positionslinje” – en vit linje tvärs över sensorn. Stick ner sensorn till linjen, men inte förbi den.
 
-![Grove jordfuktighetssensor i jord](../../../../../translated_images/sv/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![Grove-markfuktighetssensorn i jorden](../../../../../translated_images/sv/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
-## Programmera jordfuktighetssensorn
+## Programmera markfuktighetssensorn
 
-Raspberry Pi kan nu programmeras för att använda den anslutna jordfuktighetssensorn.
+Nu kan Raspberry Pi programmeras för att använda den anslutna markfuktighetssensorn.
 
-### Uppgift - programmera jordfuktighetssensorn
+### Uppgift – programmera markfuktighetssensorn
 
 Programmera enheten.
 
-1. Starta Pi och vänta tills den har startat upp.
+1. Starta Pi och vänta tills den har startat
 
-1. Starta VS Code, antingen direkt på Pi eller anslut via Remote SSH-tillägget.
+1. Starta VS Code direkt på Pi eller anslut via tillägget Remote SSH.
 
-    > ⚠️ Du kan hänvisa till [instruktionerna för att ställa in och starta VS Code i nightlight - lektion 1 om det behövs](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Du kan läsa [anvisningarna för att konfigurera och starta VS Code i Nightlight – lektion 1 om det behövs](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Skapa en ny mapp i hemmakatalogen för användaren `pi` via terminalen och kalla den `soil-moisture-sensor`. Skapa en fil i denna mapp som heter `app.py`.
+1. Skapa en ny mapp i `pi` användarens hemkatalog från terminalen och kalla den `soil-moisture-sensor`. Skapa en fil i den här mappen och kalla den `app.py`.
 
-1. Öppna denna mapp i VS Code.
+1. Öppna den här mappen i VS Code
 
 1. Lägg till följande kod i filen `app.py` för att importera några nödvändiga bibliotek:
 
@@ -55,17 +55,17 @@ Programmera enheten.
     from grove.adc import ADC
     ```
 
-    `import time`-satsen importerar `time`-modulen som kommer att användas senare i denna uppgift.
+    Satsen `import time` importerar `time` modulen som kommer att användas senare i den här uppgiften.
 
-    `from grove.adc import ADC`-satsen importerar `ADC` från Grove Python-biblioteken. Detta bibliotek innehåller kod för att interagera med den analoga till digitala omvandlaren på Pi Base Hat och läsa spänningar från analoga sensorer.
+    The `from grove.adc import ADC` statement imports the `ADC` from the Grove Python libraries. This library has code to interact with the analog to digital converter on the Pi base hat and read voltages from analog sensors.
 
-1. Lägg till följande kod nedanför detta för att skapa en instans av klassen `ADC`:
+1. Lägg till följande kod nedanför för att skapa en instans av klassen `ADC` :
 
     ```python
     adc = ADC()
     ```
 
-1. Lägg till en oändlig loop som läser från denna ADC på A0-pinnen och skriver resultatet till konsolen. Denna loop kan sedan pausa i 10 sekunder mellan avläsningarna.
+1. Lägg till en oändlig loop som läser från den här ADC:n på pinne A0 och skriver resultatet till konsolen. Loopen kan sedan vänta i 10 sekunder mellan avläsningarna.
 
     ```python
     while True:
@@ -75,7 +75,7 @@ Programmera enheten.
         time.sleep(10)
     ```
 
-1. Kör Python-appen. Du kommer att se jordfuktighetsmätningarna skrivas ut i konsolen. Tillsätt lite vatten i jorden eller ta bort sensorn från jorden och se värdet ändras.
+1. Kör Python-appen. Markfuktighetsmätningarna visas i konsolen. Tillsätt lite vatten i jorden eller ta upp sensorn ur jorden och se hur värdet ändras.
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -87,13 +87,15 @@ Programmera enheten.
     Soil Moisture: 388
     ```
 
-    I exempelutdata ovan kan du se spänningen sjunka när vatten tillsätts.
+    I exempelutdata ovan ser du hur spänningen sjunker när vatten tillsätts.
 
-> 💁 Du kan hitta denna kod i [code/pi](../../../../../2-farm/lessons/2-detect-soil-moisture/code/pi)-mappen.
+> 💁 Du hittar den här koden i mappen [code/pi](../../../../../2-farm/lessons/2-detect-soil-moisture/code/pi) .
 
-😀 Ditt program för jordfuktighetssensorn blev en framgång!
+😀 Programmet för markfuktighetssensorn fungerar som det ska!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

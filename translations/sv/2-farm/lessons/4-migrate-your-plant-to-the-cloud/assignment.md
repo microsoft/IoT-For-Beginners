@@ -1,24 +1,26 @@
-# Lär dig om molntjänster
+# Lär dig mer om molntjänster
 
 ## Instruktioner
 
-Moln, såsom Azure från Microsoft, erbjuder mer än bara hyrd datorkraft. De huvudsakliga typerna av molntjänster inkluderar:
+Moln, som Azure från Microsoft, erbjuder mer än bara beräkningsresurser att hyra. De viktigaste typerna av molntjänster är:
 
-* Infrastruktur som en tjänst (IaaS)
-* Plattform som en tjänst (PaaS)
-* Serverlös
-* Programvara som en tjänst (SaaS)
+* Infrastruktur som tjänst (IaaS)
+* Plattform som tjänst (PaaS)
+* Serverlöst
+* Programvara som tjänst (SaaS)
 
-Lär dig om dessa olika typer av tjänster och förklara vad de är och hur de skiljer sig åt. Förklara vilka tjänster som är relevanta för IoT-utvecklare.
+Lär dig mer om de olika typerna av tjänster och förklara vad de är och hur de skiljer sig åt. Förklara vilka tjänster som är relevanta för IoT-utvecklare.
 
-## Bedömningskriterier
+## Bedömningsmatris
 
-| Kriterier | Exemplariskt | Tillräckligt | Behöver förbättras |
-| --------- | ------------ | ------------ | ------------------ |
-| Förklara de olika molntjänsterna | Gav tydliga förklaringar av alla 4 typer av tjänster | Kunde förklara 3 typer av tjänster | Kunde bara förklara 1 eller 2 av tjänsterna |
-| Förklara vilken tjänst som är relevant för IoT | Beskrev en förklaring av vilka tjänster som är relevanta för IoT-utvecklare och varför | Beskrev en förklaring av vilka tjänster som är relevanta för IoT-utvecklare men inte varför | Kunde inte beskriva vilka tjänster som är relevanta för IoT-utvecklare |
+| Kriterier | Utmärkt | Tillräckligt | Behöver förbättras |
+| -------- | --------- | -------- | ----------------- |
+| Förklara de olika molntjänsterna | Förklarade tydligt alla fyra typer av tjänster | Kunde förklara tre typer av tjänster | Kunde bara förklara en eller två av tjänsterna |
+| Förklara vilka tjänster som är relevanta för IoT | Beskriver vilka tjänster som är relevanta för IoT-utvecklare och varför | Beskriver vilka tjänster som är relevanta för IoT-utvecklare, men inte varför | Kunde inte beskriva vilka tjänster som är relevanta för IoT-utvecklare |
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

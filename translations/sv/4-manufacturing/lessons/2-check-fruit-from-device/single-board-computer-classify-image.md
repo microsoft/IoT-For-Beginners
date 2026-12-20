@@ -1,29 +1,29 @@
-# Klassificera en bild - Virtuell IoT-hårdvara och Raspberry Pi
+# Klassificera en bild – virtuell IoT-maskinvara och Raspberry Pi
 
-I den här delen av lektionen kommer du att skicka bilden som kameran har tagit till Custom Vision-tjänsten för att klassificera den.
+I den här delen av lektionen skickar du bilden som tagits med kameran till Custom Vision-tjänsten för att klassificera den.
 
 ## Skicka bilder till Custom Vision
 
-Custom Vision-tjänsten har ett Python SDK som du kan använda för att klassificera bilder.
+Custom Vision-tjänsten har ett Python-SDK som du kan använda för att klassificera bilder.
 
-### Uppgift - skicka bilder till Custom Vision
+### Uppgift – skicka bilder till Custom Vision
 
-1. Öppna mappen `fruit-quality-detector` i VS Code. Om du använder en virtuell IoT-enhet, se till att den virtuella miljön körs i terminalen.
+1. Öppna mappen `fruit-quality-detector` i VS Code. Om du använder en virtuell IoT-enhet ser du till att den virtuella miljön körs i terminalen.
 
-1. Python SDK för att skicka bilder till Custom Vision finns som ett Pip-paket. Installera det med följande kommando:
+1. Python-SDK:t för att skicka bilder till Custom Vision finns som ett Pip-paket. Installera det med följande kommando:
 
     ```sh
     pip3 install azure-cognitiveservices-vision-customvision
     ```
 
-1. Lägg till följande import-satser högst upp i filen `app.py`:
+1. Lägg till följande importinstruktioner högst upp i `app.py` -filen:
 
     ```python
     from msrest.authentication import ApiKeyCredentials
     from azure.cognitiveservices.vision.customvision.prediction import CustomVisionPredictionClient
     ```
 
-    Detta importerar några moduler från Custom Vision-biblioteken, en för att autentisera med prediktionsnyckeln och en för att tillhandahålla en klientklass för prediktion som kan anropa Custom Vision.
+    Det här hämtar in några moduler från Custom Vision-biblioteken: en för att autentisera med prediktionsnyckeln och en som tillhandahåller en prediktorklass som kan anropa Custom Vision.
 
 1. Lägg till följande kod i slutet av filen:
 
@@ -32,9 +32,9 @@ Custom Vision-tjänsten har ett Python SDK som du kan använda för att klassifi
     prediction_key = '<prediction key>'
     ```
 
-    Ersätt `<prediction_url>` med URL:en du kopierade från dialogrutan *Prediction URL* tidigare i lektionen. Ersätt `<prediction key>` med prediktionsnyckeln du kopierade från samma dialogruta.
+    Ersätt `<prediction_url>` med URL:en som du kopierade från dialogrutan *Prediction URL* tidigare i den här lektionen. Ersätt `<prediction key>` med prediktionsnyckeln som du kopierade från samma dialogruta.
 
-1. Prediktions-URL:en som tillhandahölls av dialogrutan *Prediction URL* är utformad för att användas när REST-slutpunkten anropas direkt. Python SDK använder delar av URL:en på olika platser. Lägg till följande kod för att dela upp denna URL i de delar som behövs:
+1. Prediktions-URL:en som angavs i dialogrutan *Prediction URL* är avsedd att användas när REST-slutpunkten anropas direkt. Python-SDK:t använder olika delar av URL:en på olika ställen. Lägg till följande kod för att dela upp URL:en i de delar som behövs:
 
     ```python
     parts = prediction_url.split('/')
@@ -43,16 +43,16 @@ Custom Vision-tjänsten har ett Python SDK som du kan använda för att klassifi
     iteration_name = parts[9]
     ```
 
-    Detta delar upp URL:en och extraherar slutpunkten `https://<location>.api.cognitive.microsoft.com`, projekt-ID och namnet på den publicerade iterationen.
+    Det här delar upp URL:en och extraherar slutpunkten för `https://<location>.api.cognitive.microsoft.com`, projekt-ID:t och namnet på den publicerade iterationen.
 
-1. Skapa ett predictor-objekt för att utföra prediktionen med följande kod:
+1. Skapa ett prediktorobjekt som utför prediktionen med följande kod:
 
     ```python
     prediction_credentials = ApiKeyCredentials(in_headers={"Prediction-key": prediction_key})
     predictor = CustomVisionPredictionClient(endpoint, prediction_credentials)
     ```
 
-    `prediction_credentials` omsluter prediktionsnyckeln. Dessa används sedan för att skapa ett klientobjekt för prediktion som pekar på slutpunkten.
+    Objektet `prediction_credentials` omsluter prediktionsnyckeln. Dessa används sedan för att skapa ett prediktorklientobjekt som pekar på slutpunkten.
 
 1. Skicka bilden till Custom Vision med följande kod:
 
@@ -61,7 +61,7 @@ Custom Vision-tjänsten har ett Python SDK som du kan använda för att klassifi
     results = predictor.classify_image(project_id, iteration_name, image)
     ```
 
-    Detta spolar tillbaka bilden till början och skickar den sedan till prediktionsklienten.
+    Det här spolar tillbaka bilden till början och skickar den sedan till prediktorklienten.
 
 1. Visa slutligen resultaten med följande kod:
 
@@ -70,11 +70,11 @@ Custom Vision-tjänsten har ett Python SDK som du kan använda för att klassifi
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Detta kommer att loopa igenom alla prediktioner som har returnerats och visa dem i terminalen. De sannolikheter som returneras är flyttal mellan 0-1, där 0 motsvarar 0% chans att matcha taggen och 1 motsvarar 100% chans.
+    Det här går igenom alla returnerade prediktioner och visar dem i terminalen. De returnerade sannolikheterna är flyttal mellan 0 och 1, där 0 innebär 0 % sannolikhet för att bilden matchar taggen och 1 innebär 100 % sannolikhet.
 
-    > 💁 Bildklassificerare kommer att returnera procentandelar för alla taggar som har använts. Varje tagg kommer att ha en sannolikhet att bilden matchar den taggen.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-1. Kör din kod, med kameran riktad mot någon frukt, eller en lämplig bilduppsättning, eller frukt som är synlig på din webbkamera om du använder virtuell IoT-hårdvara. Du kommer att se resultatet i konsolen:
+1. Kör koden med kameran riktad mot någon frukt, en lämplig bilduppsättning eller frukt som syns på webbkameran om du använder virtuell IoT-maskinvara. Du ser utdata i konsolen:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -82,15 +82,17 @@ Custom Vision-tjänsten har ett Python SDK som du kan använda för att klassifi
     unripe: 43.16%
     ```
 
-    Du kommer att kunna se bilden som togs, och dessa värden i fliken **Predictions** i Custom Vision.
+    Du kan se bilden som togs och de här värdena på fliken **Predictions** i Custom Vision.
 
-    ![En banan i Custom Vision förutspådd som mogen med 56,8% och omogen med 43,1%](../../../../../translated_images/sv/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/sv/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Du kan hitta denna kod i mappen [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) eller [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device).
+> 💁 Du hittar den här koden i mappen [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) eller [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) .
 
-😀 Ditt program för att klassificera fruktkvalitet blev en framgång!
+😀 Programmet för att klassificera fruktkvalitet fungerade!!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiska översättningar kan innehålla fel eller inexaktheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som kan uppstå vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

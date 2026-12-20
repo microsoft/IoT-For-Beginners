@@ -1,56 +1,56 @@
-# Upptäck närhet - Raspberry Pi
+# Detektera närhet – Raspberry Pi
 
-I den här delen av lektionen kommer du att lägga till en närhetssensor till din Raspberry Pi och läsa avstånd från den.
+I den här delen av lektionen lägger du till en närhetssensor till Raspberry Pi och läser av avståndet från den.
 
-## Hårdvara
+## Maskinvara
 
 Raspberry Pi behöver en närhetssensor.
 
-Sensorn du kommer att använda är en [Grove Time of Flight-avståndssensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Denna sensor använder en laseravståndsmätare för att upptäcka avstånd. Sensorn har ett mätområde på 10 mm till 2000 mm (1 cm - 2 m) och rapporterar värden inom detta intervall med hög noggrannhet. Avstånd över 1000 mm rapporteras som 8109 mm.
+Sensorn du ska använda är en [Grove Time of Flight-avståndssensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Sensorn använder en laseravståndsmätarmodul för att mäta avstånd. Den har ett mätområde på 10 mm till 2 000 mm (1 cm–2 m), och rapporterar värden inom det intervallet ganska exakt, med avstånd över 1 000 mm rapporterade som 8109 mm.
 
-Laseravståndsmätaren sitter på baksidan av sensorn, motsatt sida till Grove-kontakten.
+Laseravståndsmätaren sitter på sensorns baksida, på motsatt sida från Grove-uttaget.
 
-Detta är en I²C-sensor.
+Det här är en I<sup>2</sup>C-sensor.
 
-### Anslut Time of Flight-sensorn
+### Anslut time-of-flight-sensorn
 
-Grove Time of Flight-sensorn kan anslutas till Raspberry Pi.
+Grove time-of-flight-sensorn kan anslutas till Raspberry Pi.
 
-#### Uppgift - anslut Time of Flight-sensorn
+#### Uppgift – anslut time-of-flight-sensorn
 
-Anslut Time of Flight-sensorn.
+Anslut time-of-flight-sensorn.
 
-![En Grove Time of Flight-sensor](../../../../../translated_images/sv/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![En Grove time-of-flight-sensor](../../../../../translated_images/sv/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Sätt i ena änden av en Grove-kabel i kontakten på Time of Flight-sensorn. Den går bara att sätta i på ett sätt.
+1. Sätt i ena änden av en Grove-kabel i uttaget på time-of-flight-sensorn. Den går bara att sätta i åt ett håll.
 
-1. Med Raspberry Pi avstängd, anslut den andra änden av Grove-kabeln till en av I²C-kontakterna markerade **I²C** på Grove Base-hatten som är ansluten till Pi. Dessa kontakter finns på den nedre raden, motsatt sida till GPIO-stiften och bredvid kamerakabelns plats.
+1. Med Raspberry Pi avstängd ansluter du den andra änden av Grove-kabeln till ett av I<sup>2</sup>C-uttagen märkta **I<sup>2</sup>C** på Grove Base-hat-kortet som är monterat på Pi:n. Dessa uttag sitter på den nedersta raden, i motsatt ände från GPI-stiften och bredvid platsen för kamerakabeln.
 
-![Grove Time of Flight-sensorn ansluten till I²C-kontakten](../../../../../translated_images/sv/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
+![Grove time-of-flight-sensorn ansluten till I²C-uttaget](../../../../../translated_images/sv/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
 
-## Programmera Time of Flight-sensorn
+## Programmera time-of-flight-sensorn
 
-Raspberry Pi kan nu programmeras för att använda den anslutna Time of Flight-sensorn.
+Raspberry Pi kan nu programmeras för att använda den anslutna time-of-flight-sensorn.
 
-### Uppgift - programmera Time of Flight-sensorn
+### Uppgift – programmera time-of-flight-sensorn
 
 Programmera enheten.
 
-1. Starta Pi och vänta tills den har startat upp.
+1. Starta Pi:n och vänta tills den har startat.
 
-1. Öppna koden `fruit-quality-detector` i VS Code, antingen direkt på Pi eller genom att ansluta via Remote SSH-tillägget.
+1. Öppna filen `fruit-quality-detector` i VS Code, antingen direkt på Pi:n eller genom att ansluta via Remote SSH-tillägget.
 
-1. Installera rpi-vl53l0x Pip-paketet, ett Python-paket som interagerar med en VL53L0X Time of Flight-avståndssensor. Installera det med följande pip-kommando:
+1. Installera Pip-paketet rpi-vl53l0x, ett Python-paket som samverkar med en VL53L0X time-of-flight-avståndssensor. Installera det med det här pip-kommandot:
 
     ```sh
     pip install rpi-vl53l0x
     ```
 
-1. Skapa en ny fil i detta projekt som heter `distance-sensor.py`.
+1. Skapa en ny fil i det här projektet med namnet `distance-sensor.py`.
 
-    > 💁 Ett enkelt sätt att simulera flera IoT-enheter är att skapa varje enhet i en separat Python-fil och sedan köra dem samtidigt.
+    > 💁 Ett enkelt sätt att simulera flera IoT-enheter är att göra det i olika Python-filer och sedan köra dem samtidigt.
 
-1. Lägg till följande kod i denna fil:
+1. Lägg till följande kod i den här filen:
 
     ```python
     import time
@@ -59,18 +59,18 @@ Programmera enheten.
     from rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Detta importerar Grove I²C-biblioteket och ett sensorbibliotek för den grundläggande sensormodulen som är inbyggd i Grove Time of Flight-sensorn.
+    Detta importerar Grove I<sup>2</sup>C-bussbiblioteket och ett sensorbibliotek för kärnhårdvaran i Grove time-of-flight-sensorn.
 
-1. Lägg sedan till följande kod för att få åtkomst till sensorn:
+1. Lägg till följande kod nedanför för att komma åt sensorn:
 
     ```python
     distance_sensor = VL53L0X(bus = Bus().bus)
     distance_sensor.begin()    
     ```
 
-    Denna kod deklarerar en avståndssensor med hjälp av Grove I²C-bussen och startar sedan sensorn.
+    Den här koden deklarerar en avståndssensor med Grove I<sup>2</sup>C-bussen och startar sedan sensorn.
 
-1. Slutligen, lägg till en oändlig loop för att läsa avstånd:
+1. Lägg slutligen till en oändlig loop för att läsa avstånd:
 
     ```python
     while True:
@@ -79,13 +79,13 @@ Programmera enheten.
         time.sleep(1)
     ```
 
-    Denna kod väntar på att ett värde ska vara redo att läsas från sensorn och skriver sedan ut det i konsolen.
+    Den här koden väntar på att ett värde ska vara klart att läsas från sensorn och skriver sedan ut det i konsolen.
 
-1. Kör denna kod.
+1. Kör den här koden.
 
-    > 💁 Glöm inte att denna fil heter `distance-sensor.py`! Se till att köra den via Python, inte `app.py`.
+    > 💁 Glöm inte att den här filen heter `distance-sensor.py`! Se till att köra den med Python, inte `app.py`.
 
-1. Du kommer att se avståndsmätningar visas i konsolen. Placera objekt nära sensorn och du kommer att se avståndsmätningen:
+1. Du kommer att se avståndsmätningar visas i konsolen. Placera föremål nära sensorn så visas avståndsmätningen:
 
     ```output
     pi@raspberrypi:~/fruit-quality-detector $ python3 distance_sensor.py 
@@ -95,15 +95,17 @@ Programmera enheten.
     Distance = 151 mm
     ```
 
-    Avståndsmätaren sitter på baksidan av sensorn, så se till att använda rätt sida när du mäter avstånd.
+    Avståndsmätaren sitter på sensorns baksida, så se till att använda rätt sida när du mäter avstånd.
 
-    ![Avståndsmätaren på baksidan av Time of Flight-sensorn pekar på en banan](../../../../../translated_images/sv/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/sv/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Du kan hitta denna kod i mappen [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi).
+> 💁 Du hittar den här koden i mappen [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi) -mappen.
 
-😀 Ditt program för närhetssensorn blev en framgång!
+😀 Ditt program för närhetssensorn fungerade utmärkt!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

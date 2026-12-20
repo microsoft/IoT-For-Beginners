@@ -1,21 +1,23 @@
-# Komma igång med IoT
+# Kom igång med IoT
 
-I den här delen av kursplanen kommer du att introduceras till Internet of Things och lära dig de grundläggande koncepten, inklusive att bygga ditt första 'Hello World'-IoT-projekt som kopplas till molnet. Detta projekt är en nattlampa som tänds när ljusnivåerna, mätta av en sensor, sjunker.
+I det här avsnittet av kursplanen får du en introduktion till sakernas internet och lära dig grundläggande begrepp, bland annat genom att bygga ditt första IoT-projekt av typen ”Hello World” som ansluter till molnet. Projektet är en nattlampa som tänds när ljusnivån, uppmätt av en sensor, sjunker.
 
-![LED-lampan kopplad till WIO som tänds och släcks när ljusnivån ändras](../../../images/wio-running-assignment-1-1.gif)
+![LED-lampan som är ansluten till WIO tänds och släcks när ljusnivån ändras](../../../images/wio-running-assignment-1-1.gif)
 
 ## Ämnen
 
 1. [Introduktion till IoT](lessons/1-introduction-to-iot/README.md)
 1. [En djupare inblick i IoT](lessons/2-deeper-dive/README.md)
 1. [Interagera med den fysiska världen med sensorer och ställdon](lessons/3-sensors-and-actuators/README.md)
-1. [Koppla din enhet till Internet](lessons/4-connect-internet/README.md)
+1. [Anslut din enhet till internet](lessons/4-connect-internet/README.md)
 
-## Krediter
+## Medverkande
 
-Alla lektioner är skrivna med ♥️ av [Jim Bennett](https://GitHub.com/JimBobBennett)
+Alla lektioner har skrivits med ♥️ av [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller inexaktheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

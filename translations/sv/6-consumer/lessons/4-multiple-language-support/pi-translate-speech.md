@@ -1,33 +1,33 @@
-# Översätt tal - Raspberry Pi
+# Översätt tal – Raspberry Pi
 
-I den här delen av lektionen kommer du att skriva kod för att översätta text med hjälp av översättningstjänsten.
+I den här delen av lektionen skriver du kod för att översätta text med hjälp av översättningstjänsten.
 
-## Konvertera text till tal med översättningstjänsten
+## Omvandla text till tal med hjälp av översättningstjänsten
 
-REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan använda översättningstjänsten för att översätta texten som genereras av tal-till-text-tjänsten, samt texten för det talade svaret. Den här tjänsten har ett REST-API som du kan använda för att översätta text.
+REST API:et för taltjänsten har inte stöd för direkta översättningar. I stället kan du använda översättningstjänsten för att översätta texten som genereras av tjänsten för tal-till-text och texten i det talade svaret. Tjänsten har ett REST API som du kan använda för att översätta texten.
 
-### Uppgift - använd översättningsresursen för att översätta text
+### Uppgift – använd översättningsresursen för att översätta text
 
-1. Din smarta timer kommer att ha två språk inställda - språket på servern som användes för att träna LUIS (samma språk används också för att bygga meddelanden som ska talas till användaren), och språket som talas av användaren. Uppdatera variabeln `language` till att vara det språk som användaren kommer att tala, och lägg till en ny variabel som heter `server_language` för språket som användes för att träna LUIS:
+1. Din smarta timer kommer att ha två språk inställda – språket på servern som användes för att träna LUIS (samma språk används också för att skapa meddelandena som ska läsas upp för användaren), och språket som användaren talar. Uppdatera `language` variabeln så att den anger språket som användaren kommer att tala, och lägg till en ny variabel som heter `server_language` för språket som används för att träna LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Ersätt `<user language>` med lokalnamnet för det språk du kommer att tala, till exempel `fr-FR` för franska eller `zn-HK` för kantonesiska.
+    Ersätt `<user language>` med språkkoden för språket du kommer att tala, till exempel `fr-FR` för franska eller `zn-HK` för kantonesiska.
 
-    Ersätt `<server language>` med lokalnamnet för språket som användes för att träna LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Du kan hitta en lista över de stödda språken och deras lokalnamn i [dokumentationen om språk- och röststöd på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Om du inte talar flera språk kan du använda en tjänst som [Bing Translate](https://www.bing.com/translator) eller [Google Translate](https://translate.google.com) för att översätta från ditt föredragna språk till ett språk du väljer. Dessa tjänster kan sedan spela upp ljud av den översatta texten.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Till exempel, om du tränar LUIS på engelska men vill använda franska som användarspråk, kan du översätta meningar som "set a 2 minute and 27 second timer" från engelska till franska med Bing Translate, och sedan använda knappen **Lyssna på översättning** för att tala översättningen i din mikrofon.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Knappen för att lyssna på översättning på Bing Translate](../../../../../translated_images/sv/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/sv/bing-translate.348aa796d6efe2a9.webp)
 
-1. Lägg till API-nyckeln för översättningstjänsten under `speech_api_key`:
+1. Lägg till API-nyckeln för översättningstjänsten nedanför `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
@@ -35,15 +35,15 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
 
     Ersätt `<key>` med API-nyckeln för din översättningstjänstresurs.
 
-1. Ovanför funktionen `say`, definiera en funktion `translate_text` som kommer att översätta text från serverns språk till användarens språk:
+1. Ovanför `say` funktionen definierar du en `translate_text` funktion som översätter text från serverspråket till användarens språk:
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    Språken som översätts från och till skickas till denna funktion - din app behöver konvertera från användarspråk till serverspråk när den känner igen tal, och från serverspråk till användarspråk när den ger talat feedback.
+    Språken som anges som källspråk och målspråk skickas till den här funktionen – appen måste översätta från användarens språk till serverspråket när den känner igen tal, och från serverspråket till användarens språk när den ger talad återkoppling.
 
-1. Inuti denna funktion, definiera URL och headers för REST-API-anropet:
+1. Definiera URL:en och rubrikerna för REST API-anropet i den här funktionen:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -55,9 +55,9 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
     }
     ```
 
-    URL:en för detta API är inte platsberoende, istället skickas platsen som en header. API-nyckeln används direkt, så till skillnad från tal-tjänsten finns det inget behov av att hämta en åtkomsttoken från tokenutgivaren API.
+    URL:en för det här API:et är inte specifik för någon plats. Platsen anges i stället i en rubrik. API-nyckeln används direkt, så till skillnad från taltjänsten behöver du inte hämta en åtkomsttoken från tokenutfärdarens API.
 
-1. Nedanför detta definiera parametrarna och kroppen för anropet:
+1. Definiera parametrarna och innehållet för anropet nedanför:
 
     ```python
     params = {
@@ -70,17 +70,17 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
     }]
     ```
 
-    `params` definierar parametrarna som ska skickas till API-anropet, där språken som översätts från och till anges. Detta anrop kommer att översätta text från språket `from` till språket `to`.
+    Parametern `params` anger parametrarna som ska skickas med API-anropet och anger käll- och målspråken. Anropet översätter text på `from` språket till `to` språket.
 
-    `body` innehåller texten som ska översättas. Detta är en array, eftersom flera textblock kan översättas i samma anrop.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Gör anropet till REST-API:t och hämta svaret:
+1. Gör anropet till REST API:et och hämta svaret:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Svaret som kommer tillbaka är en JSON-array, med ett objekt som innehåller översättningarna. Detta objekt har en array för översättningar av alla objekt som skickades i kroppen.
+    Svaret som returneras är en JSON-array med ett objekt som innehåller översättningarna. Objektet innehåller en array med översättningar av alla objekt som skickades med i anropets innehåll.
 
     ```json
     [
@@ -95,13 +95,13 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
     ]
     ```
 
-1. Returnera egenskapen `text` från den första översättningen från det första objektet i arrayen:
+1. Returnera egenskapen `test` från den första översättningen i det första objektet i arrayen:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Uppdatera `while True`-loopen för att översätta texten från anropet till `convert_speech_to_text` från användarspråket till serverspråket:
+1. Uppdatera `while True` loopen så att den översätter texten från anropet till `convert_speech_to_text` från användarens språk till serverspråket:
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
         device_client.send_message(message)
     ```
 
-    Denna kod skriver också ut den ursprungliga och översatta versionen av texten till konsolen.
+    Den här koden skriver också ut den ursprungliga och den översatta texten i konsolen.
 
-1. Uppdatera funktionen `say` för att översätta texten som ska sägas från serverspråket till användarspråket:
+1. Uppdatera `say` funktionen så att den översätter texten som ska sägas från serverspråket till användarens språk:
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
         play_speech(speech)
     ```
 
-    Denna kod skriver också ut den ursprungliga och översatta versionen av texten till konsolen.
+    Den här koden skriver också ut den ursprungliga och den översatta texten i konsolen.
 
-1. Kör din kod. Se till att din funktionsapp körs och begär en timer på användarspråket, antingen genom att tala det språket själv eller använda en översättningsapp.
+1. Kör koden. Se till att funktionsappen körs och begär en timer på användarens språk, antingen genom att själv tala språket eller genom att använda en översättningsapp.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,13 +143,15 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 På grund av olika sätt att säga något på olika språk kan du få översättningar som skiljer sig något från de exempel du gav LUIS. Om detta är fallet, lägg till fler exempel i LUIS, träna om och publicera modellen igen.
+    > 💁 Eftersom man kan uttrycka sig på olika sätt på olika språk kan översättningarna bli lite annorlunda än exemplen du gav till LUIS. Lägg i så fall till fler exempel i LUIS, träna om modellen och publicera den igen.
 
-> 💁 Du kan hitta denna kod i [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi)-mappen.
+> 💁 Du hittar den här koden i mappen [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) .
 
-😀 Ditt flerspråkiga timerprogram blev en framgång!
+😀 Ditt flerspråkiga timerprogram fungerade!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
